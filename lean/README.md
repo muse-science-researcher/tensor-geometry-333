@@ -189,6 +189,21 @@ unchanged (`flatteningProfile_composeTransform_permTransform_coordProj_eq`).
   (`flatteningProfile_composeTransform_coordProj_permTransform`,
   simplified form `..._eq`), which can differ from that of `S` even
   though `|σ '' S| = |S|` (`card_image_permTransform`).
+Diagonal (scaling) substitutions `diagTransform d` scale each
+coordinate by `d x` (`coordProj S` and the identity are the
+`0`/`1`-valued cases; composition is pointwise multiplication of
+scales).  Their probe sets are exact
+(`first/second/thirdFlatteningProbeSet_diagTransform`,
+`flatteningProfile_diagTransform`): a coordinate admits a probe
+iff its scale is *exactly* `1`, not merely nonzero.  In particular
+constant scaling by any `c ≠ 1` has profile `0`
+(`flatteningProfile_diagTransform_const_of_ne_one`), although for
+`c ≠ 0` the substituted tensor is a nonzero scalar multiple of the
+original.  The profile as defined is therefore not
+scale-invariant — the capacity bound stays valid but is far from
+sharp for scaled substitutions — and probes allowed to read off a
+nonzero scalar are the natural repair, with the diagonal case
+(probes exactly where `d x ≠ 0`) as its test case.
 This
 is still the flattening baseline (at most `9` for `n = 3` from the
 substituted tensor alone), not Bläser's `19`: choosing a concrete

@@ -88,6 +88,12 @@ This file generalises both payloads to an arbitrary linear transform
   and third probe sets being literally unchanged and the first
   being the relabeled surviving set.
 
+* Diagonal (scaling) substitutions `diagTransform d`, with exact
+  probe sets: a coordinate admits a probe iff its scale is exactly
+  `1`.  Constant scaling by `c ≠ 1` therefore has profile `0`
+  (`flatteningProfile_diagTransform_const_of_ne_one`) — the profile
+  is not scale-invariant, and scaled probes are the natural repair.
+
 This does not by itself reach a new numerical bound (no concrete
 non-coordinate `P` is exhibited here with a decomposition-counting
 argument attached) — it is infrastructure that a future, genuinely
@@ -2698,3 +2704,186 @@ theorem card_image_permTransform {n : ℕ}
     (σ : Equiv.Perm (Fin n × Fin n)) (S : Finset (Fin n × Fin n)) :
     (S.image σ).card = S.card :=
   Finset.card_image_of_injective S σ.injective
+
+/-! ### Diagonal (scaling) substitutions, and a normalisation warning
+
+A diagonal substitution `diagTransform d` scales each first-factor
+coordinate `x` by `d x` and mixes nothing: `coordProj S` is the case
+`d = 1` off `S`, `0` on `S`, and the identity is `d ≡ 1`.  Its probe
+sets can be read off exactly, and the answer exposes a genuine
+limitation of the profile as defined above: a probe must read off
+the value *exactly* `1`, so a coordinate scaled by `d x ≠ 1` admits
+no probe even when `d x ≠ 0` and nothing was killed.  In particular
+the constant scaling `d ≡ c` with `c ≠ 1` has profile `0`, although
+the substituted tensor is just `c` times the original and (for
+`c ≠ 0`) has the same rank.  The capacity bound
+`flatteningProfile_add_card_le` remains valid — it is simply far
+from sharp for scaled substitutions.  Repairing this needs probes
+allowed to read off a nonzero scalar (a unit, over a general ring);
+that scaled-probe generalisation is the natural next step, and the
+exact diagonal computation below is the test case it must pass:
+with scaled probes, `diagTransform d` should see exactly the
+coordinates where `d x ≠ 0`. -/
+
+/-- The diagonal first-factor transform scaling coordinate `x` by
+`d x`: output `x` reads `d x` times input `x`, nothing else. -/
+def diagTransform {n : ℕ} {K : Type*} [CommRing K]
+    (d : Fin n × Fin n → K) :
+    (Fin n × Fin n) → (Fin n × Fin n) → K :=
+  fun x x' => if x = x' then d x else 0
+
+theorem diagTransform_apply {n : ℕ} {K : Type*} [CommRing K]
+    (d : Fin n × Fin n → K) (x x' : Fin n × Fin n) :
+    diagTransform d x x' = if x = x' then d x else 0 :=
+  rfl
+
+/-- Scaling every coordinate by `1` is no substitution. -/
+theorem diagTransform_const_one {n : ℕ} {K : Type*} [CommRing K] :
+    diagTransform (K := K) (fun _ => (1 : K)) =
+      idTransform (n := n) := by
+  funext x x'
+  by_cases h : x = x' <;> simp [diagTransform, idTransform, h]
+
+/-- Coordinate killing is the diagonal substitution with scales
+`0` on `S` and `1` off `S`. -/
+theorem diagTransform_indicator_eq_coordProj {n : ℕ} {K : Type*}
+    [CommRing K] (S : Finset (Fin n × Fin n)) :
+    diagTransform (K := K) (fun x => if x ∈ S then (0 : K) else 1) =
+      coordProj (K := K) S := by
+  funext x x'
+  by_cases hx : x = x'
+  · subst hx
+    by_cases hS : x ∈ S <;> simp [diagTransform, coordProj, hS]
+  · simp [diagTransform, coordProj, hx]
+
+/-- Diagonal substitutions compose by pointwise multiplication of
+the scales. -/
+theorem composeTransform_diagTransform {n : ℕ} {K : Type*}
+    [CommRing K] (d e : Fin n × Fin n → K) :
+    composeTransform (diagTransform (K := K) d)
+        (diagTransform (K := K) e) =
+      diagTransform (K := K) (fun x => d x * e x) := by
+  funext x x'
+  show (∑ x'', diagTransform (K := K) d x x'' *
+      diagTransform (K := K) e x'' x') =
+    diagTransform (K := K) (fun x => d x * e x) x x'
+  rw [Finset.sum_eq_single x]
+  · by_cases hx : x = x'
+    · subst hx
+      simp [diagTransform]
+    · simp [diagTransform, hx]
+  · intro x'' _ hx''
+    simp [diagTransform, Ne.symm hx'']
+  · simp
+
+/-- The first probe set of a diagonal substitution is exactly the
+set of coordinates scaled by `1` — not merely by a nonzero scalar.
+This is the normalisation sensitivity described above. -/
+theorem firstFlatteningProbeSet_diagTransform {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] [DecidableEq K] (d : Fin n × Fin n → K) :
+    firstFlatteningProbeSet (K := K) (diagTransform d) =
+      Finset.univ.filter (fun x => d x = 1) := by
+  classical
+  ext ⟨p₀, q₀⟩
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  constructor
+  · intro h
+    obtain ⟨t, r', ht⟩ := mem_firstFlatteningProbeSet.mp h
+    have h1 := ht p₀ q₀
+    rw [if_pos rfl] at h1
+    by_cases he : (p₀, q₀) = (t, r')
+    · rw [diagTransform_apply, if_pos he] at h1
+      exact h1
+    · rw [diagTransform_apply, if_neg he] at h1
+      exact absurd h1.symm one_ne_zero
+  · intro hd
+    refine mem_firstFlatteningProbeSet.mpr ⟨p₀, q₀, fun p q => ?_⟩
+    by_cases h : (p, q) = (p₀, q₀)
+    · rw [h]
+      simp [diagTransform, hd]
+    · simp [diagTransform, h]
+
+/-- The second probe set of a diagonal substitution: the columns
+containing a coordinate scaled by exactly `1`. -/
+theorem secondFlatteningProbeSet_diagTransform {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] [DecidableEq K] (d : Fin n × Fin n → K) :
+    secondFlatteningProbeSet (K := K) (diagTransform d) =
+      Finset.univ.filter (fun r₀ => ∃ t, d (t, r₀) = 1) := by
+  classical
+  ext r₀
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  constructor
+  · intro h
+    obtain ⟨p, q, t, ht⟩ := mem_secondFlatteningProbeSet.mp h
+    have h1 := ht r₀
+    rw [if_pos rfl] at h1
+    by_cases he : (p, q) = (t, r₀)
+    · rw [diagTransform_apply, if_pos he] at h1
+      have hq : q = r₀ := by simpa using congrArg Prod.snd he
+      exact ⟨p, by rwa [hq] at h1⟩
+    · rw [diagTransform_apply, if_neg he] at h1
+      exact absurd h1.symm one_ne_zero
+  · rintro ⟨t, hd⟩
+    refine mem_secondFlatteningProbeSet.mpr ⟨t, r₀, t, fun r' => ?_⟩
+    by_cases h : r' = r₀
+    · subst h
+      simp [diagTransform, hd]
+    · have hne : (t, r₀) ≠ (t, r') :=
+        fun he => h (Prod.ext_iff.mp he).2.symm
+      simp [diagTransform, hne, h]
+
+/-- The third probe set of a diagonal substitution: the rows
+containing a coordinate scaled by exactly `1`. -/
+theorem thirdFlatteningProbeSet_diagTransform {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] [DecidableEq K] (d : Fin n × Fin n → K) :
+    thirdFlatteningProbeSet (K := K) (diagTransform d) =
+      Finset.univ.filter (fun t₀ => ∃ q, d (t₀, q) = 1) := by
+  classical
+  ext t₀
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  constructor
+  · intro h
+    obtain ⟨p, q, r', ht⟩ := mem_thirdFlatteningProbeSet.mp h
+    have h1 := ht t₀
+    rw [if_pos rfl] at h1
+    by_cases he : (p, q) = (t₀, r')
+    · rw [diagTransform_apply, if_pos he] at h1
+      have hp : p = t₀ := by simpa using congrArg Prod.fst he
+      exact ⟨q, by rwa [hp] at h1⟩
+    · rw [diagTransform_apply, if_neg he] at h1
+      exact absurd h1.symm one_ne_zero
+  · rintro ⟨q, hd⟩
+    refine mem_thirdFlatteningProbeSet.mpr ⟨t₀, q, q, fun t => ?_⟩
+    by_cases h : t = t₀
+    · subst h
+      simp [diagTransform, hd]
+    · have hne : (t₀, q) ≠ (t, q) :=
+        fun he => h (Prod.ext_iff.mp he).1.symm
+      simp [diagTransform, hne, h]
+
+/-- The exact profile of a diagonal substitution, in terms of
+where the scale equals `1`. -/
+theorem flatteningProfile_diagTransform {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] [DecidableEq K] (d : Fin n × Fin n → K) :
+    flatteningProfile (K := K) (diagTransform d) =
+      max (max (Finset.univ.filter (fun x => d x = 1)).card
+          (n * (Finset.univ.filter
+            (fun r₀ => ∃ t, d (t, r₀) = 1)).card))
+        (n * (Finset.univ.filter
+          (fun t₀ => ∃ q, d (t₀, q) = 1)).card) := by
+  unfold flatteningProfile
+  rw [firstFlatteningProbeSet_diagTransform,
+    secondFlatteningProbeSet_diagTransform,
+    thirdFlatteningProbeSet_diagTransform]
+
+/-- **The normalisation warning, concretely**: constant scaling by
+any `c ≠ 1` has profile `0`, even though for `c ≠ 0` the
+substituted tensor is a nonzero scalar multiple of the original.
+The profile as defined is not scale-invariant; scaled probes are
+needed to repair this. -/
+theorem flatteningProfile_diagTransform_const_of_ne_one {n : ℕ}
+    {K : Type*} [CommRing K] [Nontrivial K] [DecidableEq K] {c : K} (hc : c ≠ 1) :
+    flatteningProfile (K := K)
+        (diagTransform (n := n) (fun _ : Fin n × Fin n => c)) = 0 := by
+  rw [flatteningProfile_diagTransform]
+  simp [hc]
