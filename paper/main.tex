@@ -276,11 +276,22 @@ $m+|J|\le r$ holds for such substitutions
 (\texttt{add\_card\_le\_of\_coord\_substitution}), and the
 substituted matrix multiplication tensor is the explicit $0/1$
 tensor obtained by deleting the entries whose first index lies in
-$S$ (\texttt{transformTensor\_coordProj\_matMulTensor}).  This is
-the coordinate-subspace special case of the capacity/profile form
-above; the general subspace form, the choice of $S$ adapted to a
-hypothetical decomposition, and lower bounds for the substituted
-tensor are not formalised there.
+$S$ (\texttt{transformTensor\_coordProj\_matMulTensor}).  The
+second and third flattenings of the substituted tensor survive
+intact under a mild condition on $S$: if $S$ contains no full
+column, respectively no full row, the substituted tensor still
+needs at least $n^2$ terms
+(\texttt{sq\_le\_of\_rankLE\_coordProj\_of\_no\_full\_column},
+\texttt{sq\_le\_of\_rankLE\_coordProj\_of\_no\_full\_row}),
+so at most $r-n^2$ terms of an $r$-term decomposition can have
+first factor supported on such an $S$
+(\texttt{sq\_add\_card\_le\_of\_coord\_substitution\_of\_no\_full\_column}
+and its row analogue).  This is the coordinate-subspace special
+case of the capacity/profile form above, with the first proved
+value of $m$ fed into the counting bound; the general subspace
+form, the choice of $S$ adapted to a hypothetical decomposition,
+and sharper lower bounds for the substituted tensor are not
+formalised there.
 
 The finite enumeration over $\mathbb{F}_2$ is the step that does not
 transfer directly to $\mathbb{F}_3$ or characteristic zero.  Any

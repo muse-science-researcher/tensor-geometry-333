@@ -26,8 +26,17 @@ coordinate substitutions), and
 multiplication tensor is the explicit 0/1 tensor with exactly the
 entries whose first index lies in `S` deleted).  This is the
 coordinate-subspace special case of the capacity/profile form of
-the method; choosing `S` adapted to a hypothetical decomposition
-and bounding the substituted tensor's rank remain unformalised.
+the method.  The substituted tensor now has a proved flattening
+bound as well: if `S` contains no full column (resp. no full row),
+the second (resp. third) flattening still gives `n^2 ≤ r`
+(`sq_le_of_rankLE_coordProj_of_no_full_column` /
+`sq_le_of_rankLE_coordProj_of_no_full_row`), and combined with the
+counting bound at most `r - n^2` terms of an `r`-term decomposition
+can have first factor supported on such an `S`
+(`sq_add_card_le_of_coord_substitution_of_no_full_column` and its
+row analogue).  Choosing `S` adapted to a hypothetical
+decomposition, the general-subspace form, and sharper substituted
+bounds remain unformalised.
 
 **Status: builds successfully, no `sorry`.** Verified 2026-12-16.
 `#print axioms` on `rankLE_matMulTensor_two`,

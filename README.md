@@ -65,8 +65,18 @@ and depending only on the standard axioms (`propext`,
   `transformTensor_coordProj_matMulTensor` (the substituted tensor
   is the explicit 0/1 tensor deleting exactly the entries whose
   first index lies in `S`). This is the coordinate-subspace case of
-  the capacity/profile form; choosing `S` and bounding the
-  substituted rank remain open formalisation work.
+  the capacity/profile form.
+- Flattening bound for the substituted tensor:
+  `sq_le_of_rankLE_coordProj_of_no_full_column` /
+  `sq_le_of_rankLE_coordProj_of_no_full_row` — if `S` contains no
+  full column (resp. row), the second (resp. third) flattening of
+  the substituted tensor still forces `n^2 ≤ r`. Combined with the
+  counting bound, at most `r - n^2` terms of an `r`-term
+  decomposition can have first factor supported on such an `S`
+  (`sq_add_card_le_of_coord_substitution_of_no_full_column` and
+  its row analogue): the first proved value of `m` fed into the
+  counting frame. Choosing `S`, the general-subspace form, and
+  sharper substituted bounds remain open formalisation work.
 
 Not yet formalised: border rank, Young flattenings (15),
 apolarity (17), and the substitution argument (19). The paper
