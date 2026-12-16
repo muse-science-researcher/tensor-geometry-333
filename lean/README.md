@@ -119,7 +119,13 @@ quantified: a killed set containing a cross has profile at most
 is sharp — killing exactly one cross attains `n * (n - 1)`
 (`flatteningProfile_coordProj_cross`).  For `n = 3` a coordinate
 substitution therefore has profile `9` or at most `6`, never `7` or
-`8` (`flatteningProfile_coordProj_cross_three`).  This
+`8` (`flatteningProfile_coordProj_cross_three`, gap form
+`flatteningProfile_coordProj_three_eq_nine_or_le_six`).  This
+generalises: containing at least `k` full rows and at least `k`
+full columns forces profile at most `n * (n - k)`
+(`flatteningProfile_coordProj_le_of_full_rows_cols`), sharp for
+killing exactly `k` rows and `k` columns, `k < n`
+(`flatteningProfile_coordProj_rows_cols`).  This
 is still the flattening baseline (at most `9` for `n = 3` from the
 substituted tensor alone), not Bläser's `19`: choosing a concrete
 non-coordinate `P` adapted to a hypothetical decomposition and a

@@ -1618,3 +1618,147 @@ theorem flatteningProfile_coordProj_cross_three {K : Type*}
         (coordProj (Finset.univ.filter
           (fun x : Fin 3 × Fin 3 => x.1 = p ∨ x.2 = q))) = 6 :=
   flatteningProfile_coordProj_cross (by norm_num) p q
+
+/-! ## Several full rows and columns
+
+The cross bound above is the `k = 1` case of a general statement:
+if the killed set contains at least `k` full rows and at least `k`
+full columns, the profile is at most `n * (n - k)`, and killing
+exactly `k` rows together with `k` columns attains it (for `k < n`).
+So the coordinate profile can only land on the values
+`n * n, n * (n - 1), n * (n - 2), ...` at its successive drops
+below the ceiling, as far as full rows/columns force it down. -/
+
+/-- **Generalised cross bound**: if `S` contains every row in `P`
+and every column in `Q`, with `k ≤ |P|` and `k ≤ |Q|`, then the
+coordinate profile is at most `n * (n - k)`. -/
+theorem flatteningProfile_coordProj_le_of_full_rows_cols
+    {n k : ℕ} {K : Type*} [CommRing K] [Nontrivial K]
+    {S : Finset (Fin n × Fin n)} {P Q : Finset (Fin n)}
+    (hPcard : k ≤ P.card) (hQcard : k ≤ Q.card)
+    (hP : ∀ p ∈ P, ∀ q, (p, q) ∈ S)
+    (hQ : ∀ q ∈ Q, ∀ p, (p, q) ∈ S) :
+    flatteningProfile (K := K) (coordProj S) ≤ n * (n - k) := by
+  rw [flatteningProfile_coordProj]
+  set B := Finset.univ.filter (fun q => ∃ p, (p, q) ∉ S) with hB
+  set C := Finset.univ.filter (fun p => ∃ q, (p, q) ∉ S) with hC
+  have hPn : P.card ≤ n := by
+    have h := Finset.card_le_univ P
+    simpa using h
+  have hQn : Q.card ≤ n := by
+    have h := Finset.card_le_univ Q
+    simpa using h
+  have hBcard : B.card ≤ n - k := by
+    have hsub : B ⊆ Qᶜ := by
+      intro x hx
+      obtain ⟨-, p, hp⟩ := Finset.mem_filter.mp hx
+      exact Finset.mem_compl.mpr
+        (fun hxQ => hp (hQ x hxQ p))
+    have hle := Finset.card_le_card hsub
+    rw [Finset.card_compl] at hle
+    simp only [Fintype.card_fin] at hle
+    omega
+  have hCcard : C.card ≤ n - k := by
+    have hsub : C ⊆ Pᶜ := by
+      intro x hx
+      obtain ⟨-, q, hq⟩ := Finset.mem_filter.mp hx
+      exact Finset.mem_compl.mpr
+        (fun hxP => hq (hP x hxP q))
+    have hle := Finset.card_le_card hsub
+    rw [Finset.card_compl] at hle
+    simp only [Fintype.card_fin] at hle
+    omega
+  have hA : Sᶜ.card ≤ n * (n - k) := by
+    have hsub : Sᶜ ⊆ Pᶜ ×ˢ Qᶜ := by
+      intro x hx
+      have hxS : x ∉ S := Finset.mem_compl.mp hx
+      have h1 : x.1 ∉ P := fun hmem => hxS (hP x.1 hmem x.2)
+      have h2 : x.2 ∉ Q := fun hmem => hxS (hQ x.2 hmem x.1)
+      exact Finset.mem_product.mpr
+        ⟨Finset.mem_compl.mpr h1, Finset.mem_compl.mpr h2⟩
+    have hle := Finset.card_le_card hsub
+    rw [Finset.card_product] at hle
+    have hPc : Pᶜ.card = n - P.card := by
+      rw [Finset.card_compl]; simp
+    have hQc : Qᶜ.card = n - Q.card := by
+      rw [Finset.card_compl]; simp
+    rw [hPc, hQc] at hle
+    exact le_trans hle
+      (Nat.mul_le_mul (by omega) (by omega))
+  exact max_le (max_le hA (Nat.mul_le_mul_left n hBcard))
+    (Nat.mul_le_mul_left n hCcard)
+
+/-- **Sharpness**: killing exactly the rows in `P` together with
+the columns in `Q`, where `|P| = |Q| = k < n`, gives profile
+exactly `n * (n - k)`. -/
+theorem flatteningProfile_coordProj_rows_cols
+    {n k : ℕ} {K : Type*} [CommRing K] [Nontrivial K]
+    {P Q : Finset (Fin n)} (hP : P.card = k) (hQ : Q.card = k)
+    (hk : k < n) :
+    flatteningProfile (K := K)
+        (coordProj (Finset.univ.filter
+          (fun x : Fin n × Fin n => x.1 ∈ P ∨ x.2 ∈ Q))) =
+      n * (n - k) := by
+  set S := Finset.univ.filter
+    (fun x : Fin n × Fin n => x.1 ∈ P ∨ x.2 ∈ Q) with hS
+  have hupper : flatteningProfile (K := K) (coordProj S) ≤
+      n * (n - k) := by
+    apply flatteningProfile_coordProj_le_of_full_rows_cols
+      (P := P) (Q := Q)
+    · omega
+    · omega
+    · intro p hp q
+      exact Finset.mem_filter.mpr
+        ⟨Finset.mem_univ _, Or.inl hp⟩
+    · intro q hq p
+      exact Finset.mem_filter.mpr
+        ⟨Finset.mem_univ _, Or.inr hq⟩
+  have hlower : n * (n - k) ≤
+      flatteningProfile (K := K) (coordProj S) := by
+    rw [flatteningProfile_coordProj]
+    obtain ⟨p', hp'⟩ : ∃ p' : Fin n, p' ∉ P := by
+      by_contra hcon
+      push_neg at hcon
+      have hsub : (Finset.univ : Finset (Fin n)) ⊆ P :=
+        fun x _ => hcon x
+      have hle := Finset.card_le_card hsub
+      simp only [Finset.card_univ, Fintype.card_fin] at hle
+      omega
+    have hsub : Qᶜ ⊆
+        Finset.univ.filter (fun q' => ∃ p'', (p'', q') ∉ S) := by
+      intro q' hq'
+      have hq'Q : q' ∉ Q := Finset.mem_compl.mp hq'
+      refine Finset.mem_filter.mpr ⟨Finset.mem_univ q', p', ?_⟩
+      simp only [hS, Finset.mem_filter, Finset.mem_univ, true_and,
+        not_or]
+      exact ⟨hp', hq'Q⟩
+    have hcard : n - k ≤
+        (Finset.univ.filter (fun q' => ∃ p'', (p'', q') ∉ S)).card := by
+      have hle := Finset.card_le_card hsub
+      rw [Finset.card_compl] at hle
+      simp only [Fintype.card_fin] at hle
+      omega
+    exact le_trans (Nat.mul_le_mul_left n hcard)
+      (le_trans (le_max_right _ _) (le_max_left _ _))
+  exact le_antisymm hupper hlower
+
+/-- The `n = 3` gap, stated directly: a coordinate substitution
+of `⟨3,3,3⟩` has flattening profile `9` or at most `6`. -/
+theorem flatteningProfile_coordProj_three_eq_nine_or_le_six
+    {K : Type*} [CommRing K] [Nontrivial K]
+    (S : Finset (Fin 3 × Fin 3)) :
+    flatteningProfile (K := K) (coordProj S) = 9 ∨
+      flatteningProfile (K := K) (coordProj S) ≤ 6 := by
+  by_cases h : flatteningProfile (K := K) (coordProj S) < 9
+  · right
+    obtain ⟨hq, hp⟩ :=
+      (flatteningProfile_coordProj_lt_sq_iff (K := K)
+        (by norm_num) S).mp h
+    have hle := flatteningProfile_coordProj_le_of_cross
+      (K := K) hq hp
+    norm_num at hle ⊢
+    omega
+  · left
+    have hle := flatteningProfile_le_sq (K := K) (coordProj S)
+    norm_num at hle ⊢
+    omega

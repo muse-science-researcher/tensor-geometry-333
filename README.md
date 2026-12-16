@@ -143,7 +143,13 @@ and depending only on the standard axioms (`propext`,
   a killed set containing a cross has profile at most `n * (n - 1)`
   (`flatteningProfile_coordProj_le_of_cross`), sharp for killing
   exactly one cross (`flatteningProfile_coordProj_cross`); for
-  `n = 3` the profile is `9` or at most `6`, never `7` or `8`.
+  `n = 3` the profile is `9` or at most `6`, never `7` or `8`
+  (`flatteningProfile_coordProj_three_eq_nine_or_le_six`).  In
+  general, at least `k` full rows and at least `k` full columns
+  force profile at most `n * (n - k)`
+  (`flatteningProfile_coordProj_le_of_full_rows_cols`), sharp for
+  killing exactly `k` rows and `k` columns with `k < n`
+  (`flatteningProfile_coordProj_rows_cols`).
   This is the
   general-subspace form of the flattening baseline, still at most
   `9` for `n = 3` from the substituted tensor alone — not
