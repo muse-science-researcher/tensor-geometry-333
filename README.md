@@ -251,6 +251,13 @@ and depending only on the standard axioms (`propext`,
   `scaledFlatteningProfile_composeTransform_permTransform_diagTransform`),
   although its exact profile can collapse to `0` under a constant
   factor `c ≠ 1`.
+  Conversely, on a zero-one substitution the scaled
+  and exact probe sets coincide — the probe scalar is forced to
+  be `1` (`scaledFlatteningProfile_eq_of_zero_one`, subsuming the
+  `coordProj` case) — so relabeling composed with a coordinate
+  killing, in either order, has scaled profile equal to the
+  coordinate ladder value of `S`, resp. of the image set
+  `S.image σ`.
   This is the
   general-subspace form of the flattening baseline, still at most
   `9` for `n = 3` from the substituted tensor alone — not

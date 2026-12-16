@@ -237,6 +237,15 @@ attains the scaled ceiling `n * n`
 `scaledFlatteningProfile_composeTransform_permTransform_diagTransform`),
 although its exact profile can collapse to `0` under a constant
 factor `c ≠ 1`.
+Conversely, on a zero-one substitution the scaled
+and exact probe sets coincide — the probe scalar is forced to be
+`1` (`first/second/thirdScaledFlatteningProbeSet_eq_of_zero_one`,
+`scaledFlatteningProfile_eq_of_zero_one`, subsuming the `coordProj`
+case) — so relabeling composed with a coordinate killing, in
+either order, has scaled profile equal to the coordinate ladder
+value of `S`, resp. of the image set `S.image σ`
+(`scaledFlatteningProfile_composeTransform_permTransform_coordProj`,
+`scaledFlatteningProfile_composeTransform_coordProj_permTransform`).
 This
 is still the flattening baseline (at most `9` for `n = 3` from the
 substituted tensor alone), not Bläser's `19`: choosing a concrete

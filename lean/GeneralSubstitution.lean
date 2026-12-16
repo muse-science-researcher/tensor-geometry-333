@@ -3888,3 +3888,121 @@ theorem scaledFlatteningProfile_composeTransform_permTransform_diagTransform
           (diagTransform d)) = n * n := by
   rw [scaledFlatteningProfile_composeTransform_diagTransform_right hd,
     scaledFlatteningProfile_permTransform]
+
+/-! ### Zero-one substitutions: scaled probes are exact probes
+
+The coordinate case `scaledFlatteningProfile_coordProj` used only
+that the entries of `coordProj S` are `0` or `1`: a scaled probe
+reads off a nonzero scalar `c` at its distinguished entry, and if
+every entry is `0` or `1` then `c = 1` is forced.  This section
+records that argument for an arbitrary zero-one substitution `P`,
+so the scaled and exact probe sets coincide there, and applies it
+to the two orders of composing a relabeling with a coordinate
+killing: both composites are zero-one, so their scaled profiles
+are the exact profiles already computed, namely the coordinate
+ladder value of `S` (relabeling after killing) and of the image
+set `S.image σ` (relabeling before killing). -/
+
+/-- For a zero-one substitution, scaled first probes are exact. -/
+theorem firstScaledFlatteningProbeSet_eq_of_zero_one {n : ℕ}
+    {K : Type*} [CommRing K] [Nontrivial K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    (hP : ∀ x y, P x y = 0 ∨ P x y = 1) :
+    firstScaledFlatteningProbeSet P = firstFlatteningProbeSet P := by
+  ext pq
+  rw [mem_firstScaledFlatteningProbeSet, mem_firstFlatteningProbeSet]
+  constructor
+  · rintro ⟨t, r', c, hc, h⟩
+    have hentry : P pq (t, r') = c := by
+      have := h pq.1 pq.2
+      simpa using this
+    have hc1 : c = 1 := by
+      rcases hP pq (t, r') with h0 | h1
+      · exact absurd (hentry ▸ h0) hc
+      · rw [← hentry, h1]
+    exact ⟨t, r', fun p q => by rw [h p q, hc1]⟩
+  · rintro ⟨t, r', h⟩
+    exact ⟨t, r', 1, one_ne_zero, h⟩
+
+/-- For a zero-one substitution, scaled second probes are exact. -/
+theorem secondScaledFlatteningProbeSet_eq_of_zero_one {n : ℕ}
+    {K : Type*} [CommRing K] [Nontrivial K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    (hP : ∀ x y, P x y = 0 ∨ P x y = 1) :
+    secondScaledFlatteningProbeSet P = secondFlatteningProbeSet P := by
+  ext r₀
+  rw [mem_secondScaledFlatteningProbeSet, mem_secondFlatteningProbeSet]
+  constructor
+  · rintro ⟨p, q, t, c, hc, h⟩
+    have hentry : P (p, q) (t, r₀) = c := by simpa using h r₀
+    have hc1 : c = 1 := by
+      rcases hP (p, q) (t, r₀) with h0 | h1
+      · exact absurd (hentry ▸ h0) hc
+      · rw [← hentry, h1]
+    exact ⟨p, q, t, fun r' => by rw [h r', hc1]⟩
+  · rintro ⟨p, q, t, h⟩
+    exact ⟨p, q, t, 1, one_ne_zero, h⟩
+
+/-- For a zero-one substitution, scaled third probes are exact. -/
+theorem thirdScaledFlatteningProbeSet_eq_of_zero_one {n : ℕ}
+    {K : Type*} [CommRing K] [Nontrivial K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    (hP : ∀ x y, P x y = 0 ∨ P x y = 1) :
+    thirdScaledFlatteningProbeSet P = thirdFlatteningProbeSet P := by
+  ext t₀
+  rw [mem_thirdScaledFlatteningProbeSet, mem_thirdFlatteningProbeSet]
+  constructor
+  · rintro ⟨p, q, r', c, hc, h⟩
+    have hentry : P (p, q) (t₀, r') = c := by simpa using h t₀
+    have hc1 : c = 1 := by
+      rcases hP (p, q) (t₀, r') with h0 | h1
+      · exact absurd (hentry ▸ h0) hc
+      · rw [← hentry, h1]
+    exact ⟨p, q, r', fun t => by rw [h t, hc1]⟩
+  · rintro ⟨p, q, r', h⟩
+    exact ⟨p, q, r', 1, one_ne_zero, h⟩
+
+/-- **Scaled equals exact on zero-one substitutions**: the repair
+changes nothing where there was no normalisation to repair.  This
+subsumes `scaledFlatteningProfile_coordProj`. -/
+theorem scaledFlatteningProfile_eq_of_zero_one {n : ℕ}
+    {K : Type*} [CommRing K] [Nontrivial K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    (hP : ∀ x y, P x y = 0 ∨ P x y = 1) :
+    scaledFlatteningProfile P = flatteningProfile P := by
+  unfold scaledFlatteningProfile flatteningProfile
+  rw [firstScaledFlatteningProbeSet_eq_of_zero_one hP,
+    secondScaledFlatteningProbeSet_eq_of_zero_one hP,
+    thirdScaledFlatteningProbeSet_eq_of_zero_one hP]
+
+/-- Relabeling after killing `S` is zero-one, so its scaled
+profile is the coordinate ladder value of `S`. -/
+theorem scaledFlatteningProfile_composeTransform_permTransform_coordProj
+    {n : ℕ} {K : Type*} [CommRing K] [Nontrivial K]
+    (σ : Equiv.Perm (Fin n × Fin n)) (S : Finset (Fin n × Fin n)) :
+    scaledFlatteningProfile (K := K)
+        (composeTransform (permTransform σ) (coordProj S)) =
+      n * max (Finset.univ.filter (fun q => ∃ p, (p, q) ∉ S)).card
+        (Finset.univ.filter (fun p => ∃ q, (p, q) ∉ S)).card := by
+  rw [scaledFlatteningProfile_eq_of_zero_one (fun x x' => by
+    rw [composeTransform_permTransform_coordProj_apply]
+    split <;> simp),
+    flatteningProfile_composeTransform_permTransform_coordProj_eq]
+
+/-- Relabeling before killing `S` is zero-one, so its scaled
+profile is the coordinate ladder value of the image set
+`S.image σ`. -/
+theorem scaledFlatteningProfile_composeTransform_coordProj_permTransform
+    {n : ℕ} {K : Type*} [CommRing K] [Nontrivial K]
+    (σ : Equiv.Perm (Fin n × Fin n)) (S : Finset (Fin n × Fin n)) :
+    scaledFlatteningProfile (K := K)
+        (composeTransform (coordProj S) (permTransform σ)) =
+      n * max
+        (Finset.univ.filter
+          (fun q => ∃ p, (p, q) ∉ S.image σ)).card
+        (Finset.univ.filter
+          (fun p => ∃ q, (p, q) ∉ S.image σ)).card := by
+  rw [scaledFlatteningProfile_eq_of_zero_one (fun x x' => by
+    rw [composeTransform_coordProj_permTransform_apply]
+    split <;> simp),
+    flatteningProfile_composeTransform_coordProj_permTransform_eq]
