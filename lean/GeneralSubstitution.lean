@@ -56,6 +56,12 @@ This file generalises both payloads to an arbitrary linear transform
   The `coordProj_*_flattening_probe` lemmas show the coordinate
   case satisfies these hypotheses, recovering the three
   coordinate-case partial bounds.
+* The flattening profile of `P`: the maximal probe sets
+  `firstFlatteningProbeSet` / `secondFlatteningProbeSet` /
+  `thirdFlatteningProbeSet` make the partial bounds intrinsic to
+  `P`, packaged as
+  `flatteningProfile_add_card_le_of_linProj_substitution`:
+  `max(|probe₁(P)|, n·|probe₂(P)|, n·|probe₃(P)|) + |J| ≤ r`.
 
 This does not by itself reach a new numerical bound (no concrete
 non-coordinate `P` is exhibited here with a decomposition-counting
@@ -685,3 +691,239 @@ theorem coordProj_third_flattening_probe {n : ℕ} {K : Type*} [CommRing K]
       intro he
       exact ht (Prod.ext_iff.mp he).1.symm
     simp [coordProj, hne, ht]
+
+/-! ## The flattening profile of a general substitution
+
+The partial-flattening theorems above take the probe set `T`/`Q` as
+an input.  For a fixed transform `P` there is a canonical maximal
+choice: *all* indices admitting a probe.  The three probe sets below
+make the flattening profile of `P` intrinsic — no set has to be
+chosen or guessed — and the bounds then read: the profile of `P`,
+plus the number of terms `P` kills, is at most `r`.  For
+`P = coordProj S` the profile contains the surviving coordinates,
+the non-full columns and the non-full rows, recovering the
+coordinate-case profile `max(|Sᶜ|, n·#{non-full columns},
+n·#{non-full rows})`.  For `n = 3` every entry is at most `9`, so
+this is still a baseline for, not a proof of, Bläser's `19`: a
+sharper `m` must come from beyond flattenings. -/
+
+/-- All first-factor coordinates isolated by some column of `P`:
+the maximal `T` for `card_le_of_rankLE_linProj_first_flattening_partial`. -/
+noncomputable def firstFlatteningProbeSet {n : ℕ} {K : Type*} [CommRing K]
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    Finset (Fin n × Fin n) := by
+  classical
+  exact Finset.univ.filter fun pq =>
+    ∃ t r' : Fin n,
+      ∀ p q : Fin n, P (p, q) (t, r') = if (p, q) = pq then (1 : K) else 0
+
+/-- All second-factor row indices admitting a probe for `P`:
+the maximal `Q` for
+`mul_card_le_of_rankLE_linProj_second_flattening_partial`. -/
+noncomputable def secondFlatteningProbeSet {n : ℕ} {K : Type*} [CommRing K]
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) : Finset (Fin n) := by
+  classical
+  exact Finset.univ.filter fun r₀ =>
+    ∃ p q t : Fin n,
+      ∀ r' : Fin n, P (p, q) (t, r') = if r' = r₀ then (1 : K) else 0
+
+/-- All third-factor row indices admitting a probe for `P`:
+the maximal `Q` for
+`mul_card_le_of_rankLE_linProj_third_flattening_partial`. -/
+noncomputable def thirdFlatteningProbeSet {n : ℕ} {K : Type*} [CommRing K]
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) : Finset (Fin n) := by
+  classical
+  exact Finset.univ.filter fun t₀ =>
+    ∃ p q r' : Fin n,
+      ∀ t : Fin n, P (p, q) (t, r') = if t = t₀ then (1 : K) else 0
+
+theorem mem_firstFlatteningProbeSet {n : ℕ} {K : Type*} [CommRing K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K} {pq : Fin n × Fin n} :
+    pq ∈ firstFlatteningProbeSet P ↔
+      ∃ t r' : Fin n,
+        ∀ p q : Fin n, P (p, q) (t, r') = if (p, q) = pq then (1 : K) else 0 := by
+  classical
+  simp [firstFlatteningProbeSet]
+
+theorem mem_secondFlatteningProbeSet {n : ℕ} {K : Type*} [CommRing K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K} {r₀ : Fin n} :
+    r₀ ∈ secondFlatteningProbeSet P ↔
+      ∃ p q t : Fin n,
+        ∀ r' : Fin n, P (p, q) (t, r') = if r' = r₀ then (1 : K) else 0 := by
+  classical
+  simp [secondFlatteningProbeSet]
+
+theorem mem_thirdFlatteningProbeSet {n : ℕ} {K : Type*} [CommRing K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K} {t₀ : Fin n} :
+    t₀ ∈ thirdFlatteningProbeSet P ↔
+      ∃ p q r' : Fin n,
+        ∀ t : Fin n, P (p, q) (t, r') = if t = t₀ then (1 : K) else 0 := by
+  classical
+  simp [thirdFlatteningProbeSet]
+
+/-- Maximality: any first-factor probe set for `P` is contained in
+`firstFlatteningProbeSet P`. -/
+theorem subset_firstFlatteningProbeSet {n : ℕ} {K : Type*} [CommRing K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    {T : Finset (Fin n × Fin n)}
+    (hT : ∀ pq ∈ T, ∃ t r' : Fin n,
+      ∀ p q : Fin n, P (p, q) (t, r') = if (p, q) = pq then (1 : K) else 0) :
+    T ⊆ firstFlatteningProbeSet P :=
+  fun pq hpq => mem_firstFlatteningProbeSet.mpr (hT pq hpq)
+
+/-- Maximality, second flattening. -/
+theorem subset_secondFlatteningProbeSet {n : ℕ} {K : Type*} [CommRing K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    {Q : Finset (Fin n)}
+    (hQ : ∀ r₀ ∈ Q, ∃ p q t : Fin n,
+      ∀ r' : Fin n, P (p, q) (t, r') = if r' = r₀ then (1 : K) else 0) :
+    Q ⊆ secondFlatteningProbeSet P :=
+  fun r₀ hr₀ => mem_secondFlatteningProbeSet.mpr (hQ r₀ hr₀)
+
+/-- Maximality, third flattening. -/
+theorem subset_thirdFlatteningProbeSet {n : ℕ} {K : Type*} [CommRing K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    {Q : Finset (Fin n)}
+    (hQ : ∀ t₀ ∈ Q, ∃ p q r' : Fin n,
+      ∀ t : Fin n, P (p, q) (t, r') = if t = t₀ then (1 : K) else 0) :
+    Q ⊆ thirdFlatteningProbeSet P :=
+  fun t₀ ht₀ => mem_thirdFlatteningProbeSet.mpr (hQ t₀ ht₀)
+
+/-- The intrinsic first-flattening bound for `P`: no probe set
+needs to be chosen. -/
+theorem card_probeSet_le_of_rankLE_linProj_first_flattening
+    {n r : ℕ} {K : Type*} [Field K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    (h : RankLE
+      (transformTensor P idTransform idTransform (matMulTensor n K)) r) :
+    (firstFlatteningProbeSet P).card ≤ r :=
+  card_le_of_rankLE_linProj_first_flattening_partial _
+    (fun _pq hpq => mem_firstFlatteningProbeSet.mp hpq) h
+
+/-- The intrinsic second-flattening bound for `P`. -/
+theorem mul_card_probeSet_le_of_rankLE_linProj_second_flattening
+    {n r : ℕ} {K : Type*} [Field K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    (h : RankLE
+      (transformTensor P idTransform idTransform (matMulTensor n K)) r) :
+    n * (secondFlatteningProbeSet P).card ≤ r :=
+  mul_card_le_of_rankLE_linProj_second_flattening_partial _
+    (fun _r₀ hr₀ => mem_secondFlatteningProbeSet.mp hr₀) h
+
+/-- The intrinsic third-flattening bound for `P`. -/
+theorem mul_card_probeSet_le_of_rankLE_linProj_third_flattening
+    {n r : ℕ} {K : Type*} [Field K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    (h : RankLE
+      (transformTensor P idTransform idTransform (matMulTensor n K)) r) :
+    n * (thirdFlatteningProbeSet P).card ≤ r :=
+  mul_card_le_of_rankLE_linProj_third_flattening_partial _
+    (fun _t₀ ht₀ => mem_thirdFlatteningProbeSet.mp ht₀) h
+
+/-- Capacity form of the intrinsic first-flattening bound. -/
+theorem card_probeSet_add_card_le_of_linProj_substitution_first_flattening
+    {n r : ℕ} {K : Type*} [Field K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      matMulTensor n K (p, q) (r', s) (t, u) =
+        ∑ i, a i p q * b i r' s * c i t u)
+    (J : Finset (Fin r))
+    (hJ : ∀ i ∈ J, ∀ p q, ∑ x', P (p, q) x' * a i x'.1 x'.2 = 0) :
+    (firstFlatteningProbeSet P).card + J.card ≤ r :=
+  card_add_card_le_of_linProj_substitution_first_flattening_partial _
+    (fun _pq hpq => mem_firstFlatteningProbeSet.mp hpq) ha J hJ
+
+/-- Capacity form of the intrinsic second-flattening bound. -/
+theorem mul_card_probeSet_add_card_le_of_linProj_substitution_second_flattening
+    {n r : ℕ} {K : Type*} [Field K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      matMulTensor n K (p, q) (r', s) (t, u) =
+        ∑ i, a i p q * b i r' s * c i t u)
+    (J : Finset (Fin r))
+    (hJ : ∀ i ∈ J, ∀ p q, ∑ x', P (p, q) x' * a i x'.1 x'.2 = 0) :
+    n * (secondFlatteningProbeSet P).card + J.card ≤ r :=
+  mul_card_add_card_le_of_linProj_substitution_second_flattening_partial _
+    (fun _r₀ hr₀ => mem_secondFlatteningProbeSet.mp hr₀) ha J hJ
+
+/-- Capacity form of the intrinsic third-flattening bound. -/
+theorem mul_card_probeSet_add_card_le_of_linProj_substitution_third_flattening
+    {n r : ℕ} {K : Type*} [Field K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      matMulTensor n K (p, q) (r', s) (t, u) =
+        ∑ i, a i p q * b i r' s * c i t u)
+    (J : Finset (Fin r))
+    (hJ : ∀ i ∈ J, ∀ p q, ∑ x', P (p, q) x' * a i x'.1 x'.2 = 0) :
+    n * (thirdFlatteningProbeSet P).card + J.card ≤ r :=
+  mul_card_add_card_le_of_linProj_substitution_third_flattening_partial _
+    (fun _t₀ ht₀ => mem_thirdFlatteningProbeSet.mp ht₀) ha J hJ
+
+/-- **The flattening profile bound.**  For any first-factor
+transform `P` and any set `J` of decomposition terms whose first
+factors `P` kills,
+
+`max(|probe₁(P)|, n·|probe₂(P)|, n·|probe₃(P)|) + |J| ≤ r`.
+
+This packages the three partial flattenings into the single
+intrinsic profile of `P`.  It is the general-`P` analogue of the
+coordinate profile `max(|Sᶜ|, n·#{non-full columns},
+n·#{non-full rows}) + |J| ≤ r`, and for `n = 3` the profile term
+is at most `9`: reaching Bläser's `19` needs a lower bound for the
+substituted tensor sharper than any flattening. -/
+theorem flatteningProfile_add_card_le_of_linProj_substitution
+    {n r : ℕ} {K : Type*} [Field K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      matMulTensor n K (p, q) (r', s) (t, u) =
+        ∑ i, a i p q * b i r' s * c i t u)
+    (J : Finset (Fin r))
+    (hJ : ∀ i ∈ J, ∀ p q, ∑ x', P (p, q) x' * a i x'.1 x'.2 = 0) :
+    max (max (firstFlatteningProbeSet P).card
+        (n * (secondFlatteningProbeSet P).card))
+      (n * (thirdFlatteningProbeSet P).card) + J.card ≤ r := by
+  have h1 := card_probeSet_add_card_le_of_linProj_substitution_first_flattening
+    ha J hJ
+  have h2 :=
+    mul_card_probeSet_add_card_le_of_linProj_substitution_second_flattening
+      ha J hJ
+  have h3 :=
+    mul_card_probeSet_add_card_le_of_linProj_substitution_third_flattening
+      ha J hJ
+  omega
+
+/-- For `P = coordProj S`, every surviving coordinate lies in the
+first probe set. -/
+theorem compl_subset_firstFlatteningProbeSet_coordProj {n : ℕ}
+    {K : Type*} [CommRing K] (S : Finset (Fin n × Fin n)) :
+    Sᶜ ⊆ firstFlatteningProbeSet (K := K) (coordProj S) :=
+  subset_firstFlatteningProbeSet
+    (coordProj_first_flattening_probe (fun _pq hpq => Finset.mem_compl.mp hpq))
+
+/-- For `P = coordProj S`, every non-full column lies in the
+second probe set. -/
+theorem nonfull_columns_subset_secondFlatteningProbeSet_coordProj {n : ℕ}
+    {K : Type*} [CommRing K] (S : Finset (Fin n × Fin n)) :
+    Finset.univ.filter (fun q => ∃ p, (p, q) ∉ S) ⊆
+      secondFlatteningProbeSet (K := K) (coordProj S) := by
+  classical
+  refine subset_secondFlatteningProbeSet ?_
+  refine coordProj_second_flattening_probe ?_
+  intro q hq
+  simpa using (Finset.mem_filter.mp hq).2
+
+/-- For `P = coordProj S`, every non-full row lies in the third
+probe set. -/
+theorem nonfull_rows_subset_thirdFlatteningProbeSet_coordProj {n : ℕ}
+    {K : Type*} [CommRing K] (S : Finset (Fin n × Fin n)) :
+    Finset.univ.filter (fun p => ∃ q, (p, q) ∉ S) ⊆
+      thirdFlatteningProbeSet (K := K) (coordProj S) := by
+  classical
+  refine subset_thirdFlatteningProbeSet ?_
+  refine coordProj_third_flattening_probe ?_
+  intro p hp
+  simpa using (Finset.mem_filter.mp hp).2

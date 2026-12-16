@@ -109,7 +109,13 @@ and depending only on the standard axioms (`propext`,
   isolated first-factor coordinates contribute their count, and
   second- resp. third-factor row indices contribute `n` each,
   with matching capacity bounds.  The coordinate case is recovered
-  via `coordProj_*_flattening_probe` lemmas.  This is the
+  via `coordProj_*_flattening_probe` lemmas.  The maximal probe
+  sets (`firstFlatteningProbeSet` / `secondFlatteningProbeSet` /
+  `thirdFlatteningProbeSet`) make this profile intrinsic to `P`:
+  `max(|probe₁(P)|, n·|probe₂(P)|, n·|probe₃(P)|) + |J| ≤ r`
+  (`flatteningProfile_add_card_le_of_linProj_substitution`), and for
+  `P = coordProj S` the probe sets contain the surviving
+  coordinates, non-full columns and non-full rows.  This is the
   general-subspace form of the flattening baseline, still at most
   `9` for `n = 3` from the substituted tensor alone — not
   Bläser's `19`, which needs a concrete `P` adapted to a

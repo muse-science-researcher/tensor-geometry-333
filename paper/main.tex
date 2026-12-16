@@ -329,7 +329,14 @@ surviving indices to admit probes --- isolated first-factor
 coordinates contribute their count and second- resp. third-factor
 row indices contribute $n$ each, with matching capacity bounds;
 the coordinate case is recovered via
-\texttt{coordProj\_*\_flattening\_probe} lemmas.  The choice of a
+\texttt{coordProj\_*\_flattening\_probe} lemmas.  Taking all indices
+admitting a probe gives maximal probe sets intrinsic to $P$, and
+the three partial bounds package into the flattening profile bound
+$\max(|\mathrm{probe}_1(P)|,\,n|\mathrm{probe}_2(P)|,\,
+n|\mathrm{probe}_3(P)|)+|J|\le r$
+(\texttt{flatteningProfile\_add\_card\_le\_of\_linProj\_substitution});
+for $P=\texttt{coordProj}\ S$ the probe sets contain the surviving
+coordinates, non-full columns and non-full rows.  The choice of a
 concrete $P$ (or $S$) adapted to a hypothetical decomposition, and
 sharper lower bounds for the substituted tensor than the flattening
 baseline, are not formalised there.

@@ -78,7 +78,14 @@ forms need only the surviving indices to admit probes — a set `T`
 of isolated first-factor coordinates forces `|T| ≤ r`, sets `Q` of
 second- resp. third-factor row indices force `n * |Q| ≤ r`, again
 with capacity bounds.  The `coordProj_*_flattening_probe` lemmas
-recover the coordinate-case bounds above as special cases.  This
+recover the coordinate-case bounds above as special cases.  The
+maximal probe sets (`firstFlatteningProbeSet` /
+`secondFlatteningProbeSet` / `thirdFlatteningProbeSet`) make the
+profile intrinsic to `P`, packaged as
+`flatteningProfile_add_card_le_of_linProj_substitution`:
+`max(|probe₁(P)|, n·|probe₂(P)|, n·|probe₃(P)|) + |J| ≤ r`; for
+`P = coordProj S` the probe sets contain the surviving coordinates,
+non-full columns and non-full rows.  This
 is still the flattening baseline (at most `9` for `n = 3` from the
 substituted tensor alone), not Bläser's `19`: choosing a concrete
 non-coordinate `P` adapted to a hypothetical decomposition and a
