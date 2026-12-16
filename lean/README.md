@@ -214,7 +214,12 @@ the diagonal test case — scaled probes see exactly where
 — and coincides with the exact profile for `coordProj S`
 (`scaledFlatteningProfile_coordProj`), whose `0`/`1` entries force
 the probe scalar to be `1`, so the coordinate theory above is
-unchanged.
+unchanged.  More generally the scaled profile is invariant under
+pre-composing any substitution with an everywhere-nonzero diagonal
+transform — independent nonzero rescaling of each output
+coordinate (`scaledFlatteningProfile_composeTransform_diagTransform`,
+with the three probe-set equalities behind it, and constant
+rescaling as `scaledFlatteningProfile_composeTransform_diagTransform_const`).
 This
 is still the flattening baseline (at most `9` for `n = 3` from the
 substituted tensor alone), not Bläser's `19`: choosing a concrete

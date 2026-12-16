@@ -230,7 +230,11 @@ and depending only on the standard axioms (`propext`,
   and constant scaling by `c ≠ 0` has scaled profile `n * n`), and
   coincides with the exact profile for `coordProj S`, whose
   `0`/`1` entries force the probe scalar to be `1`, so the
-  coordinate theory above is unchanged.
+  coordinate theory above is unchanged.  More generally, the
+  scaled profile is invariant under pre-composing any substitution
+  with an everywhere-nonzero diagonal transform — independent
+  nonzero rescaling of each output coordinate
+  (`scaledFlatteningProfile_composeTransform_diagTransform`).
   This is the
   general-subspace form of the flattening baseline, still at most
   `9` for `n = 3` from the substituted tensor alone — not
