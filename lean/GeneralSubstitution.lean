@@ -2029,3 +2029,81 @@ theorem flatteningProfile_coordProj_three_mem {K : Type*}
   interval_cases h : max
       (Finset.univ.filter (fun q => ∃ p, (p, q) ∉ S)).card
       (Finset.univ.filter (fun p => ∃ q, (p, q) ∉ S)).card <;> simp [h]
+
+/-! ## The ladder, its bottom rung, and the explicit capacity bound
+
+The simplified formula says the coordinate profile is
+`n * max(#{non-full columns}, #{non-full rows})`.  Three immediate
+consequences worth naming: the profile always sits on the ladder
+`0, n, 2n, …, n²` (some `k ≤ n` with profile `= n * k`); the bottom
+rung `0` is reached only by killing every coordinate; and the
+capacity bound for a coordinate substitution can be stated with the
+explicit profile value, with no probe sets left in the statement. -/
+
+/-- **The ladder**: a coordinate profile is `n * k` for some
+`k ≤ n`. -/
+theorem exists_flatteningProfile_coordProj_eq_mul {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] (S : Finset (Fin n × Fin n)) :
+    ∃ k ≤ n, flatteningProfile (K := K) (coordProj S) = n * k := by
+  rw [flatteningProfile_coordProj_eq]
+  refine ⟨max (Finset.univ.filter (fun q => ∃ p, (p, q) ∉ S)).card
+    (Finset.univ.filter (fun p => ∃ q, (p, q) ∉ S)).card, ?_, rfl⟩
+  apply max_le
+  · have h := Finset.card_le_card
+      (Finset.filter_subset (fun q => ∃ p, (p, q) ∉ S) Finset.univ)
+    simpa using h
+  · have h := Finset.card_le_card
+      (Finset.filter_subset (fun p => ∃ q, (p, q) ∉ S) Finset.univ)
+    simpa using h
+
+/-- **Bottom rung**: for `n > 0` the coordinate profile is `0` if and
+only if every coordinate is killed.  Killing anything less leaves a
+non-full row and column, hence a positive profile. -/
+theorem flatteningProfile_coordProj_eq_zero_iff {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] (hn : 0 < n)
+    (S : Finset (Fin n × Fin n)) :
+    flatteningProfile (K := K) (coordProj S) = 0 ↔ S = Finset.univ := by
+  rw [flatteningProfile_coordProj_eq]
+  constructor
+  · intro h
+    have hmax : max (Finset.univ.filter (fun q => ∃ p, (p, q) ∉ S)).card
+        (Finset.univ.filter (fun p => ∃ q, (p, q) ∉ S)).card = 0 := by
+      rcases Nat.eq_zero_or_pos (max
+          (Finset.univ.filter (fun q => ∃ p, (p, q) ∉ S)).card
+          (Finset.univ.filter (fun p => ∃ q, (p, q) ∉ S)).card) with h0 | hpos
+      · exact h0
+      · exact absurd h (Nat.ne_of_gt (Nat.mul_pos hn hpos))
+    have hB : (Finset.univ.filter (fun q => ∃ p, (p, q) ∉ S)).card = 0 :=
+      Nat.eq_zero_of_le_zero (le_trans (le_max_left _ _) (le_of_eq hmax))
+    apply Finset.eq_univ_of_forall
+    rintro ⟨p, q⟩
+    by_contra hcon
+    have hq : q ∈ Finset.univ.filter (fun q => ∃ p, (p, q) ∉ S) :=
+      Finset.mem_filter.mpr ⟨Finset.mem_univ q, p, hcon⟩
+    rw [Finset.card_eq_zero] at hB
+    rw [hB] at hq
+    exact Finset.not_mem_empty q hq
+  · intro h
+    subst h
+    simp
+
+/-- **Explicit coordinate capacity bound**: in any decomposition of
+`⟨n,n,n⟩` over a field, the terms whose first factor is supported on
+`S`, plus `n * max(#{non-full columns}, #{non-full rows})`, number at
+most `r`.  This is `flatteningProfile_add_card_le` with the profile
+of `coordProj S` evaluated by `flatteningProfile_coordProj_eq`, so
+the statement mentions only `S` and the decomposition. -/
+theorem mul_max_add_card_le_of_coord_substitution {n r : ℕ} {K : Type*}
+    [Field K] (S : Finset (Fin n × Fin n))
+    {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      matMulTensor n K (p, q) (r', s) (t, u) =
+        ∑ i, a i p q * b i r' s * c i t u)
+    (J : Finset (Fin r))
+    (hJ : ∀ i ∈ J, ∀ p q, (p, q) ∉ S → a i p q = 0) :
+    n * max (Finset.univ.filter (fun q => ∃ p, (p, q) ∉ S)).card
+        (Finset.univ.filter (fun p => ∃ q, (p, q) ∉ S)).card
+      + J.card ≤ r := by
+  have h := flatteningProfile_add_card_le (P := coordProj S) ha J
+    (fun i hi p q => coordProj_kills_supported S (hJ i hi) p q)
+  rwa [flatteningProfile_coordProj_eq] at h

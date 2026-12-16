@@ -147,6 +147,13 @@ coordinate profile is exactly
 (`flatteningProfile_coordProj_eq`), always a multiple of `n`
 (`dvd_flatteningProfile_coordProj`); for `n = 3` only
 `0, 3, 6, 9` occur (`flatteningProfile_coordProj_three_mem`).
+In general the profile sits on the ladder `0, n, 2n, …, n²`
+(`exists_flatteningProfile_coordProj_eq_mul`), the bottom rung `0`
+is reached only by killing every coordinate
+(`flatteningProfile_coordProj_eq_zero_iff`), and the capacity bound
+for a coordinate substitution is stated with the explicit profile
+value and no probe sets
+(`mul_max_add_card_le_of_coord_substitution`).
 This
 is still the flattening baseline (at most `9` for `n = 3` from the
 substituted tensor alone), not Bläser's `19`: choosing a concrete
