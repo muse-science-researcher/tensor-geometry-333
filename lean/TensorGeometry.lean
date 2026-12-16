@@ -1056,6 +1056,102 @@ theorem card_add_card_le_of_coord_substitution_surviving
   add_card_le_of_coord_substitution S ha J hJ
     fun _ hs => card_le_of_rankLE_coordProj_surviving S T hT hs
 
+/-! ## Iterated substitution
+
+Bläser's argument substitutes successively: kill some terms, then
+choose a further substitution adapted to the survivors and kill
+more, and finally bound the rank of what remains.  The counting
+content is that the killed sets add.  Algebraically two first-factor
+substitutions compose, so this is `add_card_le_of_substitution` for
+the composite, with the killed set split into the terms killed at
+the first step and the terms killed at the second.  The point of
+stating it this way is that the second substitution (and the second
+killed set) may be chosen knowing the first; nothing in the proof
+needs that, but the hypothesis shape records where the adaptivity
+in the classical argument lives. -/
+
+/-- Composition of two first-factor substitutions, as matrices on
+the `Fin n × Fin n` index: `composeTransform P₂ P₁` is `P₂ ∘ P₁`. -/
+def composeTransform {n : ℕ} {K : Type*} [CommRing K]
+    (P₂ P₁ : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    (Fin n × Fin n) → (Fin n × Fin n) → K :=
+  fun x x' => ∑ x'', P₂ x x'' * P₁ x'' x'
+
+/-- Applying a composite substitution to a first factor is applying
+the two substitutions in turn. -/
+theorem composeTransform_apply {n : ℕ} {K : Type*} [CommRing K]
+    (P₂ P₁ : (Fin n × Fin n) → (Fin n × Fin n) → K)
+    (a : Mat n K) (p q : Fin n) :
+    (∑ x', composeTransform P₂ P₁ (p, q) x' * a x'.1 x'.2) =
+      ∑ x', P₂ (p, q) x' *
+        (∑ x'', P₁ x' x'' * a x''.1 x''.2) := by
+  simp only [composeTransform, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun x' _ =>
+    Finset.sum_congr rfl fun x'' _ => by ring
+
+/-- Iterated substitution counting: if a first substitution `P₁`
+kills the terms in `J₁`, a second substitution `P₂` (chosen after
+`P₁`, adapted to the survivors) kills the terms in the disjoint set
+`J₂` once `P₁` has been applied, and the twice-substituted tensor
+needs at least `m` terms, then `m + |J₁| + |J₂| ≤ r`.  This is the
+two-step form of `add_card_le_of_substitution`; iterating it is how
+the classical argument accumulates killed terms, while the hard
+content remains choosing substitutions that kill many terms while
+keeping `m` large. -/
+theorem add_card_add_card_le_of_iterated_substitution
+    {n r m : ℕ} {K : Type*} [CommRing K]
+    (P₁ P₂ : (Fin n × Fin n) → (Fin n × Fin n) → K)
+    {T : Tensor3 n K} {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      T (p, q) (r', s) (t, u) = ∑ i, a i p q * b i r' s * c i t u)
+    (J₁ J₂ : Finset (Fin r)) (hdisj : Disjoint J₁ J₂)
+    (hJ₁ : ∀ i ∈ J₁, ∀ p q,
+      ∑ x', P₁ (p, q) x' * a i x'.1 x'.2 = 0)
+    (hJ₂ : ∀ i ∈ J₂, ∀ p q,
+      ∑ x', P₂ (p, q) x' *
+        (∑ x'', P₁ x' x'' * a i x''.1 x''.2) = 0)
+    (hm : ∀ s, RankLE
+      (transformTensor (composeTransform P₂ P₁)
+        idTransform idTransform T) s → m ≤ s) :
+    m + J₁.card + J₂.card ≤ r := by
+  have h := add_card_le_of_substitution (composeTransform P₂ P₁)
+    idTransform idTransform ha (J₁ ∪ J₂)
+    (fun i hi p q => by
+      rw [composeTransform_apply]
+      rcases Finset.mem_union.mp hi with hi₁ | hi₂
+      · exact Finset.sum_eq_zero fun x' _ => by
+          rw [hJ₁ i hi₁ x'.1 x'.2, mul_zero]
+      · exact hJ₂ i hi₂ p q)
+    hm
+  rw [Finset.card_union_of_disjoint hdisj] at h
+  omega
+
+/-- Iterated coordinate substitutions collapse algebraically:
+zeroing `S₁` and then `S₂` is zeroing `S₁ ∪ S₂`.  So for coordinate
+substitutions the adaptivity in the classical argument is entirely
+in the *choice* of the next set given the survivors, not in the
+algebra; the flattening bounds above, as functions of the shape of
+the total zeroed set, are exactly what such a choice must keep
+large. -/
+theorem composeTransform_coordProj {n : ℕ} {K : Type*} [CommRing K]
+    (S₁ S₂ : Finset (Fin n × Fin n)) :
+    composeTransform (coordProj (K := K) S₂) (coordProj (K := K) S₁) =
+      coordProj (K := K) (S₁ ∪ S₂) := by
+  funext x x'
+  show (∑ x'', coordProj (K := K) S₂ x x'' *
+      coordProj (K := K) S₁ x'' x') =
+    coordProj (K := K) (S₁ ∪ S₂) x x'
+  rw [Finset.sum_eq_single x]
+  · by_cases hx : x = x'
+    · subst hx
+      by_cases h₁ : x ∈ S₁ <;> by_cases h₂ : x ∈ S₂ <;>
+        simp [coordProj, h₁, h₂]
+    · simp [coordProj, hx]
+  · intro x'' _ hx''
+    simp [coordProj, Ne.symm hx'']
+  · simp
+
 /-! ## TODO
 
 * Border rank: needs a topology / Zariski-closure formulation;

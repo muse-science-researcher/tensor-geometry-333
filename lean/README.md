@@ -41,7 +41,16 @@ substituted tensor are formalised as well
 `mul_card_le_of_rankLE_coordProj_rows`, with capacity analogues):
 the flattening bound is `max(|Sᶜ|, n·#{non-full columns},
 n·#{non-full rows})` as a function of the shape of `S`, at most `9`
-for `n = 3`.  Choosing `S` adapted to a hypothetical
+for `n = 3`.  Iterated substitution is formalised as well:
+`composeTransform` (composition of first-factor substitutions),
+`composeTransform_apply`, and
+`add_card_add_card_le_of_iterated_substitution` (if a first
+substitution kills `J₁`, a second kills a disjoint `J₂` after the
+first, and the twice-substituted tensor needs at least `m` terms,
+then `m + |J₁| + |J₂| ≤ r`); for coordinate substitutions
+`composeTransform_coordProj` shows zeroing `S₁` then `S₂` is
+algebraically zeroing `S₁ ∪ S₂`, so the adaptivity is in choosing
+the next set from the survivors.  Choosing `S` adapted to a hypothetical
 decomposition, the general-subspace form, and sharper substituted
 bounds remain unformalised.
 

@@ -301,7 +301,16 @@ substituted tensor is
 $\max(|S^c|,\, n\cdot\#\{\text{non-full columns}\},\,
 n\cdot\#\{\text{non-full rows}\})$ as a function of the shape of
 $S$ --- at most $9$ for $n=3$, hence only the baseline that a sharper
-estimate must beat.  The general subspace form, the choice of $S$
+estimate must beat.  Iterated substitution is formalised too: if a
+first substitution kills the terms in $J_1$, a second kills a
+disjoint $J_2$ after the first, and the twice-substituted tensor
+needs at least $m$ terms, then $m+|J_1|+|J_2|\le r$
+(\texttt{add\_card\_add\_card\_le\_of\_iterated\_substitution});
+for coordinate substitutions, zeroing $S_1$ then $S_2$ is
+algebraically zeroing $S_1\cup S_2$
+(\texttt{composeTransform\_coordProj}), so the adaptivity of the
+classical argument lies in choosing the next set from the survivors,
+not in the algebra.  The general subspace form, the choice of $S$
 adapted to a hypothetical decomposition, and sharper lower bounds
 for the substituted tensor are not formalised there.
 
