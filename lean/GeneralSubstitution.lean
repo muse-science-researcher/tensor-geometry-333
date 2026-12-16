@@ -2602,3 +2602,99 @@ theorem flatteningProfile_composeTransform_permTransform_coordProj_eq
         (Finset.univ.filter (fun p => ∃ q, (p, q) ∉ S)).card := by
   rw [flatteningProfile_composeTransform_permTransform_coordProj,
     flatteningProfile_coordProj_eq]
+
+/-! ### Relabeling before killing coordinates
+
+The other order of composition, `composeTransform (coordProj S)
+(permTransform σ)`, first relabels and then kills the output
+coordinates in `S`.  This is *not* profile-invariant in general:
+which input coordinates die has changed.  But it factors through
+the previous case: relabeling by `σ` and then killing `S` is the
+same transform as killing the image set `σ '' S` first and then
+relabeling by `σ`.  Hence its profile is exactly the coordinate
+profile of `σ '' S`, a ladder value that can differ from that of
+`S` (for instance a cross, profile `n * (n - 1)`, can be relabeled
+to a set with no full row or column, profile `n * n`, and vice
+versa).  So a relabeling can be moved past a coordinate killing at
+the cost of relabeling the killed set. -/
+
+/-- Pointwise form of relabeling before a coordinate substitution:
+output `x` reads input `σ x`, provided `x` itself was not killed. -/
+theorem composeTransform_coordProj_permTransform_apply {n : ℕ}
+    {K : Type*} [CommRing K] (σ : Equiv.Perm (Fin n × Fin n))
+    (S : Finset (Fin n × Fin n)) (x x' : Fin n × Fin n) :
+    composeTransform (coordProj S) (permTransform σ) x x' =
+      if x' = σ x ∧ x ∉ S then (1 : K) else 0 := by
+  unfold composeTransform
+  rw [Finset.sum_eq_single x]
+  · by_cases hxS : x ∈ S
+    · have h : ¬ (x' = σ x ∧ x ∉ S) := fun hc => hc.2 hxS
+      simp [coordProj, permTransform, hxS, h]
+    · by_cases hx' : x' = σ x
+      · simp [coordProj, permTransform, hxS, hx']
+      · have h : ¬ (x' = σ x ∧ x ∉ S) := fun hc => hx' hc.1
+        simp [coordProj, permTransform, hxS, hx', h]
+  · intro y _ hy
+    have hy' : x ≠ y := fun he => hy he.symm
+    simp [coordProj, hy']
+  · simp
+
+/-- **Moving a relabeling past a coordinate killing**: relabeling
+by `σ` and then killing `S` equals killing the image set
+`S.image σ` and then relabeling by `σ`. -/
+theorem composeTransform_coordProj_permTransform_eq {n : ℕ}
+    {K : Type*} [CommRing K] (σ : Equiv.Perm (Fin n × Fin n))
+    (S : Finset (Fin n × Fin n)) :
+    composeTransform (coordProj (K := K) S) (permTransform σ) =
+      composeTransform (permTransform σ) (coordProj (S.image σ)) := by
+  funext x x'
+  rw [composeTransform_coordProj_permTransform_apply,
+    composeTransform_permTransform_coordProj_apply]
+  have hmem : σ x ∈ S.image σ ↔ x ∈ S := by
+    constructor
+    · intro h
+      obtain ⟨y, hyS, hy⟩ := Finset.mem_image.mp h
+      have : y = x := σ.injective hy
+      rwa [this] at hyS
+    · intro h
+      exact Finset.mem_image.mpr ⟨x, h, rfl⟩
+  by_cases h : x' = σ x ∧ x ∉ S
+  · rw [if_pos h, if_pos ⟨h.1, fun hm => h.2 (hmem.mp hm)⟩]
+  · rw [if_neg h, if_neg (fun hc => h ⟨hc.1,
+      fun hm => hc.2 (hmem.mpr hm)⟩)]
+
+/-- **The profile of relabeling before killing `S`** is the
+coordinate profile of the image set `σ '' S`: the relabeling can be
+moved past the killing, at the cost of relabeling what dies.  In
+particular it need not equal the profile of `coordProj S`. -/
+theorem flatteningProfile_composeTransform_coordProj_permTransform
+    {n : ℕ} {K : Type*} [CommRing K] [Nontrivial K]
+    (σ : Equiv.Perm (Fin n × Fin n)) (S : Finset (Fin n × Fin n)) :
+    flatteningProfile (K := K)
+        (composeTransform (coordProj S) (permTransform σ)) =
+      flatteningProfile (K := K) (coordProj (S.image σ)) := by
+  rw [composeTransform_coordProj_permTransform_eq,
+    flatteningProfile_composeTransform_permTransform_coordProj]
+
+/-- The same profile in simplified form: `n * max(#{non-full
+columns of σ '' S}, #{non-full rows of σ '' S})`. -/
+theorem flatteningProfile_composeTransform_coordProj_permTransform_eq
+    {n : ℕ} {K : Type*} [CommRing K] [Nontrivial K]
+    (σ : Equiv.Perm (Fin n × Fin n)) (S : Finset (Fin n × Fin n)) :
+    flatteningProfile (K := K)
+        (composeTransform (coordProj S) (permTransform σ)) =
+      n * max
+        (Finset.univ.filter
+          (fun q => ∃ p, (p, q) ∉ S.image σ)).card
+        (Finset.univ.filter
+          (fun p => ∃ q, (p, q) ∉ S.image σ)).card := by
+  rw [flatteningProfile_composeTransform_coordProj_permTransform,
+    flatteningProfile_coordProj_eq]
+
+/-- Relabeling before killing does not change how many coordinates
+die: the image set has the same cardinality as `S`, even though
+its profile can differ. -/
+theorem card_image_permTransform {n : ℕ}
+    (σ : Equiv.Perm (Fin n × Fin n)) (S : Finset (Fin n × Fin n)) :
+    (S.image σ).card = S.card :=
+  Finset.card_image_of_injective S σ.injective

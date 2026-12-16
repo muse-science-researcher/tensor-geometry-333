@@ -202,7 +202,14 @@ and depending only on the standard axioms (`propext`,
   after killing coordinates does not change the profile
   (`flatteningProfile_composeTransform_permTransform_coordProj`):
   the second and third probe sets are literally unchanged and the
-  first is the relabeled surviving set.
+  first is the relabeled surviving set.  Relabeling *before* killing
+  is not invariant, but it factors: relabeling by `σ` and then
+  killing `S` equals killing the image set `σ '' S` and then
+  relabeling (`composeTransform_coordProj_permTransform_eq`), so
+  its profile is exactly the coordinate profile of `σ '' S`
+  (`flatteningProfile_composeTransform_coordProj_permTransform`),
+  which can differ from that of `S` even though the two sets have
+  the same cardinality.
   This is the
   general-subspace form of the flattening baseline, still at most
   `9` for `n = 3` from the substituted tensor alone — not

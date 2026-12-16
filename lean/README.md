@@ -181,6 +181,14 @@ the second and third probe sets are literally unchanged and the
 first is the relabeled surviving set, so the simplified ladder
 value `n * max(#{non-full columns}, #{non-full rows})` is
 unchanged (`flatteningProfile_composeTransform_permTransform_coordProj_eq`).
+  Relabeling *before* killing is not invariant, but it factors:
+  `composeTransform (coordProj S) (permTransform σ)` equals
+  `composeTransform (permTransform σ) (coordProj (S.image σ))`
+  (`composeTransform_coordProj_permTransform_eq`), so its profile is
+  exactly the coordinate profile of the image set `σ '' S`
+  (`flatteningProfile_composeTransform_coordProj_permTransform`,
+  simplified form `..._eq`), which can differ from that of `S` even
+  though `|σ '' S| = |S|` (`card_image_permTransform`).
 This
 is still the flattening baseline (at most `9` for `n = 3` from the
 substituted tensor alone), not Bläser's `19`: choosing a concrete
