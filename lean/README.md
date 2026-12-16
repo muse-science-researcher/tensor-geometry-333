@@ -201,9 +201,20 @@ constant scaling by any `c ≠ 1` has profile `0`
 `c ≠ 0` the substituted tensor is a nonzero scalar multiple of the
 original.  The profile as defined is therefore not
 scale-invariant — the capacity bound stays valid but is far from
-sharp for scaled substitutions — and probes allowed to read off a
-nonzero scalar are the natural repair, with the diagonal case
-(probes exactly where `d x ≠ 0`) as its test case.
+sharp for scaled substitutions.  The repair is formalised:
+scaled probes, allowed to read off any nonzero scalar, give
+`scaledFlatteningProfile` with its own capacity bound
+(`scaledFlatteningProfile_add_card_le`), ceiling
+(`scaledFlatteningProfile_le_sq`) and rank bound
+(`scaledFlatteningProfile_le_tensorRank`); it dominates the exact
+profile (`flatteningProfile_le_scaledFlatteningProfile`), passes
+the diagonal test case — scaled probes see exactly where
+`d x ≠ 0`, and constant scaling by `c ≠ 0` has scaled profile
+`n * n` (`scaledFlatteningProfile_diagTransform_const_of_ne_zero`)
+— and coincides with the exact profile for `coordProj S`
+(`scaledFlatteningProfile_coordProj`), whose `0`/`1` entries force
+the probe scalar to be `1`, so the coordinate theory above is
+unchanged.
 This
 is still the flattening baseline (at most `9` for `n = 3` from the
 substituted tensor alone), not Bläser's `19`: choosing a concrete

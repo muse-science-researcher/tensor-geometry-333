@@ -93,6 +93,13 @@ This file generalises both payloads to an arbitrary linear transform
   `1`.  Constant scaling by `c ≠ 1` therefore has profile `0`
   (`flatteningProfile_diagTransform_const_of_ne_one`) — the profile
   is not scale-invariant, and scaled probes are the natural repair.
+* Scaled probes, the repair: probes allowed to read off any
+  nonzero scalar, giving `scaledFlatteningProfile` with its own
+  capacity bound, ceiling and rank bound.  It dominates the exact
+  profile, sees exactly the nonzero-scaled coordinates for
+  `diagTransform d` (constant scaling by `c ≠ 0` has scaled profile
+  `n * n`), and coincides with the exact profile for
+  `coordProj S`, whose `0`/`1` entries force the scalar to be `1`.
 
 This does not by itself reach a new numerical bound (no concrete
 non-coordinate `P` is exhibited here with a decomposition-counting
@@ -2887,3 +2894,620 @@ theorem flatteningProfile_diagTransform_const_of_ne_one {n : ℕ}
         (diagTransform (n := n) (fun _ : Fin n × Fin n => c)) = 0 := by
   rw [flatteningProfile_diagTransform]
   simp [hc]
+
+/-! ### Scaled probes: repairing the normalisation sensitivity
+
+The diagonal computation above shows the profile's one defect: a
+probe must read off exactly `1`, so scaling a coordinate by
+`c ≠ 0, 1` destroys its probe although nothing was killed and the
+substituted tensor's rank is unchanged.  The repair is to let a
+probe read off any *nonzero* scalar `c`: in the linear-independence
+argument the probe entry then contributes `g * c` instead of `g`,
+and over a field `g * c = 0` with `c ≠ 0` still forces `g = 0`.
+This section carries that repair through: scaled probe sets, the
+three partial bounds, the scaled profile with its capacity bound
+and ceiling, exact probes as the `c = 1` special case (so the
+scaled profile dominates the old one), and the diagonal test case,
+where scaled probes see exactly the coordinates with `d x ≠ 0` and
+constant scaling by `c ≠ 0` has scaled profile `n * n`, as it
+should.  For `coordProj S`, whose entries are `0`/`1`, a scaled
+probe is forced to have `c = 1`, so scaled and exact probe sets
+coincide there: the coordinate theory is unchanged. -/
+
+/-- All first-factor coordinates isolated by some column of `P` up
+to a nonzero scalar: the scaled analogue of
+`firstFlatteningProbeSet`. -/
+noncomputable def firstScaledFlatteningProbeSet {n : ℕ} {K : Type*}
+    [CommRing K] (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    Finset (Fin n × Fin n) := by
+  classical
+  exact Finset.univ.filter fun pq =>
+    ∃ t r' : Fin n, ∃ c : K, c ≠ 0 ∧
+      ∀ p q : Fin n, P (p, q) (t, r') = if (p, q) = pq then c else 0
+
+/-- All second-factor row indices admitting a scaled probe for `P`. -/
+noncomputable def secondScaledFlatteningProbeSet {n : ℕ} {K : Type*}
+    [CommRing K] (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    Finset (Fin n) := by
+  classical
+  exact Finset.univ.filter fun r₀ =>
+    ∃ p q t : Fin n, ∃ c : K, c ≠ 0 ∧
+      ∀ r' : Fin n, P (p, q) (t, r') = if r' = r₀ then c else 0
+
+/-- All third-factor row indices admitting a scaled probe for `P`. -/
+noncomputable def thirdScaledFlatteningProbeSet {n : ℕ} {K : Type*}
+    [CommRing K] (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    Finset (Fin n) := by
+  classical
+  exact Finset.univ.filter fun t₀ =>
+    ∃ p q r' : Fin n, ∃ c : K, c ≠ 0 ∧
+      ∀ t : Fin n, P (p, q) (t, r') = if t = t₀ then c else 0
+
+theorem mem_firstScaledFlatteningProbeSet {n : ℕ} {K : Type*}
+    [CommRing K] {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    {pq : Fin n × Fin n} :
+    pq ∈ firstScaledFlatteningProbeSet P ↔
+      ∃ t r' : Fin n, ∃ c : K, c ≠ 0 ∧
+        ∀ p q : Fin n, P (p, q) (t, r') = if (p, q) = pq then c else 0 := by
+  classical
+  simp [firstScaledFlatteningProbeSet]
+
+theorem mem_secondScaledFlatteningProbeSet {n : ℕ} {K : Type*}
+    [CommRing K] {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    {r₀ : Fin n} :
+    r₀ ∈ secondScaledFlatteningProbeSet P ↔
+      ∃ p q t : Fin n, ∃ c : K, c ≠ 0 ∧
+        ∀ r' : Fin n, P (p, q) (t, r') = if r' = r₀ then c else 0 := by
+  classical
+  simp [secondScaledFlatteningProbeSet]
+
+theorem mem_thirdScaledFlatteningProbeSet {n : ℕ} {K : Type*}
+    [CommRing K] {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    {t₀ : Fin n} :
+    t₀ ∈ thirdScaledFlatteningProbeSet P ↔
+      ∃ p q r' : Fin n, ∃ c : K, c ≠ 0 ∧
+        ∀ t : Fin n, P (p, q) (t, r') = if t = t₀ then c else 0 := by
+  classical
+  simp [thirdScaledFlatteningProbeSet]
+
+/-- Partial first flattening, scaled probes: the proof of
+`card_le_of_rankLE_linProj_first_flattening_partial` with the probe
+entry contributing `g * c` and `c ≠ 0` cancelling over a field. -/
+theorem card_le_of_rankLE_linProj_first_scaled_flattening_partial
+    {n r : ℕ} {K : Type*} [Field K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    (T : Finset (Fin n × Fin n))
+    (hT : ∀ pq ∈ T, ∃ t r' : Fin n, ∃ c : K, c ≠ 0 ∧
+      ∀ p q : Fin n, P (p, q) (t, r') = if (p, q) = pq then c else 0)
+    (h : RankLE
+      (transformTensor P idTransform idTransform (matMulTensor n K)) r) :
+    T.card ≤ r := by
+  obtain ⟨a, b, c, ha⟩ := h
+  have hli : LinearIndependent K
+      (fun x : T => fun i => a i x.1.1 x.1.2) := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg ⟨⟨p₀, q₀⟩, h₀⟩
+    obtain ⟨t, r', c₀, hc₀, htr⟩ := hT (p₀, q₀) h₀
+    have hgi : ∀ i, ∑ x : T, g x * a i x.1.1 x.1.2 = 0 := by
+      intro i
+      have hi := congrFun hg i
+      simpa [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using hi
+    have key : g ⟨(p₀, q₀), h₀⟩ * c₀ =
+        ∑ x : T, g x *
+          transformTensor P idTransform idTransform
+            (matMulTensor n K) x.1 (r', p₀) (t, p₀) := by
+      rw [Finset.sum_eq_single ⟨(p₀, q₀), h₀⟩]
+      · rw [transformTensor_linProj_matMulTensor]
+        simp [htr]
+      · intro x _ hne
+        obtain ⟨⟨p, q⟩, hx⟩ := x
+        have hne' : ¬ (p, q) = (p₀, q₀) :=
+          fun he => hne (Subtype.ext he)
+        rw [transformTensor_linProj_matMulTensor]
+        simp [htr, hne']
+      · simp
+    have hterm : ∀ x : T,
+        g x *
+            transformTensor P idTransform idTransform
+              (matMulTensor n K) x.1 (r', p₀) (t, p₀) =
+          ∑ i, (g x * a i x.1.1 x.1.2) * (b i r' p₀ * c i t p₀) := by
+      intro ⟨⟨p, q⟩, _⟩
+      rw [ha p q r' p₀ t p₀, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    have hsum : (∑ x : T, g x *
+          transformTensor P idTransform idTransform
+            (matMulTensor n K) x.1 (r', p₀) (t, p₀)) = 0 := by
+      simp_rw [hterm]
+      rw [Finset.sum_comm]
+      exact Finset.sum_eq_zero fun i _ => by
+        rw [← Finset.sum_mul, hgi i, zero_mul]
+    have hgc : g ⟨(p₀, q₀), h₀⟩ * c₀ = 0 := by rw [key]; exact hsum
+    exact (mul_eq_zero.mp hgc).resolve_right hc₀
+  have hcard := hli.fintype_card_le_finrank
+  simpa [Module.finrank_fintype_fun_eq_card] using hcard
+
+/-- Partial second flattening, scaled probes. -/
+theorem mul_card_le_of_rankLE_linProj_second_scaled_flattening_partial
+    {n r : ℕ} {K : Type*} [Field K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    (Q : Finset (Fin n))
+    (hQ : ∀ r₀ ∈ Q, ∃ p q t : Fin n, ∃ c : K, c ≠ 0 ∧
+      ∀ r' : Fin n, P (p, q) (t, r') = if r' = r₀ then c else 0)
+    (h : RankLE
+      (transformTensor P idTransform idTransform (matMulTensor n K)) r) :
+    n * Q.card ≤ r := by
+  obtain ⟨a, b, c, ha⟩ := h
+  have hli : LinearIndependent K
+      (fun x : Q × Fin n => fun i => b i x.1.1 x.2) := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg ⟨⟨r₀, hr₀⟩, s₀⟩
+    obtain ⟨p, q, t, c₀, hc₀, hpqt⟩ := hQ r₀ hr₀
+    have hgi : ∀ i, ∑ x : Q × Fin n, g x * b i x.1.1 x.2 = 0 := by
+      intro i
+      have hi := congrFun hg i
+      simpa [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using hi
+    have key : g (⟨r₀, hr₀⟩, s₀) * c₀ =
+        ∑ x : Q × Fin n, g x *
+          transformTensor P idTransform idTransform
+            (matMulTensor n K) (p, q) (x.1.1, x.2) (t, s₀) := by
+      rw [Finset.sum_eq_single (⟨r₀, hr₀⟩, s₀)]
+      · rw [transformTensor_linProj_matMulTensor]
+        simp [hpqt]
+      · intro x _ hne
+        obtain ⟨⟨r', _⟩, s'⟩ := x
+        rw [transformTensor_linProj_matMulTensor]
+        by_cases hs : s₀ = s'
+        · rw [if_pos hs, hpqt]
+          have hr : r' ≠ r₀ := by
+            intro he
+            exact hne (Prod.ext (Subtype.ext he) hs.symm)
+          simp [hr]
+        · simp [hs]
+      · simp
+    have hterm : ∀ x : Q × Fin n,
+        g x *
+            transformTensor P idTransform idTransform
+              (matMulTensor n K) (p, q) (x.1.1, x.2) (t, s₀) =
+          ∑ i, (g x * b i x.1.1 x.2) * (a i p q * c i t s₀) := by
+      intro ⟨⟨r', _⟩, s'⟩
+      rw [ha p q r' s' t s₀, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    have hsum : (∑ x : Q × Fin n, g x *
+          transformTensor P idTransform idTransform
+            (matMulTensor n K) (p, q) (x.1.1, x.2) (t, s₀)) = 0 := by
+      simp_rw [hterm]
+      rw [Finset.sum_comm]
+      exact Finset.sum_eq_zero fun i _ => by
+        rw [← Finset.sum_mul, hgi i, zero_mul]
+    have hgc : g (⟨r₀, hr₀⟩, s₀) * c₀ = 0 := by rw [key]; exact hsum
+    exact (mul_eq_zero.mp hgc).resolve_right hc₀
+  have hcard := hli.fintype_card_le_finrank
+  simpa [Module.finrank_fintype_fun_eq_card, Fintype.card_prod,
+    mul_comm] using hcard
+
+/-- Partial third flattening, scaled probes. -/
+theorem mul_card_le_of_rankLE_linProj_third_scaled_flattening_partial
+    {n r : ℕ} {K : Type*} [Field K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    (Q : Finset (Fin n))
+    (hQ : ∀ t₀ ∈ Q, ∃ p q r' : Fin n, ∃ c : K, c ≠ 0 ∧
+      ∀ t : Fin n, P (p, q) (t, r') = if t = t₀ then c else 0)
+    (h : RankLE
+      (transformTensor P idTransform idTransform (matMulTensor n K)) r) :
+    n * Q.card ≤ r := by
+  obtain ⟨a, b, c, ha⟩ := h
+  have hli : LinearIndependent K
+      (fun x : Q × Fin n => fun i => c i x.1.1 x.2) := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg ⟨⟨t₀, ht₀⟩, u₀⟩
+    obtain ⟨p, q, r', c₀, hc₀, hpqr⟩ := hQ t₀ ht₀
+    have hgi : ∀ i, ∑ x : Q × Fin n, g x * c i x.1.1 x.2 = 0 := by
+      intro i
+      have hi := congrFun hg i
+      simpa [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using hi
+    have key : g (⟨t₀, ht₀⟩, u₀) * c₀ =
+        ∑ x : Q × Fin n, g x *
+          transformTensor P idTransform idTransform
+            (matMulTensor n K) (p, q) (r', u₀) (x.1.1, x.2) := by
+      rw [Finset.sum_eq_single (⟨t₀, ht₀⟩, u₀)]
+      · rw [transformTensor_linProj_matMulTensor]
+        simp [hpqr]
+      · intro x _ hne
+        obtain ⟨⟨t, _⟩, u⟩ := x
+        rw [transformTensor_linProj_matMulTensor]
+        by_cases hu : u = u₀
+        · rw [if_pos hu, hpqr]
+          have ht : t ≠ t₀ := by
+            intro he
+            exact hne (Prod.ext (Subtype.ext he) hu)
+          simp [ht]
+        · simp [hu]
+      · simp
+    have hterm : ∀ x : Q × Fin n,
+        g x *
+            transformTensor P idTransform idTransform
+              (matMulTensor n K) (p, q) (r', u₀) (x.1.1, x.2) =
+          ∑ i, (g x * c i x.1.1 x.2) * (a i p q * b i r' u₀) := by
+      intro ⟨⟨t, _⟩, u⟩
+      rw [ha p q r' u₀ t u, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    have hsum : (∑ x : Q × Fin n, g x *
+          transformTensor P idTransform idTransform
+            (matMulTensor n K) (p, q) (r', u₀) (x.1.1, x.2)) = 0 := by
+      simp_rw [hterm]
+      rw [Finset.sum_comm]
+      exact Finset.sum_eq_zero fun i _ => by
+        rw [← Finset.sum_mul, hgi i, zero_mul]
+    have hgc : g (⟨t₀, ht₀⟩, u₀) * c₀ = 0 := by rw [key]; exact hsum
+    exact (mul_eq_zero.mp hgc).resolve_right hc₀
+  have hcard := hli.fintype_card_le_finrank
+  simpa [Module.finrank_fintype_fun_eq_card, Fintype.card_prod,
+    mul_comm] using hcard
+
+/-- The scaled flattening profile of `P`: like `flatteningProfile`
+but with scaled probe sets, hence invariant under rescaling the
+probes.  This is the repaired profile. -/
+noncomputable def scaledFlatteningProfile {n : ℕ} {K : Type*}
+    [CommRing K] (P : (Fin n × Fin n) → (Fin n × Fin n) → K) : ℕ :=
+  max (max (firstScaledFlatteningProbeSet P).card
+      (n * (secondScaledFlatteningProbeSet P).card))
+    (n * (thirdScaledFlatteningProbeSet P).card)
+
+/-- Capacity bound for the scaled profile: scaled profile plus
+killed terms is at most the decomposition length. -/
+theorem scaledFlatteningProfile_add_card_le {n r : ℕ} {K : Type*}
+    [Field K] {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      matMulTensor n K (p, q) (r', s) (t, u) =
+        ∑ i, a i p q * b i r' s * c i t u)
+    (J : Finset (Fin r))
+    (hJ : ∀ i ∈ J, ∀ p q, ∑ x', P (p, q) x' * a i x'.1 x'.2 = 0) :
+    scaledFlatteningProfile P + J.card ≤ r := by
+  have h1 : (firstScaledFlatteningProbeSet P).card + J.card ≤ r :=
+    add_card_le_of_substitution P idTransform idTransform ha J hJ
+      fun _ hs =>
+        card_le_of_rankLE_linProj_first_scaled_flattening_partial _
+          (fun _pq hpq => mem_firstScaledFlatteningProbeSet.mp hpq) hs
+  have h2 : n * (secondScaledFlatteningProbeSet P).card + J.card ≤ r :=
+    add_card_le_of_substitution P idTransform idTransform ha J hJ
+      fun _ hs =>
+        mul_card_le_of_rankLE_linProj_second_scaled_flattening_partial _
+          (fun _r₀ hr₀ => mem_secondScaledFlatteningProbeSet.mp hr₀) hs
+  have h3 : n * (thirdScaledFlatteningProbeSet P).card + J.card ≤ r :=
+    add_card_le_of_substitution P idTransform idTransform ha J hJ
+      fun _ hs =>
+        mul_card_le_of_rankLE_linProj_third_scaled_flattening_partial _
+          (fun _t₀ ht₀ => mem_thirdScaledFlatteningProbeSet.mp ht₀) hs
+  unfold scaledFlatteningProfile
+  omega
+
+/-- The scaled profile has the same ceiling `n * n`: scaled probes
+are still flattening probes. -/
+theorem scaledFlatteningProfile_le_sq {n : ℕ} {K : Type*}
+    [CommRing K] (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    scaledFlatteningProfile P ≤ n * n := by
+  have h1 : (firstScaledFlatteningProbeSet P).card ≤ n * n := by
+    simpa [Fintype.card_prod] using
+      Finset.card_le_univ (firstScaledFlatteningProbeSet P)
+  have h2 : n * (secondScaledFlatteningProbeSet P).card ≤ n * n :=
+    Nat.mul_le_mul_left n (by
+      simpa using Finset.card_le_univ (secondScaledFlatteningProbeSet P))
+  have h3 : n * (thirdScaledFlatteningProbeSet P).card ≤ n * n :=
+    Nat.mul_le_mul_left n (by
+      simpa using Finset.card_le_univ (thirdScaledFlatteningProbeSet P))
+  unfold scaledFlatteningProfile
+  omega
+
+/-- Exact probes are scaled probes with `c = 1`, first flattening. -/
+theorem firstFlatteningProbeSet_subset_scaled {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K]
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    firstFlatteningProbeSet P ⊆ firstScaledFlatteningProbeSet P := by
+  intro pq hpq
+  obtain ⟨t, r', h⟩ := mem_firstFlatteningProbeSet.mp hpq
+  exact mem_firstScaledFlatteningProbeSet.mpr ⟨t, r', 1, one_ne_zero, h⟩
+
+/-- Exact probes are scaled probes with `c = 1`, second flattening. -/
+theorem secondFlatteningProbeSet_subset_scaled {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K]
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    secondFlatteningProbeSet P ⊆ secondScaledFlatteningProbeSet P := by
+  intro r₀ hr₀
+  obtain ⟨p, q, t, h⟩ := mem_secondFlatteningProbeSet.mp hr₀
+  exact mem_secondScaledFlatteningProbeSet.mpr ⟨p, q, t, 1, one_ne_zero, h⟩
+
+/-- Exact probes are scaled probes with `c = 1`, third flattening. -/
+theorem thirdFlatteningProbeSet_subset_scaled {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K]
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    thirdFlatteningProbeSet P ⊆ thirdScaledFlatteningProbeSet P := by
+  intro t₀ ht₀
+  obtain ⟨p, q, r', h⟩ := mem_thirdFlatteningProbeSet.mp ht₀
+  exact mem_thirdScaledFlatteningProbeSet.mpr ⟨p, q, r', 1, one_ne_zero, h⟩
+
+/-- The scaled profile dominates the exact profile: the repair only
+ever certifies more. -/
+theorem flatteningProfile_le_scaledFlatteningProfile {n : ℕ}
+    {K : Type*} [CommRing K] [Nontrivial K]
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    flatteningProfile P ≤ scaledFlatteningProfile P := by
+  have h1 := Finset.card_le_card (firstFlatteningProbeSet_subset_scaled P)
+  have h2 := Nat.mul_le_mul_left n
+    (Finset.card_le_card (secondFlatteningProbeSet_subset_scaled P))
+  have h3 := Nat.mul_le_mul_left n
+    (Finset.card_le_card (thirdFlatteningProbeSet_subset_scaled P))
+  unfold flatteningProfile scaledFlatteningProfile
+  omega
+
+/-- The scaled profile bounds the rank of the substituted tensor
+itself, in the `tensorRank` sense. -/
+theorem scaledFlatteningProfile_le_tensorRank {n : ℕ} {K : Type*}
+    [Field K] (P : (Fin n × Fin n) → (Fin n × Fin n) → K)
+    (h : ∃ r, RankLE
+      (transformTensor P idTransform idTransform
+        (matMulTensor n K)) r) :
+    scaledFlatteningProfile P ≤ tensorRank
+      (transformTensor P idTransform idTransform
+        (matMulTensor n K)) := by
+  apply le_tensorRank h
+  intro r hr
+  unfold scaledFlatteningProfile
+  have h1 :=
+    card_le_of_rankLE_linProj_first_scaled_flattening_partial _
+      (fun _pq hpq => mem_firstScaledFlatteningProbeSet.mp hpq) hr
+  have h2 :=
+    mul_card_le_of_rankLE_linProj_second_scaled_flattening_partial _
+      (fun _r₀ hr₀ => mem_secondScaledFlatteningProbeSet.mp hr₀) hr
+  have h3 :=
+    mul_card_le_of_rankLE_linProj_third_scaled_flattening_partial _
+      (fun _t₀ ht₀ => mem_thirdScaledFlatteningProbeSet.mp ht₀) hr
+  omega
+
+/-- The diagonal test case, first flattening: scaled probes see
+exactly the coordinates scaled by a *nonzero* scalar. -/
+theorem firstScaledFlatteningProbeSet_diagTransform {n : ℕ}
+    {K : Type*} [CommRing K] [DecidableEq K] (d : Fin n × Fin n → K) :
+    firstScaledFlatteningProbeSet (K := K) (diagTransform d) =
+      Finset.univ.filter (fun x => d x ≠ 0) := by
+  classical
+  ext ⟨p₀, q₀⟩
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  constructor
+  · intro h
+    obtain ⟨t, r', c, hc, ht⟩ := mem_firstScaledFlatteningProbeSet.mp h
+    have h1 := ht p₀ q₀
+    rw [if_pos rfl] at h1
+    by_cases he : (p₀, q₀) = (t, r')
+    · rw [diagTransform_apply, if_pos he] at h1
+      rw [h1]
+      exact hc
+    · rw [diagTransform_apply, if_neg he] at h1
+      exact absurd h1.symm hc
+  · intro hd
+    refine mem_firstScaledFlatteningProbeSet.mpr
+      ⟨p₀, q₀, d (p₀, q₀), hd, fun p q => ?_⟩
+    by_cases h : (p, q) = (p₀, q₀)
+    · rw [h]
+      simp [diagTransform]
+    · simp [diagTransform, h]
+
+/-- The diagonal test case, second flattening: the columns
+containing a coordinate scaled by a nonzero scalar. -/
+theorem secondScaledFlatteningProbeSet_diagTransform {n : ℕ}
+    {K : Type*} [CommRing K] [DecidableEq K] (d : Fin n × Fin n → K) :
+    secondScaledFlatteningProbeSet (K := K) (diagTransform d) =
+      Finset.univ.filter (fun r₀ => ∃ t, d (t, r₀) ≠ 0) := by
+  classical
+  ext r₀
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  constructor
+  · intro h
+    obtain ⟨p, q, t, c, hc, ht⟩ :=
+      mem_secondScaledFlatteningProbeSet.mp h
+    have h1 := ht r₀
+    rw [if_pos rfl] at h1
+    by_cases he : (p, q) = (t, r₀)
+    · rw [diagTransform_apply, if_pos he] at h1
+      have hq : q = r₀ := by simpa using congrArg Prod.snd he
+      refine ⟨p, ?_⟩
+      rw [← hq, h1]
+      exact hc
+    · rw [diagTransform_apply, if_neg he] at h1
+      exact absurd h1.symm hc
+  · rintro ⟨t, hd⟩
+    refine mem_secondScaledFlatteningProbeSet.mpr
+      ⟨t, r₀, t, d (t, r₀), hd, fun r' => ?_⟩
+    by_cases h : r' = r₀
+    · subst h
+      simp [diagTransform]
+    · have hne : (t, r₀) ≠ (t, r') :=
+        fun he => h (Prod.ext_iff.mp he).2.symm
+      simp [diagTransform, hne, h]
+
+/-- The diagonal test case, third flattening: the rows containing
+a coordinate scaled by a nonzero scalar. -/
+theorem thirdScaledFlatteningProbeSet_diagTransform {n : ℕ}
+    {K : Type*} [CommRing K] [DecidableEq K] (d : Fin n × Fin n → K) :
+    thirdScaledFlatteningProbeSet (K := K) (diagTransform d) =
+      Finset.univ.filter (fun t₀ => ∃ q, d (t₀, q) ≠ 0) := by
+  classical
+  ext t₀
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  constructor
+  · intro h
+    obtain ⟨p, q, r', c, hc, ht⟩ :=
+      mem_thirdScaledFlatteningProbeSet.mp h
+    have h1 := ht t₀
+    rw [if_pos rfl] at h1
+    by_cases he : (p, q) = (t₀, r')
+    · rw [diagTransform_apply, if_pos he] at h1
+      have hp : p = t₀ := by simpa using congrArg Prod.fst he
+      refine ⟨q, ?_⟩
+      rw [← hp, h1]
+      exact hc
+    · rw [diagTransform_apply, if_neg he] at h1
+      exact absurd h1.symm hc
+  · rintro ⟨q, hd⟩
+    refine mem_thirdScaledFlatteningProbeSet.mpr
+      ⟨t₀, q, q, d (t₀, q), hd, fun t => ?_⟩
+    by_cases h : t = t₀
+    · subst h
+      simp [diagTransform]
+    · have hne : (t₀, q) ≠ (t, q) :=
+        fun he => h (Prod.ext_iff.mp he).1.symm
+      simp [diagTransform, hne, h]
+
+/-- The exact scaled profile of a diagonal substitution, in terms
+of where the scale is nonzero. -/
+theorem scaledFlatteningProfile_diagTransform {n : ℕ} {K : Type*}
+    [CommRing K] [DecidableEq K] (d : Fin n × Fin n → K) :
+    scaledFlatteningProfile (K := K) (diagTransform d) =
+      max (max (Finset.univ.filter (fun x => d x ≠ 0)).card
+          (n * (Finset.univ.filter
+            (fun r₀ => ∃ t, d (t, r₀) ≠ 0)).card))
+        (n * (Finset.univ.filter
+          (fun t₀ => ∃ q, d (t₀, q) ≠ 0)).card) := by
+  unfold scaledFlatteningProfile
+  rw [firstScaledFlatteningProbeSet_diagTransform,
+    secondScaledFlatteningProbeSet_diagTransform,
+    thirdScaledFlatteningProbeSet_diagTransform]
+
+/-- **The repair, concretely**: constant scaling by any `c ≠ 0`
+has scaled profile `n * n` — compare
+`flatteningProfile_diagTransform_const_of_ne_one`, where the exact
+profile of the same substitution is `0` when `c ≠ 1`.  The scaled
+profile is scale-invariant on diagonal substitutions. -/
+theorem scaledFlatteningProfile_diagTransform_const_of_ne_zero
+    {n : ℕ} {K : Type*} [CommRing K] {c : K} (hc : c ≠ 0) :
+    scaledFlatteningProfile (K := K)
+        (diagTransform (n := n) (fun _ : Fin n × Fin n => c)) = n * n := by
+  have h1 : firstScaledFlatteningProbeSet (K := K)
+      (diagTransform (n := n) (fun _ : Fin n × Fin n => c)) =
+      Finset.univ := by
+    apply Finset.eq_univ_of_forall
+    rintro ⟨p₀, q₀⟩
+    refine mem_firstScaledFlatteningProbeSet.mpr
+      ⟨p₀, q₀, c, hc, fun p q => ?_⟩
+    by_cases h : (p, q) = (p₀, q₀)
+    · rw [h]; simp [diagTransform]
+    · simp [diagTransform, h]
+  have h2 : secondScaledFlatteningProbeSet (K := K)
+      (diagTransform (n := n) (fun _ : Fin n × Fin n => c)) =
+      Finset.univ := by
+    apply Finset.eq_univ_of_forall
+    intro r₀
+    refine mem_secondScaledFlatteningProbeSet.mpr
+      ⟨r₀, r₀, r₀, c, hc, fun r' => ?_⟩
+    by_cases h : r' = r₀
+    · subst h; simp [diagTransform]
+    · have hne : (r₀, r₀) ≠ (r₀, r') :=
+        fun he => h (Prod.ext_iff.mp he).2.symm
+      simp [diagTransform, hne, h]
+  have h3 : thirdScaledFlatteningProbeSet (K := K)
+      (diagTransform (n := n) (fun _ : Fin n × Fin n => c)) =
+      Finset.univ := by
+    apply Finset.eq_univ_of_forall
+    intro t₀
+    refine mem_thirdScaledFlatteningProbeSet.mpr
+      ⟨t₀, t₀, t₀, c, hc, fun t => ?_⟩
+    by_cases h : t = t₀
+    · subst h; simp [diagTransform]
+    · have hne : (t₀, t₀) ≠ (t, t₀) :=
+        fun he => h (Prod.ext_iff.mp he).1.symm
+      simp [diagTransform, hne, h]
+  unfold scaledFlatteningProfile
+  rw [h1, h2, h3]
+  simp [Fintype.card_prod]
+
+/-- For coordinate killing, scaled probes gain nothing: the
+entries of `coordProj S` are `0`/`1`, so a scaled probe's scalar
+is forced to be `1`.  First flattening. -/
+theorem firstScaledFlatteningProbeSet_coordProj {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] (S : Finset (Fin n × Fin n)) :
+    firstScaledFlatteningProbeSet (K := K) (coordProj S) =
+      firstFlatteningProbeSet (K := K) (coordProj S) := by
+  apply Finset.Subset.antisymm _ (firstFlatteningProbeSet_subset_scaled _)
+  intro pq hpq
+  obtain ⟨t, r', c, hc, h⟩ := mem_firstScaledFlatteningProbeSet.mp hpq
+  have h1 := h pq.1 pq.2
+  rw [Prod.mk.eta, if_pos rfl] at h1
+  have hc1 : c = 1 := by
+    by_cases hcond : pq = (t, r') ∧ pq ∉ S
+    · have : coordProj (K := K) S pq (t, r') = 1 := by
+        show (if pq = (t, r') ∧ pq ∉ S then (1 : K) else 0) = 1
+        rw [if_pos hcond]
+      rw [this] at h1
+      exact h1.symm
+    · have : coordProj (K := K) S pq (t, r') = 0 := by
+        show (if pq = (t, r') ∧ pq ∉ S then (1 : K) else 0) = 0
+        rw [if_neg hcond]
+      rw [this] at h1
+      exact absurd h1.symm hc
+  refine mem_firstFlatteningProbeSet.mpr ⟨t, r', fun p q => ?_⟩
+  rw [h p q, hc1]
+
+/-- For coordinate killing, scaled probes gain nothing, second
+flattening. -/
+theorem secondScaledFlatteningProbeSet_coordProj {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] (S : Finset (Fin n × Fin n)) :
+    secondScaledFlatteningProbeSet (K := K) (coordProj S) =
+      secondFlatteningProbeSet (K := K) (coordProj S) := by
+  apply Finset.Subset.antisymm _ (secondFlatteningProbeSet_subset_scaled _)
+  intro r₀ hr₀
+  obtain ⟨p, q, t, c, hc, h⟩ := mem_secondScaledFlatteningProbeSet.mp hr₀
+  have h1 := h r₀
+  rw [if_pos rfl] at h1
+  have hc1 : c = 1 := by
+    by_cases hcond : (p, q) = (t, r₀) ∧ (p, q) ∉ S
+    · have : coordProj (K := K) S (p, q) (t, r₀) = 1 := by
+        show (if (p, q) = (t, r₀) ∧ (p, q) ∉ S then (1 : K) else 0) = 1
+        rw [if_pos hcond]
+      rw [this] at h1
+      exact h1.symm
+    · have : coordProj (K := K) S (p, q) (t, r₀) = 0 := by
+        show (if (p, q) = (t, r₀) ∧ (p, q) ∉ S then (1 : K) else 0) = 0
+        rw [if_neg hcond]
+      rw [this] at h1
+      exact absurd h1.symm hc
+  refine mem_secondFlatteningProbeSet.mpr ⟨p, q, t, fun r' => ?_⟩
+  rw [h r', hc1]
+
+/-- For coordinate killing, scaled probes gain nothing, third
+flattening. -/
+theorem thirdScaledFlatteningProbeSet_coordProj {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] (S : Finset (Fin n × Fin n)) :
+    thirdScaledFlatteningProbeSet (K := K) (coordProj S) =
+      thirdFlatteningProbeSet (K := K) (coordProj S) := by
+  apply Finset.Subset.antisymm _ (thirdFlatteningProbeSet_subset_scaled _)
+  intro t₀ ht₀
+  obtain ⟨p, q, r', c, hc, h⟩ := mem_thirdScaledFlatteningProbeSet.mp ht₀
+  have h1 := h t₀
+  rw [if_pos rfl] at h1
+  have hc1 : c = 1 := by
+    by_cases hcond : (p, q) = (t₀, r') ∧ (p, q) ∉ S
+    · have : coordProj (K := K) S (p, q) (t₀, r') = 1 := by
+        show (if (p, q) = (t₀, r') ∧ (p, q) ∉ S then (1 : K) else 0) = 1
+        rw [if_pos hcond]
+      rw [this] at h1
+      exact h1.symm
+    · have : coordProj (K := K) S (p, q) (t₀, r') = 0 := by
+        show (if (p, q) = (t₀, r') ∧ (p, q) ∉ S then (1 : K) else 0) = 0
+        rw [if_neg hcond]
+      rw [this] at h1
+      exact absurd h1.symm hc
+  refine mem_thirdFlatteningProbeSet.mpr ⟨p, q, r', fun t => ?_⟩
+  rw [h t, hc1]
+
+/-- The coordinate theory is unchanged by the repair: scaled and
+exact profiles of `coordProj S` coincide, so every coordinate
+result above (ladder, cross, cost) is already a statement about
+the scaled profile. -/
+theorem scaledFlatteningProfile_coordProj {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] (S : Finset (Fin n × Fin n)) :
+    scaledFlatteningProfile (K := K) (coordProj S) =
+      flatteningProfile (K := K) (coordProj S) := by
+  unfold scaledFlatteningProfile flatteningProfile
+  rw [firstScaledFlatteningProbeSet_coordProj,
+    secondScaledFlatteningProbeSet_coordProj,
+    thirdScaledFlatteningProbeSet_coordProj]

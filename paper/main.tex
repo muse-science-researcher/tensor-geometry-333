@@ -376,7 +376,22 @@ sharp for killing exactly $k$ rows and $k$ columns with $k<n$
 the killed set does not change the coordinate profile
 (\texttt{flatteningProfile\_coordProj\_image\_swap}), and the set
 of coordinate profiles is exactly $\{nk : k\le n\}$
-(\texttt{mem\_setOf\_flatteningProfile\_coordProj\_iff}).  The choice of a
+(\texttt{mem\_setOf\_flatteningProfile\_coordProj\_iff}).  One defect of the profile as defined is normalisation: a probe
+must read off exactly $1$, so for a diagonal substitution
+$\texttt{diagTransform}\ d$ scaling coordinate $x$ by $d\,x$, a
+coordinate admits a probe iff $d\,x=1$, and constant scaling by
+$c\ne1$ has profile $0$ although for $c\ne0$ the substituted
+tensor is a nonzero scalar multiple of the original
+(\texttt{flatteningProfile\_diagTransform\_const\_of\_ne\_one}).
+Scaled probes, allowed to read off any nonzero scalar, repair
+this: the resulting $\texttt{scaledFlatteningProfile}$ has its own
+capacity bound, ceiling $n^2$ and rank bound, dominates the exact
+profile, sees exactly the coordinates with $d\,x\ne0$ for diagonal
+substitutions (constant scaling by $c\ne0$ has scaled profile
+$n^2$), and coincides with the exact profile for
+$\texttt{coordProj}\ S$, whose $0$/$1$ entries force the probe
+scalar to be $1$ (\texttt{scaledFlatteningProfile\_coordProj}).
+The choice of a
 concrete $P$ (or $S$) adapted to a hypothetical decomposition, and
 sharper lower bounds for the substituted tensor than the flattening
 baseline, are not formalised there.
