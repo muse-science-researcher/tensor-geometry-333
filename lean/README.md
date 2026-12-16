@@ -1,0 +1,128 @@
+# TensorGeometry (Lean)
+
+Lean 4 formalisation skeleton for the matrix multiplication tensor
+rank problem: entrywise 3-tensors, `RankLE T r` (rank at most `r`,
+as existence of a decomposition), `matMulTensor n K` (in particular
+`tensor333 K = ⟨3,3,3⟩`), Strassen's rank-7 decomposition of
+`⟨2,2,2⟩` over `ℚ`, and Laderman's rank-23 decomposition of
+`⟨3,3,3⟩` over `ℚ`, and the flattening lower bound
+`sq_le_of_rankLE_matMulTensor` (`n^2 ≤ r` over any field, hence
+`9 ≤ R` for `⟨3,3,3⟩`), and rank itself: `tensorRank T` (least `r`
+with `RankLE T r`), monotonicity `RankLE.mono`, attainment
+`rankLE_tensorRank`, `rankLE_iff_tensorRank_le`, and the
+machine-checked range `tensorRank_matMulTensor_three_mem`
+(`9 ≤ R(⟨3,3,3⟩/ℚ) ≤ 23`), and restriction monotonicity:
+`transformTensor` (a linear map on each factor), `RankLE.transform`
+(transforming cannot increase the number of terms), and
+`le_of_transform` (a lower bound for a transform is a lower bound
+for the original) — the elementary base of the substitution method,
+not Bläser's `19` itself.
+
+**Status: builds successfully, no `sorry`.** Verified 2026-12-16.
+`#print axioms` on `rankLE_matMulTensor_two`,
+`rankLE_matMulTensor_three_int`, `rankLE_matMulTensor_three`,
+`sq_le_of_rankLE_matMulTensor`,
+`nine_le_of_rankLE_matMulTensor_three`,
+`tensorRank_matMulTensor_three_mem`, `RankLE.transform` and
+`le_of_transform` report only the standard axioms `propext`, `Classical.choice`,
+`Quot.sound` (no `Lean.ofReduceBool`, i.e. no `native_decide`).
+
+## Versions (pinned)
+
+- Lean: `leanprover/lean4:v4.15.0` (`lean-toolchain`)
+- Mathlib: `v4.15.0` tag, pinned in `lakefile.lean`;
+  exact revisions are recorded in `lake-manifest.json`.
+
+Mathlib is kept as a dependency (not stripped to Lean core): the file
+uses matrix notation (`!![...]`, `![...]`), `ℚ`, `Finset.sum`, and
+future work (border rank, flattenings, apolarity) will need Mathlib
+anyway. The cost is a large `.lake` directory (≈5.3 GB with the
+prebuilt Mathlib cache unpacked); do not commit `.lake`.
+
+## Setup from scratch
+
+```sh
+# 1. Install elan (Lean toolchain manager) into ~/.elan
+curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+  | sh -s -- -y --default-toolchain none
+export PATH="$HOME/.elan/bin:$PATH"
+
+# 2. Install the pinned toolchain
+elan toolchain install leanprover/lean4:v4.15.0
+
+# 3. Fetch dependencies and the prebuilt Mathlib cache, then build
+cd lean/
+lake update
+lake exe cache get
+lake build
+```
+
+Measured on this machine (2026-12-16): elan install ≈6 s, toolchain
+install ≈2 min, `lake update` (cloning Mathlib and dependencies)
+≈9 min, `lake exe cache get` ≈3.5 min, first `lake build` after the
+cache ≈2 min (mostly loading Mathlib), incremental rebuild of
+`TensorGeometry.lean` ≈11 s.
+
+### Gotcha on this machine: tar ownership
+
+`lake exe cache get` (and the post-update hook of `lake update`)
+failed here with
+
+```
+tar: leantar: Cannot change ownership to uid 1001, gid 127: Operation not permitted
+```
+
+because the tarball records a foreign uid/gid and this environment
+cannot chown. Workaround: prefix the command with
+`TAR_OPTIONS=--no-same-owner`:
+
+```sh
+TAR_OPTIONS=--no-same-owner lake exe cache get
+```
+
+## Proof notes
+
+- The Strassen coefficients are unchanged from the externally checked
+  version; they are now stated over `ℤ` instead of `ℚ`
+  (`strassenA/B/C : Fin 7 → Mat 2 ℤ`). The headline statement is
+  unchanged: `rankLE_matMulTensor_two : RankLE (matMulTensor 2 ℚ) 7`.
+- Why: the entrywise check over `ℚ` could not be closed directly.
+  `fin_cases` + `simp`/`norm_num` over the 64 entries timed out in
+  `simp` (heartbeat limit), and `decide` gets stuck because rational
+  arithmetic does not reduce in the kernel. Over `ℤ`, `decide`
+  checks all 64 entries by kernel computation
+  (`rankLE_matMulTensor_two_int`), and the result is transported to
+  `ℚ` along `Int.castRingHom ℚ` via the general lemmas
+  `RankLE.map` (rank bounds transport along ring homs) and
+  `matMulTensor_map` (the tensor's entries are `0`/`1`, so it maps to
+  itself). No mathematical claim was weakened; the `ℤ` statement is
+  in fact the stronger, integral form.
+- `import Mathlib` imports all of Mathlib. That is convenient at this
+  skeleton stage but makes each rebuild load the full library
+  (~11 s here). Trimming to specific imports is possible later.
+
+- Laderman's decomposition follows the same `ℤ`-then-transport
+  pattern: `rankLE_matMulTensor_three_int : RankLE (matMulTensor 3 ℤ) 23`
+  is checked entrywise (all 729 entries) by kernel `decide` — no
+  `native_decide` was needed; the whole rebuild took ≈38 s on this
+  machine (2026-12-16) — and `rankLE_matMulTensor_three` transports
+  it to `ℚ`. The coefficients `ladermanA/B/C` are generated
+  mechanically by `../gen_laderman_lean.py` from
+  `../laderman_coefficients.json` (transcribed from
+  Courtois–Bard–Hulme, arXiv:1108.2830, §2.4; all 729 entries
+  verified by `../verify_laderman_coefficients.py` before
+  generation). Do not edit them by hand; regenerate instead. The
+  convention matches `matMulTensor`: `∑_α U_α[p][q] V_α[r][s] W_α[t][u]`
+  is `1` iff `q = r`, `t = p`, `u = s` (third factor `e_{ik}`, not
+  `e_{ki}`).
+
+## Not yet formalised
+
+- Border rank and stronger lower-bound certificates (Young
+  flattenings, apolarity, substitution). The ordinary flattening
+  bound is formalised: in any decomposition the `n^2` first-factor
+  vectors `(a i p q)_i` are linearly independent in `K^r`, so
+  `n^2 ≤ r` over any field.
+- The matching lower bound for `⟨3,3,3⟩` in characteristic zero is
+  open mathematics (known range `19 ≤ R ≤ 23`); formalised here are
+  the upper bound `23` and the flattening lower bound `9`.

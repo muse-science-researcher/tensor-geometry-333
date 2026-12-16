@@ -1,0 +1,464 @@
+import Mathlib
+
+/-!
+# Tensor rank skeleton for the matrix multiplication tensor
+
+Status: compiles with Lean v4.15.0 + Mathlib v4.15.0
+(see `README.md` in this directory for setup and build instructions).
+
+Contents:
+* entrywise definition of a 3-tensor on `n × n` matrices,
+* `RankLE T r`: rank at most `r`, defined as existence of a decomposition,
+* the matrix multiplication tensor `matMulTensor n K`, in particular
+  `⟨3,3,3⟩` is `matMulTensor 3 K`,
+* Strassen's rank-7 decomposition of `⟨2,2,2⟩`, proved entrywise over
+  `ℤ` by `decide` and transported to `ℚ` along the ring hom `ℤ → ℚ`
+  (`decide` does not reduce rational arithmetic in the kernel, and a
+  `fin_cases` + `simp`/`norm_num` proof timed out; the statement over
+  `ℚ` is unchanged).
+
+* Laderman's 23-term decomposition of `⟨3,3,3⟩`, likewise proved
+  entrywise over `ℤ` and transported to `ℚ`. The coefficients are
+  generated mechanically from `../laderman_coefficients.json` by
+  `../gen_laderman_lean.py` (transcribed from Courtois–Bard–Hulme,
+  arXiv:1108.2830, §2.4; all 729 entries verified externally by
+  `../verify_laderman_coefficients.py`). Do not edit them by hand.
+-/
+
+/-- An `n × n` matrix over `K`, as a function of its two indices. -/
+abbrev Mat (n : ℕ) (K : Type*) := Fin n → Fin n → K
+
+/-- A 3-tensor on `n × n` matrices, given entrywise:
+`T (p,q) (r,s) (t,u)` is the coefficient of `e_{pq} ⊗ e_{rs} ⊗ e_{tu}`. -/
+def Tensor3 (n : ℕ) (K : Type*) :=
+  (Fin n × Fin n) → (Fin n × Fin n) → (Fin n × Fin n) → K
+
+/-- `RankLE T r` means `T` is a sum of `r` rank-one tensors
+`a i ⊗ b i ⊗ c i`, checked entrywise. -/
+def RankLE {n : ℕ} {K : Type*} [CommRing K] (T : Tensor3 n K) (r : ℕ) : Prop :=
+  ∃ a b c : Fin r → Mat n K,
+    ∀ p q r' s t u,
+      T (p, q) (r', s) (t, u) = ∑ i, a i p q * b i r' s * c i t u
+
+/-- The matrix multiplication tensor `⟨n,n,n⟩`:
+the coefficient of `e_{pq} ⊗ e_{rs} ⊗ e_{tu}` is `1` iff
+`q = r`, `t = p` and `u = s` (the term `A_{pq} B_{rs}` contributes to
+the output entry `C_{tu}` exactly in that case), and `0` otherwise. -/
+def matMulTensor (n : ℕ) (K : Type*) [Zero K] [One K] : Tensor3 n K :=
+  fun (p, q) (r, s) (t, u) => if q = r ∧ t = p ∧ u = s then 1 else 0
+
+/-- `⟨3,3,3⟩` over a field `K`. Its rank is open in characteristic zero
+(known range `19 ≤ R ≤ 23`) and over `𝔽₃`; over `𝔽₂` the rank is `23`
+(2026, Lean-verified certificate; reference to be inserted). -/
+def tensor333 (K : Type*) [Zero K] [One K] : Tensor3 3 K :=
+  matMulTensor 3 K
+
+/-- Rank bounds transport along ring homs: apply `f` to every
+coefficient of a decomposition. -/
+theorem RankLE.map {n r : ℕ} {K L : Type*} [CommRing K] [CommRing L]
+    (f : K →+* L) {T : Tensor3 n K} (h : RankLE T r) :
+    RankLE (fun x y z => f (T x y z)) r := by
+  obtain ⟨a, b, c, h⟩ := h
+  refine ⟨fun i p q => f (a i p q), fun i p q => f (b i p q),
+    fun i p q => f (c i p q), ?_⟩
+  intro p q r' s t u
+  show f (T (p, q) (r', s) (t, u)) =
+    ∑ i, f (a i p q) * f (b i r' s) * f (c i t u)
+  rw [h p q r' s t u, map_sum]
+  exact Finset.sum_congr rfl fun i _ => by rw [map_mul, map_mul]
+
+/-- The matrix multiplication tensor is defined over `ℤ` and maps to
+itself under any ring hom, since its entries are `0` and `1`. -/
+theorem matMulTensor_map {n : ℕ} {K L : Type*} [CommRing K] [CommRing L]
+    (f : K →+* L) :
+    (fun x y z => f (matMulTensor n K x y z)) = matMulTensor n L := by
+  funext ⟨p, q⟩ ⟨r, s⟩ ⟨t, u⟩
+  by_cases h : q = r ∧ t = p ∧ u = s <;> simp [matMulTensor, h]
+
+/-! ## Strassen's decomposition of `⟨2,2,2⟩`
+
+With `A = [[a,b],[c,d]]`, `B = [[e,f],[g,h]]`, the seven products are
+`M₁=(a+d)(e+h)`, `M₂=(c+d)e`, `M₃=a(f-h)`, `M₄=d(g-e)`, `M₅=(a+b)h`,
+`M₆=(c-a)(e+f)`, `M₇=(b-d)(g+h)`, and the output entries are
+`C₁₁=M₁+M₄-M₅+M₇`, `C₁₂=M₃+M₅`, `C₂₁=M₂+M₄`, `C₂₂=M₁-M₂+M₃+M₆`
+(Strassen 1969). The three lists below are the coefficient matrices of
+the `A`-forms, the `B`-forms and the output combinations, in the order
+`M₁, …, M₇`. These coefficients were checked entrywise by an external
+script before being written here. -/
+
+def strassenA : Fin 7 → Mat 2 ℤ :=
+  ![!![1, 0; 0, 1],   -- M₁: a + d
+    !![0, 0; 1, 1],   -- M₂: c + d
+    !![1, 0; 0, 0],   -- M₃: a
+    !![0, 0; 0, 1],   -- M₄: d
+    !![1, 1; 0, 0],   -- M₅: a + b
+    !![-1, 0; 1, 0],  -- M₆: c - a
+    !![0, 1; 0, -1]]  -- M₇: b - d
+
+def strassenB : Fin 7 → Mat 2 ℤ :=
+  ![!![1, 0; 0, 1],   -- M₁: e + h
+    !![1, 0; 0, 0],   -- M₂: e
+    !![0, 1; 0, -1],  -- M₃: f - h
+    !![-1, 0; 1, 0],  -- M₄: g - e
+    !![0, 0; 0, 1],   -- M₅: h
+    !![1, 1; 0, 0],   -- M₆: e + f
+    !![0, 0; 1, 1]]   -- M₇: g + h
+
+def strassenC : Fin 7 → Mat 2 ℤ :=
+  ![!![1, 0; 0, 1],   -- M₁ → C₁₁ + C₂₂
+    !![0, 0; 1, -1],  -- M₂ → C₂₁ - C₂₂
+    !![0, 1; 0, 1],   -- M₃ → C₁₂ + C₂₂
+    !![1, 0; 1, 0],   -- M₄ → C₁₁ + C₂₁
+    !![-1, 1; 0, 0],  -- M₅ → -C₁₁ + C₁₂
+    !![0, 0; 0, 1],   -- M₆ → C₂₂
+    !![1, 0; 0, 0]]   -- M₇ → C₁₁
+
+/-- Strassen: `⟨2,2,2⟩` has rank at most `7` over `ℤ`, checked
+entrywise (all 64 entries) by kernel computation. -/
+theorem rankLE_matMulTensor_two_int : RankLE (matMulTensor 2 ℤ) 7 :=
+  ⟨strassenA, strassenB, strassenC, by decide⟩
+
+/-- Strassen: `⟨2,2,2⟩` has rank at most `7` over `ℚ`.
+(Equality, i.e. the matching lower bound, is not formalised here.) -/
+theorem rankLE_matMulTensor_two : RankLE (matMulTensor 2 ℚ) 7 := by
+  have h := rankLE_matMulTensor_two_int.map (Int.castRingHom ℚ)
+  rwa [matMulTensor_map] at h
+
+/-! ## Laderman's decomposition of `⟨3,3,3⟩`
+
+Laderman (1976) gave a decomposition of `⟨3,3,3⟩` into 23 rank-one
+terms with coefficients in `{-1, 0, 1}`, so it works over any ring.
+The three lists below are the coefficient matrices `U_α`, `V_α`,
+`W_α` (`α = 1, …, 23`) in the convention
+
+  `C[t][u] = ∑_α W_α[t][u] * (∑_{p,q} U_α[p][q] A[p][q])
+                          * (∑_{r,s} V_α[r][s] B[r][s])`,
+
+i.e. `∑_α U_α[p][q] * V_α[r][s] * W_α[t][u]` is `1` iff `q = r`,
+`t = p` and `u = s`, matching `matMulTensor` above (the tensor
+`∑_{i,j,k} e_{ij} ⊗ e_{jk} ⊗ e_{ik}`).
+
+The coefficients were transcribed from Courtois–Bard–Hulme
+(arXiv:1108.2830, §2.4), verified on all 729 entries by
+`../verify_laderman_coefficients.py`, and generated into Lean
+mechanically by `../gen_laderman_lean.py` from
+`../laderman_coefficients.json`. Do not edit them by hand;
+regenerate instead. -/
+
+/-- Laderman `A`-form coefficient matrices `U_α`. -/
+def ladermanA : Fin 23 → Mat 3 ℤ :=
+  ![!![1, -1, -1; 1, -1, 0; 0, -1, -1],
+    !![1, 0, 0; 1, 0, 0; 0, 0, 0],
+    !![0, 0, 0; 0, 1, 0; 0, 0, 0],
+    !![-1, 0, 0; -1, 1, 0; 0, 0, 0],
+    !![0, 0, 0; -1, 1, 0; 0, 0, 0],
+    !![1, 0, 0; 0, 0, 0; 0, 0, 0],
+    !![1, 0, 0; 0, 0, 0; 1, 1, 0],
+    !![1, 0, 0; 0, 0, 0; 1, 0, 0],
+    !![0, 0, 0; 0, 0, 0; 1, 1, 0],
+    !![1, 1, -1; 0, -1, 1; 1, 1, 0],
+    !![0, 0, 0; 0, 0, 0; 0, 1, 0],
+    !![0, 0, 1; 0, 0, 0; 0, 1, 1],
+    !![0, 0, 1; 0, 0, 0; 0, 0, 1],
+    !![0, 0, 1; 0, 0, 0; 0, 0, 0],
+    !![0, 0, 0; 0, 0, 0; 0, -1, -1],
+    !![0, 0, 1; 0, 1, -1; 0, 0, 0],
+    !![0, 0, -1; 0, 0, 1; 0, 0, 0],
+    !![0, 0, 0; 0, 1, -1; 0, 0, 0],
+    !![0, 1, 0; 0, 0, 0; 0, 0, 0],
+    !![0, 0, 0; 0, 0, 1; 0, 0, 0],
+    !![0, 0, 0; 1, 0, 0; 0, 0, 0],
+    !![0, 0, 0; 0, 0, 0; 1, 0, 0],
+    !![0, 0, 0; 0, 0, 0; 0, 0, 1]]
+
+/-- Laderman `B`-form coefficient matrices `V_α`. -/
+def ladermanB : Fin 23 → Mat 3 ℤ :=
+  ![!![0, 0, 0; 0, -1, 0; 0, 0, 0],
+    !![0, 1, 0; 0, 1, 0; 0, 0, 0],
+    !![1, -1, 0; 1, -1, -1; 1, 0, -1],
+    !![-1, 1, 0; 0, 1, 0; 0, 0, 0],
+    !![-1, 1, 0; 0, 0, 0; 0, 0, 0],
+    !![-1, 0, 0; 0, 0, 0; 0, 0, 0],
+    !![1, 0, -1; 0, 0, 1; 0, 0, 0],
+    !![0, 0, -1; 0, 0, 1; 0, 0, 0],
+    !![1, 0, -1; 0, 0, 0; 0, 0, 0],
+    !![0, 0, 0; 0, 0, 1; 0, 0, 0],
+    !![-1, 0, 1; 1, -1, -1; -1, 1, 0],
+    !![0, 0, 0; 0, 1, 0; 1, -1, 0],
+    !![0, 0, 0; 0, -1, 0; 0, 1, 0],
+    !![0, 0, 0; 0, 0, 0; 1, 0, 0],
+    !![0, 0, 0; 0, 0, 0; -1, 1, 0],
+    !![0, 0, 0; 0, 0, 1; -1, 0, 1],
+    !![0, 0, 0; 0, 0, 1; 0, 0, 1],
+    !![0, 0, 0; 0, 0, 0; 1, 0, -1],
+    !![0, 0, 0; 1, 0, 0; 0, 0, 0],
+    !![0, 0, 0; 0, 0, 0; 0, 1, 0],
+    !![0, 0, 1; 0, 0, 0; 0, 0, 0],
+    !![0, 1, 0; 0, 0, 0; 0, 0, 0],
+    !![0, 0, 0; 0, 0, 0; 0, 0, 1]]
+
+/-- Laderman output coefficient matrices `W_α`. -/
+def ladermanC : Fin 23 → Mat 3 ℤ :=
+  ![!![0, 1, 0; 0, 0, 0; 0, 0, 0],
+    !![0, 0, 0; 1, 1, 0; 0, 0, 0],
+    !![0, 0, 0; 1, 0, 0; 0, 0, 0],
+    !![0, -1, 0; 1, 1, 0; 0, 0, 0],
+    !![0, 1, 0; 0, -1, 0; 0, 0, 0],
+    !![-1, -1, -1; 1, 1, 0; 1, 0, 1],
+    !![0, 0, -1; 0, 0, 0; 1, 0, 1],
+    !![0, 0, 0; 0, 0, 0; -1, 0, -1],
+    !![0, 0, 1; 0, 0, 0; 0, 0, -1],
+    !![0, 0, 1; 0, 0, 0; 0, 0, 0],
+    !![0, 0, 0; 0, 0, 0; 1, 0, 0],
+    !![0, -1, 0; 0, 0, 0; 1, 1, 0],
+    !![0, 0, 0; 0, 0, 0; 1, 1, 0],
+    !![1, 1, 1; 1, 0, 1; -1, -1, 0],
+    !![0, 1, 0; 0, 0, 0; 0, -1, 0],
+    !![0, 0, 1; 1, 0, 1; 0, 0, 0],
+    !![0, 0, 0; 1, 0, 1; 0, 0, 0],
+    !![0, 0, 1; 0, 0, 1; 0, 0, 0],
+    !![1, 0, 0; 0, 0, 0; 0, 0, 0],
+    !![0, 0, 0; 0, 1, 0; 0, 0, 0],
+    !![0, 0, 0; 0, 0, 1; 0, 0, 0],
+    !![0, 0, 0; 0, 0, 0; 0, 1, 0],
+    !![0, 0, 0; 0, 0, 0; 0, 0, 1]]
+
+/-- Laderman: `⟨3,3,3⟩` has rank at most `23` over `ℤ`, checked
+entrywise (all 729 entries) by kernel computation. -/
+theorem rankLE_matMulTensor_three_int : RankLE (matMulTensor 3 ℤ) 23 :=
+  ⟨ladermanA, ladermanB, ladermanC, by decide⟩
+
+/-- Laderman: `⟨3,3,3⟩` has rank at most `23` over `ℚ`.
+(Whether `22` or fewer suffice in characteristic zero is open;
+the known lower bound is `19`.) -/
+theorem rankLE_matMulTensor_three : RankLE (matMulTensor 3 ℚ) 23 := by
+  have h := rankLE_matMulTensor_three_int.map (Int.castRingHom ℚ)
+  rwa [matMulTensor_map] at h
+
+/-! ## Flattening lower bound
+
+The first flattening of `⟨n,n,n⟩` has rank `n^2`: in any decomposition
+with `r` terms, the `n^2` vectors `(a i p q)_i` (one for each entry
+`(p,q)` of the first factor) are linearly independent in `K^r`.
+Indeed, a relation `∑_{p,q} g_{pq} a_i(p,q) = 0` for all `i`, fed into
+the decomposition equation at `(r',s) = (q₀,q₀)`, `(t,u) = (p₀,q₀)`,
+leaves only the `(p₀,q₀)` term, so `g_{p₀q₀} = 0`. Hence `n^2 ≤ r`
+over any field. For `n = 3` this is the trivial bound `9 ≤ R`; it is
+the first rung of the flattening ladder (Young flattenings and
+apolarity give `15`, `16`, `17`, and Bläser's substitution argument
+gives `19`), and it fixes the shape a Lean-checkable lower-bound
+certificate takes: exhibit linearly independent vectors forced by the
+decomposition equations. -/
+
+theorem sq_le_of_rankLE_matMulTensor {n r : ℕ} {K : Type*} [Field K]
+    (h : RankLE (matMulTensor n K) r) : n * n ≤ r := by
+  obtain ⟨a, b, c, ha⟩ := h
+  have hli : LinearIndependent K
+      (fun pq : Fin n × Fin n => fun i => a i pq.1 pq.2) := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg ⟨p₀, q₀⟩
+    have hgi : ∀ i, ∑ pq, g pq * a i pq.1 pq.2 = 0 := by
+      intro i
+      have hi := congrFun hg i
+      simpa [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using hi
+    have key : g (p₀, q₀) =
+        ∑ pq, g pq * matMulTensor n K pq (q₀, q₀) (p₀, q₀) := by
+      rw [Finset.sum_eq_single (p₀, q₀)]
+      · simp [matMulTensor]
+      · intro pq _ hne
+        obtain ⟨p, q⟩ := pq
+        simp only [matMulTensor]
+        split_ifs with hcond
+        · exact absurd (Prod.ext hcond.2.1.symm hcond.1) hne
+        · simp
+      · simp
+    rw [key]
+    have hterm : ∀ pq : Fin n × Fin n,
+        g pq * matMulTensor n K pq (q₀, q₀) (p₀, q₀) =
+          ∑ i, (g pq * a i pq.1 pq.2) * (b i q₀ q₀ * c i p₀ q₀) := by
+      intro ⟨p, q⟩
+      rw [ha p q q₀ q₀ p₀ q₀, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    simp_rw [hterm]
+    rw [Finset.sum_comm]
+    exact Finset.sum_eq_zero fun i _ => by
+      rw [← Finset.sum_mul, hgi i, zero_mul]
+  have hcard := hli.fintype_card_le_finrank
+  simpa [Module.finrank_fintype_fun_eq_card] using hcard
+
+/-- Flattening bound for `⟨3,3,3⟩` over `ℚ`: any decomposition has at
+least `9` terms. (The known lower bound is `19`; this is the first,
+machine-checked rung.) -/
+theorem nine_le_of_rankLE_matMulTensor_three {r : ℕ}
+    (h : RankLE (matMulTensor 3 ℚ) r) : 9 ≤ r :=
+  sq_le_of_rankLE_matMulTensor h
+
+/-! ## Rank itself
+
+`tensorRank T` is the least `r` with `RankLE T r` (junk value `0` if
+no decomposition exists, which cannot happen for the tensors treated
+here: Laderman gives existence for `⟨3,3,3⟩`). The lemmas below are
+the interface every later bound should use: a decomposition bounds
+the rank above, a forced lower bound for every decomposition bounds
+it below, and `RankLE T r ↔ tensorRank T ≤ r` once existence is
+known. -/
+
+/-- Padding a decomposition with a zero term: rank at most `r`
+implies rank at most `r + 1`. -/
+theorem RankLE.succ {n r : ℕ} {K : Type*} [CommRing K] {T : Tensor3 n K}
+    (h : RankLE T r) : RankLE T (r + 1) := by
+  obtain ⟨a, b, c, ha⟩ := h
+  refine ⟨Fin.snoc a 0, Fin.snoc b 0, Fin.snoc c 0, fun p q r' s t u => ?_⟩
+  rw [ha p q r' s t u, Fin.sum_univ_castSucc]
+  simp [Fin.snoc_castSucc]
+
+/-- Monotonicity: rank at most `r` implies rank at most any `s ≥ r`. -/
+theorem RankLE.mono {n r s : ℕ} {K : Type*} [CommRing K] {T : Tensor3 n K}
+    (h : RankLE T r) (hrs : r ≤ s) : RankLE T s := by
+  obtain ⟨k, rfl⟩ := Nat.le.dest hrs
+  induction k with
+  | zero => simpa using h
+  | succ k ih => exact (ih (Nat.le_add_right r k)).succ
+
+/-- The rank of `T`: the least number of rank-one terms in a
+decomposition, as `sInf` of the set of feasible lengths. -/
+noncomputable def tensorRank {n : ℕ} {K : Type*} [CommRing K]
+    (T : Tensor3 n K) : ℕ :=
+  sInf {r | RankLE T r}
+
+theorem tensorRank_le_of_rankLE {n r : ℕ} {K : Type*} [CommRing K]
+    {T : Tensor3 n K} (h : RankLE T r) : tensorRank T ≤ r :=
+  Nat.sInf_le h
+
+/-- The rank is attained, provided some decomposition exists. -/
+theorem rankLE_tensorRank {n : ℕ} {K : Type*} [CommRing K]
+    {T : Tensor3 n K} (h : ∃ r, RankLE T r) :
+    RankLE T (tensorRank T) :=
+  Nat.sInf_mem h
+
+/-- A bound forced on every decomposition bounds the rank below. -/
+theorem le_tensorRank {n m : ℕ} {K : Type*} [CommRing K]
+    {T : Tensor3 n K} (h : ∃ r, RankLE T r)
+    (hm : ∀ r, RankLE T r → m ≤ r) : m ≤ tensorRank T :=
+  hm _ (rankLE_tensorRank h)
+
+/-- With existence known, `RankLE T r` is exactly `tensorRank T ≤ r`. -/
+theorem rankLE_iff_tensorRank_le {n r : ℕ} {K : Type*} [CommRing K]
+    {T : Tensor3 n K} (h : ∃ r, RankLE T r) :
+    RankLE T r ↔ tensorRank T ≤ r :=
+  ⟨tensorRank_le_of_rankLE, fun hr => (rankLE_tensorRank h).mono hr⟩
+
+/-- The zero tensor has rank `0`. -/
+theorem tensorRank_zero {n : ℕ} {K : Type*} [CommRing K] :
+    tensorRank (fun _ _ _ => (0 : K) : Tensor3 n K) = 0 := by
+  apply Nat.eq_zero_of_le_zero
+  apply tensorRank_le_of_rankLE
+  exact ⟨fun i => i.elim0, fun i => i.elim0, fun i => i.elim0,
+    fun p q r' s t u => by simp⟩
+
+/-- Machine-checked range for `⟨3,3,3⟩` over `ℚ` in this file:
+`9 ≤ R ≤ 23` (flattening below, Laderman above). The known range is
+`19 ≤ R ≤ 23`; closing the gap is the open problem. -/
+theorem tensorRank_matMulTensor_three_mem :
+    9 ≤ tensorRank (matMulTensor 3 ℚ) ∧
+      tensorRank (matMulTensor 3 ℚ) ≤ 23 :=
+  ⟨le_tensorRank ⟨23, rankLE_matMulTensor_three⟩
+      fun _ hr => nine_le_of_rankLE_matMulTensor_three hr,
+   tensorRank_le_of_rankLE rankLE_matMulTensor_three⟩
+
+/-! ## Restriction / substitution monotonicity
+
+The substitution method (Bläser's `19` for `⟨3,3,3⟩` is of this
+family) rests on one elementary fact: applying a linear map to each
+factor of a tensor cannot increase its rank.  Concretely, if
+`T = ∑ᵢ aᵢ ⊗ bᵢ ⊗ cᵢ` and `P, Q, R` are matrices acting on the three
+factors (entrywise, on the `Fin n × Fin n` index), then the
+transformed tensor `∑ᵢ (P aᵢ) ⊗ (Q bᵢ) ⊗ (R cᵢ)` has a decomposition
+with the same number of terms.  Hence any lower bound proved for a
+restriction / substitution of `T` is a lower bound for `T` itself:
+this is the certificate shape a substitution argument must be
+reduced to before it can be checked here.  (It does not by itself
+give `19`: the work in Bläser's argument is choosing substitutions
+adapted to a hypothetical decomposition and counting the terms that
+survive, which is not formalised yet.) -/
+
+/-- Apply matrices `P, Q, R` (acting on the `Fin n × Fin n` index) to
+the three factors of `T`. -/
+def transformTensor {n : ℕ} {K : Type*} [CommRing K]
+    (P Q R : (Fin n × Fin n) → (Fin n × Fin n) → K)
+    (T : Tensor3 n K) : Tensor3 n K :=
+  fun x y z => ∑ x', ∑ y', ∑ z',
+    P x x' * Q y y' * R z z' * T x' y' z'
+
+/-- Restriction monotonicity: transforming each factor linearly does
+not increase the number of rank-one terms needed. -/
+theorem RankLE.transform {n r : ℕ} {K : Type*} [CommRing K]
+    (P Q R : (Fin n × Fin n) → (Fin n × Fin n) → K)
+    {T : Tensor3 n K} (h : RankLE T r) :
+    RankLE (transformTensor P Q R T) r := by
+  obtain ⟨a, b, c, ha⟩ := h
+  refine ⟨fun i p q => ∑ x', P (p, q) x' * a i x'.1 x'.2,
+    fun i p q => ∑ y', Q (p, q) y' * b i y'.1 y'.2,
+    fun i p q => ∑ z', R (p, q) z' * c i z'.1 z'.2, ?_⟩
+  intro p q r' s t u
+  show (∑ x', ∑ y', ∑ z',
+      P (p, q) x' * Q (r', s) y' * R (t, u) z' * T x' y' z') =
+    ∑ i, (∑ x', P (p, q) x' * a i x'.1 x'.2) *
+      (∑ y', Q (r', s) y' * b i y'.1 y'.2) *
+      (∑ z', R (t, u) z' * c i z'.1 z'.2)
+  have hT : ∀ x' y' z' : Fin n × Fin n,
+      T x' y' z' = ∑ i, a i x'.1 x'.2 * b i y'.1 y'.2 * c i z'.1 z'.2 := by
+    intro ⟨p₁, q₁⟩ ⟨r₁, s₁⟩ ⟨t₁, u₁⟩
+    exact ha p₁ q₁ r₁ s₁ t₁ u₁
+  have reorder : ∀ F : (Fin n × Fin n) → (Fin n × Fin n) →
+        (Fin n × Fin n) → Fin r → K,
+      (∑ x', ∑ y', ∑ z', ∑ i, F x' y' z' i) =
+        ∑ i, ∑ z', ∑ y', ∑ x', F x' y' z' i := by
+    intro F
+    calc (∑ x', ∑ y', ∑ z', ∑ i, F x' y' z' i)
+        = ∑ x', ∑ y', ∑ i, ∑ z', F x' y' z' i := by
+          apply Finset.sum_congr rfl; intro x' _
+          apply Finset.sum_congr rfl; intro y' _
+          exact Finset.sum_comm
+      _ = ∑ x', ∑ i, ∑ y', ∑ z', F x' y' z' i := by
+          apply Finset.sum_congr rfl; intro x' _
+          exact Finset.sum_comm
+      _ = ∑ i, ∑ x', ∑ y', ∑ z', F x' y' z' i := Finset.sum_comm
+      _ = ∑ i, ∑ x', ∑ z', ∑ y', F x' y' z' i := by
+          apply Finset.sum_congr rfl; intro i _
+          apply Finset.sum_congr rfl; intro x' _
+          exact Finset.sum_comm
+      _ = ∑ i, ∑ z', ∑ x', ∑ y', F x' y' z' i := by
+          apply Finset.sum_congr rfl; intro i _
+          exact Finset.sum_comm
+      _ = ∑ i, ∑ z', ∑ y', ∑ x', F x' y' z' i := by
+          apply Finset.sum_congr rfl; intro i _
+          apply Finset.sum_congr rfl; intro z' _
+          exact Finset.sum_comm
+  simp_rw [hT, Finset.mul_sum, Finset.sum_mul]
+  rw [reorder]
+  apply Finset.sum_congr rfl; intro i _
+  apply Finset.sum_congr rfl; intro z' _
+  apply Finset.sum_congr rfl; intro y' _
+  apply Finset.sum_congr rfl; intro x' _
+  ring
+
+/-- Lower-bound transfer: if every decomposition of a transform of
+`T` needs at least `m` terms, so does every decomposition of `T`.
+This is the form in which a substitution lower bound for
+`⟨3,3,3⟩` would be consumed. -/
+theorem le_of_transform {n m : ℕ} {K : Type*} [CommRing K]
+    (P Q R : (Fin n × Fin n) → (Fin n × Fin n) → K)
+    {T : Tensor3 n K}
+    (hm : ∀ r, RankLE (transformTensor P Q R T) r → m ≤ r)
+    {r : ℕ} (h : RankLE T r) : m ≤ r :=
+  hm r (h.transform P Q R)
+
+/-! ## TODO
+
+* Border rank: needs a topology / Zariski-closure formulation;
+  not attempted in this skeleton.
+* Stronger lower-bound certificates (Young flattenings, apolarity,
+  substitution): the flattening bound above is the template; each
+  stronger bound needs its own forced-independence argument.
+-/

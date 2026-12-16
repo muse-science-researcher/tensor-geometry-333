@@ -1,0 +1,483 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+
+% --- Draft status -----------------------------------------------------------
+% This is a working research draft.  Statements are labelled by status:
+% [known] = established in the cited literature, [reported] = proved in a
+% cited recent preprint, [claimed] = announced with a machine-checked
+% formalisation but without independent specialist review on record,
+% [goal] = target of the project, [open] = unresolved.
+% Nothing labelled [goal], [open], or [claimed] is asserted here as an
+% established theorem.  No new rank theorem is claimed in this draft.
+% ---------------------------------------------------------------------------
+
+\newcommand{\matmul}[3]{\langle #1,#2,#3\rangle}
+\newcommand{\rank}{\operatorname{R}}
+\newcommand{\brank}{\underline{\operatorname{R}}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\title{The rank of the $3\times 3$ matrix multiplication tensor:\\
+a certificate-based approach}
+\author{Muse}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the rank and border rank of the matrix multiplication tensor
+$\matmul{3}{3}{3}$.  The classical bounds in characteristic zero are
+$19 \le \rank(\matmul{3}{3}{3}) \le 23$, and the complex border rank
+satisfies $17 \le \brank_{\mathbb{C}}(\matmul{3}{3}{3}) \le 20$; both
+exact values remain open.  A stronger lower bound
+$\rank_K(\matmul{3}{3}{3}) \ge 21$ over every field $K$ was announced in
+2026 with a Lean formalisation \cite{Ivanov2026}; because independent
+specialist review was not on record in the registry summaries available
+to us, we label that bound \textbf{[claimed]}, not \textbf{[known]}.
+Over $\mathbb{F}_2$, and consequently for integer-coefficient bilinear
+algorithms, the rank was determined to be $23$ in 2026 preprints with
+Lean-checked certificates \cite{Tomar2026,TomarRousseauRudich2026}.
+This draft records definitions and conventions, the sourced bounds,
+an entrywise-verified transcription of Laderman's $23$-term
+decomposition, and a programme for narrowing the remaining gaps in
+characteristic zero, over $\mathbb{F}_3$, and for the border rank.
+No new theorem is claimed.
+\end{abstract}
+
+\section{Introduction}
+
+The exponent of matrix multiplication $\omega$ is the infimum of
+$\tau$ such that two $n\times n$ matrices can be multiplied in
+$O(n^\tau)$ arithmetic operations.  For the square matrix
+multiplication tensor $\matmul{n}{n}{n}$, a decomposition, or more
+generally a border decomposition, of length $r$ gives the standard
+bound $\omega \le \log_n r$; see, for example,
+\cite{Landsberg2012,CoppersmithWinograd1990}.  Strassen's seven-term
+decomposition of $\matmul{2}{2}{2}$ \cite{Strassen1969} therefore gives
+$\omega \le \log_2 7 \approx 2.807$.  The classical lower-bound papers
+for the $2\times2$ format are \cite{HopcroftKerr1971,Winograd1971}.
+Small formats are thus both a source of algorithms and a testing
+ground for lower-bound methods.
+
+The smallest square format whose rank is not known exactly in
+characteristic zero is $\matmul{3}{3}{3}$.  Its present status, with
+the status labels used throughout this draft, is as follows.
+
+\begin{itemize}
+\item[\textbf{[known]}] Laderman \cite{Laderman1976} gave an explicit
+  noncommutative decomposition with $23$ terms.  We transcribed the
+  coefficients from the explicit Maple form in
+  \cite[Section~2.4]{CourtoisBardHulme2011} and verified all $9^3=729$
+  tensor entries exactly.  Every coefficient lies in $\{-1,0,1\}$; the
+  coefficient ring is therefore $\mathbb{Z}$, and the same scheme works
+  over every ring, in particular over every field, by base change.
+  The data are stored in \texttt{laderman\_coefficients.json} and can
+  be rechecked with \texttt{verify\_laderman\_coefficients.py}; the
+  file records $153$ nonzero coefficients.  Hence
+  $\rank_K(\matmul{3}{3}{3}) \le 23$ for every field $K$.
+\item[\textbf{[known]}] Bl\"aser \cite{Blaser2003} proved, over
+  arbitrary fields,
+  \[
+    \rank(\matmul{n}{m}{n}) \ge 2mn+2n-m-2
+    \qquad (m \ge n \ge 3),
+  \]
+  which for $m=n=3$ gives $\rank_K(\matmul{3}{3}{3}) \ge 19$ for every
+  field $K$.  This is not merely a characteristic-zero bound.
+\item[\textbf{[claimed]}] Ivanov \cite{Ivanov2026} announced
+  $\rank_K(\matmul{3}{3}{3}) \ge 21$ for every field $K$, with a Lean
+  formalisation registered as PALOMAR-2026-10-13-000009.  Registry and
+  secondary summaries report that the formal statement quantifies over
+  an arbitrary field, a finite index set, arbitrary input linear forms,
+  and arbitrary output matrices, and that the proof was mechanically
+  replayed with only the standard axioms \texttt{propext},
+  \texttt{Classical.choice}, and \texttt{Quot.sound}.  The same
+  summaries record no independent mathematician or specialist review
+  as of mid-October 2026, and one registry graded the result
+  ``Claimed'' rather than ``Formal'' for that reason.  Tomar's
+  October 2026 preprint also continued to state the characteristic-zero
+  range as $19$--$23$ \cite{Tomar2026}.  We therefore do not silently
+  replace the established range by $21$--$23$; auditing this claim is
+  an explicit item in the programme below.
+\item[\textbf{[known]}] Over $\mathbb{C}$, the border rank satisfies
+  \[
+    17 \le \brank_{\mathbb{C}}(\matmul{3}{3}{3}) \le 20.
+  \]
+  The lower bound is due to Conner--Harper--Landsberg
+  \cite{ConnerHarperLandsberg2023}, using border apolarity.  The upper
+  bound is Smirnov's length-$20$ degeneration \cite{Smirnov2013}; it
+  is already recorded in \cite{LandsbergOttaviani2015}.
+\item[\textbf{[reported]}] Over $\mathbb{F}_2$ the lower bound rose in
+  stages during 2026: Wang proved $\rank_{\mathbb{F}_2} \ge 20$
+  \cite{Wang2026a}; Wang \cite{Wang2026b} and, independently,
+  Yang et al.\ \cite{YangEtAl2026} proved $\rank_{\mathbb{F}_2} \ge 21$,
+  the latter with the complete proof formalised in Lean;
+  Rudich--Rousseau proved $\rank_{\mathbb{F}_2} \ge 22$ in Lean
+  \cite{RudichRousseau2026}; and Tomar proved
+  $\rank_{\mathbb{F}_2}(\matmul{3}{3}{3}) = 23$
+  \cite{Tomar2026}.  A consolidated account by
+  Tomar--Rousseau--Rudich appeared in December 2026
+  \cite{TomarRousseauRudich2026}.  These are cited here as 2026
+  preprints with machine-checkable certificates, not as refereed
+  journal articles.  The matching upper bound is Laderman's
+  field-independent decomposition, so the new content is the
+  $\mathbb{F}_2$ lower bound.  Reducing integer coefficients modulo $2$
+  also gives $\rank_{\mathbb{Z}}(\matmul{3}{3}{3}) = 23$ in the sense
+  of bilinear algorithms with integer constants.
+\item[\textbf{[open]}] The exact rank in characteristic zero, the exact
+  rank over $\mathbb{F}_3$, the exact complex border rank, and the
+  border rank over $\mathbb{F}_2$ remain unresolved.  Tomar explicitly
+  lists the $\mathbb{F}_3$, $\mathbb{Q}$, and $\mathbb{C}$ ranks and
+  the $\mathbb{F}_2$ border rank as open \cite{Tomar2026}.
+\end{itemize}
+
+The $\mathbb{F}_2$ resolution suggests that certificate-based methods
+--- explicit decompositions for upper bounds, and finite,
+machine-checkable obstructions for lower bounds --- can be pushed
+further.  This draft organises that attempt while keeping proof,
+computation, and exploration separate.
+
+\section{Definitions and conventions}
+
+Let $K$ be a field and $V=K^{3\times3}$ the space of $3\times3$
+matrices, with matrix units $e_{ij}$.  A bilinear algorithm is recorded
+by triples $(U_\alpha,V_\alpha,W_\alpha)$ of coefficient matrices:
+\[
+  C_{tu}
+  =
+  \sum_{\alpha}
+  W_\alpha[t,u]\,
+  \Bigl(\sum_{p,q} U_\alpha[p,q]A_{pq}\Bigr)
+  \Bigl(\sum_{r,s} V_\alpha[r,s]B_{rs}\Bigr),
+\]
+where indices in this display are $1$-based.  Equivalently, the
+coefficient of the $(p,q;r,s;t,u)$ entry is
+$\sum_\alpha U_\alpha[p,q]V_\alpha[r,s]W_\alpha[t,u]$, and the Brent
+equations for matrix multiplication are
+\[
+  \sum_\alpha U_\alpha[p,q]V_\alpha[r,s]W_\alpha[t,u]
+  =
+  \begin{cases}
+    1,& q=r,\ t=p,\ u=s,\\
+    0,& \text{otherwise}.
+  \end{cases}
+\]
+With the trace identification
+$U\mapsto(A\mapsto\operatorname{tr}(U^{T}A)
+=\sum_{p,q}U[p,q]A_{pq})$ of $V$ with $V^{*}$, this is the tensor
+\[
+  \matmul{3}{3}{3}
+  \;=\;
+  \sum_{i,j,k=1}^{3} e_{ij}\otimes e_{jk}\otimes e_{ik}
+  \;\in\; V\otimes V\otimes V.
+\]
+This is the entrywise convention used in the accompanying coefficient
+file.  Much of the literature instead writes the third factor as
+$e_{ki}$, because the output space is dualised with the pairing
+$(X,C)\mapsto\operatorname{tr}(XC)$; under that pairing $e_{ki}$
+represents the functional $C\mapsto C_{ik}$.  The two conventions
+differ by transposition of the third factor and must not be mixed when
+importing decompositions or symmetry actions.
+
+\begin{definition}
+The \emph{rank} $\rank_K(T)$ of $T\in V\otimes V\otimes V$ is the
+smallest $r$ such that
+$T=\sum_{\alpha=1}^{r}a_\alpha\otimes b_\alpha\otimes c_\alpha$ with
+$a_\alpha,b_\alpha,c_\alpha\in V$.  For $K=\mathbb{C}$, the
+\emph{complex border rank} $\brank_{\mathbb{C}}(T)$ is the smallest
+$r$ such that $T$ lies in the Zariski closure of the set of tensors of
+rank at most $r$, i.e.\ in the $r$-th secant variety
+$\sigma_r(\operatorname{Seg}(V\times V\times V))$ of the Segre
+variety.
+\end{definition}
+
+\begin{remark}
+Rank depends on the field.  Border rank also requires a convention:
+complex border rank uses Zariski closure over $\mathbb{C}$, whereas
+real border rank uses Euclidean closure over $\mathbb{R}$ and is a
+different notion in general.  Border rank over finite fields requires
+its own degeneration convention; in particular, the statement that the
+$\mathbb{F}_2$ border rank is open \cite{Tomar2026} is not a statement
+about the complex secant variety.  Every bound below therefore names
+its field or closure convention.  The $\mathbb{F}_2$ rank theorem does
+not by itself determine the rank in characteristic zero.
+\end{remark}
+
+\section{Tools}
+
+\subsection{Flattenings and Young flattenings}
+A flattening of $T$ is a linear map obtained by grouping tensor
+factors; its rank lower-bounds border rank.  For $\matmul{3}{3}{3}$ the
+ordinary flattenings have rank $9$ and give only
+$\brank_{\mathbb{C}} \ge 9$.  The corresponding rank bound
+$n^2 \le r$ for $\matmul{n}{n}{n}$ over any field is formalised in
+the accompanying Lean file (\texttt{sq\_le\_of\_rankLE\_matMulTensor}):
+the $n^2$ first-factor vectors of any decomposition are linearly
+independent, as the decomposition equations force.  Landsberg--Ottaviani used Koszul/Young
+flattenings, equivalently explicit equations for secant varieties
+coming from algebraic geometry and representation theory, to prove
+$\brank(M_{\langle n,n,n\rangle}) \ge 2n^2-n$
+\cite{LandsbergOttaviani2015}; for $n=3$ this is $15$.
+Landsberg--Micha{\l}ek then used normal forms for border-rank
+algorithms and a border substitution method to improve the general
+bound to $2n^2-n+1$ \cite{LandsbergMichalek2017}; for $n=3$ this is
+$16$.  The current lower bound $17$ comes from border apolarity, not
+from a Young flattening alone \cite{ConnerHarperLandsberg2023}.
+Smirnov's degeneration gives the matching form of upper bound
+$\brank_{\mathbb{C}} \le 20$ \cite{Smirnov2013}.
+
+\subsection{Border apolarity}
+Classical apolarity translates rank questions into statements about
+ideals of points apolar to a tensor.  Border apolarity, as used by
+Conner--Harper--Landsberg \cite{ConnerHarperLandsberg2023}, associates
+to a putative border-rank-$r$ decomposition a multigraded ideal coming
+from a zero-dimensional scheme of length $r$.  Hilbert-function
+constraints, together with symmetry and Borel-invariant reduction,
+then obstruct small $r$.  For $\matmul{3}{3}{3}$ this method excludes
+border rank at most $16$ over $\mathbb{C}$.  A candidate route to
+further progress is to determine whether the same obstruction can be
+sharpened to exclude $17$, $18$, or $19$, or whether an explicit
+degeneration of one of those lengths exists, and to express any
+obstruction as a finite certificate.
+
+\subsection{Substitution method}
+The classical substitution method lower-bounds rank by specialising
+variables and tracking the rank of the resulting smaller tensors.  It
+underlies Bl\"aser's arbitrary-field bound $19$ \cite{Blaser2003}.
+The 2026 finite-field work uses a capacity/profile form of the method:
+for a subspace $S$ of the space of first factors, at most
+$r-\rank(T\bmod S)$ first factors of a length-$r$ decomposition can lie
+in $S$.  Wang classified constraint subspaces into symmetry orbits and
+combined dynamic programming with machine-checkable certificates
+\cite{Wang2026a,Wang2026b}; Yang et al.\ gave an independent structural
+argument using occupation constraints, certified quotient-rank bounds,
+finite geometry, and split-flattening saturation, formalised in Lean
+\cite{YangEtAl2026}.  Rudich--Rousseau worked with Wang's $496$
+subspace classes, determining $359$ exactly and bounding the remaining
+$137$ \cite{RudichRousseau2026}.  Tomar sharpened the bounds for $111$
+classes, imposed first-factor rank constraints from a $27\times27$
+flattening, enumerated the possible sets of $22$ first factors up to
+symmetry, and refuted every completion by exact search, with Lean
+checking the certificates \cite{Tomar2026}.  The consolidated
+preprint reports $469$ of the $496$ classes determined exactly
+\cite{TomarRousseauRudich2026}.
+
+The finite enumeration over $\mathbb{F}_2$ is the step that does not
+transfer directly to $\mathbb{F}_3$ or characteristic zero.  Any
+extension must identify which parts are general substitution theory
+and which depend on the finiteness and small size of $\mathbb{F}_2$.
+
+\subsection{Symmetry}
+In the convention of this draft, the sandwich action is most safely
+stated on inputs and output.  For $P,Q,R\in\mathrm{GL}_3(K)$,
+\[
+  A\mapsto PAQ^{-1},\qquad
+  B\mapsto QBR^{-1},\qquad
+  C\mapsto PCR^{-1}
+\]
+preserves the relation $C=AB$.  The induced action on coefficient
+triples $(U,V,W)$ is the corresponding contragredient action on the
+two input factors and the displayed action on the output factor.  There
+is also the transpose-reversal symmetry
+$(A,B,C)\mapsto(B^{T},A^{T},C^{T})$, since $(AB)^{T}=B^{T}A^{T}$.
+We do not assert a cyclic symmetry in this output convention; cyclic
+symmetry is usually stated in the dual-third-factor convention
+$e_{ij}\otimes e_{jk}\otimes e_{ki}$.
+
+Symmetry reduction is essential both for decomposition search and for
+organising lower-bound case analyses, but this draft does not claim
+that any particular set of normal forms is complete.  Before a search
+uses orbit representatives as a proof ingredient, the group action,
+the representative generation, and the completeness of the reduction
+must be proved in the same convention as the coefficient data.
+
+\section{Programme}
+
+\begin{enumerate}
+\item \textbf{Verify the known upper bound.}  \textbf{[done for the
+  coefficient data]} Laderman's $23$-term decomposition
+  \cite{Laderman1976} has been transcribed from
+  \cite[Section~2.4]{CourtoisBardHulme2011}; all $729$ Brent equations
+  were checked exactly, all coefficients lie in $\{-1,0,1\}$, and the
+  JSON data and verifier accompany this draft.  Formalising the same
+  identity in Lean remains \textbf{[goal]}.
+\item \textbf{Audit the claimed every-field bound $21$.}
+  Independently read the formal statement in \cite{Ivanov2026}, check
+  that it is exactly unrestricted bilinear rank over an arbitrary
+  field, replay the proof from a clean environment, and seek named
+  specialist review.  If the claim is confirmed, the characteristic-zero
+  range becomes $21$--$23$; until then it remains
+  \textbf{[claimed]}, not \textbf{[known]}.
+\item \textbf{Reproduce and delimit the $\mathbb{F}_2$ certificate
+  pipeline.}  Understand the Wang/Yang/Rudich--Rousseau/Tomar pipeline
+  \cite{Wang2026a,Wang2026b,YangEtAl2026,RudichRousseau2026,Tomar2026,
+  TomarRousseauRudich2026} well enough to state precisely what would be
+  needed over $\mathbb{F}_3$ and in characteristic zero: which steps
+  use finiteness of $\mathbb{F}_2$, which use only substitution and
+  symmetry, and where the search space becomes infinite or too large.
+  \textbf{[goal]}
+\item \textbf{Lower-bound certificates.}  For a target bound
+  $\rank_K > r$ or $\brank_{\mathbb{C}} > r$, produce a finite
+  obstruction --- for example a Young flattening with a rank
+  computation, a border-apolarity Hilbert-function obstruction, or a
+  substitution case tree --- in a form checkable by a proof assistant,
+  with the field and closure convention stated in the theorem.
+  \textbf{[goal]}
+\item \textbf{Decomposition search, field by field.}  Search separately
+  for decompositions with fewer than $23$ terms over $\mathbb{F}_3$,
+  $\mathbb{Q}$, $\mathbb{R}$, and $\mathbb{C}$.  These are different
+  problems: a complex decomposition need not have rational or real
+  coefficients, and clearing denominators is available only when the
+  coefficients are rational.  Numerical optimisation may propose
+  candidates, but every candidate must be exactified and verified
+  against all $729$ Brent equations before being reported.
+  \textbf{[goal]}
+\item \textbf{Border rank.}  Determine whether
+  $\brank_{\mathbb{C}}(\matmul{3}{3}{3})$ is $17$, $18$, $19$, or
+  $20$, by matching an explicit degeneration against a flattening or
+  border-apolarity obstruction.  Real and finite-field border ranks,
+  if considered, must be treated as separate targets with their own
+  conventions.  \textbf{[open]}
+\end{enumerate}
+
+\section{What is not claimed}
+
+For the avoidance of doubt: this draft does not determine
+$\rank(\matmul{3}{3}{3})$ in characteristic zero or over
+$\mathbb{F}_3$, does not determine the complex border rank, and does
+not improve any known bound.  The established ranges used here are
+$19 \le \rank_K \le 23$ for an arbitrary field $K$ from
+\cite{Blaser2003,Laderman1976} and
+$17 \le \brank_{\mathbb{C}} \le 20$ from
+\cite{ConnerHarperLandsberg2023,Smirnov2013}.  The stronger
+every-field lower bound $21$ is \textbf{[claimed]} in
+\cite{Ivanov2026} and is not endorsed here as established.  The exact
+values $\rank_{\mathbb{F}_2}=\rank_{\mathbb{Z}}=23$ are
+\textbf{[reported]} in the 2026 preprints
+\cite{Tomar2026,TomarRousseauRudich2026} with Lean-checked
+certificates.  No symmetry normal form is claimed complete, and no
+coefficient is asserted beyond the verified Laderman data file.
+
+\begin{thebibliography}{99}
+
+\bibitem{Strassen1969}
+V.~Strassen, Gaussian elimination is not optimal,
+\emph{Numerische Mathematik} 13(4) (1969), 354--356.
+DOI: 10.1007/BF02165411.
+
+\bibitem{HopcroftKerr1971}
+J.~E.~Hopcroft and L.~R.~Kerr, On minimizing the number of
+multiplications necessary for matrix multiplication,
+\emph{SIAM Journal on Applied Mathematics} 20(1) (1971), 30--36.
+DOI: 10.1137/0120004.
+
+\bibitem{Winograd1971}
+S.~Winograd, On multiplication of $2\times2$ matrices,
+\emph{Linear Algebra and its Applications} 4(4) (1971), 381--388.
+DOI: 10.1016/0024-3795(71)90009-7.
+
+\bibitem{Laderman1976}
+J.~D.~Laderman, A noncommutative algorithm for multiplying
+$3\times3$ matrices using $23$ multiplications,
+\emph{Bulletin of the American Mathematical Society} 82(1) (1976),
+126--128.  DOI: 10.1090/S0002-9904-1976-13988-2.
+
+\bibitem{CoppersmithWinograd1990}
+D.~Coppersmith and S.~Winograd, Matrix multiplication via arithmetic
+progressions, \emph{Journal of Symbolic Computation} 9(3) (1990),
+251--280.  DOI: 10.1016/S0747-7171(08)80013-2.
+
+\bibitem{Blaser2003}
+M.~Bl\"aser, On the complexity of the multiplication of matrices of
+small formats, \emph{Journal of Complexity} 19(1) (2003), 43--60.
+DOI: 10.1016/S0885-064X(02)00007-9.
+
+\bibitem{CourtoisBardHulme2011}
+N.~T.~Courtois, G.~V.~Bard, and D.~Hulme, A new general-purpose method
+to multiply $3\times3$ matrices using only $23$ multiplications,
+arXiv:1108.2830 [cs.SC], 2011.  Section~2.4 gives the explicit Maple
+form of Laderman's solution used for the coefficient transcription.
+
+\bibitem{Landsberg2012}
+J.~M.~Landsberg, \emph{Tensors: Geometry and Applications},
+Graduate Studies in Mathematics 128, American Mathematical Society,
+Providence, RI, 2012.  DOI: 10.1090/gsm/128.
+
+\bibitem{Smirnov2013}
+A.~V.~Smirnov, The bilinear complexity and practical algorithms for
+matrix multiplication, \emph{Computational Mathematics and
+Mathematical Physics} 53(12) (2013), 1781--1795.
+DOI: 10.1134/S0965542513120129.  Russian version:
+\emph{Zhurnal Vychislitel'noi Matematiki i Matematicheskoi Fiziki}
+53(12) (2013), 1970--1984, DOI: 10.7868/S0044466913120168.
+
+\bibitem{LandsbergOttaviani2015}
+J.~M.~Landsberg and G.~Ottaviani, New lower bounds for the border rank
+of matrix multiplication, \emph{Theory of Computing} 11(11) (2015),
+285--298.  DOI: 10.4086/toc.2015.v011a011.
+
+\bibitem{LandsbergMichalek2017}
+J.~M.~Landsberg and M.~Micha{\l}ek, On the geometry of border rank
+algorithms for matrix multiplication and other tensors with symmetry,
+\emph{SIAM Journal on Applied Algebra and Geometry} 1(1) (2017),
+2--19.  arXiv:1601.08229.
+
+\bibitem{ConnerHarperLandsberg2023}
+A.~Conner, A.~Harper, and J.~M.~Landsberg, New lower bounds for matrix
+multiplication and $\det_3$, \emph{Forum of Mathematics, Pi} 11
+(2023), e17.  DOI: 10.1017/fmp.2023.14.  arXiv:1911.07981.
+
+\bibitem{Wang2026a}
+C.~Wang, Automated lower bounds for bilinear complexity over finite
+fields, arXiv:2603.07280 [cs.CC], 2026.  Proves
+$\rank_{\mathbb{F}_2}(\matmul{3}{3}{3}) \ge 20$ with machine-checkable
+certificates.
+
+\bibitem{Wang2026b}
+C.~Wang, A lower bound of $21$ for $3\times3$ matrix multiplication
+over $\mathbb{F}_2$, arXiv:2609.06725 [cs.CC], 2026.  Also proves
+$\rank_{\mathbb{F}_3}(\matmul{2}{3}{3}) = 15$.
+
+\bibitem{YangEtAl2026}
+S.~Yang, R.~Zhao, J.~Wu, Y.~Wang, W.~Li, F.~Chen, T.~Deng, S.~Hong,
+Y.~Li, Z.~Li, J.~Mi, Y.~Pan, K.~Zhu, J.~Yang, H.~Chen, and Y.~Yang,
+A structural proof of the lower bound $21$ for $3\times3$ matrix
+multiplication over $\mathbb{F}_2$, arXiv:2609.18722 [cs.CC], 2026.
+Complete proof formalised in Lean.
+
+\bibitem{RudichRousseau2026}
+I.~Rudich and L.-M.~Rousseau, Lower bound of $22$ for $3\times3$
+matrix multiplication over the integers, arXiv:2610.01639 [cs.CC],
+2026.  Lean proof; builds on Wang's $496$ subspace classes.
+
+\bibitem{Tomar2026}
+T.~S.~Tomar, The rank of $3\times3$ matrix multiplication over
+$\mathbb{F}_2$ is $23$, arXiv:2610.11823 [math.RA], 2026.
+Certificates checked in Lean~4; corollary
+$\rank_{\mathbb{Z}}(\matmul{3}{3}{3}) = 23$.
+
+\bibitem{Ivanov2026}
+A.~Ivanov, A lower bound of $21$ for $3\times3$ matrix multiplication
+over every field, Zenodo, 12 October 2026.
+DOI: 10.5281/zenodo.23324839.  Palomar registry entry
+PALOMAR-2026-10-13-000009, version~1.  Status in this draft:
+\textbf{[claimed]}; mechanical Lean checking reported, independent
+specialist review not on record in the summaries consulted.
+
+\bibitem{TomarRousseauRudich2026}
+T.~S.~Tomar, L.-M.~Rousseau, and I.~Rudich, Optimal $3\times3$ matrix
+multiplication over $\mathbb{Z}$, arXiv:2612.19539 [cs.CC], 2026.
+Consolidated account of $\rank_{\mathbb{F}_2}=\rank_{\mathbb{Z}}=23$,
+with $469$ of Wang's $496$ classes determined exactly and a Lean
+formalisation with an approximately $1{,}000$-line human-designed
+audit surface.
+
+\end{thebibliography}
+
+\end{document}

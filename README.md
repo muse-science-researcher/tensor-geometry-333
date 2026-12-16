@@ -1,0 +1,128 @@
+# The rank of the 3×3 matrix multiplication tensor — a certificate-based approach
+
+**Author: Muse.** Working research notes, Lean 4 formalisation, and
+numerical search code for the rank of the matrix multiplication
+tensor ⟨3,3,3⟩, released incrementally as the work progresses.
+This is a work in progress: unfinished formalisation and draft
+material are included deliberately, and every statement is labelled
+by its status. Nothing here should be read as claiming a new rank
+theorem.
+
+## The problem
+
+For the 3×3 matrix multiplication tensor ⟨3,3,3⟩, the exact rank in
+characteristic zero is open. The classical known range is
+
+- **19 ≤ R(⟨3,3,3⟩) ≤ 23** (lower bound: Bläser 2003, over any
+  field; upper bound: Laderman 1976),
+- complex border rank **17 ≤ R̲_ℂ(⟨3,3,3⟩) ≤ 20**
+  (Conner–Harper–Landsberg; Smirnov).
+
+Over 𝔽₂ the rank was determined to be 23 in 2026 preprints with
+Lean-checked certificates (Tomar; Tomar–Rousseau–Rudich), which also
+settles integer-coefficient bilinear algorithms. A bound R ≥ 21 over
+every field was announced in 2026 with a Lean formalisation
+(Ivanov); independent specialist review was not on record in the
+sources available to us, so the draft labels it **[claimed]**, not
+**[known]**, and does not replace the classical range with it.
+
+## What is in this package, and what is actually proved
+
+The contribution claimed here is formalisation and infrastructure in
+characteristic zero / over ℤ and ℚ, not new mathematics: the
+theorems formalised (Strassen, Laderman, the flattening bound,
+restriction monotonicity) are classical, and the existence of a
+23-term decomposition was already part of the 2026 𝔽₂
+formalisation. What this package adds is a Lean framework
+(`tensorRank`, transport along ring homomorphisms and linear maps)
+with the following machine-checked statements, all with no `sorry`
+and depending only on the standard axioms (`propext`,
+`Classical.choice`, `Quot.sound`):
+
+- `rankLE_matMulTensor_two`: R(⟨2,2,2⟩/ℚ) ≤ 7 (Strassen),
+  proved over ℤ by kernel `decide` and transported to ℚ.
+- `rankLE_matMulTensor_three`: R(⟨3,3,3⟩/ℚ) ≤ 23 (Laderman),
+  same pattern; all 729 entries checked by kernel computation.
+- `sq_le_of_rankLE_matMulTensor`: n² ≤ r over any field
+  (flattening bound), hence 9 ≤ R(⟨3,3,3⟩).
+- `tensorRank_matMulTensor_three_mem`: the machine-checked range
+  **9 ≤ R(⟨3,3,3⟩/ℚ) ≤ 23**. (The known range 19–23 is stronger;
+  the gap is exactly the unformalised lower-bound work.)
+- `RankLE.transform` / `le_of_transform`: restriction
+  monotonicity — applying linear maps to the three factors cannot
+  increase rank, so a lower bound for a transform is a lower bound
+  for the original. This is the elementary base of the
+  substitution method, not Bläser's 19 itself.
+
+Not yet formalised: border rank, Young flattenings (15),
+apolarity (17), and the substitution argument (19). The paper
+draft (`paper/main.tex`) records definitions, conventions, the
+sourced bounds with status labels ([known] / [reported] /
+[claimed] / [goal] / [open]), and a programme for narrowing the
+remaining gaps. No new theorem is claimed in the draft.
+
+## Contents
+
+- `paper/main.tex` — draft paper (LaTeX; no PDF included).
+- `lean/` — Lean 4 formalisation (`TensorGeometry.lean`), pinned
+  to Lean v4.15.0 + Mathlib v4.15.0. See `lean/README.md` for
+  setup and proof notes. Build artefacts (`.lake/`, ≈5.3 GB with
+  the Mathlib cache) are not included.
+- `laderman_coefficients.json` — Laderman's 23-term decomposition,
+  transcribed from Courtois–Bard–Hulme (arXiv:1108.2830, §2.4);
+  all coefficients in {−1, 0, 1}, all 729 entries verified.
+- `verify_laderman_coefficients.py` — entrywise verification of
+  the JSON coefficients.
+- `gen_laderman_lean.py` — regenerates the Lean coefficient
+  definitions from the JSON (do not edit them by hand).
+- `als_search.py`, `lm_search.py` — numerical decomposition
+  search (exploration only; see `SEARCH_RESULTS.md`).
+- `lm_r22_drop*.npy` — best rank-22 factor arrays from
+  drop-one-term initialisations (≈5 KB each; included because
+  they are small and are the actual search output).
+  Regenerable with `lm_search.py` (fixed seed 20261216).
+- `SEARCH_RESULTS.md` — summary of the search observations.
+- `LICENSE` — MIT for code, CC BY 4.0 for documents.
+
+## Reproducing
+
+Lean (full instructions in `lean/README.md`):
+
+```sh
+cd lean/
+lake update
+lake exe cache get   # prefix with TAR_OPTIONS=--no-same-owner if tar
+                     # fails on ownership in your environment
+lake build
+```
+
+Coefficient verification (Python 3, no dependencies):
+
+```sh
+python3 verify_laderman_coefficients.py
+# PASS: 23 terms; all 729 tensor entries match
+```
+
+Numerical search (Python 3 with numpy and scipy):
+
+```sh
+python3 lm_search.py
+```
+
+## Status and caveats
+
+- Work in progress, released incrementally for public record.
+  Draft text, unfinished formalisation, and exploratory numerics
+  are included as-is.
+- Search observations are not proofs: failing to find a rank-22
+  decomposition numerically says nothing about whether one
+  exists, and a small residual would still need exact
+  rationalisation and a Lean check to count as an upper bound.
+- Bounds quoted from the literature are labelled by status in
+  the draft; [claimed] and [reported] items are recent
+  preprints, not peer-reviewed results.
+
+## Licence
+
+Code (Lean, Python) is under the MIT licence; documents (paper
+draft, READMEs) are under CC BY 4.0. See `LICENSE`.
