@@ -139,7 +139,15 @@ Hence every rung has a cost: profile at most `n * (n - k)` forces
 `|S| ≥ k * n + k * (n - k)` killed coordinates
 (`card_ge_of_flatteningProfile_coordProj_le`); for `n = 3`,
 profile at most `3` costs at least `8` of the `9` coordinates
-(`card_ge_eight_of_flatteningProfile_coordProj_le_three`).  This
+(`card_ge_eight_of_flatteningProfile_coordProj_le_three`).  The exact formula also
+simplifies: `|Sᶜ|` never dominates (surviving coordinates lie
+in the product of the non-full rows and columns), so the
+coordinate profile is exactly
+`n * max(#{non-full columns}, #{non-full rows})`
+(`flatteningProfile_coordProj_eq`), always a multiple of `n`
+(`dvd_flatteningProfile_coordProj`); for `n = 3` only
+`0, 3, 6, 9` occur (`flatteningProfile_coordProj_three_mem`).
+This
 is still the flattening baseline (at most `9` for `n = 3` from the
 substituted tensor alone), not Bläser's `19`: choosing a concrete
 non-coordinate `P` adapted to a hypothetical decomposition and a

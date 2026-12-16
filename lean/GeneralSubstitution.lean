@@ -1936,3 +1936,96 @@ theorem card_ge_eight_of_flatteningProfile_coordProj_le_three
     (K := K) (k := 2) (by norm_num) (by norm_num) S (by simpa using h)
   norm_num at h'
   exact h'
+
+/-! ## The coordinate profile simplifies: the first flattening never wins
+
+In the exact formula `flatteningProfile_coordProj` the first term
+`|Sᶜ|` looks like it could dominate.  It never does: a surviving
+coordinate `(p, q) ∉ S` witnesses that row `p` and column `q` are
+both non-full, so `Sᶜ` is contained in the product of the non-full
+rows and the non-full columns, giving
+`|Sᶜ| ≤ #{non-full rows} · #{non-full columns}
+      ≤ n · max(#{non-full columns}, #{non-full rows})`.
+Hence the coordinate profile is exactly
+`n · max(#{non-full columns}, #{non-full rows})` — always a
+multiple of `n`, taking only the values `0, n, 2n, …, n²`.  For
+`n = 3` the only possible values are `0, 3, 6, 9`; the gaps found
+earlier (no `7` or `8`) are part of this rigid ladder. -/
+
+/-- **Simplified coordinate formula**: the profile of `coordProj S`
+is `n * max(#{non-full columns}, #{non-full rows})`.  The
+first-flattening term `|Sᶜ|` in `flatteningProfile_coordProj` is
+always dominated, since `Sᶜ` sits inside the product of the
+non-full rows and columns. -/
+theorem flatteningProfile_coordProj_eq {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] (S : Finset (Fin n × Fin n)) :
+    flatteningProfile (K := K) (coordProj S) =
+      n * max (Finset.univ.filter (fun q => ∃ p, (p, q) ∉ S)).card
+        (Finset.univ.filter (fun p => ∃ q, (p, q) ∉ S)).card := by
+  rw [flatteningProfile_coordProj]
+  set B := Finset.univ.filter (fun q => ∃ p, (p, q) ∉ S) with hB
+  set C := Finset.univ.filter (fun p => ∃ q, (p, q) ∉ S) with hC
+  have hsub : Sᶜ ⊆ C ×ˢ B := by
+    intro x hx
+    have hxS : x ∉ S := Finset.mem_compl.mp hx
+    exact Finset.mem_product.mpr
+      ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ x.1, x.2, by
+          simpa using hxS⟩,
+       Finset.mem_filter.mpr ⟨Finset.mem_univ x.2, x.1, by
+          simpa using hxS⟩⟩
+  have hcard : Sᶜ.card ≤ C.card * B.card := by
+    have h := Finset.card_le_card hsub
+    rwa [Finset.card_product] at h
+  have hBn : B.card ≤ n := by
+    have h := Finset.card_le_card
+      (Finset.filter_subset (fun q => ∃ p, (p, q) ∉ S) Finset.univ)
+    simpa [hB] using h
+  have hCn : C.card ≤ n := by
+    have h := Finset.card_le_card
+      (Finset.filter_subset (fun p => ∃ q, (p, q) ∉ S) Finset.univ)
+    simpa [hC] using h
+  have hdom : Sᶜ.card ≤ n * max B.card C.card := by
+    rcases le_total B.card C.card with h | h
+    · rw [max_eq_right h]
+      exact le_trans hcard
+        (by rw [Nat.mul_comm]; exact Nat.mul_le_mul_right _ hBn)
+    · rw [max_eq_left h]
+      exact le_trans hcard (Nat.mul_le_mul_right _ hCn)
+  apply le_antisymm
+  · apply max_le _ (Nat.mul_le_mul_left n (le_max_right _ _))
+    exact max_le hdom (Nat.mul_le_mul_left n (le_max_left _ _))
+  · rw [mul_max]
+    exact max_le
+      (le_trans (le_max_right _ _) (le_max_left _ _))
+      (le_max_right _ _)
+
+/-- The coordinate profile is always a multiple of `n`. -/
+theorem dvd_flatteningProfile_coordProj {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] (S : Finset (Fin n × Fin n)) :
+    n ∣ flatteningProfile (K := K) (coordProj S) := by
+  rw [flatteningProfile_coordProj_eq]
+  exact Dvd.intro _ rfl
+
+/-- For `⟨3,3,3⟩` a coordinate substitution's flattening profile
+takes only the four values `0, 3, 6, 9` — the ladder has no other
+rungs. -/
+theorem flatteningProfile_coordProj_three_mem {K : Type*}
+    [CommRing K] [Nontrivial K] (S : Finset (Fin 3 × Fin 3)) :
+    flatteningProfile (K := K) (coordProj S) ∈
+      ({0, 3, 6, 9} : Finset ℕ) := by
+  rw [flatteningProfile_coordProj_eq]
+  have hB : (Finset.univ.filter (fun q => ∃ p, (p, q) ∉ S)).card ≤ 3 := by
+    have h := Finset.card_le_card
+      (Finset.filter_subset (fun q => ∃ p, (p, q) ∉ S) Finset.univ)
+    simpa using h
+  have hC : (Finset.univ.filter (fun p => ∃ q, (p, q) ∉ S)).card ≤ 3 := by
+    have h := Finset.card_le_card
+      (Finset.filter_subset (fun p => ∃ q, (p, q) ∉ S) Finset.univ)
+    simpa using h
+  have hmax : max
+      (Finset.univ.filter (fun q => ∃ p, (p, q) ∉ S)).card
+      (Finset.univ.filter (fun p => ∃ q, (p, q) ∉ S)).card ≤ 3 :=
+    max_le hB hC
+  interval_cases h : max
+      (Finset.univ.filter (fun q => ∃ p, (p, q) ∉ S)).card
+      (Finset.univ.filter (fun p => ∃ q, (p, q) ∉ S)).card <;> simp [h]

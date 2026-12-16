@@ -164,6 +164,15 @@ and depending only on the standard axioms (`propext`,
   (`card_ge_of_flatteningProfile_coordProj_le`); for `n = 3`,
   profile at most `3` costs at least `8` of the `9` coordinates
   (`card_ge_eight_of_flatteningProfile_coordProj_le_three`).
+  The exact formula also
+  simplifies: the first-flattening term `|Sᶜ|` never dominates,
+  since surviving coordinates lie in the product of the non-full
+  rows and columns, so the coordinate profile is exactly
+  `n * max(#{non-full columns}, #{non-full rows})`
+  (`flatteningProfile_coordProj_eq`), always a multiple of `n`
+  (`dvd_flatteningProfile_coordProj`); for `n = 3` the only
+  possible values are `0, 3, 6, 9`
+  (`flatteningProfile_coordProj_three_mem`).
   This is the
   general-subspace form of the flattening baseline, still at most
   `9` for `n = 3` from the substituted tensor alone — not
