@@ -3828,3 +3828,63 @@ theorem scaledFlatteningProfile_composeTransform_diagTransform_right
   rw [firstScaledFlatteningProbeSet_composeTransform_diagTransform_right hd,
     secondScaledFlatteningProbeSet_composeTransform_diagTransform_right hd,
     thirdScaledFlatteningProbeSet_composeTransform_diagTransform_right hd]
+
+/-! ## Monomial substitutions attain the scaled ceiling
+
+Row scaling and column scaling can be applied simultaneously, and
+a permutation composed with an everywhere-nonzero diagonal
+transform on either side — a monomial substitution — still attains
+the scaled ceiling `n * n`.  The exact profile of such a
+substitution need not: already a constant diagonal factor `c ≠ 1`
+collapses it to `0`.  The scaled profile sees through the
+normalisation and records only that no flattening information was
+lost. -/
+
+/-- Relabeling attains the scaled ceiling: the exact profile
+already does, and the scaled profile dominates it while obeying
+the same ceiling. -/
+theorem scaledFlatteningProfile_permTransform {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K]
+    (σ : Equiv.Perm (Fin n × Fin n)) :
+    scaledFlatteningProfile (K := K) (permTransform σ) = n * n :=
+  le_antisymm (scaledFlatteningProfile_le_sq (K := K) _)
+    (flatteningProfile_permTransform (K := K) σ ▸
+      flatteningProfile_le_scaledFlatteningProfile (K := K) _)
+
+/-- **Simultaneous row and column scaling**: rescaling every
+output coordinate and every input coordinate of a substitution by
+independent nonzero scalars does not change its scaled flattening
+profile. -/
+theorem scaledFlatteningProfile_composeTransform_diagTransform_both
+    {n : ℕ} {K : Type*} [Field K]
+    {d₁ d₂ : Fin n × Fin n → K}
+    (hd₁ : ∀ x, d₁ x ≠ 0) (hd₂ : ∀ x, d₂ x ≠ 0)
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    scaledFlatteningProfile
+        (composeTransform (diagTransform (K := K) d₁)
+          (composeTransform P (diagTransform (K := K) d₂))) =
+      scaledFlatteningProfile P := by
+  rw [scaledFlatteningProfile_composeTransform_diagTransform hd₁,
+    scaledFlatteningProfile_composeTransform_diagTransform_right hd₂]
+
+/-- A monomial substitution, diagonal after permutation, attains
+the scaled ceiling. -/
+theorem scaledFlatteningProfile_composeTransform_diagTransform_permTransform
+    {n : ℕ} {K : Type*} [Field K] {d : Fin n × Fin n → K}
+    (hd : ∀ x, d x ≠ 0) (σ : Equiv.Perm (Fin n × Fin n)) :
+    scaledFlatteningProfile
+        (composeTransform (diagTransform (K := K) d)
+          (permTransform σ)) = n * n := by
+  rw [scaledFlatteningProfile_composeTransform_diagTransform hd,
+    scaledFlatteningProfile_permTransform]
+
+/-- A monomial substitution, permutation after diagonal, attains
+the scaled ceiling. -/
+theorem scaledFlatteningProfile_composeTransform_permTransform_diagTransform
+    {n : ℕ} {K : Type*} [Field K] {d : Fin n × Fin n → K}
+    (hd : ∀ x, d x ≠ 0) (σ : Equiv.Perm (Fin n × Fin n)) :
+    scaledFlatteningProfile
+        (composeTransform (permTransform (K := K) σ)
+          (diagTransform d)) = n * n := by
+  rw [scaledFlatteningProfile_composeTransform_diagTransform_right hd,
+    scaledFlatteningProfile_permTransform]

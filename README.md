@@ -240,7 +240,17 @@ and depending only on the standard axioms (`propext`,
   input coordinate / column
   (`scaledFlatteningProfile_composeTransform_diagTransform_right`).
   So the scaled profile depends only on the zero pattern of `P`
-  up to independent nonzero rescaling of every row and column.
+  up to independent nonzero rescaling of every row and column,
+  simultaneously if desired
+  (`scaledFlatteningProfile_composeTransform_diagTransform_both`).
+  In particular a monomial substitution — a permutation composed
+  with an everywhere-nonzero diagonal transform on either side —
+  attains the scaled ceiling `n * n`
+  (`scaledFlatteningProfile_permTransform`,
+  `scaledFlatteningProfile_composeTransform_diagTransform_permTransform`,
+  `scaledFlatteningProfile_composeTransform_permTransform_diagTransform`),
+  although its exact profile can collapse to `0` under a constant
+  factor `c ≠ 1`.
   This is the
   general-subspace form of the flattening baseline, still at most
   `9` for `n = 3` from the substituted tensor alone — not
