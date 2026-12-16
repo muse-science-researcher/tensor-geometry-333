@@ -1762,3 +1762,79 @@ theorem flatteningProfile_coordProj_three_eq_nine_or_le_six
     have hle := flatteningProfile_le_sq (K := K) (coordProj S)
     norm_num at hle ⊢
     omega
+
+/-- **Cost of dropping below the ceiling**: if the coordinate
+profile is strictly below `n * n`, then at least `2 * n - 1`
+coordinates were killed.  The killed set contains a full column
+and a full row, which meet in one coordinate.  For `n = 3` this
+says going below `9` costs at least `5` killed coordinates,
+arranged as a cross. -/
+theorem card_ge_of_flatteningProfile_coordProj_lt_sq
+    {n : ℕ} {K : Type*} [CommRing K] [Nontrivial K] (hn : 0 < n)
+    (S : Finset (Fin n × Fin n))
+    (h : flatteningProfile (K := K) (coordProj S) < n * n) :
+    2 * n - 1 ≤ S.card := by
+  obtain ⟨⟨q, hq⟩, ⟨p, hp⟩⟩ :=
+    (flatteningProfile_coordProj_lt_sq_iff (K := K) hn S).mp h
+  have hsub : (Finset.univ ×ˢ {q}) ∪ ({p} ×ˢ Finset.univ) ⊆ S := by
+    intro x hx
+    rcases Finset.mem_union.mp hx with hx | hx
+    · have hxq : x.2 = q :=
+        Finset.mem_singleton.mp (Finset.mem_product.mp hx).2
+      have hxeq : x = (x.1, q) := Prod.ext rfl hxq
+      rw [hxeq]; exact hq x.1
+    · have hxp : x.1 = p :=
+        Finset.mem_singleton.mp (Finset.mem_product.mp hx).1
+      have hxeq : x = (p, x.2) := Prod.ext hxp rfl
+      rw [hxeq]; exact hp x.2
+  have hcard := Finset.card_le_card hsub
+  have hunion :
+      ((Finset.univ ×ˢ {q}) ∪ ({p} ×ˢ Finset.univ) :
+        Finset (Fin n × Fin n)).card = 2 * n - 1 := by
+    have h1 : (Finset.univ ×ˢ {q} : Finset (Fin n × Fin n)).card = n := by
+      rw [Finset.card_product]; simp
+    have h2 : ({p} ×ˢ Finset.univ : Finset (Fin n × Fin n)).card = n := by
+      rw [Finset.card_product]; simp
+    have hinter :
+        ((Finset.univ ×ˢ {q}) ∩ ({p} ×ˢ Finset.univ) :
+          Finset (Fin n × Fin n)) = {(p, q)} := by
+      ext x
+      constructor
+      · intro hx
+        obtain ⟨hx1, hx2⟩ := Finset.mem_inter.mp hx
+        have hxq : x.2 = q :=
+          Finset.mem_singleton.mp (Finset.mem_product.mp hx1).2
+        have hxp : x.1 = p :=
+          Finset.mem_singleton.mp (Finset.mem_product.mp hx2).1
+        exact Finset.mem_singleton.mpr (Prod.ext hxp hxq)
+      · intro hx
+        rw [Finset.mem_singleton] at hx
+        subst hx
+        exact Finset.mem_inter.mpr
+          ⟨Finset.mem_product.mpr
+            ⟨Finset.mem_univ p, Finset.mem_singleton_self q⟩,
+           Finset.mem_product.mpr
+            ⟨Finset.mem_singleton_self p, Finset.mem_univ q⟩⟩
+    have hsum :
+        ((Finset.univ ×ˢ {q}) ∪ ({p} ×ˢ Finset.univ) :
+          Finset (Fin n × Fin n)).card + 1 = n + n := by
+      have hsum := Finset.card_union_add_card_inter
+        (Finset.univ ×ˢ {q}) ({p} ×ˢ Finset.univ)
+      rw [hinter, Finset.card_singleton, h1, h2] at hsum
+      exact hsum
+    omega
+  rw [hunion] at hcard
+  exact hcard
+
+/-- The `n = 3` form: a coordinate substitution of `⟨3,3,3⟩`
+whose flattening profile is below `9` kills at least `5`
+coordinates. -/
+theorem card_ge_five_of_flatteningProfile_coordProj_lt_nine
+    {K : Type*} [CommRing K] [Nontrivial K]
+    (S : Finset (Fin 3 × Fin 3))
+    (h : flatteningProfile (K := K) (coordProj S) < 9) :
+    5 ≤ S.card := by
+  have h' := card_ge_of_flatteningProfile_coordProj_lt_sq
+    (K := K) (by norm_num) S (by norm_num at h ⊢; exact h)
+  norm_num at h'
+  exact h'

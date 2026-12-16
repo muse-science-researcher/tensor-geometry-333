@@ -149,7 +149,12 @@ and depending only on the standard axioms (`propext`,
   force profile at most `n * (n - k)`
   (`flatteningProfile_coordProj_le_of_full_rows_cols`), sharp for
   killing exactly `k` rows and `k` columns with `k < n`
-  (`flatteningProfile_coordProj_rows_cols`).
+  (`flatteningProfile_coordProj_rows_cols`).  Dropping below the
+  ceiling also has a coordinate cost: profile `< n * n` forces
+  `|S| ≥ 2 * n - 1` killed coordinates
+  (`card_ge_of_flatteningProfile_coordProj_lt_sq`); for `n = 3`,
+  going below `9` costs at least `5`
+  (`card_ge_five_of_flatteningProfile_coordProj_lt_nine`).
   This is the
   general-subspace form of the flattening baseline, still at most
   `9` for `n = 3` from the substituted tensor alone — not
