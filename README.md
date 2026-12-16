@@ -185,6 +185,10 @@ and depending only on the standard axioms (`propext`,
   (`exists_flatteningProfile_coordProj_eq_mul_of_le`), so for
   `n = 3` each of `0, 3, 6, 9` actually occurs
   (`forall_mem_exists_flatteningProfile_coordProj_three`).
+  Transposing the killed set does not change the profile
+  (`flatteningProfile_coordProj_image_swap`), and the set of
+  coordinate profiles is exactly `{n * k | k ≤ n}`
+  (`mem_setOf_flatteningProfile_coordProj_iff`).
   This is the
   general-subspace form of the flattening baseline, still at most
   `9` for `n = 3` from the substituted tensor alone — not

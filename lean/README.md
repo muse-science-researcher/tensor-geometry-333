@@ -159,6 +159,11 @@ profile exactly `n * k`
 (`exists_flatteningProfile_coordProj_eq_mul_of_le`), so for
 `n = 3` each of `0, 3, 6, 9` actually occurs
 (`forall_mem_exists_flatteningProfile_coordProj_three`).
+Transposing the killed set does not change the profile
+(`flatteningProfile_coordProj_image_swap`: the simplified formula is
+symmetric in rows and columns), and the set of coordinate profiles
+is exactly `{n * k | k ≤ n}`
+(`mem_setOf_flatteningProfile_coordProj_iff`).
 This
 is still the flattening baseline (at most `9` for `n = 3` from the
 substituted tensor alone), not Bläser's `19`: choosing a concrete

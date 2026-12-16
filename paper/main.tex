@@ -372,7 +372,11 @@ In general, at least $k$ full rows and at least $k$ full columns
 force profile at most $n(n-k)$
 (\texttt{flatteningProfile\_coordProj\_le\_of\_full\_rows\_cols}),
 sharp for killing exactly $k$ rows and $k$ columns with $k<n$
-(\texttt{flatteningProfile\_coordProj\_rows\_cols}).  The choice of a
+(\texttt{flatteningProfile\_coordProj\_rows\_cols}).  Transposing
+the killed set does not change the coordinate profile
+(\texttt{flatteningProfile\_coordProj\_image\_swap}), and the set
+of coordinate profiles is exactly $\{nk : k\le n\}$
+(\texttt{mem\_setOf\_flatteningProfile\_coordProj\_iff}).  The choice of a
 concrete $P$ (or $S$) adapted to a hypothetical decomposition, and
 sharper lower bounds for the substituted tensor than the flattening
 baseline, are not formalised there.

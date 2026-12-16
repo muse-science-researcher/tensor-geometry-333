@@ -2153,3 +2153,75 @@ theorem forall_mem_exists_flatteningProfile_coordProj_three
       (K := K) (n := 3) (k := 2) (by norm_num)
   · simpa using exists_flatteningProfile_coordProj_eq_mul_of_le
       (K := K) (n := 3) (k := 3) (by norm_num)
+
+/-! ## Transpose symmetry and the exact set of coordinate profiles
+
+The simplified formula
+`n * max(#{non-full columns}, #{non-full rows})` is symmetric in
+rows and columns, so transposing the killed set does not change the
+profile: killing the transpose of `S` certifies exactly as much as
+killing `S`.  Together with the ladder and its attainment, this
+also pins down the set of coordinate profiles exactly: it is
+`{n * k | k ≤ n}`, with no value missing and none extra. -/
+
+/-- **Transpose symmetry**: the coordinate profile of the transposed
+killed set `S.image Prod.swap` equals that of `S`, since transposing
+swaps the non-full rows and columns in
+`flatteningProfile_coordProj_eq`. -/
+theorem flatteningProfile_coordProj_image_swap {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] (S : Finset (Fin n × Fin n)) :
+    flatteningProfile (K := K) (coordProj (S.image Prod.swap)) =
+      flatteningProfile (K := K) (coordProj S) := by
+  rw [flatteningProfile_coordProj_eq, flatteningProfile_coordProj_eq,
+    max_comm]
+  congr 2
+  · congr 1
+    ext q
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    constructor
+    · rintro ⟨p, hp⟩
+      refine ⟨p, ?_⟩
+      intro hmem
+      exact hp (Finset.mem_image.mpr ⟨(p, q), hmem, rfl⟩)
+    · rintro ⟨p, hp⟩
+      refine ⟨p, ?_⟩
+      intro hmem
+      obtain ⟨x, hxS, hx⟩ := Finset.mem_image.mp hmem
+      obtain ⟨x1, x2⟩ := x
+      simp only [Prod.swap] at hx
+      obtain ⟨rfl, rfl⟩ := Prod.mk.injEq .. |>.mp hx
+      exact hp hxS
+  · congr 1
+    ext p
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    constructor
+    · rintro ⟨q, hq⟩
+      refine ⟨q, ?_⟩
+      intro hmem
+      exact hq (Finset.mem_image.mpr ⟨(p, q), hmem, rfl⟩)
+    · rintro ⟨q, hq⟩
+      refine ⟨q, ?_⟩
+      intro hmem
+      obtain ⟨x, hxS, hx⟩ := Finset.mem_image.mp hmem
+      obtain ⟨x1, x2⟩ := x
+      simp only [Prod.swap] at hx
+      obtain ⟨rfl, rfl⟩ := Prod.mk.injEq .. |>.mp hx
+      exact hq hxS
+
+/-- **The exact set of coordinate profiles**: a natural number is
+the flattening profile of some coordinate substitution if and only
+if it is `n * k` for some `k ≤ n`.  This packages the ladder
+(`exists_flatteningProfile_coordProj_eq_mul`) and the attainment of
+every rung (`exists_flatteningProfile_coordProj_eq_mul_of_le`) into
+one statement. -/
+theorem mem_setOf_flatteningProfile_coordProj_iff {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] {v : ℕ} :
+    (∃ S : Finset (Fin n × Fin n),
+        flatteningProfile (K := K) (coordProj S) = v) ↔
+      ∃ k ≤ n, v = n * k := by
+  constructor
+  · rintro ⟨S, rfl⟩
+    obtain ⟨k, hk, h⟩ := exists_flatteningProfile_coordProj_eq_mul (K := K) S
+    exact ⟨k, hk, h⟩
+  · rintro ⟨k, hk, rfl⟩
+    exact exists_flatteningProfile_coordProj_eq_mul_of_le (K := K) hk
