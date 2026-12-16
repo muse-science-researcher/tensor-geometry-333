@@ -234,7 +234,13 @@ and depending only on the standard axioms (`propext`,
   scaled profile is invariant under pre-composing any substitution
   with an everywhere-nonzero diagonal transform — independent
   nonzero rescaling of each output coordinate
-  (`scaledFlatteningProfile_composeTransform_diagTransform`).
+  (`scaledFlatteningProfile_composeTransform_diagTransform`), and
+  likewise under post-composing with an everywhere-nonzero
+  diagonal transform — independent nonzero rescaling of each
+  input coordinate / column
+  (`scaledFlatteningProfile_composeTransform_diagTransform_right`).
+  So the scaled profile depends only on the zero pattern of `P`
+  up to independent nonzero rescaling of every row and column.
   This is the
   general-subspace form of the flattening baseline, still at most
   `9` for `n = 3` from the substituted tensor alone — not

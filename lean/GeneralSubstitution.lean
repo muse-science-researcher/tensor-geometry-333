@@ -3673,3 +3673,158 @@ theorem scaledFlatteningProfile_composeTransform_diagTransform_const
       scaledFlatteningProfile P :=
   scaledFlatteningProfile_composeTransform_diagTransform
     (fun _ => hc) P
+
+/-! ## Scaled profile under column scaling
+
+The previous section rescaled the *output* coordinates of a
+substitution (pre-composition with a diagonal transform).  The
+mirror operation rescales the *input* coordinates:
+post-composition `composeTransform P (diagTransform d)` multiplies
+column `x'` of `P` by `d x'`.  A scaled probe survives this too:
+its distinguished entry is multiplied by the nonzero scalar at the
+probe position, and its zero entries stay zero.  For the second
+and third probes the multiplier varies along the probe segment,
+but only the distinguished position matters, where it is a single
+nonzero scalar.  Hence all three scaled probe sets, and therefore
+the scaled profile, are invariant under column scaling as well.
+Together with row scaling, the scaled profile depends only on the
+zero pattern of `P` up to independent nonzero rescaling of every
+row and every column. -/
+
+/-- Post-composing with a diagonal transform rescales each column:
+the `(x, x')` entry of `composeTransform P (diagTransform d)` is
+`P x x' * d x'`. -/
+theorem composeTransform_diagTransform_right_apply {n : ℕ}
+    {K : Type*} [CommRing K]
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K)
+    (d : Fin n × Fin n → K) (x x' : Fin n × Fin n) :
+    composeTransform P (diagTransform (K := K) d) x x' =
+      P x x' * d x' := by
+  show (∑ x'', P x x'' * diagTransform (K := K) d x'' x') =
+    P x x' * d x'
+  rw [Finset.sum_eq_single x']
+  · simp [diagTransform]
+  · intro x'' _ hx''
+    simp [diagTransform, hx'']
+  · simp
+
+/-- First scaled probe set is invariant under post-composition
+with an everywhere-nonzero diagonal transform. -/
+theorem firstScaledFlatteningProbeSet_composeTransform_diagTransform_right
+    {n : ℕ} {K : Type*} [Field K] {d : Fin n × Fin n → K}
+    (hd : ∀ x, d x ≠ 0)
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    firstScaledFlatteningProbeSet
+        (composeTransform P (diagTransform (K := K) d)) =
+      firstScaledFlatteningProbeSet P := by
+  ext pq
+  constructor
+  · intro h
+    obtain ⟨t, r', c, hc, h⟩ := mem_firstScaledFlatteningProbeSet.mp h
+    refine mem_firstScaledFlatteningProbeSet.mpr
+      ⟨t, r', c * (d (t, r'))⁻¹,
+        mul_ne_zero hc (inv_ne_zero (hd _)), fun p q => ?_⟩
+    have h' := h p q
+    rw [composeTransform_diagTransform_right_apply] at h'
+    by_cases hpq : (p, q) = pq
+    · rw [if_pos hpq] at h' ⊢
+      rw [← h', mul_assoc, mul_inv_cancel₀ (hd _), mul_one]
+    · rw [if_neg hpq] at h' ⊢
+      exact (mul_eq_zero.mp h').resolve_right (hd _)
+  · intro h
+    obtain ⟨t, r', c, hc, h⟩ := mem_firstScaledFlatteningProbeSet.mp h
+    refine mem_firstScaledFlatteningProbeSet.mpr
+      ⟨t, r', c * d (t, r'), mul_ne_zero hc (hd _), fun p q => ?_⟩
+    rw [composeTransform_diagTransform_right_apply, h p q]
+    by_cases hpq : (p, q) = pq
+    · rw [if_pos hpq, if_pos hpq]
+    · rw [if_neg hpq, if_neg hpq, zero_mul]
+
+/-- Second scaled probe set is invariant under post-composition
+with an everywhere-nonzero diagonal transform.  Along the probe
+segment the column multiplier varies, but at the distinguished
+position `r₀` it is the single nonzero scalar `d (t, r₀)`. -/
+theorem secondScaledFlatteningProbeSet_composeTransform_diagTransform_right
+    {n : ℕ} {K : Type*} [Field K] {d : Fin n × Fin n → K}
+    (hd : ∀ x, d x ≠ 0)
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    secondScaledFlatteningProbeSet
+        (composeTransform P (diagTransform (K := K) d)) =
+      secondScaledFlatteningProbeSet P := by
+  ext r₀
+  constructor
+  · intro h
+    obtain ⟨p, q, t, c, hc, h⟩ :=
+      mem_secondScaledFlatteningProbeSet.mp h
+    refine mem_secondScaledFlatteningProbeSet.mpr
+      ⟨p, q, t, c * (d (t, r₀))⁻¹,
+        mul_ne_zero hc (inv_ne_zero (hd _)), fun r' => ?_⟩
+    have h' := h r'
+    rw [composeTransform_diagTransform_right_apply] at h'
+    by_cases hr : r' = r₀
+    · rw [if_pos hr] at h' ⊢
+      rw [← h', hr, mul_assoc, mul_inv_cancel₀ (hd _), mul_one]
+    · rw [if_neg hr] at h' ⊢
+      exact (mul_eq_zero.mp h').resolve_right (hd _)
+  · intro h
+    obtain ⟨p, q, t, c, hc, h⟩ :=
+      mem_secondScaledFlatteningProbeSet.mp h
+    refine mem_secondScaledFlatteningProbeSet.mpr
+      ⟨p, q, t, c * d (t, r₀), mul_ne_zero hc (hd _), fun r' => ?_⟩
+    rw [composeTransform_diagTransform_right_apply, h r']
+    by_cases hr : r' = r₀
+    · rw [if_pos hr, if_pos hr, hr]
+    · rw [if_neg hr, if_neg hr, zero_mul]
+
+/-- Third scaled probe set is invariant under post-composition
+with an everywhere-nonzero diagonal transform. -/
+theorem thirdScaledFlatteningProbeSet_composeTransform_diagTransform_right
+    {n : ℕ} {K : Type*} [Field K] {d : Fin n × Fin n → K}
+    (hd : ∀ x, d x ≠ 0)
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    thirdScaledFlatteningProbeSet
+        (composeTransform P (diagTransform (K := K) d)) =
+      thirdScaledFlatteningProbeSet P := by
+  ext t₀
+  constructor
+  · intro h
+    obtain ⟨p, q, r', c, hc, h⟩ :=
+      mem_thirdScaledFlatteningProbeSet.mp h
+    refine mem_thirdScaledFlatteningProbeSet.mpr
+      ⟨p, q, r', c * (d (t₀, r'))⁻¹,
+        mul_ne_zero hc (inv_ne_zero (hd _)), fun t => ?_⟩
+    have h' := h t
+    rw [composeTransform_diagTransform_right_apply] at h'
+    by_cases ht : t = t₀
+    · rw [if_pos ht] at h' ⊢
+      rw [← h', ht, mul_assoc, mul_inv_cancel₀ (hd _), mul_one]
+    · rw [if_neg ht] at h' ⊢
+      exact (mul_eq_zero.mp h').resolve_right (hd _)
+  · intro h
+    obtain ⟨p, q, r', c, hc, h⟩ :=
+      mem_thirdScaledFlatteningProbeSet.mp h
+    refine mem_thirdScaledFlatteningProbeSet.mpr
+      ⟨p, q, r', c * d (t₀, r'), mul_ne_zero hc (hd _), fun t => ?_⟩
+    rw [composeTransform_diagTransform_right_apply, h t]
+    by_cases ht : t = t₀
+    · rw [if_pos ht, if_pos ht, ht]
+    · rw [if_neg ht, if_neg ht, zero_mul]
+
+/-- **The scaled profile is invariant under column scaling**:
+rescaling each input coordinate of a substitution by an
+independent nonzero scalar does not change its scaled flattening
+profile.  With
+`scaledFlatteningProfile_composeTransform_diagTransform`, the
+scaled profile depends only on the zero pattern of `P` up to
+independent nonzero rescaling of every row and every column. -/
+theorem scaledFlatteningProfile_composeTransform_diagTransform_right
+    {n : ℕ} {K : Type*} [Field K] {d : Fin n × Fin n → K}
+    (hd : ∀ x, d x ≠ 0)
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    scaledFlatteningProfile
+        (composeTransform P (diagTransform (K := K) d)) =
+      scaledFlatteningProfile P := by
+  unfold scaledFlatteningProfile
+  rw [firstScaledFlatteningProbeSet_composeTransform_diagTransform_right hd,
+    secondScaledFlatteningProbeSet_composeTransform_diagTransform_right hd,
+    thirdScaledFlatteningProbeSet_composeTransform_diagTransform_right hd]

@@ -220,6 +220,13 @@ transform — independent nonzero rescaling of each output
 coordinate (`scaledFlatteningProfile_composeTransform_diagTransform`,
 with the three probe-set equalities behind it, and constant
 rescaling as `scaledFlatteningProfile_composeTransform_diagTransform_const`).
+The mirror invariance holds for input coordinates: post-composing
+with an everywhere-nonzero diagonal transform — independent
+nonzero rescaling of each column — also leaves all three scaled
+probe sets and the scaled profile unchanged
+(`scaledFlatteningProfile_composeTransform_diagTransform_right`).
+So the scaled profile depends only on the zero pattern of `P` up
+to independent nonzero rescaling of every row and every column.
 This
 is still the flattening baseline (at most `9` for `n = 3` from the
 substituted tensor alone), not Bläser's `19`: choosing a concrete

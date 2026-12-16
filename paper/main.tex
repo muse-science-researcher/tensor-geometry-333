@@ -395,7 +395,13 @@ More generally, pre-composing any substitution with an
 everywhere-nonzero diagonal transform (independent nonzero
 rescaling of each output coordinate) leaves all three scaled
 probe sets, hence the scaled profile, unchanged
-(\texttt{scaledFlatteningProfile\_composeTransform\_diagTransform}).
+(\texttt{scaledFlatteningProfile\_composeTransform\_diagTransform}),
+and likewise post-composing with an everywhere-nonzero diagonal
+transform (independent nonzero rescaling of each input coordinate)
+leaves them unchanged
+(\texttt{scaledFlatteningProfile\_composeTransform\_diagTransform\_right}).
+The scaled profile thus depends only on the zero pattern of $P$ up
+to independent nonzero rescaling of every row and every column.
 The choice of a
 concrete $P$ (or $S$) adapted to a hypothetical decomposition, and
 sharper lower bounds for the substituted tensor than the flattening
