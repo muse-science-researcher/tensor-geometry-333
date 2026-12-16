@@ -53,6 +53,11 @@ and depending only on the standard axioms (`propext`,
   increase rank, so a lower bound for a transform is a lower bound
   for the original. This is the elementary base of the
   substitution method, not Bläser's 19 itself.
+- Substitution counting skeleton: `transformTensor_eq_sum`,
+  `rankLE_of_zero_first_factor`, and
+  `add_card_le_of_substitution` (m + |J| ≤ r) — the counting
+  frame of the substitution method. Choosing the concrete
+  substitutions that yield 19 is the remaining work.
 
 Not yet formalised: border rank, Young flattenings (15),
 apolarity (17), and the substitution argument (19). The paper

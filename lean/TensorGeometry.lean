@@ -390,17 +390,21 @@ def transformTensor {n : ℕ} {K : Type*} [CommRing K]
   fun x y z => ∑ x', ∑ y', ∑ z',
     P x x' * Q y y' * R z z' * T x' y' z'
 
-/-- Restriction monotonicity: transforming each factor linearly does
-not increase the number of rank-one terms needed. -/
-theorem RankLE.transform {n r : ℕ} {K : Type*} [CommRing K]
+/-- The transformed tensor, entrywise, in terms of a decomposition of
+`T`: each factor is transformed separately.  Exposed (rather than
+hidden inside `RankLE.transform`) because the substitution counting
+argument below needs to know *which* terms of the transformed
+decomposition vanish. -/
+theorem transformTensor_eq_sum {n r : ℕ} {K : Type*} [CommRing K]
     (P Q R : (Fin n × Fin n) → (Fin n × Fin n) → K)
-    {T : Tensor3 n K} (h : RankLE T r) :
-    RankLE (transformTensor P Q R T) r := by
-  obtain ⟨a, b, c, ha⟩ := h
-  refine ⟨fun i p q => ∑ x', P (p, q) x' * a i x'.1 x'.2,
-    fun i p q => ∑ y', Q (p, q) y' * b i y'.1 y'.2,
-    fun i p q => ∑ z', R (p, q) z' * c i z'.1 z'.2, ?_⟩
-  intro p q r' s t u
+    {T : Tensor3 n K} {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      T (p, q) (r', s) (t, u) = ∑ i, a i p q * b i r' s * c i t u)
+    (p q r' s t u : Fin n) :
+    transformTensor P Q R T (p, q) (r', s) (t, u) =
+      ∑ i, (∑ x', P (p, q) x' * a i x'.1 x'.2) *
+        (∑ y', Q (r', s) y' * b i y'.1 y'.2) *
+        (∑ z', R (t, u) z' * c i z'.1 z'.2) := by
   show (∑ x', ∑ y', ∑ z',
       P (p, q) x' * Q (r', s) y' * R (t, u) z' * T x' y' z') =
     ∑ i, (∑ x', P (p, q) x' * a i x'.1 x'.2) *
@@ -442,6 +446,74 @@ theorem RankLE.transform {n r : ℕ} {K : Type*} [CommRing K]
   apply Finset.sum_congr rfl; intro y' _
   apply Finset.sum_congr rfl; intro x' _
   ring
+
+/-- Restriction monotonicity: transforming each factor linearly does
+not increase the number of rank-one terms needed. -/
+theorem RankLE.transform {n r : ℕ} {K : Type*} [CommRing K]
+    (P Q R : (Fin n × Fin n) → (Fin n × Fin n) → K)
+    {T : Tensor3 n K} (h : RankLE T r) :
+    RankLE (transformTensor P Q R T) r := by
+  obtain ⟨a, b, c, ha⟩ := h
+  exact ⟨fun i p q => ∑ x', P (p, q) x' * a i x'.1 x'.2,
+    fun i p q => ∑ y', Q (p, q) y' * b i y'.1 y'.2,
+    fun i p q => ∑ z', R (p, q) z' * c i z'.1 z'.2,
+    fun p q r' s t u => transformTensor_eq_sum P Q R ha p q r' s t u⟩
+
+/-- Deleting vanishing terms: if the first factor of every term in
+`J` is zero, those terms contribute nothing and `T` already has a
+decomposition with `r - |J|` terms. -/
+theorem rankLE_of_zero_first_factor {n r : ℕ} {K : Type*} [CommRing K]
+    {T : Tensor3 n K} {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      T (p, q) (r', s) (t, u) = ∑ i, a i p q * b i r' s * c i t u)
+    (J : Finset (Fin r)) (hJ : ∀ i ∈ J, ∀ p q, a i p q = 0) :
+    RankLE T (r - J.card) := by
+  have hcard : Jᶜ.card = r - J.card := by
+    rw [Finset.card_compl, Fintype.card_fin]
+  let e := Jᶜ.orderIsoOfFin hcard
+  refine ⟨fun i => a (e i).1, fun i => b (e i).1, fun i => c (e i).1,
+    fun p q r' s t u => ?_⟩
+  rw [ha p q r' s t u]
+  have hsum : (∑ i, a (e i).1 p q * b (e i).1 r' s * c (e i).1 t u) =
+      ∑ i ∈ Jᶜ, a i p q * b i r' s * c i t u := by
+    exact (Equiv.sum_comp e.toEquiv
+      (fun i : ↥Jᶜ => a i.1 p q * b i.1 r' s * c i.1 t u)).trans
+      (Finset.sum_coe_sort Jᶜ
+        (fun i => a i p q * b i r' s * c i t u))
+  rw [hsum]
+  exact (Finset.sum_subset (Finset.subset_univ Jᶜ) (fun i _ hi => by
+    have hiJ : i ∈ J := by
+      by_contra hcon
+      exact hi (Finset.mem_compl.mpr hcon)
+    rw [hJ i hiJ p q, zero_mul, zero_mul])).symm
+
+/-- Substitution counting, the skeleton of Bläser's argument: given a
+decomposition of `T` with `r` terms and a substitution `P, Q, R`
+that kills the first factor of every term in `J`, if every
+decomposition of the substituted tensor needs at least `m` terms,
+then `m + |J| ≤ r` — the surviving terms alone must already realise
+the substituted tensor, and the killed terms are extra.  What
+remains for a concrete bound such as `19` is choosing, for a
+hypothetical decomposition of `⟨3,3,3⟩`, a substitution killing many
+terms while keeping the substituted tensor's rank provably large. -/
+theorem add_card_le_of_substitution {n r m : ℕ} {K : Type*} [CommRing K]
+    (P Q R : (Fin n × Fin n) → (Fin n × Fin n) → K)
+    {T : Tensor3 n K} {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      T (p, q) (r', s) (t, u) = ∑ i, a i p q * b i r' s * c i t u)
+    (J : Finset (Fin r))
+    (hJ : ∀ i ∈ J, ∀ p q, ∑ x', P (p, q) x' * a i x'.1 x'.2 = 0)
+    (hm : ∀ s, RankLE (transformTensor P Q R T) s → m ≤ s) :
+    m + J.card ≤ r := by
+  have hsurv : RankLE (transformTensor P Q R T) (r - J.card) :=
+    rankLE_of_zero_first_factor
+      (fun p q r' s t u => transformTensor_eq_sum P Q R ha p q r' s t u)
+      J hJ
+  have hle := hm _ hsurv
+  have hJr : J.card ≤ r := by
+    calc J.card ≤ Fintype.card (Fin r) := Finset.card_le_univ J
+      _ = r := Fintype.card_fin r
+  omega
 
 /-- Lower-bound transfer: if every decomposition of a transform of
 `T` needs at least `m` terms, so does every decomposition of `T`.
