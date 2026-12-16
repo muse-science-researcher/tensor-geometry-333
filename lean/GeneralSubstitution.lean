@@ -76,6 +76,17 @@ This file generalises both payloads to an arbitrary linear transform
   and `flatteningProfile_zero = 0` (killing everything certifies
   nothing), and `flatteningProfile_le_tensorRank`: the profile
   bounds the rank of the substituted tensor itself.
+* Permutation (relabeling) substitutions `permTransform σ`: all
+  three probe sets are full — for the second and third flattenings
+  this uses surjectivity of `σ` to choose probes, since a general
+  permutation preserves neither rows nor columns — so
+  `flatteningProfile_permTransform = n * n` over any commutative
+  ring, with the corresponding survival and capacity bounds.
+  Relabeling after killing coordinates does not change the
+  profile: `flatteningProfile (composeTransform (permTransform σ)
+  (coordProj S)) = flatteningProfile (coordProj S)`, the second
+  and third probe sets being literally unchanged and the first
+  being the relabeled surviving set.
 
 This does not by itself reach a new numerical bound (no concrete
 non-coordinate `P` is exhibited here with a decomposition-counting
@@ -2225,3 +2236,369 @@ theorem mem_setOf_flatteningProfile_coordProj_iff {n : ℕ} {K : Type*}
     exact ⟨k, hk, h⟩
   · rintro ⟨k, hk, rfl⟩
     exact exists_flatteningProfile_coordProj_eq_mul_of_le (K := K) hk
+
+/-! ## Permutation (relabeling) substitutions
+
+The endpoints above are `idTransform` (profile `n * n`) and the zero
+transform (profile `0`).  A first genuinely non-diagonal family
+attaining the ceiling is given by *permutations* of the first-factor
+coordinates: relabeling the coordinates before substituting kills
+nothing, so every flattening probe survives.  This needs a check for
+the second and third flattenings, whose probes have a specific row
+structure: a general permutation of `Fin n × Fin n` does not preserve
+rows or columns, yet the probes still exist, because surjectivity of
+`σ` lets one choose the probe's first-factor index to be
+`σ⁻¹ (t, r₀)` for any prescribed target `(t, r₀)`.  So all three
+probe sets of a permutation transform are full and its profile is
+exactly `n * n`, over any commutative ring (no nontriviality needed:
+the probes are exhibited, not read off from `1 ≠ 0`).
+
+Relabeling *after* a coordinate substitution also changes nothing:
+the profile of `composeTransform (permTransform σ) (coordProj S)`
+equals that of `coordProj S`.  The second and third probe sets are
+literally the same sets (a column, resp. row, admits a probe iff it
+is not fully killed, the probe being pulled back along `σ`), and
+the first probe set is the relabeled surviving set, of the same
+cardinality.  In other words the flattening profile is invariant
+under relabeling the output coordinates of a substitution — as it
+must be, since relabeling is an isomorphism of the first factor —
+while relabeling *before* killing coordinates (the other order of
+composition) genuinely changes which coordinates die and is not
+invariant. -/
+
+/-- The first-factor transform that relabels coordinates by a
+permutation `σ` of `Fin n × Fin n`: output coordinate `x` reads
+input coordinate `σ x`.  With the convention `P x x'` (output `x`,
+input `x'`) used by `idTransform` and `coordProj`, this is
+`fun x x' => if x' = σ x then 1 else 0`. -/
+def permTransform {n : ℕ} {K : Type*} [CommRing K]
+    (σ : Equiv.Perm (Fin n × Fin n)) :
+    (Fin n × Fin n) → (Fin n × Fin n) → K :=
+  fun x x' => if x' = σ x then 1 else 0
+
+theorem permTransform_apply {n : ℕ} {K : Type*} [CommRing K]
+    (σ : Equiv.Perm (Fin n × Fin n)) (x x' : Fin n × Fin n) :
+    permTransform σ x x' = if x' = σ x then (1 : K) else 0 :=
+  rfl
+
+/-- The identity permutation is no substitution. -/
+theorem permTransform_one {n : ℕ} {K : Type*} [CommRing K] :
+    permTransform (K := K) (1 : Equiv.Perm (Fin n × Fin n)) =
+      idTransform (n := n) := by
+  funext x x'
+  by_cases h : x' = x
+  · simp [permTransform, idTransform, h]
+  · have h' : x ≠ x' := fun he => h he.symm
+    simp [permTransform, idTransform, h, h']
+
+/-- Permutation transforms compose as permutations do: substituting
+by `τ` and then relabeling by `σ` (in the `composeTransform`
+convention, `composeTransform P₂ P₁` applies `P₁` first) is the
+single relabeling `σ.trans τ`, since output `x` then reads input
+`τ (σ x)`. -/
+theorem composeTransform_permTransform {n : ℕ} {K : Type*}
+    [CommRing K] (σ τ : Equiv.Perm (Fin n × Fin n)) :
+    composeTransform (permTransform (K := K) σ)
+        (permTransform (K := K) τ) =
+      permTransform (K := K) (σ.trans τ) := by
+  funext x x'
+  unfold composeTransform
+  rw [Finset.sum_eq_single (σ x)]
+  · simp [permTransform, Equiv.trans_apply]
+  · intro y _ hy
+    simp [permTransform, hy]
+  · simp
+
+/-- Every first-factor coordinate admits a probe for a permutation
+transform: the column `σ (p₀, q₀)` isolates `(p₀, q₀)`, by
+injectivity of `σ`. -/
+theorem firstFlatteningProbeSet_permTransform {n : ℕ} {K : Type*}
+    [CommRing K] (σ : Equiv.Perm (Fin n × Fin n)) :
+    firstFlatteningProbeSet (K := K) (permTransform σ) =
+      Finset.univ := by
+  apply Finset.eq_univ_of_forall
+  rintro ⟨p₀, q₀⟩
+  refine mem_firstFlatteningProbeSet.mpr
+    ⟨(σ (p₀, q₀)).1, (σ (p₀, q₀)).2, fun p q => ?_⟩
+  rw [Prod.mk.eta]
+  by_cases h : (p, q) = (p₀, q₀)
+  · rw [h]
+    simp [permTransform]
+  · have hne : σ (p₀, q₀) ≠ σ (p, q) :=
+      fun he => h (σ.injective he).symm
+    simp [permTransform, h, hne]
+
+/-- Every second-factor row index admits a probe for a permutation
+transform, even though `σ` need not preserve rows: surjectivity
+supplies a first-factor index `(p, q) = σ⁻¹ (r₀, r₀)` whose image
+has second component `r₀`, and probing at `t = r₀` then reads off
+the indicator of `r₀`. -/
+theorem secondFlatteningProbeSet_permTransform {n : ℕ} {K : Type*}
+    [CommRing K] (σ : Equiv.Perm (Fin n × Fin n)) :
+    secondFlatteningProbeSet (K := K) (permTransform σ) =
+      Finset.univ := by
+  apply Finset.eq_univ_of_forall
+  intro r₀
+  refine mem_secondFlatteningProbeSet.mpr
+    ⟨(σ.symm (r₀, r₀)).1, (σ.symm (r₀, r₀)).2, r₀, fun r' => ?_⟩
+  rw [Prod.mk.eta]
+  have hσ : σ (σ.symm (r₀, r₀)) = (r₀, r₀) := σ.apply_symm_apply _
+  by_cases h : r' = r₀
+  · subst h
+    simp [permTransform, hσ]
+  · have hne : (r₀, r') ≠ (r₀, r₀) :=
+      fun he => h (Prod.ext_iff.mp he).2
+    simp [permTransform, h, hσ, hne]
+
+/-- Every third-factor row index admits a probe for a permutation
+transform: symmetrically, `(p, q) = σ⁻¹ (t₀, t₀)` probed at
+`r' = t₀` reads off the indicator of `t₀`. -/
+theorem thirdFlatteningProbeSet_permTransform {n : ℕ} {K : Type*}
+    [CommRing K] (σ : Equiv.Perm (Fin n × Fin n)) :
+    thirdFlatteningProbeSet (K := K) (permTransform σ) =
+      Finset.univ := by
+  apply Finset.eq_univ_of_forall
+  intro t₀
+  refine mem_thirdFlatteningProbeSet.mpr
+    ⟨(σ.symm (t₀, t₀)).1, (σ.symm (t₀, t₀)).2, t₀, fun t => ?_⟩
+  rw [Prod.mk.eta]
+  have hσ : σ (σ.symm (t₀, t₀)) = (t₀, t₀) := σ.apply_symm_apply _
+  by_cases h : t = t₀
+  · subst h
+    simp [permTransform, hσ]
+  · have hne : (t, t₀) ≠ (t₀, t₀) :=
+      fun he => h (Prod.ext_iff.mp he).1
+    simp [permTransform, h, hσ, hne]
+
+/-- **Relabeling attains the ceiling**: the flattening profile of
+any permutation transform is exactly `n * n`, like
+`idTransform` — permuting the first-factor coordinates loses no
+flattening information, over any commutative ring. -/
+theorem flatteningProfile_permTransform {n : ℕ} {K : Type*}
+    [CommRing K] (σ : Equiv.Perm (Fin n × Fin n)) :
+    flatteningProfile (K := K) (permTransform σ) = n * n := by
+  unfold flatteningProfile
+  rw [firstFlatteningProbeSet_permTransform,
+    secondFlatteningProbeSet_permTransform,
+    thirdFlatteningProbeSet_permTransform]
+  simp [Fintype.card_prod]
+
+/-- The second flattening survives a permutation substitution
+intact. -/
+theorem secondFlatteningSurvives_permTransform {n : ℕ} {K : Type*}
+    [CommRing K] (σ : Equiv.Perm (Fin n × Fin n)) :
+    SecondFlatteningSurvives (K := K) (permTransform σ) := by
+  intro r₀
+  have h : r₀ ∈ secondFlatteningProbeSet (K := K) (permTransform σ) := by
+    rw [secondFlatteningProbeSet_permTransform]
+    exact Finset.mem_univ r₀
+  exact mem_secondFlatteningProbeSet.mp h
+
+/-- The third flattening survives a permutation substitution
+intact. -/
+theorem thirdFlatteningSurvives_permTransform {n : ℕ} {K : Type*}
+    [CommRing K] (σ : Equiv.Perm (Fin n × Fin n)) :
+    ThirdFlatteningSurvives (K := K) (permTransform σ) := by
+  intro t₀
+  have h : t₀ ∈ thirdFlatteningProbeSet (K := K) (permTransform σ) := by
+    rw [thirdFlatteningProbeSet_permTransform]
+    exact Finset.mem_univ t₀
+  exact mem_thirdFlatteningProbeSet.mp h
+
+/-- Capacity bound for a permutation substitution: terms whose
+first factors a relabeling kills (which forces those first factors
+to be zero, since relabeling is an isomorphism) plus `n * n` number
+at most `r` — the same bound as no substitution, as it should be. -/
+theorem sq_add_card_le_of_permTransform_substitution {n r : ℕ}
+    {K : Type*} [Field K] (σ : Equiv.Perm (Fin n × Fin n))
+    {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      matMulTensor n K (p, q) (r', s) (t, u) =
+        ∑ i, a i p q * b i r' s * c i t u)
+    (J : Finset (Fin r))
+    (hJ : ∀ i ∈ J, ∀ p q,
+      ∑ x', permTransform σ (p, q) x' * a i x'.1 x'.2 = 0) :
+    n * n + J.card ≤ r :=
+  sq_add_card_le_of_linProj_substitution_of_second_flattening_survives
+    (secondFlatteningSurvives_permTransform σ) ha J hJ
+
+/-! ### Relabeling after killing coordinates
+
+Composing a coordinate substitution with a relabeling of its output
+coordinates: `composeTransform (permTransform σ) (coordProj S)`
+first kills `S`, then relabels.  Its profile equals that of
+`coordProj S`. -/
+
+/-- Pointwise form of relabeling after a coordinate substitution:
+output `x` reads input `σ x`, provided `σ x` was not killed. -/
+theorem composeTransform_permTransform_coordProj_apply {n : ℕ}
+    {K : Type*} [CommRing K] (σ : Equiv.Perm (Fin n × Fin n))
+    (S : Finset (Fin n × Fin n)) (x x' : Fin n × Fin n) :
+    composeTransform (permTransform σ) (coordProj S) x x' =
+      if x' = σ x ∧ σ x ∉ S then (1 : K) else 0 := by
+  unfold composeTransform
+  rw [Finset.sum_eq_single (σ x)]
+  · by_cases h : x' = σ x ∧ σ x ∉ S
+    · have h' : σ x = x' ∧ σ x ∉ S := ⟨h.1.symm, h.2⟩
+      simp only [permTransform, coordProj]
+      rw [if_pos h', if_pos h]
+      simp
+    · have h' : ¬ (σ x = x' ∧ σ x ∉ S) :=
+        fun hc => h ⟨hc.1.symm, hc.2⟩
+      simp only [permTransform, coordProj]
+      rw [if_neg h', if_neg h]
+      simp
+  · intro y _ hy
+    simp [permTransform, hy]
+  · simp
+
+/-- The first probe set of relabeling after killing `S` is the
+relabeled surviving set `σ⁻¹ '' Sᶜ`. -/
+theorem firstFlatteningProbeSet_composeTransform_permTransform_coordProj
+    {n : ℕ} {K : Type*} [CommRing K] [Nontrivial K]
+    (σ : Equiv.Perm (Fin n × Fin n)) (S : Finset (Fin n × Fin n)) :
+    firstFlatteningProbeSet (K := K)
+        (composeTransform (permTransform σ) (coordProj S)) =
+      Sᶜ.image σ.symm := by
+  apply Finset.Subset.antisymm
+  · rintro ⟨p₀, q₀⟩ hpq
+    obtain ⟨t, r', h⟩ := mem_firstFlatteningProbeSet.mp hpq
+    have h1 := h p₀ q₀
+    rw [if_pos rfl,
+      composeTransform_permTransform_coordProj_apply] at h1
+    by_cases hc : (t, r') = σ (p₀, q₀) ∧ σ (p₀, q₀) ∉ S
+    · exact Finset.mem_image.mpr
+        ⟨σ (p₀, q₀), Finset.mem_compl.mpr hc.2,
+          σ.symm_apply_apply _⟩
+    · rw [if_neg hc] at h1
+      exact absurd h1.symm one_ne_zero
+  · intro x hx
+    obtain ⟨y, hyS, rfl⟩ := Finset.mem_image.mp hx
+    have hy : y ∉ S := Finset.mem_compl.mp hyS
+    refine mem_firstFlatteningProbeSet.mpr ⟨y.1, y.2, fun p q => ?_⟩
+    rw [Prod.mk.eta, composeTransform_permTransform_coordProj_apply]
+    by_cases h : (p, q) = σ.symm y
+    · have hσ : σ (p, q) = y := by
+        rw [h]
+        exact σ.apply_symm_apply y
+      simp [h, hσ, hy]
+    · have hne : ¬ (y = σ (p, q) ∧ σ (p, q) ∉ S) := by
+        rintro ⟨h1, -⟩
+        have h2 : σ.symm y = (p, q) := by
+          rw [h1]
+          exact σ.symm_apply_apply _
+        exact h h2.symm
+      simp [h, hne]
+
+/-- Hence the first probe set keeps the cardinality `|Sᶜ|` of the
+unrelabeled substitution. -/
+theorem card_firstFlatteningProbeSet_composeTransform_permTransform_coordProj
+    {n : ℕ} {K : Type*} [CommRing K] [Nontrivial K]
+    (σ : Equiv.Perm (Fin n × Fin n)) (S : Finset (Fin n × Fin n)) :
+    (firstFlatteningProbeSet (K := K)
+      (composeTransform (permTransform σ) (coordProj S))).card =
+      Sᶜ.card := by
+  rw [firstFlatteningProbeSet_composeTransform_permTransform_coordProj,
+    Finset.card_image_of_injective _ σ.symm.injective]
+
+/-- The second probe set is unchanged by relabeling after killing
+`S`: a column admits a probe iff it is not fully killed, the probe
+being pulled back along `σ`. -/
+theorem secondFlatteningProbeSet_composeTransform_permTransform_coordProj
+    {n : ℕ} {K : Type*} [CommRing K] [Nontrivial K]
+    (σ : Equiv.Perm (Fin n × Fin n)) (S : Finset (Fin n × Fin n)) :
+    secondFlatteningProbeSet (K := K)
+        (composeTransform (permTransform σ) (coordProj S)) =
+      secondFlatteningProbeSet (K := K) (coordProj S) := by
+  rw [secondFlatteningProbeSet_coordProj]
+  apply Finset.Subset.antisymm
+  · intro r₀ hr₀
+    obtain ⟨p, q, t, h⟩ := mem_secondFlatteningProbeSet.mp hr₀
+    have h1 := h r₀
+    rw [if_pos rfl,
+      composeTransform_permTransform_coordProj_apply] at h1
+    by_cases hc : (t, r₀) = σ (p, q) ∧ σ (p, q) ∉ S
+    · exact Finset.mem_filter.mpr
+        ⟨Finset.mem_univ r₀, t, hc.1 ▸ hc.2⟩
+    · rw [if_neg hc] at h1
+      exact absurd h1.symm one_ne_zero
+  · intro r₀ hr₀
+    obtain ⟨-, t, ht⟩ := Finset.mem_filter.mp hr₀
+    refine mem_secondFlatteningProbeSet.mpr
+      ⟨(σ.symm (t, r₀)).1, (σ.symm (t, r₀)).2, t, fun r' => ?_⟩
+    rw [Prod.mk.eta, composeTransform_permTransform_coordProj_apply]
+    have hσ : σ (σ.symm (t, r₀)) = (t, r₀) := σ.apply_symm_apply _
+    by_cases h : r' = r₀
+    · subst h
+      simp [hσ, ht]
+    · have hne : ¬ ((t, r') = σ (σ.symm (t, r₀)) ∧
+          σ (σ.symm (t, r₀)) ∉ S) := by
+        rintro ⟨h1, -⟩
+        rw [hσ] at h1
+        exact h (Prod.ext_iff.mp h1).2
+      simp [h, hne]
+
+/-- The third probe set is likewise unchanged by relabeling after
+killing `S`. -/
+theorem thirdFlatteningProbeSet_composeTransform_permTransform_coordProj
+    {n : ℕ} {K : Type*} [CommRing K] [Nontrivial K]
+    (σ : Equiv.Perm (Fin n × Fin n)) (S : Finset (Fin n × Fin n)) :
+    thirdFlatteningProbeSet (K := K)
+        (composeTransform (permTransform σ) (coordProj S)) =
+      thirdFlatteningProbeSet (K := K) (coordProj S) := by
+  rw [thirdFlatteningProbeSet_coordProj]
+  apply Finset.Subset.antisymm
+  · intro t₀ ht₀
+    obtain ⟨p, q, r', h⟩ := mem_thirdFlatteningProbeSet.mp ht₀
+    have h1 := h t₀
+    rw [if_pos rfl,
+      composeTransform_permTransform_coordProj_apply] at h1
+    by_cases hc : (t₀, r') = σ (p, q) ∧ σ (p, q) ∉ S
+    · exact Finset.mem_filter.mpr
+        ⟨Finset.mem_univ t₀, r', hc.1 ▸ hc.2⟩
+    · rw [if_neg hc] at h1
+      exact absurd h1.symm one_ne_zero
+  · intro t₀ ht₀
+    obtain ⟨-, r', hr'⟩ := Finset.mem_filter.mp ht₀
+    refine mem_thirdFlatteningProbeSet.mpr
+      ⟨(σ.symm (t₀, r')).1, (σ.symm (t₀, r')).2, r', fun t => ?_⟩
+    rw [Prod.mk.eta, composeTransform_permTransform_coordProj_apply]
+    have hσ : σ (σ.symm (t₀, r')) = (t₀, r') := σ.apply_symm_apply _
+    by_cases h : t = t₀
+    · subst h
+      simp [hσ, hr']
+    · have hne : ¬ ((t, r') = σ (σ.symm (t₀, r')) ∧
+          σ (σ.symm (t₀, r')) ∉ S) := by
+        rintro ⟨h1, -⟩
+        rw [hσ] at h1
+        exact h (Prod.ext_iff.mp h1).1
+      simp [h, hne]
+
+/-- **The profile is invariant under relabeling the output
+coordinates of a coordinate substitution**: killing `S` and then
+permuting coordinates certifies exactly as much, by flattenings,
+as killing `S` alone. -/
+theorem flatteningProfile_composeTransform_permTransform_coordProj
+    {n : ℕ} {K : Type*} [CommRing K] [Nontrivial K]
+    (σ : Equiv.Perm (Fin n × Fin n)) (S : Finset (Fin n × Fin n)) :
+    flatteningProfile (K := K)
+        (composeTransform (permTransform σ) (coordProj S)) =
+      flatteningProfile (K := K) (coordProj S) := by
+  unfold flatteningProfile
+  rw [card_firstFlatteningProbeSet_composeTransform_permTransform_coordProj,
+    secondFlatteningProbeSet_composeTransform_permTransform_coordProj,
+    thirdFlatteningProbeSet_composeTransform_permTransform_coordProj,
+    firstFlatteningProbeSet_coordProj]
+
+/-- The invariant profile in simplified form: relabeling after
+killing `S` has profile `n * max(#{non-full columns},
+#{non-full rows})`, the same ladder value as `coordProj S`. -/
+theorem flatteningProfile_composeTransform_permTransform_coordProj_eq
+    {n : ℕ} {K : Type*} [CommRing K] [Nontrivial K]
+    (σ : Equiv.Perm (Fin n × Fin n)) (S : Finset (Fin n × Fin n)) :
+    flatteningProfile (K := K)
+        (composeTransform (permTransform σ) (coordProj S)) =
+      n * max (Finset.univ.filter (fun q => ∃ p, (p, q) ∉ S)).card
+        (Finset.univ.filter (fun p => ∃ q, (p, q) ∉ S)).card := by
+  rw [flatteningProfile_composeTransform_permTransform_coordProj,
+    flatteningProfile_coordProj_eq]

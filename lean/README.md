@@ -164,6 +164,23 @@ Transposing the killed set does not change the profile
 symmetric in rows and columns), and the set of coordinate profiles
 is exactly `{n * k | k ≤ n}`
 (`mem_setOf_flatteningProfile_coordProj_iff`).
+Permutation (relabeling) substitutions `permTransform σ` attain
+the ceiling: all three probe sets are full
+(`first/second/thirdFlatteningProbeSet_permTransform`) — for the
+second and third flattenings this uses surjectivity of `σ` to
+choose the probe, since a general permutation of
+`Fin n × Fin n` preserves neither rows nor columns — so
+`flatteningProfile_permTransform = n * n` over any commutative
+ring, with survival and capacity bounds
+(`second/thirdFlatteningSurvives_permTransform`,
+`sq_add_card_le_of_permTransform_substitution`) and composition
+`composeTransform_permTransform`.  Relabeling after killing
+coordinates does not change the profile
+(`flatteningProfile_composeTransform_permTransform_coordProj`):
+the second and third probe sets are literally unchanged and the
+first is the relabeled surviving set, so the simplified ladder
+value `n * max(#{non-full columns}, #{non-full rows})` is
+unchanged (`flatteningProfile_composeTransform_permTransform_coordProj_eq`).
 This
 is still the flattening baseline (at most `9` for `n = 3` from the
 substituted tensor alone), not Bläser's `19`: choosing a concrete
