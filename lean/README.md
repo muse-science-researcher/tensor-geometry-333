@@ -84,8 +84,12 @@ maximal probe sets (`firstFlatteningProbeSet` /
 profile intrinsic to `P`, packaged as
 `flatteningProfile_add_card_le_of_linProj_substitution`:
 `max(|probe₁(P)|, n·|probe₂(P)|, n·|probe₃(P)|) + |J| ≤ r`; for
-`P = coordProj S` the probe sets contain the surviving coordinates,
-non-full columns and non-full rows.  This
+`P = coordProj S` the probe sets are exactly the surviving
+coordinates, non-full columns and non-full rows
+(`first/second/thirdFlatteningProbeSet_coordProj`), and the profile
+term is at most `n * n` for every `P` (`flatteningProfile_le`):
+flattenings under any substitution never certify more than `n^2`
+for the substituted tensor.  This
 is still the flattening baseline (at most `9` for `n = 3` from the
 substituted tensor alone), not Bläser's `19`: choosing a concrete
 non-coordinate `P` adapted to a hypothetical decomposition and a

@@ -114,8 +114,13 @@ and depending only on the standard axioms (`propext`,
   `thirdFlatteningProbeSet`) make this profile intrinsic to `P`:
   `max(|probe₁(P)|, n·|probe₂(P)|, n·|probe₃(P)|) + |J| ≤ r`
   (`flatteningProfile_add_card_le_of_linProj_substitution`), and for
-  `P = coordProj S` the probe sets contain the surviving
-  coordinates, non-full columns and non-full rows.  This is the
+  `P = coordProj S` the probe sets are exactly the surviving
+  coordinates, non-full columns and non-full rows
+  (`first/second/thirdFlatteningProbeSet_coordProj`), and the
+  profile term is at most `n * n` for every `P`
+  (`flatteningProfile_le`): flattenings under any substitution
+  never certify more than `n^2` for the substituted tensor.
+  This is the
   general-subspace form of the flattening baseline, still at most
   `9` for `n = 3` from the substituted tensor alone — not
   Bläser's `19`, which needs a concrete `P` adapted to a

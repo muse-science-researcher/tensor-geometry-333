@@ -62,6 +62,13 @@ This file generalises both payloads to an arbitrary linear transform
   `P`, packaged as
   `flatteningProfile_add_card_le_of_linProj_substitution`:
   `max(|probe₁(P)|, n·|probe₂(P)|, n·|probe₃(P)|) + |J| ≤ r`.
+* The profile ceiling `flatteningProfile_le`: the profile term is
+  at most `n * n` for every `P`, so flattenings under any
+  substitution never certify more than `n²` for the substituted
+  tensor.  And exactness for coordinate substitution
+  (`first/second/thirdFlatteningProbeSet_coordProj`): the probe
+  sets of `coordProj S` are exactly the surviving coordinates,
+  non-full columns and non-full rows — no hidden extra probes.
 
 This does not by itself reach a new numerical bound (no concrete
 non-coordinate `P` is exhibited here with a decomposition-counting
@@ -927,3 +934,119 @@ theorem nonfull_rows_subset_thirdFlatteningProbeSet_coordProj {n : ℕ}
   refine coordProj_third_flattening_probe ?_
   intro p hp
   simpa using (Finset.mem_filter.mp hp).2
+
+/-! ## The profile ceiling, and exactness for coordinate substitution
+
+The profile bound above is only useful once one knows how large
+the profile term can be.  For *every* `P` it is at most `n * n`:
+the first probe set lives in `Fin n × Fin n`, and the second and
+third probe sets live in `Fin n`.  So no choice of first-factor
+substitution makes a flattening argument alone certify more than
+the plain `n²` bound for the substituted tensor — for `n = 3`,
+at most `9`, however cleverly `P` mixes coordinates.  Any
+substitution proof of a bound like Bläser's `19` must therefore
+attach a genuinely sharper lower bound for the substituted
+tensor; the flattening profile only measures the baseline.
+
+For coordinate substitution the probe sets are also *exact*:
+`coordProj S` admits no probes beyond the surviving coordinates,
+the non-full columns and the non-full rows already exhibited.
+So the coordinate profile `max(|Sᶜ|, n·#{non-full columns},
+n·#{non-full rows})` is the whole flattening story for
+`coordProj S`, with nothing hidden in the maximal probe sets. -/
+
+/-- The first probe set has at most `n * n` elements, for any `P`. -/
+theorem card_firstFlatteningProbeSet_le {n : ℕ} {K : Type*}
+    [CommRing K] (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    (firstFlatteningProbeSet P).card ≤ n * n := by
+  have h := Finset.card_le_univ (firstFlatteningProbeSet P)
+  simpa [Fintype.card_prod] using h
+
+/-- `n` times the second probe set has at most `n * n` elements. -/
+theorem mul_card_secondFlatteningProbeSet_le {n : ℕ} {K : Type*}
+    [CommRing K] (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    n * (secondFlatteningProbeSet P).card ≤ n * n := by
+  apply Nat.mul_le_mul_left
+  have h := Finset.card_le_univ (secondFlatteningProbeSet P)
+  simpa using h
+
+/-- `n` times the third probe set has at most `n * n` elements. -/
+theorem mul_card_thirdFlatteningProbeSet_le {n : ℕ} {K : Type*}
+    [CommRing K] (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    n * (thirdFlatteningProbeSet P).card ≤ n * n := by
+  apply Nat.mul_le_mul_left
+  have h := Finset.card_le_univ (thirdFlatteningProbeSet P)
+  simpa using h
+
+/-- **The flattening profile ceiling.**  For every first-factor
+transform `P`, the profile term in
+`flatteningProfile_add_card_le_of_linProj_substitution` is at
+most `n * n`.  Flattenings alone, under any substitution, never
+certify more than `n²` for the substituted tensor. -/
+theorem flatteningProfile_le {n : ℕ} {K : Type*} [CommRing K]
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    max (max (firstFlatteningProbeSet P).card
+        (n * (secondFlatteningProbeSet P).card))
+      (n * (thirdFlatteningProbeSet P).card) ≤ n * n := by
+  have h1 := card_firstFlatteningProbeSet_le P
+  have h2 := mul_card_secondFlatteningProbeSet_le P
+  have h3 := mul_card_thirdFlatteningProbeSet_le P
+  omega
+
+/-- Exactness, first flattening: the first probe set of
+`coordProj S` is exactly the surviving coordinates `Sᶜ`
+(over a nontrivial ring, so that `1 ≠ 0` can be read off a
+probe). -/
+theorem firstFlatteningProbeSet_coordProj {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] (S : Finset (Fin n × Fin n)) :
+    firstFlatteningProbeSet (K := K) (coordProj S) = Sᶜ := by
+  apply Finset.Subset.antisymm _ (compl_subset_firstFlatteningProbeSet_coordProj S)
+  intro pq hpq
+  obtain ⟨t, r', h⟩ := mem_firstFlatteningProbeSet.mp hpq
+  have h1 := h pq.1 pq.2
+  rw [Prod.mk.eta] at h1
+  simp only [coordProj, if_pos rfl] at h1
+  by_cases hS : pq ∈ S
+  · rw [if_neg (fun hc => hc.2 hS)] at h1
+    exact absurd h1.symm one_ne_zero
+  · exact Finset.mem_compl.mpr hS
+
+/-- Exactness, second flattening: the second probe set of
+`coordProj S` is exactly the non-full columns of `S`. -/
+theorem secondFlatteningProbeSet_coordProj {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] (S : Finset (Fin n × Fin n)) :
+    secondFlatteningProbeSet (K := K) (coordProj S) =
+      Finset.univ.filter (fun q => ∃ p, (p, q) ∉ S) := by
+  apply Finset.Subset.antisymm _
+    (nonfull_columns_subset_secondFlatteningProbeSet_coordProj S)
+  intro r₀ hr₀
+  obtain ⟨p, q, t, h⟩ := mem_secondFlatteningProbeSet.mp hr₀
+  have h1 := h r₀
+  simp only [coordProj, if_pos rfl] at h1
+  by_cases hc : (p, q) = (t, r₀) ∧ (p, q) ∉ S
+  · obtain ⟨hpq, hS⟩ := hc
+    have hq : q = r₀ := congrArg Prod.snd hpq
+    subst hq
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, p, hS⟩
+  · rw [if_neg hc] at h1
+    exact absurd h1.symm one_ne_zero
+
+/-- Exactness, third flattening: the third probe set of
+`coordProj S` is exactly the non-full rows of `S`. -/
+theorem thirdFlatteningProbeSet_coordProj {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] (S : Finset (Fin n × Fin n)) :
+    thirdFlatteningProbeSet (K := K) (coordProj S) =
+      Finset.univ.filter (fun p => ∃ q, (p, q) ∉ S) := by
+  apply Finset.Subset.antisymm _
+    (nonfull_rows_subset_thirdFlatteningProbeSet_coordProj S)
+  intro t₀ ht₀
+  obtain ⟨p, q, r', h⟩ := mem_thirdFlatteningProbeSet.mp ht₀
+  have h1 := h t₀
+  simp only [coordProj, if_pos rfl] at h1
+  by_cases hc : (p, q) = (t₀, r') ∧ (p, q) ∉ S
+  · obtain ⟨hpq, hS⟩ := hc
+    have hp : p = t₀ := congrArg Prod.fst hpq
+    subst hp
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, q, hS⟩
+  · rw [if_neg hc] at h1
+    exact absurd h1.symm one_ne_zero
