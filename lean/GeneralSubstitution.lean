@@ -1497,3 +1497,124 @@ theorem flatteningProfile_coordProj_eq_sq_of_card_lt {n : ℕ} {K : Type*}
     simp
   have hle := Finset.card_le_card hsub
   omega
+
+/-! ## How far below the ceiling does a cross drop the profile?
+
+The previous section characterised *whether* the coordinate profile
+drops below `n * n`.  This section quantifies the drop: once `S`
+contains a cross (a full row and a full column), the profile is at
+most `n * (n - 1)` — the drop is at least `n`, not merely positive —
+and this is sharp, attained by killing exactly one cross.  For
+`n = 3`: a coordinate substitution either leaves the flattening
+bound at `9`, or drops it to at most `6`; there is no coordinate
+substitution with profile `7` or `8`.  The flattening bound for a
+coordinate-substituted tensor jumps over the values just below the
+ceiling. -/
+
+/-- **A cross drops the profile by at least `n`**: if `S` contains a
+full column and a full row, the profile is at most `n * (n - 1)`. -/
+theorem flatteningProfile_coordProj_le_of_cross {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] {S : Finset (Fin n × Fin n)}
+    (hq : ∃ q, ∀ p, (p, q) ∈ S) (hp : ∃ p, ∀ q, (p, q) ∈ S) :
+    flatteningProfile (K := K) (coordProj S) ≤ n * (n - 1) := by
+  obtain ⟨q, hq⟩ := hq
+  obtain ⟨p, hp⟩ := hp
+  rw [flatteningProfile_coordProj]
+  set B := Finset.univ.filter (fun q' => ∃ p', (p', q') ∉ S) with hB
+  set C := Finset.univ.filter (fun p' => ∃ q', (p', q') ∉ S) with hC
+  have hBcard : B.card ≤ n - 1 := by
+    have hsub : B ⊆ Finset.univ.erase q := by
+      intro x hx
+      obtain ⟨-, p', hp'⟩ := Finset.mem_filter.mp hx
+      exact Finset.mem_erase.mpr
+        ⟨fun he => hp' (he ▸ hq p'), Finset.mem_univ x⟩
+    have hle := Finset.card_le_card hsub
+    rw [Finset.card_erase_of_mem (Finset.mem_univ q)] at hle
+    simpa using hle
+  have hCcard : C.card ≤ n - 1 := by
+    have hsub : C ⊆ Finset.univ.erase p := by
+      intro x hx
+      obtain ⟨-, q', hq'⟩ := Finset.mem_filter.mp hx
+      exact Finset.mem_erase.mpr
+        ⟨fun he => hq' (he ▸ hp q'), Finset.mem_univ x⟩
+    have hle := Finset.card_le_card hsub
+    rw [Finset.card_erase_of_mem (Finset.mem_univ p)] at hle
+    simpa using hle
+  have hA : Sᶜ.card ≤ n * (n - 1) := by
+    have hsub : Sᶜ ⊆ (Finset.univ.erase p) ×ˢ (Finset.univ.erase q) := by
+      intro x hx
+      have hxS : x ∉ S := Finset.mem_compl.mp hx
+      have h1 : x.1 ≠ p := fun he => hxS (by
+        have hmem := hp x.2
+        rw [← he] at hmem
+        exact hmem)
+      have h2 : x.2 ≠ q := fun he => hxS (by
+        have hmem := hq x.1
+        rw [← he] at hmem
+        exact hmem)
+      exact Finset.mem_product.mpr
+        ⟨Finset.mem_erase.mpr ⟨h1, Finset.mem_univ x.1⟩,
+         Finset.mem_erase.mpr ⟨h2, Finset.mem_univ x.2⟩⟩
+    have hle := Finset.card_le_card hsub
+    rw [Finset.card_product,
+      Finset.card_erase_of_mem (Finset.mem_univ p),
+      Finset.card_erase_of_mem (Finset.mem_univ q)] at hle
+    simp only [Finset.card_univ, Fintype.card_fin] at hle
+    exact le_trans hle (Nat.mul_le_mul (Nat.sub_le n 1) le_rfl)
+  exact max_le (max_le hA (Nat.mul_le_mul_left n hBcard))
+    (Nat.mul_le_mul_left n hCcard)
+
+/-- **Sharpness**: killing exactly one cross (row `p` together with
+column `q`, nothing else) gives profile exactly `n * (n - 1)`, for
+`n ≥ 2`.  So the bound above is attained, and the first drop below
+the ceiling lands exactly at `n * (n - 1)`. -/
+theorem flatteningProfile_coordProj_cross {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] (hn : 2 ≤ n) (p q : Fin n) :
+    flatteningProfile (K := K)
+        (coordProj (Finset.univ.filter
+          (fun x : Fin n × Fin n => x.1 = p ∨ x.2 = q))) =
+      n * (n - 1) := by
+  set S := Finset.univ.filter
+    (fun x : Fin n × Fin n => x.1 = p ∨ x.2 = q) with hS
+  have hupper : flatteningProfile (K := K) (coordProj S) ≤
+      n * (n - 1) := by
+    apply flatteningProfile_coordProj_le_of_cross
+    · exact ⟨q, fun p' => Finset.mem_filter.mpr
+        ⟨Finset.mem_univ _, Or.inr rfl⟩⟩
+    · exact ⟨p, fun q' => Finset.mem_filter.mpr
+        ⟨Finset.mem_univ _, Or.inl rfl⟩⟩
+  have hlower : n * (n - 1) ≤
+      flatteningProfile (K := K) (coordProj S) := by
+    rw [flatteningProfile_coordProj]
+    obtain ⟨p', hp'⟩ : ∃ p' : Fin n, p' ≠ p := by
+      have hcard : 1 < Fintype.card (Fin n) := by
+        simp only [Fintype.card_fin]; omega
+      exact Fintype.exists_ne_of_one_lt_card hcard p
+    have hsub : Finset.univ.erase q ⊆
+        Finset.univ.filter (fun q' => ∃ p'', (p'', q') ∉ S) := by
+      intro q' hq'
+      have hq'ne : q' ≠ q := (Finset.mem_erase.mp hq').1
+      refine Finset.mem_filter.mpr ⟨Finset.mem_univ q', p', ?_⟩
+      simp only [hS, Finset.mem_filter, Finset.mem_univ, true_and,
+        not_or]
+      exact ⟨hp', hq'ne⟩
+    have hcard : n - 1 ≤
+        (Finset.univ.filter (fun q' => ∃ p'', (p'', q') ∉ S)).card := by
+      have hle := Finset.card_le_card hsub
+      rw [Finset.card_erase_of_mem (Finset.mem_univ q)] at hle
+      simpa using hle
+    exact le_trans (Nat.mul_le_mul_left n hcard)
+      (le_trans (le_max_right _ _) (le_max_left _ _))
+  exact le_antisymm hupper hlower
+
+/-- The `n = 3` case: killing exactly one cross leaves flattening
+profile exactly `6`.  Together with
+`flatteningProfile_coordProj_lt_sq_iff` and
+`flatteningProfile_coordProj_le_of_cross`, a coordinate substitution
+of `⟨3,3,3⟩` has profile `9` or at most `6` — never `7` or `8`. -/
+theorem flatteningProfile_coordProj_cross_three {K : Type*}
+    [CommRing K] [Nontrivial K] (p q : Fin 3) :
+    flatteningProfile (K := K)
+        (coordProj (Finset.univ.filter
+          (fun x : Fin 3 × Fin 3 => x.1 = p ∨ x.2 = q))) = 6 :=
+  flatteningProfile_coordProj_cross (by norm_num) p q

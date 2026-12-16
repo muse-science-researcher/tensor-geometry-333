@@ -139,7 +139,11 @@ and depending only on the standard axioms (`propext`,
   particular killing fewer than `n` coordinates never drops the
   flattening bound (`flatteningProfile_coordProj_eq_sq_of_card_lt`).
   For `n = 3`, going below `9` by coordinate substitution requires
-  killing a full row plus a full column.
+  killing a full row plus a full column.  The drop is quantified:
+  a killed set containing a cross has profile at most `n * (n - 1)`
+  (`flatteningProfile_coordProj_le_of_cross`), sharp for killing
+  exactly one cross (`flatteningProfile_coordProj_cross`); for
+  `n = 3` the profile is `9` or at most `6`, never `7` or `8`.
   This is the
   general-subspace form of the flattening baseline, still at most
   `9` for `n = 3` from the substituted tensor alone — not

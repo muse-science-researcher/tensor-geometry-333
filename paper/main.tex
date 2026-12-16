@@ -361,7 +361,12 @@ full column and a full row---a cross
 than $n$ coordinates never drops it
 (\texttt{flatteningProfile\_coordProj\_eq\_sq\_of\_card\_lt}).  For
 $n=3$, going below $9$ by coordinate substitution requires killing a
-full row plus a full column.  The choice of a
+full row plus a full column.  The drop is quantified: a killed set
+containing a cross has profile at most $n(n-1)$
+(\texttt{flatteningProfile\_coordProj\_le\_of\_cross}), sharp for
+killing exactly one cross
+(\texttt{flatteningProfile\_coordProj\_cross}); for $n=3$ the
+profile is $9$ or at most $6$, never $7$ or $8$.  The choice of a
 concrete $P$ (or $S$) adapted to a hypothetical decomposition, and
 sharper lower bounds for the substituted tensor than the flattening
 baseline, are not formalised there.

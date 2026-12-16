@@ -113,7 +113,13 @@ full column and a full row — a cross
 (`flatteningProfile_coordProj_lt_sq_iff`, ceiling form
 `flatteningProfile_coordProj_eq_sq_iff`); killing fewer than `n`
 coordinates never drops it
-(`flatteningProfile_coordProj_eq_sq_of_card_lt`).  This
+(`flatteningProfile_coordProj_eq_sq_of_card_lt`).  The drop is
+quantified: a killed set containing a cross has profile at most
+`n * (n - 1)` (`flatteningProfile_coordProj_le_of_cross`), and this
+is sharp — killing exactly one cross attains `n * (n - 1)`
+(`flatteningProfile_coordProj_cross`).  For `n = 3` a coordinate
+substitution therefore has profile `9` or at most `6`, never `7` or
+`8` (`flatteningProfile_coordProj_cross_three`).  This
 is still the flattening baseline (at most `9` for `n = 3` from the
 substituted tensor alone), not Bläser's `19`: choosing a concrete
 non-coordinate `P` adapted to a hypothetical decomposition and a
