@@ -15,8 +15,13 @@ machine-checked range `tensorRank_matMulTensor_three_mem`
 `transformTensor` (a linear map on each factor), `RankLE.transform`
 (transforming cannot increase the number of terms), and
 `le_of_transform` (a lower bound for a transform is a lower bound
-for the original) — the elementary base of the substitution method,
-not Bläser's `19` itself.
+for the original), and the substitution counting skeleton:
+`transformTensor_eq_sum` (the transformed decomposition, explicitly),
+`rankLE_of_zero_first_factor` (terms with vanishing first factor can
+be deleted), and `add_card_le_of_substitution` (if a substitution
+kills the terms in `J` and the substituted tensor needs at least `m`
+terms, then `m + |J| ≤ r`) — the elementary base of the substitution
+method, not Bläser's `19` itself.
 Coordinate substitution is now concrete as well: `coordProj S`
 (zero the first-factor coordinates in `S`), `coordProj_apply`,
 `coordProj_kills_supported` (a term supported on `S` is killed),
@@ -59,16 +64,34 @@ second, resp. third, factor of every term in `J` gives the same
 `m + |J| ≤ r` conclusion, so a projection acting on any factor
 (in particular the output factor, as in commutator-type arguments)
 fits the same frame.  Choosing `S` adapted to a hypothetical
-decomposition, the general-subspace form, and sharper substituted
-bounds remain unformalised.
+decomposition and sharper substituted bounds remain unformalised;
+the general-subspace form is formalised next.
 
-**Status: builds successfully, no `sorry`.** Verified 2026-12-16.
+General linear substitution is formalised in
+`GeneralSubstitution.lean`: for an arbitrary first-factor transform
+`P` (not just `coordProj S`), the substituted tensor has the closed
+form `transformTensor_linProj_matMulTensor`; the second and third
+flattenings survive intact under the probe conditions
+`SecondFlatteningSurvives` / `ThirdFlatteningSurvives`, giving
+`n^2 ≤ r` and capacity bounds `n^2 + |J| ≤ r`; and the partial
+forms need only the surviving indices to admit probes — a set `T`
+of isolated first-factor coordinates forces `|T| ≤ r`, sets `Q` of
+second- resp. third-factor row indices force `n * |Q| ≤ r`, again
+with capacity bounds.  The `coordProj_*_flattening_probe` lemmas
+recover the coordinate-case bounds above as special cases.  This
+is still the flattening baseline (at most `9` for `n = 3` from the
+substituted tensor alone), not Bläser's `19`: choosing a concrete
+non-coordinate `P` adapted to a hypothetical decomposition and a
+sharper substituted bound remain open.
+
+**Status: builds successfully, no `sorry`.** Verified 2026-12-16; `GeneralSubstitution.lean` verified 2026-12-17.
 `#print axioms` on `rankLE_matMulTensor_two`,
 `rankLE_matMulTensor_three_int`, `rankLE_matMulTensor_three`,
 `sq_le_of_rankLE_matMulTensor`,
 `nine_le_of_rankLE_matMulTensor_three`,
 `tensorRank_matMulTensor_three_mem`, `RankLE.transform` and
-`le_of_transform` report only the standard axioms `propext`, `Classical.choice`,
+`le_of_transform`, `rankLE_of_zero_first_factor` and
+`add_card_le_of_substitution` report only the standard axioms `propext`, `Classical.choice`,
 `Quot.sound` (no `Lean.ofReduceBool`, i.e. no `native_decide`).
 
 ## Versions (pinned)

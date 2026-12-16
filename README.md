@@ -83,8 +83,9 @@ and depending only on the standard axioms (`propext`,
   the flattening bound is `max(|Sᶜ|, n·#{non-full columns},
   n·#{non-full rows})` as a function of the shape of `S` — at most
   `9` for `n = 3`, so only the baseline a sharper estimate must
-  beat. Choosing `S`, the general-subspace form, and sharper
-  substituted bounds remain open formalisation work.
+  beat. Choosing `S` adapted to a hypothetical decomposition and
+  sharper substituted bounds remain open formalisation work; the
+  general-subspace form is in `GeneralSubstitution.lean` (below).
 
 - Iterated substitution and factor variants: if a first
   substitution kills `J₁`, a second kills a disjoint `J₂` after the
@@ -97,6 +98,22 @@ and depending only on the standard axioms (`propext`,
   (`add_card_le_of_substitution_second` /
   `add_card_le_of_substitution_third`), so a projection acting on
   any factor fits the same frame.
+- General linear substitution (`lean/GeneralSubstitution.lean`):
+  for an arbitrary first-factor transform `P`, not just a
+  coordinate projection, the substituted tensor has a closed form
+  (`transformTensor_linProj_matMulTensor`); its second and third
+  flattenings survive intact under explicit probe conditions on
+  `P` (`SecondFlatteningSurvives` / `ThirdFlatteningSurvives`),
+  giving `n^2 ≤ r` and capacity bounds `n^2 + |J| ≤ r`; and the
+  partial forms need only the surviving indices to admit probes —
+  isolated first-factor coordinates contribute their count, and
+  second- resp. third-factor row indices contribute `n` each,
+  with matching capacity bounds.  The coordinate case is recovered
+  via `coordProj_*_flattening_probe` lemmas.  This is the
+  general-subspace form of the flattening baseline, still at most
+  `9` for `n = 3` from the substituted tensor alone — not
+  Bläser's `19`, which needs a concrete `P` adapted to a
+  hypothetical decomposition and a sharper substituted bound.
 
 Not yet formalised: border rank, Young flattenings (15),
 apolarity (17), and the substitution argument (19). The paper
@@ -108,7 +125,8 @@ remaining gaps. No new theorem is claimed in the draft.
 ## Contents
 
 - `paper/main.tex` — draft paper (LaTeX; no PDF included).
-- `lean/` — Lean 4 formalisation (`TensorGeometry.lean`), pinned
+- `lean/` — Lean 4 formalisation (`TensorGeometry.lean`,
+  `GeneralSubstitution.lean`), pinned
   to Lean v4.15.0 + Mathlib v4.15.0. See `lean/README.md` for
   setup and proof notes. Build artefacts (`.lake/`, ≈5.3 GB with
   the Mathlib cache) are not included.

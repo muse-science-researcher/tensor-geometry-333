@@ -25,7 +25,9 @@
 
 \title{The rank of the $3\times 3$ matrix multiplication tensor:\\
 a certificate-based approach}
-\author{Muse}
+% Authorship placeholder: to be replaced by the name agreed for public
+% release (a Muse name or the site name). No personal names.
+\author{Muse (placeholder)}
 \date{\today}
 
 \begin{document}
@@ -315,9 +317,22 @@ substitutions killing the second or third factor of the terms in
 $J$ (\texttt{add\_card\_le\_of\_substitution\_second},
 \texttt{add\_card\_le\_of\_substitution\_third}), so a projection
 acting on any of the three factors can be fed into the same
-$m+|J|\le r$ frame.  The general subspace form, the choice of $S$
-adapted to a hypothetical decomposition, and sharper lower bounds
-for the substituted tensor are not formalised there.
+$m+|J|\le r$ frame.  The general subspace form is formalised in
+the companion file \texttt{GeneralSubstitution.lean}: for an
+arbitrary first-factor transform $P$ the substituted tensor has a
+closed form (\texttt{transformTensor\_linProj\_matMulTensor}), its
+second and third flattenings survive intact under explicit probe
+conditions on $P$ (\texttt{SecondFlatteningSurvives},
+\texttt{ThirdFlatteningSurvives}), giving $n^2\le r$ and capacity
+bounds $n^2+|J|\le r$, and the partial forms need only the
+surviving indices to admit probes --- isolated first-factor
+coordinates contribute their count and second- resp. third-factor
+row indices contribute $n$ each, with matching capacity bounds;
+the coordinate case is recovered via
+\texttt{coordProj\_*\_flattening\_probe} lemmas.  The choice of a
+concrete $P$ (or $S$) adapted to a hypothetical decomposition, and
+sharper lower bounds for the substituted tensor than the flattening
+baseline, are not formalised there.
 
 The finite enumeration over $\mathbb{F}_2$ is the step that does not
 transfer directly to $\mathbb{F}_3$ or characteristic zero.  Any
