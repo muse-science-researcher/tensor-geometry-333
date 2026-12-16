@@ -268,6 +268,20 @@ checking the certificates \cite{Tomar2026}.  The consolidated
 preprint reports $469$ of the $496$ classes determined exactly
 \cite{TomarRousseauRudich2026}.
 
+In the accompanying Lean file, the coordinate case of this counting
+is formalised: zeroing the first-factor coordinates in a set $S$
+kills every term whose first factor is supported on $S$
+(\texttt{coordProj\_kills\_supported}), the counting bound
+$m+|J|\le r$ holds for such substitutions
+(\texttt{add\_card\_le\_of\_coord\_substitution}), and the
+substituted matrix multiplication tensor is the explicit $0/1$
+tensor obtained by deleting the entries whose first index lies in
+$S$ (\texttt{transformTensor\_coordProj\_matMulTensor}).  This is
+the coordinate-subspace special case of the capacity/profile form
+above; the general subspace form, the choice of $S$ adapted to a
+hypothetical decomposition, and lower bounds for the substituted
+tensor are not formalised there.
+
 The finite enumeration over $\mathbb{F}_2$ is the step that does not
 transfer directly to $\mathbb{F}_3$ or characteristic zero.  Any
 extension must identify which parts are general substitution theory

@@ -58,6 +58,15 @@ and depending only on the standard axioms (`propext`,
   `add_card_le_of_substitution` (m + |J| ≤ r) — the counting
   frame of the substitution method. Choosing the concrete
   substitutions that yield 19 is the remaining work.
+- Coordinate substitution, concretely: `coordProj S` (zero the
+  first-factor coordinates in `S`), `coordProj_kills_supported`
+  (terms supported on `S` are killed),
+  `add_card_le_of_coord_substitution`, and
+  `transformTensor_coordProj_matMulTensor` (the substituted tensor
+  is the explicit 0/1 tensor deleting exactly the entries whose
+  first index lies in `S`). This is the coordinate-subspace case of
+  the capacity/profile form; choosing `S` and bounding the
+  substituted rank remain open formalisation work.
 
 Not yet formalised: border rank, Young flattenings (15),
 apolarity (17), and the substitution argument (19). The paper

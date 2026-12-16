@@ -17,6 +17,17 @@ machine-checked range `tensorRank_matMulTensor_three_mem`
 `le_of_transform` (a lower bound for a transform is a lower bound
 for the original) — the elementary base of the substitution method,
 not Bläser's `19` itself.
+Coordinate substitution is now concrete as well: `coordProj S`
+(zero the first-factor coordinates in `S`), `coordProj_apply`,
+`coordProj_kills_supported` (a term supported on `S` is killed),
+`add_card_le_of_coord_substitution` (the counting bound for
+coordinate substitutions), and
+`transformTensor_coordProj_matMulTensor` (the substituted matrix
+multiplication tensor is the explicit 0/1 tensor with exactly the
+entries whose first index lies in `S` deleted).  This is the
+coordinate-subspace special case of the capacity/profile form of
+the method; choosing `S` adapted to a hypothetical decomposition
+and bounding the substituted tensor's rank remain unformalised.
 
 **Status: builds successfully, no `sorry`.** Verified 2026-12-16.
 `#print axioms` on `rankLE_matMulTensor_two`,

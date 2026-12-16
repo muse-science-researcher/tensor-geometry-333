@@ -526,6 +526,146 @@ theorem le_of_transform {n m : ℕ} {K : Type*} [CommRing K]
     {r : ℕ} (h : RankLE T r) : m ≤ r :=
   hm r (h.transform P Q R)
 
+/-! ## Coordinate substitution: setting variables to zero
+
+The substitution method, concretely, sets some of the first-factor
+variables (entries of `A`) to zero.  In the `transformTensor`
+language that is the diagonal projection `coordProj S` below, which
+keeps the coordinates outside `S` and kills those in `S`.  A term
+whose first factor is *supported on `S`* (zero at every coordinate
+outside `S`) is then killed outright, which is exactly the
+hypothesis `add_card_le_of_substitution` consumes.  What this does
+not do: choose `S` adapted to a hypothetical decomposition, or bound
+the rank of the substituted tensor from below — those are the
+mathematical content of Bläser's `19`. -/
+
+/-- The identity transform on one factor. -/
+def idTransform {n : ℕ} {K : Type*} [CommRing K] :
+    (Fin n × Fin n) → (Fin n × Fin n) → K :=
+  fun x x' => if x = x' then 1 else 0
+
+/-- Coordinate projection killing the coordinates in `S`:
+the substitution "set the `A`-entries in `S` to zero". -/
+def coordProj {n : ℕ} {K : Type*} [CommRing K]
+    (S : Finset (Fin n × Fin n)) :
+    (Fin n × Fin n) → (Fin n × Fin n) → K :=
+  fun x x' => if x = x' ∧ x ∉ S then 1 else 0
+
+/-- Applying `coordProj S` to a first factor zeroes its `S`-entries
+and leaves the others untouched. -/
+theorem coordProj_apply {n : ℕ} {K : Type*} [CommRing K]
+    (S : Finset (Fin n × Fin n)) (a : Mat n K) (p q : Fin n) :
+    (∑ x', coordProj S (p, q) x' * a x'.1 x'.2) =
+      if (p, q) ∈ S then 0 else a p q := by
+  by_cases h : (p, q) ∈ S
+  · rw [if_pos h]
+    apply Finset.sum_eq_zero
+    intro x' _
+    by_cases hx : (p, q) = x'
+    · subst hx
+      simp [coordProj, h]
+    · simp [coordProj, hx]
+  · rw [if_neg h]
+    rw [Finset.sum_eq_single (p, q)]
+    · simp [coordProj, h]
+    · intro x' _ hx
+      have hx' : (p, q) ≠ x' := fun he => hx he.symm
+      simp [coordProj, hx']
+    · simp
+
+/-- A term supported on `S` is killed by the substitution that
+zeroes the `S`-coordinates: this discharges the hypothesis `hJ` of
+`add_card_le_of_substitution` for coordinate substitutions. -/
+theorem coordProj_kills_supported {n : ℕ} {K : Type*} [CommRing K]
+    (S : Finset (Fin n × Fin n)) {a : Mat n K}
+    (ha : ∀ p q, (p, q) ∉ S → a p q = 0) (p q : Fin n) :
+    (∑ x', coordProj S (p, q) x' * a x'.1 x'.2) = 0 := by
+  rw [coordProj_apply]
+  by_cases h : (p, q) ∈ S
+  · rw [if_pos h]
+  · rw [if_neg h]
+    exact ha p q h
+
+/-- Coordinate substitution counting: if the terms in `J` have first
+factors supported on `S`, and the tensor obtained from `T` by
+zeroing the first-factor `S`-coordinates needs at least `m` terms,
+then `m + |J| ≤ r`.  This is `add_card_le_of_substitution`
+specialised to the substitutions one actually performs; choosing
+`S` (adapted to the decomposition) and proving the bound `m` for
+the substituted tensor remain the open formalisation work. -/
+theorem add_card_le_of_coord_substitution {n r m : ℕ} {K : Type*}
+    [CommRing K] (S : Finset (Fin n × Fin n))
+    {T : Tensor3 n K} {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      T (p, q) (r', s) (t, u) = ∑ i, a i p q * b i r' s * c i t u)
+    (J : Finset (Fin r))
+    (hJ : ∀ i ∈ J, ∀ p q, (p, q) ∉ S → a i p q = 0)
+    (hm : ∀ s, RankLE
+      (transformTensor (coordProj S) idTransform idTransform T) s →
+      m ≤ s) :
+    m + J.card ≤ r :=
+  add_card_le_of_substitution (coordProj S) idTransform idTransform
+    ha J (fun i hi p q => coordProj_kills_supported S (hJ i hi) p q) hm
+
+/-- The substituted matrix multiplication tensor, explicitly:
+zeroing the first-factor coordinates in `S` deletes exactly the
+`matMulTensor` entries whose first index lies in `S`.  So a lower
+bound for the substituted tensor is a lower bound for this explicit
+0/1 tensor — the object whose rank Bläser's argument estimates
+after each substitution. -/
+theorem transformTensor_coordProj_matMulTensor {n : ℕ} {K : Type*}
+    [CommRing K] (S : Finset (Fin n × Fin n))
+    (p q r' s t u : Fin n) :
+    transformTensor (coordProj S) idTransform idTransform
+        (matMulTensor n K) (p, q) (r', s) (t, u) =
+      if (p, q) ∈ S then 0 else matMulTensor n K (p, q) (r', s) (t, u) := by
+  show (∑ x', ∑ y', ∑ z',
+      coordProj S (p, q) x' * idTransform (r', s) y' *
+        idTransform (t, u) z' * matMulTensor n K x' y' z') = _
+  have hz : ∀ y' : Fin n × Fin n,
+      (∑ z', idTransform (t, u) z' * matMulTensor n K (p, q) y' z') =
+        matMulTensor n K (p, q) y' (t, u) := by
+    intro y'
+    rw [Finset.sum_eq_single (t, u)]
+    · simp [idTransform]
+    · intro z' _ hzz
+      have hzz' : (t, u) ≠ z' := fun he => hzz he.symm
+      simp [idTransform, hzz']
+    · simp
+  have hy : (∑ y', idTransform (r', s) y' *
+        matMulTensor n K (p, q) y' (t, u)) =
+      matMulTensor n K (p, q) (r', s) (t, u) := by
+    rw [Finset.sum_eq_single (r', s)]
+    · simp [idTransform]
+    · intro y' _ hyy
+      have hyy' : (r', s) ≠ y' := fun he => hyy he.symm
+      simp [idTransform, hyy']
+    · simp
+  by_cases h : (p, q) ∈ S
+  · rw [if_pos h]
+    apply Finset.sum_eq_zero
+    intro x' _
+    by_cases hx : (p, q) = x'
+    · subst hx
+      simp [coordProj, h]
+    · simp [coordProj, hx]
+  · rw [if_neg h]
+    rw [Finset.sum_eq_single (p, q)]
+    · have hcoord : coordProj (K := K) S (p, q) (p, q) = 1 := by
+        simp [coordProj, h]
+      refine Eq.trans ?_ hy
+      apply Finset.sum_congr rfl
+      intro y' _
+      rw [← hz y', Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro z' _
+      rw [hcoord]
+      ring
+    · intro x' _ hx
+      have hx' : (p, q) ≠ x' := fun he => hx he.symm
+      simp [coordProj, hx']
+    · simp
+
 /-! ## TODO
 
 * Border rank: needs a topology / Zariski-closure formulation;
