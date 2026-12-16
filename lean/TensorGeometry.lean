@@ -825,6 +825,237 @@ theorem sq_add_card_le_of_coord_substitution_of_no_full_row
   add_card_le_of_coord_substitution S ha J hJ
     fun _ hs => sq_le_of_rankLE_coordProj_of_no_full_row S hS hs
 
+
+/-! ## Flattening ranks of the substituted tensor, for arbitrary `S`
+
+The two theorems above assumed that no column (resp. row) is killed
+entirely.  For a general `S` the three flattenings of the substituted
+tensor have ranks read off from the shape of `S`:
+
+* first flattening: the surviving first-factor coordinates, so any
+  set `T` of coordinates disjoint from `S` contributes `|T|`;
+* second flattening: `n` for every column `q` that is not fully
+  contained in `S` (the vectors `(b i q s)_i`, `s` arbitrary, stay
+  independent as long as some `(p, q) ∉ S` survives);
+* third flattening: `n` for every row `p` not fully contained in `S`.
+
+Hence a proved lower bound for the substituted tensor is
+`max (|univ \ S|, n * #{non-full columns}, n * #{non-full rows})`,
+and each of the three quantities can be fed into the counting
+skeleton.  For `n = 3` this is still at most `9`, so it does not
+approach Bläser's `19`; its role is to make the dependence of the
+flattening bound on the shape of `S` explicit and machine-checked,
+as the baseline that a sharper (Young flattening / apolarity /
+general-subspace) estimate has to beat. -/
+
+/-- First flattening of the substituted tensor: coordinates outside
+`S` survive, so any `T` disjoint from `S` forces `|T| ≤ r`. -/
+theorem card_le_of_rankLE_coordProj_surviving {n r : ℕ}
+    {K : Type*} [Field K] (S T : Finset (Fin n × Fin n))
+    (hT : ∀ pq ∈ T, pq ∉ S)
+    (h : RankLE
+      (transformTensor (coordProj S) idTransform idTransform
+        (matMulTensor n K)) r) :
+    T.card ≤ r := by
+  obtain ⟨a, b, c, ha⟩ := h
+  have hli : LinearIndependent K
+      (fun x : T => fun i => a i x.1.1 x.1.2) := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg ⟨⟨p₀, q₀⟩, h₀⟩
+    have hp₀ : (p₀, q₀) ∉ S := hT _ h₀
+    have hgi : ∀ i, ∑ x : T, g x * a i x.1.1 x.1.2 = 0 := by
+      intro i
+      have hi := congrFun hg i
+      simpa [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using hi
+    have key : g ⟨(p₀, q₀), h₀⟩ =
+        ∑ x : T, g x *
+          transformTensor (coordProj S) idTransform idTransform
+            (matMulTensor n K) x.1 (q₀, p₀) (p₀, p₀) := by
+      rw [Finset.sum_eq_single ⟨(p₀, q₀), h₀⟩]
+      · rw [transformTensor_coordProj_matMulTensor]
+        simp [matMulTensor, hp₀]
+      · intro x _ hne
+        obtain ⟨⟨p, q⟩, hx⟩ := x
+        have hxS : (p, q) ∉ S := hT _ hx
+        rw [transformTensor_coordProj_matMulTensor]
+        simp only [hxS, if_false, matMulTensor]
+        split_ifs with hcond
+        · exact absurd
+            (Subtype.ext (Prod.ext hcond.2.1.symm hcond.1)) hne
+        · simp
+      · simp
+    rw [key]
+    have hterm : ∀ x : T,
+        g x *
+            transformTensor (coordProj S) idTransform idTransform
+              (matMulTensor n K) x.1 (q₀, p₀) (p₀, p₀) =
+          ∑ i, (g x * a i x.1.1 x.1.2) * (b i q₀ p₀ * c i p₀ p₀) := by
+      intro ⟨⟨p, q⟩, _⟩
+      rw [ha p q q₀ p₀ p₀ p₀, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    simp_rw [hterm]
+    rw [Finset.sum_comm]
+    exact Finset.sum_eq_zero fun i _ => by
+      rw [← Finset.sum_mul, hgi i, zero_mul]
+  have hcard := hli.fintype_card_le_finrank
+  simpa [Module.finrank_fintype_fun_eq_card] using hcard
+
+/-- Second flattening of the substituted tensor, general `S`: each
+column `q ∈ Q` that is not fully contained in `S` contributes `n`
+independent second-factor vectors, so `n * |Q| ≤ r`. -/
+theorem mul_card_le_of_rankLE_coordProj_columns {n r : ℕ}
+    {K : Type*} [Field K] (S : Finset (Fin n × Fin n))
+    (Q : Finset (Fin n))
+    (hQ : ∀ q ∈ Q, ∃ p, (p, q) ∉ S)
+    (h : RankLE
+      (transformTensor (coordProj S) idTransform idTransform
+        (matMulTensor n K)) r) :
+    n * Q.card ≤ r := by
+  obtain ⟨a, b, c, ha⟩ := h
+  have hli : LinearIndependent K
+      (fun x : Q × Fin n => fun i => b i x.1.1 x.2) := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg ⟨⟨r₀, hr₀⟩, s₀⟩
+    obtain ⟨p₀, hp₀⟩ := hQ r₀ hr₀
+    have hgi : ∀ i, ∑ x : Q × Fin n, g x * b i x.1.1 x.2 = 0 := by
+      intro i
+      have hi := congrFun hg i
+      simpa [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using hi
+    have key : g (⟨r₀, hr₀⟩, s₀) =
+        ∑ x : Q × Fin n, g x *
+          transformTensor (coordProj S) idTransform idTransform
+            (matMulTensor n K) (p₀, r₀) (x.1.1, x.2) (p₀, s₀) := by
+      rw [Finset.sum_eq_single (⟨r₀, hr₀⟩, s₀)]
+      · rw [transformTensor_coordProj_matMulTensor]
+        simp [matMulTensor, hp₀]
+      · intro x _ hne
+        obtain ⟨⟨r', _⟩, s'⟩ := x
+        rw [transformTensor_coordProj_matMulTensor]
+        simp only [hp₀, if_false, matMulTensor]
+        split_ifs with hcond
+        · exact absurd
+            (Prod.ext (Subtype.ext hcond.1.symm) hcond.2.2.symm) hne
+        · simp
+      · simp
+    rw [key]
+    have hterm : ∀ x : Q × Fin n,
+        g x *
+            transformTensor (coordProj S) idTransform idTransform
+              (matMulTensor n K) (p₀, r₀) (x.1.1, x.2) (p₀, s₀) =
+          ∑ i, (g x * b i x.1.1 x.2) * (a i p₀ r₀ * c i p₀ s₀) := by
+      intro ⟨⟨r', _⟩, s'⟩
+      rw [ha p₀ r₀ r' s' p₀ s₀, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    simp_rw [hterm]
+    rw [Finset.sum_comm]
+    exact Finset.sum_eq_zero fun i _ => by
+      rw [← Finset.sum_mul, hgi i, zero_mul]
+  have hcard := hli.fintype_card_le_finrank
+  simpa [Module.finrank_fintype_fun_eq_card, Fintype.card_prod,
+    mul_comm] using hcard
+
+/-- Third flattening of the substituted tensor, general `S`: each
+row `p ∈ P` that is not fully contained in `S` contributes `n`
+independent third-factor vectors, so `n * |P| ≤ r`. -/
+theorem mul_card_le_of_rankLE_coordProj_rows {n r : ℕ}
+    {K : Type*} [Field K] (S : Finset (Fin n × Fin n))
+    (P : Finset (Fin n))
+    (hP : ∀ p ∈ P, ∃ q, (p, q) ∉ S)
+    (h : RankLE
+      (transformTensor (coordProj S) idTransform idTransform
+        (matMulTensor n K)) r) :
+    n * P.card ≤ r := by
+  obtain ⟨a, b, c, ha⟩ := h
+  have hli : LinearIndependent K
+      (fun x : P × Fin n => fun i => c i x.1.1 x.2) := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg ⟨⟨t₀, ht₀⟩, u₀⟩
+    obtain ⟨q₀, hq₀⟩ := hP t₀ ht₀
+    have hgi : ∀ i, ∑ x : P × Fin n, g x * c i x.1.1 x.2 = 0 := by
+      intro i
+      have hi := congrFun hg i
+      simpa [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using hi
+    have key : g (⟨t₀, ht₀⟩, u₀) =
+        ∑ x : P × Fin n, g x *
+          transformTensor (coordProj S) idTransform idTransform
+            (matMulTensor n K) (t₀, q₀) (q₀, u₀) (x.1.1, x.2) := by
+      rw [Finset.sum_eq_single (⟨t₀, ht₀⟩, u₀)]
+      · rw [transformTensor_coordProj_matMulTensor]
+        simp [matMulTensor, hq₀]
+      · intro x _ hne
+        obtain ⟨⟨t, _⟩, u⟩ := x
+        rw [transformTensor_coordProj_matMulTensor]
+        simp only [hq₀, if_false, matMulTensor]
+        split_ifs with hcond
+        · exact absurd
+            (Prod.ext (Subtype.ext hcond.2.1) hcond.2.2) hne
+        · simp
+      · simp
+    rw [key]
+    have hterm : ∀ x : P × Fin n,
+        g x *
+            transformTensor (coordProj S) idTransform idTransform
+              (matMulTensor n K) (t₀, q₀) (q₀, u₀) (x.1.1, x.2) =
+          ∑ i, (g x * c i x.1.1 x.2) * (a i t₀ q₀ * b i q₀ u₀) := by
+      intro ⟨⟨t, _⟩, u⟩
+      rw [ha t₀ q₀ q₀ u₀ t u, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    simp_rw [hterm]
+    rw [Finset.sum_comm]
+    exact Finset.sum_eq_zero fun i _ => by
+      rw [← Finset.sum_mul, hgi i, zero_mul]
+  have hcard := hli.fintype_card_le_finrank
+  simpa [Module.finrank_fintype_fun_eq_card, Fintype.card_prod,
+    mul_comm] using hcard
+
+/-- Capacity bound from the second flattening, general `S`: terms
+supported on `S` number at most `r - n * |Q|`, where `Q` is any set
+of columns not fully contained in `S`. -/
+theorem mul_card_add_card_le_of_coord_substitution_columns
+    {n r : ℕ} {K : Type*} [Field K] (S : Finset (Fin n × Fin n))
+    (Q : Finset (Fin n))
+    (hQ : ∀ q ∈ Q, ∃ p, (p, q) ∉ S)
+    {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      matMulTensor n K (p, q) (r', s) (t, u) =
+        ∑ i, a i p q * b i r' s * c i t u)
+    (J : Finset (Fin r))
+    (hJ : ∀ i ∈ J, ∀ p q, (p, q) ∉ S → a i p q = 0) :
+    n * Q.card + J.card ≤ r :=
+  add_card_le_of_coord_substitution S ha J hJ
+    fun _ hs => mul_card_le_of_rankLE_coordProj_columns S Q hQ hs
+
+/-- Capacity bound from the third flattening, general `S`. -/
+theorem mul_card_add_card_le_of_coord_substitution_rows
+    {n r : ℕ} {K : Type*} [Field K] (S : Finset (Fin n × Fin n))
+    (P : Finset (Fin n))
+    (hP : ∀ p ∈ P, ∃ q, (p, q) ∉ S)
+    {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      matMulTensor n K (p, q) (r', s) (t, u) =
+        ∑ i, a i p q * b i r' s * c i t u)
+    (J : Finset (Fin r))
+    (hJ : ∀ i ∈ J, ∀ p q, (p, q) ∉ S → a i p q = 0) :
+    n * P.card + J.card ≤ r :=
+  add_card_le_of_coord_substitution S ha J hJ
+    fun _ hs => mul_card_le_of_rankLE_coordProj_rows S P hP hs
+
+/-- Capacity bound from the first flattening, general `S`: terms
+supported on `S` number at most `r - |T|` for any `T` disjoint
+from `S` (take `T = univ \ S` for the sharp form). -/
+theorem card_add_card_le_of_coord_substitution_surviving
+    {n r : ℕ} {K : Type*} [Field K] (S T : Finset (Fin n × Fin n))
+    (hT : ∀ pq ∈ T, pq ∉ S)
+    {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      matMulTensor n K (p, q) (r', s) (t, u) =
+        ∑ i, a i p q * b i r' s * c i t u)
+    (J : Finset (Fin r))
+    (hJ : ∀ i ∈ J, ∀ p q, (p, q) ∉ S → a i p q = 0) :
+    T.card + J.card ≤ r :=
+  add_card_le_of_coord_substitution S ha J hJ
+    fun _ hs => card_le_of_rankLE_coordProj_surviving S T hT hs
+
 /-! ## TODO
 
 * Border rank: needs a topology / Zariski-closure formulation;

@@ -75,8 +75,16 @@ and depending only on the standard axioms (`propext`,
   decomposition can have first factor supported on such an `S`
   (`sq_add_card_le_of_coord_substitution_of_no_full_column` and
   its row analogue): the first proved value of `m` fed into the
-  counting frame. Choosing `S`, the general-subspace form, and
-  sharper substituted bounds remain open formalisation work.
+  counting frame. For arbitrary `S`, all three flattenings of the
+  substituted tensor are formalised
+  (`card_le_of_rankLE_coordProj_surviving`,
+  `mul_card_le_of_rankLE_coordProj_columns`,
+  `mul_card_le_of_rankLE_coordProj_rows`, with capacity analogues):
+  the flattening bound is `max(|Sᶜ|, n·#{non-full columns},
+  n·#{non-full rows})` as a function of the shape of `S` — at most
+  `9` for `n = 3`, so only the baseline a sharper estimate must
+  beat. Choosing `S`, the general-subspace form, and sharper
+  substituted bounds remain open formalisation work.
 
 Not yet formalised: border rank, Young flattenings (15),
 apolarity (17), and the substitution argument (19). The paper

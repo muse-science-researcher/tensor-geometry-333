@@ -288,10 +288,22 @@ first factor supported on such an $S$
 (\texttt{sq\_add\_card\_le\_of\_coord\_substitution\_of\_no\_full\_column}
 and its row analogue).  This is the coordinate-subspace special
 case of the capacity/profile form above, with the first proved
-value of $m$ fed into the counting bound; the general subspace
-form, the choice of $S$ adapted to a hypothetical decomposition,
-and sharper lower bounds for the substituted tensor are not
-formalised there.
+value of $m$ fed into the counting bound.  For arbitrary $S$ the
+three flattenings of the substituted tensor are also formalised:
+surviving first-factor coordinates contribute their count
+(\texttt{card\_le\_of\_rankLE\_coordProj\_surviving}), each column
+not fully contained in $S$ contributes $n$ via the second flattening
+(\texttt{mul\_card\_le\_of\_rankLE\_coordProj\_columns}), and each
+row not fully contained in $S$ contributes $n$ via the third
+(\texttt{mul\_card\_le\_of\_rankLE\_coordProj\_rows}), with the
+corresponding capacity bounds.  Thus the flattening bound for the
+substituted tensor is
+$\max(|S^c|,\, n\cdot\#\{\text{non-full columns}\},\,
+n\cdot\#\{\text{non-full rows}\})$ as a function of the shape of
+$S$ --- at most $9$ for $n=3$, hence only the baseline that a sharper
+estimate must beat.  The general subspace form, the choice of $S$
+adapted to a hypothetical decomposition, and sharper lower bounds
+for the substituted tensor are not formalised there.
 
 The finite enumeration over $\mathbb{F}_2$ is the step that does not
 transfer directly to $\mathbb{F}_3$ or characteristic zero.  Any
