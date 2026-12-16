@@ -2107,3 +2107,49 @@ theorem mul_max_add_card_le_of_coord_substitution {n r : ℕ} {K : Type*}
   have h := flatteningProfile_add_card_le (P := coordProj S) ha J
     (fun i hi p q => coordProj_kills_supported S (hJ i hi) p q)
   rwa [flatteningProfile_coordProj_eq] at h
+
+/-! ## Every rung of the ladder is attained
+
+The ladder theorem says a coordinate profile is `n * k` for some
+`k ≤ n`.  The converse also holds: every rung occurs.  For `k > 0`,
+killing `n - k` full rows together with `n - k` full columns gives
+profile `n * (n - (n - k)) = n * k` by the sharpness theorem
+`flatteningProfile_coordProj_rows_cols`; for `k = 0`, killing every
+coordinate gives profile `0`.  So the set of coordinate profiles is
+exactly `{0, n, 2n, …, n²}` — for `n = 3`, exactly `{0, 3, 6, 9}`,
+with no rung empty. -/
+
+/-- **Every rung is attained**: for every `k ≤ n` there is a
+coordinate set `S` whose flattening profile is exactly `n * k`. -/
+theorem exists_flatteningProfile_coordProj_eq_mul_of_le
+    {n k : ℕ} {K : Type*} [CommRing K] [Nontrivial K] (hk : k ≤ n) :
+    ∃ S : Finset (Fin n × Fin n),
+      flatteningProfile (K := K) (coordProj S) = n * k := by
+  rcases Nat.eq_zero_or_pos k with hk0 | hkpos
+  · refine ⟨Finset.univ, ?_⟩
+    rw [flatteningProfile_coordProj_univ, hk0, Nat.mul_zero]
+  · obtain ⟨P, -, hP⟩ := Finset.exists_subset_card_eq
+      (s := (Finset.univ : Finset (Fin n))) (n := n - k) (by simp)
+    refine ⟨Finset.univ.filter
+      (fun x : Fin n × Fin n => x.1 ∈ P ∨ x.2 ∈ P), ?_⟩
+    rw [flatteningProfile_coordProj_rows_cols hP hP (by omega)]
+    congr 1
+    omega
+
+/-- For `⟨3,3,3⟩` every value allowed by
+`flatteningProfile_coordProj_three_mem` actually occurs: each of
+`0, 3, 6, 9` is the profile of some coordinate substitution. -/
+theorem forall_mem_exists_flatteningProfile_coordProj_three
+    {K : Type*} [CommRing K] [Nontrivial K] {v : ℕ}
+    (hv : v ∈ ({0, 3, 6, 9} : Finset ℕ)) :
+    ∃ S : Finset (Fin 3 × Fin 3),
+      flatteningProfile (K := K) (coordProj S) = v := by
+  fin_cases hv
+  · simpa using exists_flatteningProfile_coordProj_eq_mul_of_le
+      (K := K) (n := 3) (k := 0) (by norm_num)
+  · simpa using exists_flatteningProfile_coordProj_eq_mul_of_le
+      (K := K) (n := 3) (k := 1) (by norm_num)
+  · simpa using exists_flatteningProfile_coordProj_eq_mul_of_le
+      (K := K) (n := 3) (k := 2) (by norm_num)
+  · simpa using exists_flatteningProfile_coordProj_eq_mul_of_le
+      (K := K) (n := 3) (k := 3) (by norm_num)

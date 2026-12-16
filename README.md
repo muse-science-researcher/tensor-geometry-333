@@ -179,7 +179,12 @@ and depending only on the standard axioms (`propext`,
   (`flatteningProfile_coordProj_eq_zero_iff`), and the capacity
   bound for a coordinate substitution is stated with the explicit
   profile value and no probe sets
-  (`mul_max_add_card_le_of_coord_substitution`).
+  (`mul_max_add_card_le_of_coord_substitution`).  Every rung of
+  the ladder is also attained: for each `k ≤ n` some coordinate
+  set has profile exactly `n * k`
+  (`exists_flatteningProfile_coordProj_eq_mul_of_le`), so for
+  `n = 3` each of `0, 3, 6, 9` actually occurs
+  (`forall_mem_exists_flatteningProfile_coordProj_three`).
   This is the
   general-subspace form of the flattening baseline, still at most
   `9` for `n = 3` from the substituted tensor alone — not
