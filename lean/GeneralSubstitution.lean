@@ -1351,3 +1351,149 @@ theorem le_flatteningProfile_coordProj_add_card {n : ℕ} {K : Type*}
     simp [Fintype.card_prod]
     omega
   omega
+
+/-! ## When does the coordinate profile drop below the ceiling?
+
+The exact formula says the profile is
+`max(|Sᶜ|, n·#{non-full columns}, n·#{non-full rows})`.  The
+second term alone reaches the ceiling `n * n` unless some column is
+fully killed, and the third unless some row is fully killed.  Hence
+(for `n > 0`) the profile drops strictly below `n * n` **iff `S`
+contains a full column and a full row** — a cross.  In particular
+killing fewer than `n` coordinates never drops the flattening bound
+at all, and killing coordinates in a single row (or a single column)
+never does either, however many: the other flattening still
+certifies the full `n * n`.  For `n = 3`: a coordinate substitution
+whose killed set contains no full row or no full column leaves the
+substituted tensor with flattening bound `9`; to go below `9` the
+killed set must contain a cross, i.e. at least `2n - 1 = 5`
+coordinates arranged as a full row plus a full column. -/
+
+/-- **The profile drops below the ceiling iff `S` contains a cross**:
+a full column and a full row. -/
+theorem flatteningProfile_coordProj_lt_sq_iff {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] (hn : 0 < n)
+    (S : Finset (Fin n × Fin n)) :
+    flatteningProfile (K := K) (coordProj S) < n * n ↔
+      (∃ q, ∀ p, (p, q) ∈ S) ∧ (∃ p, ∀ q, (p, q) ∈ S) := by
+  rw [flatteningProfile_coordProj]
+  set B := Finset.univ.filter (fun q => ∃ p, (p, q) ∉ S) with hB
+  set C := Finset.univ.filter (fun p => ∃ q, (p, q) ∉ S) with hC
+  constructor
+  · intro h
+    have hBlt : n * B.card < n * n :=
+      lt_of_le_of_lt (le_trans (le_max_right _ _) (le_max_left _ _)) h
+    have hClt : n * C.card < n * n :=
+      lt_of_le_of_lt (le_max_right _ _) h
+    have hBcard : B.card < n := (Nat.mul_lt_mul_left hn).mp hBlt
+    have hCcard : C.card < n := (Nat.mul_lt_mul_left hn).mp hClt
+    obtain ⟨q, hq⟩ : ∃ q, q ∉ B := by
+      by_contra hcon
+      push_neg at hcon
+      have huniv : B = Finset.univ := Finset.eq_univ_of_forall hcon
+      rw [huniv] at hBcard
+      simp at hBcard
+    obtain ⟨p, hp⟩ : ∃ p, p ∉ C := by
+      by_contra hcon
+      push_neg at hcon
+      have huniv : C = Finset.univ := Finset.eq_univ_of_forall hcon
+      rw [huniv] at hCcard
+      simp at hCcard
+    refine ⟨⟨q, ?_⟩, ⟨p, ?_⟩⟩
+    · intro p'
+      by_contra hmem
+      exact hq (Finset.mem_filter.mpr ⟨Finset.mem_univ q, p', hmem⟩)
+    · intro q'
+      by_contra hmem
+      exact hp (Finset.mem_filter.mpr ⟨Finset.mem_univ p, q', hmem⟩)
+  · rintro ⟨⟨q, hq⟩, ⟨p, hp⟩⟩
+    have hqB : q ∉ B := by
+      intro hmem
+      obtain ⟨-, p', hp'⟩ := Finset.mem_filter.mp hmem
+      exact hp' (hq p')
+    have hpC : p ∉ C := by
+      intro hmem
+      obtain ⟨-, q', hq'⟩ := Finset.mem_filter.mp hmem
+      exact hq' (hp q')
+    have hBcard : B.card < n := by
+      have hsub : B ⊆ Finset.univ.erase q := by
+        intro x hx
+        exact Finset.mem_erase.mpr
+          ⟨fun he => hqB (he ▸ hx), Finset.mem_univ x⟩
+      have hle := Finset.card_le_card hsub
+      rw [Finset.card_erase_of_mem (Finset.mem_univ q)] at hle
+      simp at hle
+      omega
+    have hCcard : C.card < n := by
+      have hsub : C ⊆ Finset.univ.erase p := by
+        intro x hx
+        exact Finset.mem_erase.mpr
+          ⟨fun he => hpC (he ▸ hx), Finset.mem_univ x⟩
+      have hle := Finset.card_le_card hsub
+      rw [Finset.card_erase_of_mem (Finset.mem_univ p)] at hle
+      simp at hle
+      omega
+    have hA : Sᶜ.card < n * n := by
+      have hmem : (p, q) ∈ S := hp q
+      have hcard : Sᶜ.card + S.card = n * n := by
+        rw [Finset.card_compl]
+        have hle : S.card ≤ n * n := by
+          have h := Finset.card_le_univ S
+          simpa [Fintype.card_prod] using h
+        simp [Fintype.card_prod]
+        omega
+      have hpos : 0 < S.card := Finset.card_pos.mpr ⟨(p, q), hmem⟩
+      omega
+    exact max_lt (max_lt hA ((Nat.mul_lt_mul_left hn).mpr hBcard))
+      ((Nat.mul_lt_mul_left hn).mpr hCcard)
+
+/-- The profile attains the ceiling iff no column is fully killed or
+no row is fully killed (the negation of containing a cross). -/
+theorem flatteningProfile_coordProj_eq_sq_iff {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] (hn : 0 < n)
+    (S : Finset (Fin n × Fin n)) :
+    flatteningProfile (K := K) (coordProj S) = n * n ↔
+      (∀ q, ∃ p, (p, q) ∉ S) ∨ (∀ p, ∃ q, (p, q) ∉ S) := by
+  have hle := flatteningProfile_le_sq (K := K) (coordProj S)
+  constructor
+  · intro heq
+    by_contra hcon
+    push_neg at hcon
+    obtain ⟨⟨q, hq⟩, ⟨p, hp⟩⟩ := hcon
+    have hlt := (flatteningProfile_coordProj_lt_sq_iff (K := K) hn S).mpr
+      ⟨⟨q, hq⟩, ⟨p, hp⟩⟩
+    omega
+  · intro h
+    by_contra hne
+    have hlt : flatteningProfile (K := K) (coordProj S) < n * n :=
+      lt_of_le_of_ne hle hne
+    obtain ⟨⟨q, hq⟩, ⟨p, hp⟩⟩ :=
+      (flatteningProfile_coordProj_lt_sq_iff (K := K) hn S).mp hlt
+    rcases h with h | h
+    · obtain ⟨p', hp'⟩ := h q
+      exact hp' (hq p')
+    · obtain ⟨q', hq'⟩ := h p
+      exact hq' (hp q')
+
+/-- Killing fewer than `n` coordinates never drops the flattening
+bound: the profile stays at the ceiling `n * n`. -/
+theorem flatteningProfile_coordProj_eq_sq_of_card_lt {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] (hn : 0 < n)
+    {S : Finset (Fin n × Fin n)} (hS : S.card < n) :
+    flatteningProfile (K := K) (coordProj S) = n * n := by
+  apply (flatteningProfile_coordProj_eq_sq_iff (K := K) hn S).mpr
+  left
+  intro q
+  by_contra hcon
+  push_neg at hcon
+  have hsub : Finset.univ.image (fun p : Fin n => (p, q)) ⊆ S := by
+    intro x hx
+    obtain ⟨p, -, rfl⟩ := Finset.mem_image.mp hx
+    exact hcon p
+  have hcard : (Finset.univ.image (fun p : Fin n => (p, q))).card = n := by
+    have hinj : Function.Injective (fun p : Fin n => (p, q)) :=
+      fun a b hab => congrArg Prod.fst hab
+    rw [Finset.card_image_of_injective _ hinj]
+    simp
+  have hle := Finset.card_le_card hsub
+  omega

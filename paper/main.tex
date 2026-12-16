@@ -354,7 +354,14 @@ coordinates shrinks every probe set), the coordinate endpoints are
 $\texttt{coordProj}\ \emptyset$ with profile $n^2$ and
 $\texttt{coordProj}\ \mathrm{univ}$ with profile $0$, and
 $n^2\le\texttt{flatteningProfile}\ (\texttt{coordProj}\ S)+|S|$
-(\texttt{le\_flatteningProfile\_coordProj\_add\_card}).  The choice of a
+(\texttt{le\_flatteningProfile\_coordProj\_add\_card}).  The profile
+drops strictly below the ceiling $n^2$ iff the killed set contains a
+full column and a full row---a cross
+(\texttt{flatteningProfile\_coordProj\_lt\_sq\_iff}); killing fewer
+than $n$ coordinates never drops it
+(\texttt{flatteningProfile\_coordProj\_eq\_sq\_of\_card\_lt}).  For
+$n=3$, going below $9$ by coordinate substitution requires killing a
+full row plus a full column.  The choice of a
 concrete $P$ (or $S$) adapted to a hypothetical decomposition, and
 sharper lower bounds for the substituted tensor than the flattening
 baseline, are not formalised there.

@@ -107,7 +107,13 @@ goes up), with coordinate endpoints
 `flatteningProfile_coordProj_empty = n * n` and
 `flatteningProfile_coordProj_univ = 0`, and the quantitative
 trade-off `n * n ≤ flatteningProfile (coordProj S) + |S|`
-(`le_flatteningProfile_coordProj_add_card`).  This
+(`le_flatteningProfile_coordProj_add_card`).  The profile drops
+strictly below the ceiling `n * n` iff the killed set contains a
+full column and a full row — a cross
+(`flatteningProfile_coordProj_lt_sq_iff`, ceiling form
+`flatteningProfile_coordProj_eq_sq_iff`); killing fewer than `n`
+coordinates never drops it
+(`flatteningProfile_coordProj_eq_sq_of_card_lt`).  This
 is still the flattening baseline (at most `9` for `n = 3` from the
 substituted tensor alone), not Bläser's `19`: choosing a concrete
 non-coordinate `P` adapted to a hypothetical decomposition and a

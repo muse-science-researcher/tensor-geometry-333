@@ -131,7 +131,15 @@ and depending only on the standard axioms (`propext`,
   endpoints `flatteningProfile_coordProj_empty = n * n` and
   `flatteningProfile_coordProj_univ = 0`, and the quantitative
   trade-off `n * n ≤ flatteningProfile (coordProj S) + |S|`
-  (`le_flatteningProfile_coordProj_add_card`).
+  (`le_flatteningProfile_coordProj_add_card`).  The profile drops
+  strictly below the ceiling `n * n` iff the killed set contains a
+  full column and a full row — a cross
+  (`flatteningProfile_coordProj_lt_sq_iff`, with the ceiling
+  characterisation `flatteningProfile_coordProj_eq_sq_iff`); in
+  particular killing fewer than `n` coordinates never drops the
+  flattening bound (`flatteningProfile_coordProj_eq_sq_of_card_lt`).
+  For `n = 3`, going below `9` by coordinate substitution requires
+  killing a full row plus a full column.
   This is the
   general-subspace form of the flattening baseline, still at most
   `9` for `n = 3` from the substituted tensor alone — not
