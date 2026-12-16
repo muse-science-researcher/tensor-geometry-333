@@ -130,7 +130,16 @@ ceiling also has a coordinate cost: profile `< n * n` forces
 `|S| ≥ 2 * n - 1` killed coordinates
 (`card_ge_of_flatteningProfile_coordProj_lt_sq`); for `n = 3`,
 going below `9` costs at least `5`
-(`card_ge_five_of_flatteningProfile_coordProj_lt_nine`).  This
+(`card_ge_five_of_flatteningProfile_coordProj_lt_nine`).  The converse
+also holds: profile at most `n * (n - k)` iff the killed set
+contains at least `k` full rows and at least `k` full columns
+(`flatteningProfile_coordProj_le_iff_exists_full_rows_cols`), so
+full rows/columns are the only way to force the profile down.
+Hence every rung has a cost: profile at most `n * (n - k)` forces
+`|S| ≥ k * n + k * (n - k)` killed coordinates
+(`card_ge_of_flatteningProfile_coordProj_le`); for `n = 3`,
+profile at most `3` costs at least `8` of the `9` coordinates
+(`card_ge_eight_of_flatteningProfile_coordProj_le_three`).  This
 is still the flattening baseline (at most `9` for `n = 3` from the
 substituted tensor alone), not Bläser's `19`: choosing a concrete
 non-coordinate `P` adapted to a hypothetical decomposition and a

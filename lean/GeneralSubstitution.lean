@@ -1838,3 +1838,101 @@ theorem card_ge_five_of_flatteningProfile_coordProj_lt_nine
     (K := K) (by norm_num) S (by norm_num at h ⊢; exact h)
   norm_num at h'
   exact h'
+
+/-- **Necessary and sufficient for a profile drop**: the coordinate
+profile is at most `n * (n - k)` if and only if the killed set
+contains at least `k` full rows and at least `k` full columns.
+The forward direction is the converse of
+`flatteningProfile_coordProj_le_of_full_rows_cols`: the full rows
+and columns are exactly the complements of the non-full row/column
+index sets appearing in the exact formula
+`flatteningProfile_coordProj`.  So full rows/columns are not merely
+one way to force the profile down — they are the only way. -/
+theorem flatteningProfile_coordProj_le_iff_exists_full_rows_cols
+    {n k : ℕ} {K : Type*} [CommRing K] [Nontrivial K] (hn : 0 < n)
+    (hk : k ≤ n) (S : Finset (Fin n × Fin n)) :
+    flatteningProfile (K := K) (coordProj S) ≤ n * (n - k) ↔
+      ∃ P Q : Finset (Fin n), k ≤ P.card ∧ k ≤ Q.card ∧
+        (∀ p ∈ P, ∀ q, (p, q) ∈ S) ∧ (∀ q ∈ Q, ∀ p, (p, q) ∈ S) := by
+  constructor
+  · intro h
+    rw [flatteningProfile_coordProj] at h
+    set B := Finset.univ.filter (fun q => ∃ p, (p, q) ∉ S) with hB
+    set C := Finset.univ.filter (fun p => ∃ q, (p, q) ∉ S) with hC
+    have hB' : n * B.card ≤ n * (n - k) :=
+      le_trans (le_max_right _ _) (le_trans (le_max_left _ _) h)
+    have hC' : n * C.card ≤ n * (n - k) :=
+      le_trans (le_max_right _ _) h
+    have hBcard : B.card ≤ n - k := Nat.le_of_mul_le_mul_left hB' hn
+    have hCcard : C.card ≤ n - k := Nat.le_of_mul_le_mul_left hC' hn
+    refine ⟨Cᶜ, Bᶜ, ?_, ?_, ?_, ?_⟩
+    · rw [Finset.card_compl]
+      simp only [Fintype.card_fin]
+      omega
+    · rw [Finset.card_compl]
+      simp only [Fintype.card_fin]
+      omega
+    · intro p hp q
+      by_contra hcon
+      have hpC : p ∈ C := by
+        rw [hC]
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ p, q, hcon⟩
+      exact (Finset.mem_compl.mp hp) hpC
+    · intro q hq p
+      by_contra hcon
+      have hqB : q ∈ B := by
+        rw [hB]
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ q, p, hcon⟩
+      exact (Finset.mem_compl.mp hq) hqB
+  · rintro ⟨P, Q, hP, hQ, hPS, hQS⟩
+    exact flatteningProfile_coordProj_le_of_full_rows_cols hP hQ hPS hQS
+
+/-- **Generalised cost of a profile drop**: if the coordinate
+profile is at most `n * (n - k)`, then at least `k * n + k * (n - k)`
+coordinates were killed — `k` full rows and `k` full columns,
+overlapping in a `k × k` block.  This generalises
+`card_ge_of_flatteningProfile_coordProj_lt_sq` (the case `k = 1`,
+cost `2 * n - 1`) to every rung of the ladder
+`n * n, n * (n - 1), n * (n - 2), ...`. -/
+theorem card_ge_of_flatteningProfile_coordProj_le
+    {n k : ℕ} {K : Type*} [CommRing K] [Nontrivial K] (hn : 0 < n)
+    (hk : k ≤ n) (S : Finset (Fin n × Fin n))
+    (h : flatteningProfile (K := K) (coordProj S) ≤ n * (n - k)) :
+    k * n + k * (n - k) ≤ S.card := by
+  obtain ⟨P, Q, hP, hQ, hPS, hQS⟩ :=
+    (flatteningProfile_coordProj_le_iff_exists_full_rows_cols
+      hn hk S).mp h
+  obtain ⟨P', hP'P, hP'card⟩ := Finset.exists_subset_card_eq hP
+  obtain ⟨Q', hQ'Q, hQ'card⟩ := Finset.exists_subset_card_eq hQ
+  have hsub : (P' ×ˢ Finset.univ) ∪ (Finset.univ ×ˢ Q') ⊆ S := by
+    intro x hx
+    rcases Finset.mem_union.mp hx with hx | hx
+    · exact hPS x.1 (hP'P (Finset.mem_product.mp hx).1) x.2
+    · exact hQS x.2 (hQ'Q (Finset.mem_product.mp hx).2) x.1
+  have hinter :
+      (P' ×ˢ Finset.univ) ∩ (Finset.univ ×ˢ Q') = P' ×ˢ Q' := by
+    ext ⟨a, b⟩
+    simp [Finset.mem_product]
+  have hcard := Finset.card_le_card hsub
+  have hsum := Finset.card_union_add_card_inter
+    (P' ×ˢ Finset.univ) (Finset.univ ×ˢ Q')
+  rw [hinter, Finset.card_product, Finset.card_product,
+    Finset.card_product, hP'card, hQ'card] at hsum
+  simp only [Finset.card_univ, Fintype.card_fin] at hsum
+  have hmul : k * (n - k) + k * k = k * n := by
+    rw [← mul_add, Nat.sub_add_cancel hk]
+  have hcomm : n * k = k * n := Nat.mul_comm n k
+  omega
+
+/-- The `n = 3`, `k = 2` rung: a coordinate substitution of
+`⟨3,3,3⟩` whose flattening profile is at most `3` kills at least
+`8` of the `9` coordinates. -/
+theorem card_ge_eight_of_flatteningProfile_coordProj_le_three
+    {K : Type*} [CommRing K] [Nontrivial K]
+    (S : Finset (Fin 3 × Fin 3))
+    (h : flatteningProfile (K := K) (coordProj S) ≤ 3) :
+    8 ≤ S.card := by
+  have h' := card_ge_of_flatteningProfile_coordProj_le
+    (K := K) (k := 2) (by norm_num) (by norm_num) S (by simpa using h)
+  norm_num at h'
+  exact h'
