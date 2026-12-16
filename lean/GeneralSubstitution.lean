@@ -37,6 +37,14 @@ This file generalises both payloads to an arbitrary linear transform
   `n² ≤ r`.
 * `sq_le_of_rankLE_linProj_of_second_flattening_survives`: the
   general flattening bound under that condition.
+* `ThirdFlatteningSurvives` and
+  `sq_le_of_rankLE_linProj_of_third_flattening_survives`: the symmetric
+  third-flattening condition and bound, with
+  `coordProj_thirdFlatteningSurvives_of_no_full_row` recovering the
+  coordinate case.
+* `sq_add_card_le_of_linProj_substitution_of_second_flattening_survives`
+  / `..._of_third_flattening_survives`: capacity bounds
+  `n² + |J| ≤ r` for a general `P` killing the first factors in `J`.
 
 This does not by itself reach a new numerical bound (no concrete
 non-coordinate `P` is exhibited here with a decomposition-counting
@@ -122,8 +130,8 @@ theorem transformTensor_linProj_matMulTensor {n : ℕ} {K : Type*}
 
 Generalises `sq_le_of_rankLE_coordProj_of_no_full_column` from
 `coordProj S` to an arbitrary first-factor transform `P`. (The
-third-flattening / "no full row" analogue is symmetric and is not
-duplicated here; see `HANDOFF_REPORT.md`.) -/
+third-flattening / "no full row" analogue is at the end of this
+file.) -/
 
 /-- The condition on `P` under which the second flattening of the
 substituted tensor still forces `n² ≤ r`: for every target row index
@@ -217,3 +225,142 @@ theorem coordProj_secondFlatteningSurvives_of_no_full_column {n : ℕ}
       intro he
       exact hr (Prod.ext_iff.mp he).2.symm
     simp [coordProj, hne, hr]
+
+/-! ## Third flattening: the symmetric analogue
+
+The substituted tensor is
+`T (p,q) (r',s) (t,u) = if u = s then P (p,q) (t,r') else 0`
+(`transformTensor_linProj_matMulTensor`).  Probing it at second-factor
+index `(r', u₀)` therefore reads off `t ↦ P (p,q) (t, r')` on the
+third-factor slice `u = u₀`, which is what makes the third flattening
+survive under the condition below. -/
+
+/-- The condition on `P` under which the third flattening of the
+substituted tensor still forces `n² ≤ r`: for every target row index
+`t₀`, some probe `(p, q, r')` makes `t ↦ P (p, q) (t, r')` the
+indicator of `t₀`.  For `P = coordProj S` this holds exactly when `S`
+has no full row (`coordProj_thirdFlatteningSurvives_of_no_full_row`). -/
+def ThirdFlatteningSurvives {n : ℕ} {K : Type*} [CommRing K]
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) : Prop :=
+  ∀ t₀ : Fin n, ∃ p q r' : Fin n,
+    ∀ t : Fin n, P (p, q) (t, r') = if t = t₀ then (1 : K) else 0
+
+/-- Under `ThirdFlatteningSurvives P`, any decomposition of the
+`P`-substituted matrix multiplication tensor needs at least `n²`
+terms: the third factors `c i` stay linearly independent.  Symmetric
+to `sq_le_of_rankLE_linProj_of_second_flattening_survives`, with the
+probe furnished by `ThirdFlatteningSurvives` in place of the single
+surviving coordinate of `sq_le_of_rankLE_coordProj_of_no_full_row`. -/
+theorem sq_le_of_rankLE_linProj_of_third_flattening_survives {n r : ℕ}
+    {K : Type*} [Field K] {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    (hP : ThirdFlatteningSurvives P)
+    (h : RankLE
+      (transformTensor P idTransform idTransform (matMulTensor n K)) r) :
+    n * n ≤ r := by
+  obtain ⟨a, b, c, ha⟩ := h
+  have hli : LinearIndependent K
+      (fun tu : Fin n × Fin n => fun i => c i tu.1 tu.2) := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg ⟨t₀, u₀⟩
+    obtain ⟨p, q, r', hpqr⟩ := hP t₀
+    have hgi : ∀ i, ∑ tu, g tu * c i tu.1 tu.2 = 0 := by
+      intro i
+      have hi := congrFun hg i
+      simpa [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using hi
+    have key : g (t₀, u₀) =
+        ∑ tu, g tu *
+          transformTensor P idTransform idTransform
+            (matMulTensor n K) (p, q) (r', u₀) tu := by
+      rw [Finset.sum_eq_single (t₀, u₀)]
+      · rw [transformTensor_linProj_matMulTensor]
+        simp [hpqr]
+      · intro tu _ hne
+        obtain ⟨t, u⟩ := tu
+        rw [transformTensor_linProj_matMulTensor]
+        by_cases hu : u = u₀
+        · rw [if_pos hu, hpqr]
+          have ht : t ≠ t₀ := by
+            intro he
+            exact hne (Prod.ext he hu)
+          simp [ht]
+        · simp [hu]
+      · simp
+    rw [key]
+    have hterm : ∀ tu : Fin n × Fin n,
+        g tu *
+            transformTensor P idTransform idTransform
+              (matMulTensor n K) (p, q) (r', u₀) tu =
+          ∑ i, (g tu * c i tu.1 tu.2) * (a i p q * b i r' u₀) := by
+      intro ⟨t, u⟩
+      rw [ha p q r' u₀ t u, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    simp_rw [hterm]
+    rw [Finset.sum_comm]
+    exact Finset.sum_eq_zero fun i _ => by
+      rw [← Finset.sum_mul, hgi i, zero_mul]
+  have hcard := hli.fintype_card_le_finrank
+  simpa [Module.finrank_fintype_fun_eq_card] using hcard
+
+/-- `coordProj S` satisfies `ThirdFlatteningSurvives` exactly when `S`
+has no full row — reproducing the hypothesis of
+`sq_le_of_rankLE_coordProj_of_no_full_row`, so the general machinery
+recovers the coordinate-case theorem. -/
+theorem coordProj_thirdFlatteningSurvives_of_no_full_row {n : ℕ}
+    {K : Type*} [CommRing K] (S : Finset (Fin n × Fin n))
+    (hS : ∀ p, ∃ q, (p, q) ∉ S) :
+    ThirdFlatteningSurvives (K := K) (coordProj S) := by
+  intro t₀
+  obtain ⟨q₀, hq₀⟩ := hS t₀
+  refine ⟨t₀, q₀, q₀, ?_⟩
+  intro t
+  by_cases ht : t = t₀
+  · subst ht
+    simp [coordProj, hq₀]
+  · have hne : (t₀, q₀) ≠ (t, q₀) := by
+      intro he
+      exact ht (Prod.ext_iff.mp he).1.symm
+    simp [coordProj, hne, ht]
+
+/-! ## Capacity bounds for a general substitution
+
+Feeding the two flattening bounds above into the counting skeleton
+`add_card_le_of_substitution`: if `P` kills the first factors of the
+terms in `J` and either flattening of the substituted tensor
+survives, then `n² + |J| ≤ r`.  This is the general-`P` form of
+`sq_add_card_le_of_coord_substitution_of_no_full_column` /
+`..._of_no_full_row`; for `n = 3` it still gives at most `9 + |J|`,
+so it is a baseline for, not a proof of, Bläser's `19`. -/
+
+/-- Capacity bound, second-flattening form, for a general first-factor
+transform `P`. -/
+theorem sq_add_card_le_of_linProj_substitution_of_second_flattening_survives
+    {n r : ℕ} {K : Type*} [Field K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    (hP : SecondFlatteningSurvives P)
+    {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      matMulTensor n K (p, q) (r', s) (t, u) =
+        ∑ i, a i p q * b i r' s * c i t u)
+    (J : Finset (Fin r))
+    (hJ : ∀ i ∈ J, ∀ p q, ∑ x', P (p, q) x' * a i x'.1 x'.2 = 0) :
+    n * n + J.card ≤ r :=
+  add_card_le_of_substitution P idTransform idTransform ha J hJ
+    fun _ hs =>
+      sq_le_of_rankLE_linProj_of_second_flattening_survives hP hs
+
+/-- Capacity bound, third-flattening form, for a general first-factor
+transform `P`. -/
+theorem sq_add_card_le_of_linProj_substitution_of_third_flattening_survives
+    {n r : ℕ} {K : Type*} [Field K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    (hP : ThirdFlatteningSurvives P)
+    {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      matMulTensor n K (p, q) (r', s) (t, u) =
+        ∑ i, a i p q * b i r' s * c i t u)
+    (J : Finset (Fin r))
+    (hJ : ∀ i ∈ J, ∀ p q, ∑ x', P (p, q) x' * a i x'.1 x'.2 = 0) :
+    n * n + J.card ≤ r :=
+  add_card_le_of_substitution P idTransform idTransform ha J hJ
+    fun _ hs =>
+      sq_le_of_rankLE_linProj_of_third_flattening_survives hP hs
