@@ -1238,3 +1238,116 @@ theorem flatteningProfile_le_tensorRank {n : ℕ} {K : Type*}
   have h2 := mul_card_probeSet_le_of_rankLE_linProj_second_flattening hr
   have h3 := mul_card_probeSet_le_of_rankLE_linProj_third_flattening hr
   omega
+
+/-! ## Monotonicity in the killed set, and the coordinate trade-off
+
+Killing more coordinates can only shrink every probe set: for
+`S ⊆ T` each probe set of `coordProj T` is contained in the
+corresponding probe set of `coordProj S`, so the profile is
+antitone in the killed set.  This is the formal content of the
+substitution trade-off on the flattening side — a larger killed
+set may kill more decomposition terms, but the flattening bound
+certified for the substituted tensor never goes up.  The two
+endpoints of the coordinate family are `S = ∅` (profile `n * n`,
+no substitution) and `S = univ` (profile `0`, kill everything),
+and quantitatively `n * n ≤ flatteningProfile (coordProj S) +
+|S|`: the profile drops below the ceiling only by at most the
+number of coordinates killed, via the surviving-coordinate term.
+That last inequality is weak in the other direction — killing one
+coordinate in each column leaves the profile at `n * n` through
+the second flattening — which is exactly why coordinate choice,
+not just killed-set size, matters for substitution arguments. -/
+
+/-- Killing more coordinates shrinks the first probe set. -/
+theorem firstFlatteningProbeSet_coordProj_mono {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] {S T : Finset (Fin n × Fin n)}
+    (hST : S ⊆ T) :
+    firstFlatteningProbeSet (K := K) (coordProj T) ⊆
+      firstFlatteningProbeSet (K := K) (coordProj S) := by
+  rw [firstFlatteningProbeSet_coordProj, firstFlatteningProbeSet_coordProj]
+  exact Finset.compl_subset_compl.mpr hST
+
+/-- Killing more coordinates shrinks the second probe set:
+a column not fully killed by `T` is not fully killed by `S ⊆ T`
+either. -/
+theorem secondFlatteningProbeSet_coordProj_mono {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] {S T : Finset (Fin n × Fin n)}
+    (hST : S ⊆ T) :
+    secondFlatteningProbeSet (K := K) (coordProj T) ⊆
+      secondFlatteningProbeSet (K := K) (coordProj S) := by
+  rw [secondFlatteningProbeSet_coordProj, secondFlatteningProbeSet_coordProj]
+  intro q hq
+  obtain ⟨-, p, hp⟩ := Finset.mem_filter.mp hq
+  exact Finset.mem_filter.mpr
+    ⟨Finset.mem_univ q, p, fun h => hp (hST h)⟩
+
+/-- Killing more coordinates shrinks the third probe set. -/
+theorem thirdFlatteningProbeSet_coordProj_mono {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] {S T : Finset (Fin n × Fin n)}
+    (hST : S ⊆ T) :
+    thirdFlatteningProbeSet (K := K) (coordProj T) ⊆
+      thirdFlatteningProbeSet (K := K) (coordProj S) := by
+  rw [thirdFlatteningProbeSet_coordProj, thirdFlatteningProbeSet_coordProj]
+  intro p hp
+  obtain ⟨-, q, hq⟩ := Finset.mem_filter.mp hp
+  exact Finset.mem_filter.mpr
+    ⟨Finset.mem_univ p, q, fun h => hq (hST h)⟩
+
+/-- **The profile is antitone in the killed set.**  Enlarging the
+set of killed coordinates never raises the flattening bound
+certified for the substituted tensor. -/
+theorem flatteningProfile_coordProj_mono {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] {S T : Finset (Fin n × Fin n)}
+    (hST : S ⊆ T) :
+    flatteningProfile (K := K) (coordProj T) ≤
+      flatteningProfile (K := K) (coordProj S) := by
+  unfold flatteningProfile
+  have h1 := Finset.card_le_card
+    (firstFlatteningProbeSet_coordProj_mono (K := K) hST)
+  have h2 := Nat.mul_le_mul_left n (Finset.card_le_card
+    (secondFlatteningProbeSet_coordProj_mono (K := K) hST))
+  have h3 := Nat.mul_le_mul_left n (Finset.card_le_card
+    (thirdFlatteningProbeSet_coordProj_mono (K := K) hST))
+  omega
+
+/-- Endpoint of the coordinate family: killing nothing is no
+substitution, with profile exactly `n * n`. -/
+theorem flatteningProfile_coordProj_empty {n : ℕ} {K : Type*}
+    [CommRing K] :
+    flatteningProfile (K := K) (coordProj (∅ : Finset (Fin n × Fin n))) =
+      n * n := by
+  have h : coordProj (K := K) (∅ : Finset (Fin n × Fin n)) =
+      idTransform (n := n) := by
+    funext x x'
+    simp [coordProj, idTransform]
+  rw [h]
+  exact flatteningProfile_idTransform
+
+/-- Endpoint of the coordinate family: killing every coordinate
+has profile `0`. -/
+theorem flatteningProfile_coordProj_univ {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] :
+    flatteningProfile (K := K)
+        (coordProj (Finset.univ : Finset (Fin n × Fin n))) = 0 := by
+  have h : coordProj (K := K) (Finset.univ : Finset (Fin n × Fin n)) =
+      (fun _ _ => (0 : K)) := by
+    funext x x'
+    simp [coordProj]
+  rw [h]
+  exact flatteningProfile_zero
+
+/-- Quantitative trade-off: the profile of `coordProj S` drops
+below the ceiling `n * n` by at most `|S|`, through the
+surviving-coordinate term `|Sᶜ|` of the exact formula. -/
+theorem le_flatteningProfile_coordProj_add_card {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] (S : Finset (Fin n × Fin n)) :
+    n * n ≤ flatteningProfile (K := K) (coordProj S) + S.card := by
+  rw [flatteningProfile_coordProj]
+  have hcard : Sᶜ.card + S.card = n * n := by
+    rw [Finset.card_compl]
+    have hle : S.card ≤ n * n := by
+      have h := Finset.card_le_univ S
+      simpa [Fintype.card_prod] using h
+    simp [Fintype.card_prod]
+    omega
+  omega

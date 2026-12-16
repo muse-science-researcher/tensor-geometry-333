@@ -347,7 +347,14 @@ is sharp) and $\texttt{flatteningProfile}\ 0=0$ (killing everything
 certifies nothing), the coordinate formula is exact
 (\texttt{flatteningProfile\_coordProj}), and the profile bounds the
 rank of the substituted tensor itself
-(\texttt{flatteningProfile\_le\_tensorRank}).  The choice of a
+(\texttt{flatteningProfile\_le\_tensorRank}).  For coordinate
+substitution the profile is antitone in the killed set
+(\texttt{flatteningProfile\_coordProj\_mono}: killing more
+coordinates shrinks every probe set), the coordinate endpoints are
+$\texttt{coordProj}\ \emptyset$ with profile $n^2$ and
+$\texttt{coordProj}\ \mathrm{univ}$ with profile $0$, and
+$n^2\le\texttt{flatteningProfile}\ (\texttt{coordProj}\ S)+|S|$
+(\texttt{le\_flatteningProfile\_coordProj\_add\_card}).  The choice of a
 concrete $P$ (or $S$) adapted to a hypothetical decomposition, and
 sharper lower bounds for the substituted tensor than the flattening
 baseline, are not formalised there.

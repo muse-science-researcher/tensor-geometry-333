@@ -125,7 +125,13 @@ and depending only on the standard axioms (`propext`,
   endpoints `flatteningProfile_idTransform = n * n` (ceiling sharp)
   and `flatteningProfile_zero = 0` (killing everything certifies
   nothing), and `flatteningProfile_le_tensorRank` (the profile
-  bounds the rank of the substituted tensor itself).
+  bounds the rank of the substituted tensor itself).  For
+  coordinate substitution the profile is antitone in the killed
+  set (`flatteningProfile_coordProj_mono`), with coordinate
+  endpoints `flatteningProfile_coordProj_empty = n * n` and
+  `flatteningProfile_coordProj_univ = 0`, and the quantitative
+  trade-off `n * n ≤ flatteningProfile (coordProj S) + |S|`
+  (`le_flatteningProfile_coordProj_add_card`).
   This is the
   general-subspace form of the flattening baseline, still at most
   `9` for `n = 3` from the substituted tensor alone — not

@@ -99,7 +99,15 @@ endpoints `flatteningProfile_idTransform = n * n` (the ceiling is
 sharp; no substitution recovers the plain flattening bound) and
 `flatteningProfile_zero = 0` (killing everything certifies
 nothing), and `flatteningProfile_le_tensorRank` (the profile
-bounds the rank of the substituted tensor itself).  This
+bounds the rank of the substituted tensor itself).  For coordinate
+substitution the profile is also antitone in the killed set
+(`flatteningProfile_coordProj_mono`: killing more coordinates
+shrinks every probe set, so the certified flattening bound never
+goes up), with coordinate endpoints
+`flatteningProfile_coordProj_empty = n * n` and
+`flatteningProfile_coordProj_univ = 0`, and the quantitative
+trade-off `n * n ≤ flatteningProfile (coordProj S) + |S|`
+(`le_flatteningProfile_coordProj_add_card`).  This
 is still the flattening baseline (at most `9` for `n = 3` from the
 substituted tensor alone), not Bläser's `19`: choosing a concrete
 non-coordinate `P` adapted to a hypothetical decomposition and a
