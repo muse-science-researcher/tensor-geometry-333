@@ -50,7 +50,15 @@ first, and the twice-substituted tensor needs at least `m` terms,
 then `m + |J₁| + |J₂| ≤ r`); for coordinate substitutions
 `composeTransform_coordProj` shows zeroing `S₁` then `S₂` is
 algebraically zeroing `S₁ ∪ S₂`, so the adaptivity is in choosing
-the next set from the survivors.  Choosing `S` adapted to a hypothetical
+the next set from the survivors.  The counting skeleton also has
+second- and third-factor forms (`rankLE_of_zero_second_factor` /
+`rankLE_of_zero_third_factor` and
+`add_card_le_of_substitution_second` /
+`add_card_le_of_substitution_third`): a substitution killing the
+second, resp. third, factor of every term in `J` gives the same
+`m + |J| ≤ r` conclusion, so a projection acting on any factor
+(in particular the output factor, as in commutator-type arguments)
+fits the same frame.  Choosing `S` adapted to a hypothetical
 decomposition, the general-subspace form, and sharper substituted
 bounds remain unformalised.
 

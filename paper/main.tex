@@ -310,7 +310,12 @@ for coordinate substitutions, zeroing $S_1$ then $S_2$ is
 algebraically zeroing $S_1\cup S_2$
 (\texttt{composeTransform\_coordProj}), so the adaptivity of the
 classical argument lies in choosing the next set from the survivors,
-not in the algebra.  The general subspace form, the choice of $S$
+not in the algebra.  The counting skeleton is also formalised for
+substitutions killing the second or third factor of the terms in
+$J$ (\texttt{add\_card\_le\_of\_substitution\_second},
+\texttt{add\_card\_le\_of\_substitution\_third}), so a projection
+acting on any of the three factors can be fed into the same
+$m+|J|\le r$ frame.  The general subspace form, the choice of $S$
 adapted to a hypothetical decomposition, and sharper lower bounds
 for the substituted tensor are not formalised there.
 

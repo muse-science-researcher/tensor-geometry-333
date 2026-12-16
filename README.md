@@ -86,6 +86,18 @@ and depending only on the standard axioms (`propext`,
   beat. Choosing `S`, the general-subspace form, and sharper
   substituted bounds remain open formalisation work.
 
+- Iterated substitution and factor variants: if a first
+  substitution kills `J₁`, a second kills a disjoint `J₂` after the
+  first, and the twice-substituted tensor needs at least `m` terms,
+  then `m + |J₁| + |J₂| ≤ r`
+  (`add_card_add_card_le_of_iterated_substitution`); for coordinate
+  substitutions zeroing `S₁` then `S₂` is zeroing `S₁ ∪ S₂`
+  (`composeTransform_coordProj`).  The counting skeleton also holds
+  when the substitution kills the second or third factor
+  (`add_card_le_of_substitution_second` /
+  `add_card_le_of_substitution_third`), so a projection acting on
+  any factor fits the same frame.
+
 Not yet formalised: border rank, Young flattenings (15),
 apolarity (17), and the substitution argument (19). The paper
 draft (`paper/main.tex`) records definitions, conventions, the

@@ -526,6 +526,116 @@ theorem le_of_transform {n m : ℕ} {K : Type*} [CommRing K]
     {r : ℕ} (h : RankLE T r) : m ≤ r :=
   hm r (h.transform P Q R)
 
+/-! ## Substitution counting on the second and third factors
+
+The counting skeleton above was stated for the first factor, but a
+substitution argument may kill terms through any of the three
+factors (the classical arguments use whichever factor the chosen
+projection acts on).  The two variants below record that the same
+`m + |J| ≤ r` conclusion holds when the substitution kills the
+second, resp. third, factor of every term in `J`.  The proofs are
+the first-factor proof with the zero factor moved. -/
+
+/-- Deleting terms whose second factor is zero. -/
+theorem rankLE_of_zero_second_factor {n r : ℕ} {K : Type*} [CommRing K]
+    {T : Tensor3 n K} {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      T (p, q) (r', s) (t, u) = ∑ i, a i p q * b i r' s * c i t u)
+    (J : Finset (Fin r)) (hJ : ∀ i ∈ J, ∀ p q, b i p q = 0) :
+    RankLE T (r - J.card) := by
+  have hcard : Jᶜ.card = r - J.card := by
+    rw [Finset.card_compl, Fintype.card_fin]
+  let e := Jᶜ.orderIsoOfFin hcard
+  refine ⟨fun i => a (e i).1, fun i => b (e i).1, fun i => c (e i).1,
+    fun p q r' s t u => ?_⟩
+  rw [ha p q r' s t u]
+  have hsum : (∑ i, a (e i).1 p q * b (e i).1 r' s * c (e i).1 t u) =
+      ∑ i ∈ Jᶜ, a i p q * b i r' s * c i t u := by
+    exact (Equiv.sum_comp e.toEquiv
+      (fun i : ↥Jᶜ => a i.1 p q * b i.1 r' s * c i.1 t u)).trans
+      (Finset.sum_coe_sort Jᶜ
+        (fun i => a i p q * b i r' s * c i t u))
+  rw [hsum]
+  exact (Finset.sum_subset (Finset.subset_univ Jᶜ) (fun i _ hi => by
+    have hiJ : i ∈ J := by
+      by_contra hcon
+      exact hi (Finset.mem_compl.mpr hcon)
+    rw [hJ i hiJ r' s, mul_zero, zero_mul])).symm
+
+/-- Deleting terms whose third factor is zero. -/
+theorem rankLE_of_zero_third_factor {n r : ℕ} {K : Type*} [CommRing K]
+    {T : Tensor3 n K} {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      T (p, q) (r', s) (t, u) = ∑ i, a i p q * b i r' s * c i t u)
+    (J : Finset (Fin r)) (hJ : ∀ i ∈ J, ∀ p q, c i p q = 0) :
+    RankLE T (r - J.card) := by
+  have hcard : Jᶜ.card = r - J.card := by
+    rw [Finset.card_compl, Fintype.card_fin]
+  let e := Jᶜ.orderIsoOfFin hcard
+  refine ⟨fun i => a (e i).1, fun i => b (e i).1, fun i => c (e i).1,
+    fun p q r' s t u => ?_⟩
+  rw [ha p q r' s t u]
+  have hsum : (∑ i, a (e i).1 p q * b (e i).1 r' s * c (e i).1 t u) =
+      ∑ i ∈ Jᶜ, a i p q * b i r' s * c i t u := by
+    exact (Equiv.sum_comp e.toEquiv
+      (fun i : ↥Jᶜ => a i.1 p q * b i.1 r' s * c i.1 t u)).trans
+      (Finset.sum_coe_sort Jᶜ
+        (fun i => a i p q * b i r' s * c i t u))
+  rw [hsum]
+  exact (Finset.sum_subset (Finset.subset_univ Jᶜ) (fun i _ hi => by
+    have hiJ : i ∈ J := by
+      by_contra hcon
+      exact hi (Finset.mem_compl.mpr hcon)
+    rw [hJ i hiJ t u, mul_zero])).symm
+
+/-- Substitution counting, second-factor form: if the substitution
+kills the second factor of every term in `J` and the substituted
+tensor needs at least `m` terms, then `m + |J| ≤ r`. -/
+theorem add_card_le_of_substitution_second {n r m : ℕ} {K : Type*}
+    [CommRing K]
+    (P Q R : (Fin n × Fin n) → (Fin n × Fin n) → K)
+    {T : Tensor3 n K} {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      T (p, q) (r', s) (t, u) = ∑ i, a i p q * b i r' s * c i t u)
+    (J : Finset (Fin r))
+    (hJ : ∀ i ∈ J, ∀ p q, ∑ y', Q (p, q) y' * b i y'.1 y'.2 = 0)
+    (hm : ∀ s, RankLE (transformTensor P Q R T) s → m ≤ s) :
+    m + J.card ≤ r := by
+  have hsurv : RankLE (transformTensor P Q R T) (r - J.card) :=
+    rankLE_of_zero_second_factor
+      (fun p q r' s t u => transformTensor_eq_sum P Q R ha p q r' s t u)
+      J hJ
+  have hle := hm _ hsurv
+  have hJr : J.card ≤ r := by
+    calc J.card ≤ Fintype.card (Fin r) := Finset.card_le_univ J
+      _ = r := Fintype.card_fin r
+  omega
+
+/-- Substitution counting, third-factor form: if the substitution
+kills the third factor of every term in `J` and the substituted
+tensor needs at least `m` terms, then `m + |J| ≤ r`.  This is the
+form consumed when the projection in a commutator-type argument
+acts on the output (third) factor. -/
+theorem add_card_le_of_substitution_third {n r m : ℕ} {K : Type*}
+    [CommRing K]
+    (P Q R : (Fin n × Fin n) → (Fin n × Fin n) → K)
+    {T : Tensor3 n K} {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      T (p, q) (r', s) (t, u) = ∑ i, a i p q * b i r' s * c i t u)
+    (J : Finset (Fin r))
+    (hJ : ∀ i ∈ J, ∀ p q, ∑ z', R (p, q) z' * c i z'.1 z'.2 = 0)
+    (hm : ∀ s, RankLE (transformTensor P Q R T) s → m ≤ s) :
+    m + J.card ≤ r := by
+  have hsurv : RankLE (transformTensor P Q R T) (r - J.card) :=
+    rankLE_of_zero_third_factor
+      (fun p q r' s t u => transformTensor_eq_sum P Q R ha p q r' s t u)
+      J hJ
+  have hle := hm _ hsurv
+  have hJr : J.card ≤ r := by
+    calc J.card ≤ Fintype.card (Fin r) := Finset.card_le_univ J
+      _ = r := Fintype.card_fin r
+  omega
+
 /-! ## Coordinate substitution: setting variables to zero
 
 The substitution method, concretely, sets some of the first-factor
