@@ -119,7 +119,13 @@ and depending only on the standard axioms (`propext`,
   (`first/second/thirdFlatteningProbeSet_coordProj`), and the
   profile term is at most `n * n` for every `P`
   (`flatteningProfile_le`): flattenings under any substitution
-  never certify more than `n^2` for the substituted tensor.
+  never certify more than `n^2` for the substituted tensor.  The
+  profile is named as a single number, `flatteningProfile P`, with
+  the exact coordinate formula `flatteningProfile_coordProj`, the
+  endpoints `flatteningProfile_idTransform = n * n` (ceiling sharp)
+  and `flatteningProfile_zero = 0` (killing everything certifies
+  nothing), and `flatteningProfile_le_tensorRank` (the profile
+  bounds the rank of the substituted tensor itself).
   This is the
   general-subspace form of the flattening baseline, still at most
   `9` for `n = 3` from the substituted tensor alone — not

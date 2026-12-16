@@ -89,7 +89,17 @@ coordinates, non-full columns and non-full rows
 (`first/second/thirdFlatteningProbeSet_coordProj`), and the profile
 term is at most `n * n` for every `P` (`flatteningProfile_le`):
 flattenings under any substitution never certify more than `n^2`
-for the substituted tensor.  This
+for the substituted tensor.  The profile is also named as a single
+number, `flatteningProfile P`, with the capacity bound
+(`flatteningProfile_add_card_le`) and ceiling
+(`flatteningProfile_le_sq`) restated about it, the exact coordinate
+formula `flatteningProfile_coordProj`
+(`max(|Sᶜ|, n·#{non-full columns}, n·#{non-full rows})`), the two
+endpoints `flatteningProfile_idTransform = n * n` (the ceiling is
+sharp; no substitution recovers the plain flattening bound) and
+`flatteningProfile_zero = 0` (killing everything certifies
+nothing), and `flatteningProfile_le_tensorRank` (the profile
+bounds the rank of the substituted tensor itself).  This
 is still the flattening baseline (at most `9` for `n = 3` from the
 substituted tensor alone), not Bläser's `19`: choosing a concrete
 non-coordinate `P` adapted to a hypothetical decomposition and a

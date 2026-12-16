@@ -69,6 +69,13 @@ This file generalises both payloads to an arbitrary linear transform
   (`first/second/thirdFlatteningProbeSet_coordProj`): the probe
   sets of `coordProj S` are exactly the surviving coordinates,
   non-full columns and non-full rows — no hidden extra probes.
+* The profile as a single number, `flatteningProfile P`, with the
+  capacity bound and ceiling restated about it, the exact
+  coordinate formula `flatteningProfile_coordProj`, the two
+  endpoints `flatteningProfile_idTransform = n * n` (ceiling sharp)
+  and `flatteningProfile_zero = 0` (killing everything certifies
+  nothing), and `flatteningProfile_le_tensorRank`: the profile
+  bounds the rank of the substituted tensor itself.
 
 This does not by itself reach a new numerical bound (no concrete
 non-coordinate `P` is exhibited here with a decomposition-counting
@@ -1050,3 +1057,184 @@ theorem thirdFlatteningProbeSet_coordProj {n : ℕ} {K : Type*}
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, q, hS⟩
   · rw [if_neg hc] at h1
     exact absurd h1.symm one_ne_zero
+
+/-! ## The flattening profile as a single number, and its endpoints
+
+The profile term `max(|probe₁(P)|, n·|probe₂(P)|, n·|probe₃(P)|)`
+has so far appeared only inline.  Naming it `flatteningProfile P`
+lets the capacity bound, the ceiling, the exact coordinate formula
+and the two endpoints be stated about one object:
+
+* `P = idTransform` (no substitution): the profile is exactly
+  `n * n`, so the ceiling `flatteningProfile_le` is sharp and the
+  plain flattening bound `n² ≤ r` is the `J = ∅` case.
+* `P = 0` (kill everything): the profile is `0`.  Killing more terms
+  is bought with a smaller substituted bound; the profile measures
+  exactly the flattening side of that trade-off, and at the extreme
+  it certifies nothing.
+* `flatteningProfile_coordProj`: for coordinate substitution the
+  profile is exactly `max(|Sᶜ|, n·#{non-full columns},
+  n·#{non-full rows})`, combining the three exactness theorems.
+* `flatteningProfile_le_tensorRank`: the profile is a lower bound
+  for the rank of the substituted tensor itself, in the
+  `tensorRank` sense, not only for every decomposition length. -/
+
+/-- The flattening profile of a first-factor transform `P`: the
+largest lower bound for the substituted tensor that the three
+flattenings certify. -/
+noncomputable def flatteningProfile {n : ℕ} {K : Type*} [CommRing K]
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) : ℕ :=
+  max (max (firstFlatteningProbeSet P).card
+      (n * (secondFlatteningProbeSet P).card))
+    (n * (thirdFlatteningProbeSet P).card)
+
+/-- Capacity bound in profile form: profile plus killed terms is at
+most the decomposition length. -/
+theorem flatteningProfile_add_card_le {n r : ℕ} {K : Type*} [Field K]
+    {P : (Fin n × Fin n) → (Fin n × Fin n) → K}
+    {a b c : Fin r → Mat n K}
+    (ha : ∀ p q r' s t u,
+      matMulTensor n K (p, q) (r', s) (t, u) =
+        ∑ i, a i p q * b i r' s * c i t u)
+    (J : Finset (Fin r))
+    (hJ : ∀ i ∈ J, ∀ p q, ∑ x', P (p, q) x' * a i x'.1 x'.2 = 0) :
+    flatteningProfile P + J.card ≤ r :=
+  flatteningProfile_add_card_le_of_linProj_substitution ha J hJ
+
+/-- The profile ceiling in profile form. -/
+theorem flatteningProfile_le_sq {n : ℕ} {K : Type*} [CommRing K]
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    flatteningProfile P ≤ n * n :=
+  flatteningProfile_le P
+
+/-- Exact coordinate formula: the profile of `coordProj S` is
+`max(|Sᶜ|, n·#{non-full columns}, n·#{non-full rows})`. -/
+theorem flatteningProfile_coordProj {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] (S : Finset (Fin n × Fin n)) :
+    flatteningProfile (K := K) (coordProj S) =
+      max (max Sᶜ.card
+          (n * (Finset.univ.filter (fun q => ∃ p, (p, q) ∉ S)).card))
+        (n * (Finset.univ.filter (fun p => ∃ q, (p, q) ∉ S)).card) := by
+  unfold flatteningProfile
+  rw [firstFlatteningProbeSet_coordProj,
+    secondFlatteningProbeSet_coordProj,
+    thirdFlatteningProbeSet_coordProj]
+
+/-- With no substitution every first-factor coordinate admits a
+probe. -/
+theorem firstFlatteningProbeSet_idTransform {n : ℕ} {K : Type*}
+    [CommRing K] :
+    firstFlatteningProbeSet (K := K) (idTransform (n := n)) =
+      Finset.univ := by
+  apply Finset.eq_univ_of_forall
+  rintro ⟨p₀, q₀⟩
+  refine mem_firstFlatteningProbeSet.mpr ⟨p₀, q₀, fun p q => ?_⟩
+  by_cases h : (p, q) = (p₀, q₀)
+  · simp [idTransform, h]
+  · simp [idTransform, h]
+
+/-- With no substitution every second-factor row index admits a
+probe. -/
+theorem secondFlatteningProbeSet_idTransform {n : ℕ} {K : Type*}
+    [CommRing K] :
+    secondFlatteningProbeSet (K := K) (idTransform (n := n)) =
+      Finset.univ := by
+  apply Finset.eq_univ_of_forall
+  intro r₀
+  refine mem_secondFlatteningProbeSet.mpr ⟨r₀, r₀, r₀, fun r' => ?_⟩
+  by_cases h : r' = r₀
+  · subst h; simp [idTransform]
+  · have hpair : (r₀, r₀) ≠ (r₀, r') :=
+      fun he => h (congrArg Prod.snd he).symm
+    simp [idTransform, h, hpair]
+
+/-- With no substitution every third-factor row index admits a
+probe. -/
+theorem thirdFlatteningProbeSet_idTransform {n : ℕ} {K : Type*}
+    [CommRing K] :
+    thirdFlatteningProbeSet (K := K) (idTransform (n := n)) =
+      Finset.univ := by
+  apply Finset.eq_univ_of_forall
+  intro t₀
+  refine mem_thirdFlatteningProbeSet.mpr ⟨t₀, t₀, t₀, fun t => ?_⟩
+  by_cases h : t = t₀
+  · subst h; simp [idTransform]
+  · have hpair : (t₀, t₀) ≠ (t, t₀) :=
+      fun he => h (congrArg Prod.fst he).symm
+    simp [idTransform, h, hpair]
+
+/-- The ceiling is sharp: no substitution has profile exactly
+`n * n`, recovering the plain flattening bound. -/
+theorem flatteningProfile_idTransform {n : ℕ} {K : Type*}
+    [CommRing K] :
+    flatteningProfile (K := K) (idTransform (n := n)) = n * n := by
+  unfold flatteningProfile
+  rw [firstFlatteningProbeSet_idTransform,
+    secondFlatteningProbeSet_idTransform,
+    thirdFlatteningProbeSet_idTransform]
+  simp [Fintype.card_prod]
+
+/-- Killing everything admits no first-flattening probe. -/
+theorem firstFlatteningProbeSet_zero {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] :
+    firstFlatteningProbeSet (K := K)
+        ((fun _ _ => (0 : K)) : (Fin n × Fin n) → (Fin n × Fin n) → K) = ∅ := by
+  apply Finset.eq_empty_of_forall_not_mem
+  intro pq hpq
+  obtain ⟨t, r', h⟩ := mem_firstFlatteningProbeSet.mp hpq
+  have h1 := h pq.1 pq.2
+  rw [Prod.mk.eta, if_pos rfl] at h1
+  exact one_ne_zero h1.symm
+
+/-- Killing everything admits no second-flattening probe. -/
+theorem secondFlatteningProbeSet_zero {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] :
+    secondFlatteningProbeSet (K := K)
+        ((fun _ _ => (0 : K)) : (Fin n × Fin n) → (Fin n × Fin n) → K) = ∅ := by
+  apply Finset.eq_empty_of_forall_not_mem
+  intro r₀ hr₀
+  obtain ⟨p, q, t, h⟩ := mem_secondFlatteningProbeSet.mp hr₀
+  have h1 := h r₀
+  rw [if_pos rfl] at h1
+  exact one_ne_zero h1.symm
+
+/-- Killing everything admits no third-flattening probe. -/
+theorem thirdFlatteningProbeSet_zero {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] :
+    thirdFlatteningProbeSet (K := K)
+        ((fun _ _ => (0 : K)) : (Fin n × Fin n) → (Fin n × Fin n) → K) = ∅ := by
+  apply Finset.eq_empty_of_forall_not_mem
+  intro t₀ ht₀
+  obtain ⟨p, q, r', h⟩ := mem_thirdFlatteningProbeSet.mp ht₀
+  have h1 := h t₀
+  rw [if_pos rfl] at h1
+  exact one_ne_zero h1.symm
+
+/-- The other endpoint: the zero substitution has profile `0`.
+Killing every term certifies nothing about the substituted tensor. -/
+theorem flatteningProfile_zero {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] :
+    flatteningProfile (K := K) ((fun _ _ => (0 : K)) : (Fin n × Fin n) → (Fin n × Fin n) → K) = 0 := by
+  unfold flatteningProfile
+  rw [firstFlatteningProbeSet_zero, secondFlatteningProbeSet_zero,
+    thirdFlatteningProbeSet_zero]
+  simp
+
+/-- The profile bounds the rank of the substituted tensor itself:
+`flatteningProfile P ≤ tensorRank (P-substituted ⟨n,n,n⟩)`,
+whenever some decomposition of the substituted tensor exists. -/
+theorem flatteningProfile_le_tensorRank {n : ℕ} {K : Type*}
+    [Field K] (P : (Fin n × Fin n) → (Fin n × Fin n) → K)
+    (h : ∃ r, RankLE
+      (transformTensor P idTransform idTransform
+        (matMulTensor n K)) r) :
+    flatteningProfile P ≤ tensorRank
+      (transformTensor P idTransform idTransform
+        (matMulTensor n K)) := by
+  apply le_tensorRank h
+  intro r hr
+  unfold flatteningProfile
+  have h1 := card_probeSet_le_of_rankLE_linProj_first_flattening hr
+  have h2 := mul_card_probeSet_le_of_rankLE_linProj_second_flattening hr
+  have h3 := mul_card_probeSet_le_of_rankLE_linProj_third_flattening hr
+  omega

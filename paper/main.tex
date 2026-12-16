@@ -335,8 +335,19 @@ the three partial bounds package into the flattening profile bound
 $\max(|\mathrm{probe}_1(P)|,\,n|\mathrm{probe}_2(P)|,\,
 n|\mathrm{probe}_3(P)|)+|J|\le r$
 (\texttt{flatteningProfile\_add\_card\_le\_of\_linProj\_substitution});
-for $P=\texttt{coordProj}\ S$ the probe sets contain the surviving
-coordinates, non-full columns and non-full rows.  The choice of a
+for $P=\texttt{coordProj}\ S$ the probe sets are exactly the surviving
+coordinates, non-full columns and non-full rows
+(\texttt{first/second/thirdFlatteningProbeSet\_coordProj}), and the
+profile term is at most $n^2$ for every $P$
+(\texttt{flatteningProfile\_le}): flattenings under any substitution
+never certify more than $n^2$ for the substituted tensor.  Naming the
+profile term $\texttt{flatteningProfile}\ P$, the endpoints are
+$\texttt{flatteningProfile}\ \texttt{idTransform}=n^2$ (the ceiling
+is sharp) and $\texttt{flatteningProfile}\ 0=0$ (killing everything
+certifies nothing), the coordinate formula is exact
+(\texttt{flatteningProfile\_coordProj}), and the profile bounds the
+rank of the substituted tensor itself
+(\texttt{flatteningProfile\_le\_tensorRank}).  The choice of a
 concrete $P$ (or $S$) adapted to a hypothetical decomposition, and
 sharper lower bounds for the substituted tensor than the flattening
 baseline, are not formalised there.
