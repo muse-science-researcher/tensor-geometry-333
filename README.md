@@ -408,7 +408,12 @@ most the minimum of the two factors' profiles. No ordering of
 `composeTransform_coordProj_diagTransform`,
 `composeTransform_diagTransform_coordProj_comm`,
 `scaledFlatteningProfile_composeTransform_diagTransform_coordProj`,
-`scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le_min`).
+`scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le_min`). The masked profile is antitone in `S`, is `0` iff the support
+of `d` is contained in `S`, takes only `0, 3, 6, 9` for `n = 3`,
+and attains the ceiling `n * n` iff every column or every row
+contains a nonzero scale outside `S`
+(`scaledFlatteningProfile_composeTransform_diagTransform_coordProj_antitone`,
+`..._eq_zero_iff`, `..._three_mem`, `..._eq_sq_iff`).
   A general input relabeling is not invariant, as the
   coordinate-killing case shows.
   This is the

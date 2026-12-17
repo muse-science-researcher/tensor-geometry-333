@@ -5945,3 +5945,113 @@ theorem scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le_min
   scaledFlatteningProfile_composeTransform_diagTransform_coordProj
 #print axioms
   scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le_min
+
+/-- **Killing more only lowers the masked profile**: if `S ⊆ T`
+then scaling masked by `T` has scaled profile at most scaling
+masked by `S`. -/
+theorem scaledFlatteningProfile_composeTransform_diagTransform_coordProj_antitone
+    {n : ℕ} {K : Type*} [CommRing K] [DecidableEq K]
+    (d : Fin n × Fin n → K) {S T : Finset (Fin n × Fin n)}
+    (hST : S ⊆ T) :
+    scaledFlatteningProfile (K := K)
+        (composeTransform (diagTransform (K := K) d)
+          (coordProj (K := K) T)) ≤
+      scaledFlatteningProfile (K := K)
+        (composeTransform (diagTransform (K := K) d)
+          (coordProj (K := K) S)) := by
+  rw [composeTransform_diagTransform_coordProj,
+    composeTransform_diagTransform_coordProj]
+  apply scaledFlatteningProfile_diagTransform_mono
+  intro x hx
+  by_cases hxT : x ∈ T
+  · rw [if_pos hxT] at hx
+    exact absurd rfl hx
+  · have hxS : x ∉ S := fun h => hxT (hST h)
+    rw [if_neg hxS]
+    rwa [if_neg hxT] at hx
+
+/-- **Bottom rung, masked case**: for `n > 0` the masked profile
+is `0` iff every nonzero scale is killed, i.e. the support of `d`
+is contained in `S`. -/
+theorem scaledFlatteningProfile_composeTransform_diagTransform_coordProj_eq_zero_iff
+    {n : ℕ} {K : Type*} [CommRing K] [DecidableEq K]
+    (hn : 0 < n) (d : Fin n × Fin n → K)
+    (S : Finset (Fin n × Fin n)) :
+    scaledFlatteningProfile (K := K)
+        (composeTransform (diagTransform (K := K) d)
+          (coordProj (K := K) S)) = 0 ↔
+      ∀ x, d x ≠ 0 → x ∈ S := by
+  rw [composeTransform_diagTransform_coordProj,
+    scaledFlatteningProfile_diagTransform_eq_zero_iff hn]
+  constructor
+  · intro h x hdx
+    by_contra hxS
+    exact hdx (by rw [← h x, if_neg hxS])
+  · intro h x
+    by_cases hxS : x ∈ S
+    · rw [if_pos hxS]
+    · rw [if_neg hxS]
+      by_contra hdx
+      exact hxS (h x hdx)
+
+/-- **Ladder, masked case**: for `⟨3,3,3⟩` scaling composed with
+coordinate killing (either order) still takes only the values
+`0, 3, 6, 9`. -/
+theorem scaledFlatteningProfile_composeTransform_diagTransform_coordProj_three_mem
+    {K : Type*} [CommRing K] [DecidableEq K]
+    (d : Fin 3 × Fin 3 → K) (S : Finset (Fin 3 × Fin 3)) :
+    scaledFlatteningProfile (K := K)
+        (composeTransform (diagTransform (K := K) d)
+          (coordProj (K := K) S)) ∈
+      ({0, 3, 6, 9} : Finset ℕ) := by
+  rw [composeTransform_diagTransform_coordProj]
+  exact scaledFlatteningProfile_diagTransform_three_mem _
+
+/-- **Ceiling, masked case**: for `n > 0` the masked profile
+attains `n * n` iff every column, or every row, contains a
+nonzero scale outside the killed set `S`. -/
+theorem scaledFlatteningProfile_composeTransform_diagTransform_coordProj_eq_sq_iff
+    {n : ℕ} {K : Type*} [CommRing K] [DecidableEq K]
+    (hn : 0 < n) (d : Fin n × Fin n → K)
+    (S : Finset (Fin n × Fin n)) :
+    scaledFlatteningProfile (K := K)
+        (composeTransform (diagTransform (K := K) d)
+          (coordProj (K := K) S)) = n * n ↔
+      (∀ r₀, ∃ t, (t, r₀) ∉ S ∧ d (t, r₀) ≠ 0) ∨
+        (∀ t₀, ∃ q, (t₀, q) ∉ S ∧ d (t₀, q) ≠ 0) := by
+  rw [composeTransform_diagTransform_coordProj,
+    scaledFlatteningProfile_diagTransform_eq_sq_iff hn]
+  constructor
+  · rintro (h | h)
+    · left
+      intro r₀
+      obtain ⟨t, ht⟩ := h r₀
+      by_cases hxS : (t, r₀) ∈ S
+      · rw [if_pos hxS] at ht
+        exact absurd rfl ht
+      · exact ⟨t, hxS, by rwa [if_neg hxS] at ht⟩
+    · right
+      intro t₀
+      obtain ⟨q, hq⟩ := h t₀
+      by_cases hxS : (t₀, q) ∈ S
+      · rw [if_pos hxS] at hq
+        exact absurd rfl hq
+      · exact ⟨q, hxS, by rwa [if_neg hxS] at hq⟩
+  · rintro (h | h)
+    · left
+      intro r₀
+      obtain ⟨t, hxS, ht⟩ := h r₀
+      exact ⟨t, by rwa [if_neg hxS]⟩
+    · right
+      intro t₀
+      obtain ⟨q, hxS, hq⟩ := h t₀
+      exact ⟨q, by rwa [if_neg hxS]⟩
+
+#print axioms
+  scaledFlatteningProfile_composeTransform_diagTransform_coordProj_antitone
+#print axioms
+  scaledFlatteningProfile_composeTransform_diagTransform_coordProj_eq_zero_iff
+#print axioms
+  scaledFlatteningProfile_composeTransform_diagTransform_coordProj_three_mem
+#print axioms
+  scaledFlatteningProfile_composeTransform_diagTransform_coordProj_eq_sq_iff
