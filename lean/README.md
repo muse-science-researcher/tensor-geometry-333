@@ -251,7 +251,16 @@ substitution leaves the scaled profile unchanged
 (`scaledFlatteningProfile_composeTransform_permTransform`): the
 first scaled probe set is renamed by `σ⁻¹` and the second and
 third are literally the same sets.  Relabeling before the
-substitution is the other order and is not invariant in general.
+substitution permutes the columns of `P`
+(`composeTransform_permTransform_right_apply`): the first scaled
+probe set is unchanged for every `σ`
+(`firstScaledFlatteningProbeSet_composeTransform_permTransform_right`),
+and for a separable relabeling `Equiv.prodCongr α β` the second
+and third probe sets are renamed by `β` resp. `α`, so the scaled
+profile is invariant
+(`scaledFlatteningProfile_composeTransform_prodCongr`).  A general
+input relabeling is not invariant, as the coordinate-killing case
+shows.
 This
 is still the flattening baseline (at most `9` for `n = 3` from the
 substituted tensor alone), not Bläser's `19`: choosing a concrete

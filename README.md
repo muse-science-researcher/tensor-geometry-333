@@ -263,7 +263,13 @@ and depending only on the standard axioms (`propext`,
   (`scaledFlatteningProfile_composeTransform_permTransform`):
   the first scaled probe set is renamed by `σ⁻¹`, the second and
   third are literally unchanged.  Relabeling before the
-  substitution is not invariant in general.
+  substitution permutes the columns of `P`: the first scaled
+  probe set is unchanged for every `σ`, and for a separable
+  relabeling `Equiv.prodCongr α β` the second and third probe
+  sets are renamed by `β` resp. `α`, so the scaled profile is
+  invariant (`scaledFlatteningProfile_composeTransform_prodCongr`).
+  A general input relabeling is not invariant, as the
+  coordinate-killing case shows.
   This is the
   general-subspace form of the flattening baseline, still at most
   `9` for `n = 3` from the substituted tensor alone — not
