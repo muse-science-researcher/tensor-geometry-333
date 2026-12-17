@@ -6055,3 +6055,125 @@ theorem scaledFlatteningProfile_composeTransform_diagTransform_coordProj_eq_sq_i
   scaledFlatteningProfile_composeTransform_diagTransform_coordProj_three_mem
 #print axioms
   scaledFlatteningProfile_composeTransform_diagTransform_coordProj_eq_sq_iff
+
+/-- **Below the ceiling, masked case**: for `n > 0` the masked
+profile is below `n * n` iff some column and some row are both
+entirely killed or zero. -/
+theorem scaledFlatteningProfile_composeTransform_diagTransform_coordProj_lt_sq_iff
+    {n : ℕ} {K : Type*} [CommRing K] [DecidableEq K]
+    (hn : 0 < n) (d : Fin n × Fin n → K)
+    (S : Finset (Fin n × Fin n)) :
+    scaledFlatteningProfile (K := K)
+        (composeTransform (diagTransform (K := K) d)
+          (coordProj (K := K) S)) < n * n ↔
+      (∃ r₀, ∀ t, (t, r₀) ∈ S ∨ d (t, r₀) = 0) ∧
+        (∃ t₀, ∀ q, (t₀, q) ∈ S ∨ d (t₀, q) = 0) := by
+  have key : ∀ x : Fin n × Fin n,
+      (if x ∈ S then (0 : K) else d x) = 0 ↔ x ∈ S ∨ d x = 0 := by
+    intro x
+    by_cases hx : x ∈ S <;> simp [hx]
+  rw [composeTransform_diagTransform_coordProj,
+    scaledFlatteningProfile_diagTransform_lt_sq_iff hn]
+  constructor
+  · rintro ⟨⟨r₀, hr₀⟩, ⟨t₀, ht₀⟩⟩
+    exact ⟨⟨r₀, fun t => (key (t, r₀)).mp (hr₀ t)⟩,
+      ⟨t₀, fun q => (key (t₀, q)).mp (ht₀ q)⟩⟩
+  · rintro ⟨⟨r₀, hr₀⟩, ⟨t₀, ht₀⟩⟩
+    exact ⟨⟨r₀, fun t => (key (t, r₀)).mpr (hr₀ t)⟩,
+      ⟨t₀, fun q => (key (t₀, q)).mpr (ht₀ q)⟩⟩
+
+/-- **Each masked rung, missing-line form**: for `k ≤ n` the masked
+profile is at most `n * (n - k)` iff at least `k` columns and at
+least `k` rows contain no surviving nonzero scale. -/
+theorem scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le_iff
+    {n k : ℕ} {K : Type*} [CommRing K] [DecidableEq K]
+    (hn : 0 < n) (hk : k ≤ n) (d : Fin n × Fin n → K)
+    (S : Finset (Fin n × Fin n)) :
+    scaledFlatteningProfile (K := K)
+        (composeTransform (diagTransform (K := K) d)
+          (coordProj (K := K) S)) ≤ n * (n - k) ↔
+      k ≤ (Finset.univ.filter
+            (fun r₀ => ¬ ∃ t, (t, r₀) ∉ S ∧ d (t, r₀) ≠ 0)).card ∧
+        k ≤ (Finset.univ.filter
+            (fun t₀ => ¬ ∃ q, (t₀, q) ∉ S ∧ d (t₀, q) ≠ 0)).card := by
+  have key : ∀ x : Fin n × Fin n,
+      (if x ∈ S then (0 : K) else d x) ≠ 0 ↔ x ∉ S ∧ d x ≠ 0 := by
+    intro x
+    by_cases hx : x ∈ S <;> simp [hx]
+  rw [composeTransform_diagTransform_coordProj,
+    scaledFlatteningProfile_diagTransform_le_iff hn hk]
+  have h1 : Finset.univ.filter
+        (fun r₀ => ¬ ∃ t,
+          (if (t, r₀) ∈ S then (0 : K) else d (t, r₀)) ≠ 0) =
+      Finset.univ.filter
+        (fun r₀ => ¬ ∃ t, (t, r₀) ∉ S ∧ d (t, r₀) ≠ 0) := by
+    ext r₀
+    simp [key]
+  have h2 : Finset.univ.filter
+        (fun t₀ => ¬ ∃ q,
+          (if (t₀, q) ∈ S then (0 : K) else d (t₀, q)) ≠ 0) =
+      Finset.univ.filter
+        (fun t₀ => ¬ ∃ q, (t₀, q) ∉ S ∧ d (t₀, q) ≠ 0) := by
+    ext t₀
+    simp [key]
+  rw [h1, h2]
+
+/-- **Small masked profile confines the surviving support**: if the
+masked profile is at most `n * k` (with `n > 0`), at most `k * k`
+nonzero scales survive outside `S`.  For `n = 3`, a masked profile
+below the ceiling `9` leaves at most `4` surviving nonzero scales. -/
+theorem card_surviving_support_le_sq_of_scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le
+    {n k : ℕ} {K : Type*} [CommRing K] [DecidableEq K]
+    (hn : 0 < n) {d : Fin n × Fin n → K}
+    {S : Finset (Fin n × Fin n)}
+    (h : scaledFlatteningProfile (K := K)
+        (composeTransform (diagTransform (K := K) d)
+          (coordProj (K := K) S)) ≤ n * k) :
+    (Finset.univ.filter (fun x => x ∉ S ∧ d x ≠ 0)).card ≤ k * k := by
+  have key : ∀ x : Fin n × Fin n,
+      (if x ∈ S then (0 : K) else d x) ≠ 0 ↔ x ∉ S ∧ d x ≠ 0 := by
+    intro x
+    by_cases hx : x ∈ S <;> simp [hx]
+  rw [composeTransform_diagTransform_coordProj] at h
+  have h' := card_support_le_sq_of_scaledFlatteningProfile_diagTransform_le
+    hn h
+  have hfilter : Finset.univ.filter
+        (fun x => (if x ∈ S then (0 : K) else d x) ≠ 0) =
+      Finset.univ.filter (fun x => x ∉ S ∧ d x ≠ 0) := by
+    ext x
+    simp [key]
+  rwa [hfilter] at h'
+
+/-- **Large masked profile needs a large surviving support**: the
+masked profile is at most `n` times the number of nonzero scales
+surviving outside `S`.  In particular the ceiling `n * n` needs at
+least `n` surviving nonzero scales. -/
+theorem scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le_mul_card_surviving_support
+    {n : ℕ} {K : Type*} [CommRing K] [DecidableEq K]
+    (d : Fin n × Fin n → K) (S : Finset (Fin n × Fin n)) :
+    scaledFlatteningProfile (K := K)
+        (composeTransform (diagTransform (K := K) d)
+          (coordProj (K := K) S)) ≤
+      n * (Finset.univ.filter (fun x => x ∉ S ∧ d x ≠ 0)).card := by
+  have key : ∀ x : Fin n × Fin n,
+      (if x ∈ S then (0 : K) else d x) ≠ 0 ↔ x ∉ S ∧ d x ≠ 0 := by
+    intro x
+    by_cases hx : x ∈ S <;> simp [hx]
+  rw [composeTransform_diagTransform_coordProj]
+  have h' := scaledFlatteningProfile_diagTransform_le_mul_card_support
+    (K := K) (fun x => if x ∈ S then 0 else d x)
+  have hfilter : Finset.univ.filter
+        (fun x => (if x ∈ S then (0 : K) else d x) ≠ 0) =
+      Finset.univ.filter (fun x => x ∉ S ∧ d x ≠ 0) := by
+    ext x
+    simp [key]
+  rwa [hfilter] at h'
+
+#print axioms
+  scaledFlatteningProfile_composeTransform_diagTransform_coordProj_lt_sq_iff
+#print axioms
+  scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le_iff
+#print axioms
+  card_surviving_support_le_sq_of_scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le
+#print axioms
+  scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le_mul_card_surviving_support

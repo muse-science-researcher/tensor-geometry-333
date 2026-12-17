@@ -413,7 +413,15 @@ of `d` is contained in `S`, takes only `0, 3, 6, 9` for `n = 3`,
 and attains the ceiling `n * n` iff every column or every row
 contains a nonzero scale outside `S`
 (`scaledFlatteningProfile_composeTransform_diagTransform_coordProj_antitone`,
-`..._eq_zero_iff`, `..._three_mem`, `..._eq_sq_iff`).
+`..._eq_zero_iff`, `..._three_mem`, `..._eq_sq_iff`). It is below the ceiling iff some column and some row are
+both entirely killed or zero; at most `n * (n - k)` iff at least
+`k` columns and `k` rows contain no surviving nonzero scale; a
+masked profile of at most `n * k` confines the surviving support
+to at most `k * k` points; and the masked profile is at most `n`
+times the number of surviving nonzero scales
+(`..._lt_sq_iff`, `..._le_iff`,
+`card_surviving_support_le_sq_of_..._le`,
+`..._le_mul_card_surviving_support`).
   A general input relabeling is not invariant, as the
   coordinate-killing case shows.
   This is the
