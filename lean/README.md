@@ -269,7 +269,16 @@ of the two, in either order — every input relabeling that preserves
 or swaps the two coordinates — also preserve the profile
 (`scaledFlatteningProfile_composeTransform_prodCongr_prodComm`,
 `scaledFlatteningProfile_composeTransform_prodComm_prodCongr`, via
-associativity `composeTransform_assoc`).  A general
+associativity `composeTransform_assoc`).  Output and input
+relabeling combine as well: an arbitrary output permutation with a
+separable, transposed, or separable-then-transposed input
+relabeling preserves the profile
+(`scaledFlatteningProfile_permTransform_prodCongr`,
+`scaledFlatteningProfile_permTransform_prodComm`,
+`scaledFlatteningProfile_permTransform_prodCongr_prodComm`), and the
+two relabelings commute
+(`composeTransform_permTransform_composeTransform_permTransform`).
+A general
 input relabeling is not invariant, as the coordinate-killing case
 shows.
 This

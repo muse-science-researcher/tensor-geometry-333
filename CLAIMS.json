@@ -63,7 +63,14 @@
       "title": "Scaled flattening profile (nonzero-scalar probes) repairs scale non-invariance of exact profile; invariant under monomial/relabeling substitutions",
       "status": "PROVEN_FORMAL",
       "novelty": "formalisation infrastructure",
-      "lean": "scaledFlatteningProfile (GeneralSubstitution.lean)"
+      "lean": [
+        "scaledFlatteningProfile (GeneralSubstitution.lean)",
+        "scaledFlatteningProfile_permTransform_prodCongr",
+        "scaledFlatteningProfile_permTransform_prodComm",
+        "scaledFlatteningProfile_permTransform_prodCongr_prodComm",
+        "composeTransform_permTransform_composeTransform_permTransform"
+      ],
+      "scope": "Output permutation combined with separable/transposed input relabeling also preserves the profile; the two relabelings commute."
     },
     {
       "id": "claim-009",

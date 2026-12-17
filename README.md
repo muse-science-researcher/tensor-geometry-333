@@ -275,6 +275,14 @@ and depending only on the standard axioms (`propext`,
   either order, also preserve the profile
   (`scaledFlatteningProfile_composeTransform_prodCongr_prodComm`,
   `scaledFlatteningProfile_composeTransform_prodComm_prodCongr`).
+  Output and input relabeling also combine: an arbitrary output
+  permutation together with a separable, transposed, or
+  separable-then-transposed input relabeling preserves the profile
+  (`scaledFlatteningProfile_permTransform_prodCongr`,
+  `scaledFlatteningProfile_permTransform_prodComm`,
+  `scaledFlatteningProfile_permTransform_prodCongr_prodComm`), and
+  the two relabelings commute as substitutions
+  (`composeTransform_permTransform_composeTransform_permTransform`).
   A general input relabeling is not invariant, as the
   coordinate-killing case shows.
   This is the
