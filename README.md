@@ -341,6 +341,14 @@ and depending only on the standard axioms (`propext`,
   `mem_setOf_scaledFlatteningProfile_diagTransform_iff`,
   `scaledFlatteningProfile_diagTransform_swap`,
   `scaledFlatteningProfile_diagTransform_mono`).
+  Below the ceiling, the diagonal profile drops exactly when a
+  column and a row both miss the support; it is at most
+  `n * (n - k)` iff at least `k` columns and at least `k` rows
+  miss the support, and a profile of at most `n * k` confines the
+  support to at most `k * k` points
+  (`scaledFlatteningProfile_diagTransform_lt_sq_iff`,
+  `scaledFlatteningProfile_diagTransform_le_iff`,
+  `card_support_le_sq_of_scaledFlatteningProfile_diagTransform_le`).
   A general input relabeling is not invariant, as the
   coordinate-killing case shows.
   This is the

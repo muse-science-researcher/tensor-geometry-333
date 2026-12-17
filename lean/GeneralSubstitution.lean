@@ -5356,3 +5356,159 @@ theorem scaledFlatteningProfile_diagTransform_mono {n : ℕ}
 #print axioms mem_setOf_scaledFlatteningProfile_diagTransform_iff
 #print axioms scaledFlatteningProfile_diagTransform_swap
 #print axioms scaledFlatteningProfile_diagTransform_mono
+
+/-! ### Diagonal profile below the ceiling: missing rows and columns
+
+The simplified formula reads the drop from the ceiling directly off
+the support: the profile is below `n * n` iff some column and some
+row both miss the support entirely, it is at most `n * (n - k)` iff
+at least `k` columns and at least `k` rows miss the support, and a
+profile of at most `n * k` confines the support to a `k × k` box.
+This is the diagonal mirror of the coordinate cross condition
+(`flatteningProfile_coordProj_lt_sq_iff`): there the killed set had
+to contain a cross, here the surviving support has to avoid one. -/
+
+/-- **Below the ceiling, diagonal case**: for `n > 0` the scaled
+profile of a diagonal substitution is below `n * n` iff some column
+and some row both miss the support entirely. -/
+theorem scaledFlatteningProfile_diagTransform_lt_sq_iff {n : ℕ}
+    {K : Type*} [CommRing K] [DecidableEq K]
+    (hn : 0 < n) (d : Fin n × Fin n → K) :
+    scaledFlatteningProfile (K := K) (diagTransform d) < n * n ↔
+      (∃ r₀, ∀ t, d (t, r₀) = 0) ∧ (∃ t₀, ∀ q, d (t₀, q) = 0) := by
+  rw [scaledFlatteningProfile_diagTransform_eq]
+  set B := Finset.univ.filter (fun r₀ => ∃ t, d (t, r₀) ≠ 0) with hB
+  set C := Finset.univ.filter (fun t₀ => ∃ q, d (t₀, q) ≠ 0) with hC
+  have hBn : B.card ≤ n := by
+    have h := Finset.card_le_card
+      (Finset.filter_subset (fun r₀ => ∃ t, d (t, r₀) ≠ 0)
+        Finset.univ)
+    simpa [hB] using h
+  have hCn : C.card ≤ n := by
+    have h := Finset.card_le_card
+      (Finset.filter_subset (fun t₀ => ∃ q, d (t₀, q) ≠ 0)
+        Finset.univ)
+    simpa [hC] using h
+  constructor
+  · intro h
+    have hmax : max B.card C.card < n :=
+      (Nat.mul_lt_mul_left hn).mp h
+    have hBlt : B.card < n := lt_of_le_of_lt (le_max_left _ _) hmax
+    have hClt : C.card < n := lt_of_le_of_lt (le_max_right _ _) hmax
+    constructor
+    · by_contra hcon
+      push_neg at hcon
+      have hBeq : B = Finset.univ := by
+        apply Finset.eq_univ_of_forall
+        intro r₀
+        obtain ⟨t, ht⟩ := hcon r₀
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ r₀, t, ht⟩
+      rw [hBeq] at hBlt
+      simp at hBlt
+    · by_contra hcon
+      push_neg at hcon
+      have hCeq : C = Finset.univ := by
+        apply Finset.eq_univ_of_forall
+        intro t₀
+        obtain ⟨q, hq⟩ := hcon t₀
+        exact Finset.mem_filter.mpr ⟨Finset.mem_univ t₀, q, hq⟩
+      rw [hCeq] at hClt
+      simp at hClt
+  · rintro ⟨⟨r₀, hr₀⟩, ⟨t₀, ht₀⟩⟩
+    have hBlt : B.card < n := by
+      have hsub : B ⊆ Finset.univ.erase r₀ := by
+        intro r hr
+        apply Finset.mem_erase.mpr
+        refine ⟨?_, Finset.mem_univ r⟩
+        intro he
+        subst he
+        obtain ⟨t, ht⟩ := (Finset.mem_filter.mp hr).2
+        exact ht (hr₀ t)
+      have hle := Finset.card_le_card hsub
+      rw [Finset.card_erase_of_mem (Finset.mem_univ r₀),
+        Finset.card_univ, Fintype.card_fin] at hle
+      omega
+    have hClt : C.card < n := by
+      have hsub : C ⊆ Finset.univ.erase t₀ := by
+        intro t ht
+        apply Finset.mem_erase.mpr
+        refine ⟨?_, Finset.mem_univ t⟩
+        intro he
+        subst he
+        obtain ⟨q, hq⟩ := (Finset.mem_filter.mp ht).2
+        exact hq (ht₀ q)
+      have hle := Finset.card_le_card hsub
+      rw [Finset.card_erase_of_mem (Finset.mem_univ t₀),
+        Finset.card_univ, Fintype.card_fin] at hle
+      omega
+    exact (Nat.mul_lt_mul_left hn).mpr (max_lt hBlt hClt)
+
+/-- **Each diagonal rung, missing-line form**: for `k ≤ n` the scaled
+profile of a diagonal substitution is at most `n * (n - k)` iff at
+least `k` columns and at least `k` rows miss the support entirely.
+Missing a line is the only way down the ladder, on both sides. -/
+theorem scaledFlatteningProfile_diagTransform_le_iff {n k : ℕ}
+    {K : Type*} [CommRing K] [DecidableEq K]
+    (hn : 0 < n) (hk : k ≤ n) (d : Fin n × Fin n → K) :
+    scaledFlatteningProfile (K := K) (diagTransform d) ≤ n * (n - k) ↔
+      k ≤ (Finset.univ.filter
+            (fun r₀ => ¬ ∃ t, d (t, r₀) ≠ 0)).card ∧
+        k ≤ (Finset.univ.filter
+            (fun t₀ => ¬ ∃ q, d (t₀, q) ≠ 0)).card := by
+  rw [scaledFlatteningProfile_diagTransform_eq]
+  have hB := Finset.filter_card_add_filter_neg_card_eq_card
+    (s := Finset.univ) (p := fun r₀ => ∃ t, d (t, r₀) ≠ 0)
+  have hC := Finset.filter_card_add_filter_neg_card_eq_card
+    (s := Finset.univ) (p := fun t₀ => ∃ q, d (t₀, q) ≠ 0)
+  simp only [Finset.card_univ, Fintype.card_fin] at hB hC
+  constructor
+  · intro h
+    have hmax : max (Finset.univ.filter
+          (fun r₀ => ∃ t, d (t, r₀) ≠ 0)).card
+        (Finset.univ.filter
+          (fun t₀ => ∃ q, d (t₀, q) ≠ 0)).card ≤ n - k :=
+      Nat.le_of_mul_le_mul_left h hn
+    have h1 := le_trans (le_max_left _ _) hmax
+    have h2 := le_trans (le_max_right _ _) hmax
+    omega
+  · intro h
+    apply Nat.mul_le_mul_left
+    apply max_le <;> omega
+
+/-- **Small profile confines the support**: if the scaled profile of
+a diagonal substitution is at most `n * k` (with `n > 0`), the
+support has at most `k * k` points: it lies in the product of the
+rows and columns meeting it, each of size at most `k`.  For `n = 3`,
+a profile below the ceiling `9` leaves at most `4` nonzero scales. -/
+theorem card_support_le_sq_of_scaledFlatteningProfile_diagTransform_le
+    {n k : ℕ} {K : Type*} [CommRing K] [DecidableEq K]
+    (hn : 0 < n) {d : Fin n × Fin n → K}
+    (h : scaledFlatteningProfile (K := K) (diagTransform d) ≤ n * k) :
+    (Finset.univ.filter (fun x => d x ≠ 0)).card ≤ k * k := by
+  rw [scaledFlatteningProfile_diagTransform_eq] at h
+  have hmax : max (Finset.univ.filter
+        (fun r₀ => ∃ t, d (t, r₀) ≠ 0)).card
+      (Finset.univ.filter
+        (fun t₀ => ∃ q, d (t₀, q) ≠ 0)).card ≤ k :=
+    Nat.le_of_mul_le_mul_left h hn
+  have hB : (Finset.univ.filter
+      (fun r₀ => ∃ t, d (t, r₀) ≠ 0)).card ≤ k :=
+    le_trans (le_max_left _ _) hmax
+  have hC : (Finset.univ.filter
+      (fun t₀ => ∃ q, d (t₀, q) ≠ 0)).card ≤ k :=
+    le_trans (le_max_right _ _) hmax
+  have hsub : Finset.univ.filter (fun x => d x ≠ 0) ⊆
+      (Finset.univ.filter (fun t₀ => ∃ q, d (t₀, q) ≠ 0)) ×ˢ
+        (Finset.univ.filter (fun r₀ => ∃ t, d (t, r₀) ≠ 0)) := by
+    intro x hx
+    have hdx : d x ≠ 0 := (Finset.mem_filter.mp hx).2
+    exact Finset.mem_product.mpr
+      ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ x.1, x.2, hdx⟩,
+       Finset.mem_filter.mpr ⟨Finset.mem_univ x.2, x.1, hdx⟩⟩
+  have hcard := Finset.card_le_card hsub
+  rw [Finset.card_product] at hcard
+  exact le_trans hcard (Nat.mul_le_mul hC hB)
+
+#print axioms scaledFlatteningProfile_diagTransform_lt_sq_iff
+#print axioms scaledFlatteningProfile_diagTransform_le_iff
+#print axioms card_support_le_sq_of_scaledFlatteningProfile_diagTransform_le

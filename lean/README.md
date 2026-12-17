@@ -446,6 +446,17 @@ raise it
 `scaledFlatteningProfile_diagTransform_swap`,
 `scaledFlatteningProfile_diagTransform_mono`).
 
+Below the ceiling, the diagonal profile drops exactly when a
+column and a row both miss the support
+(`scaledFlatteningProfile_diagTransform_lt_sq_iff`); it is at most
+`n * (n - k)` iff at least `k` columns and at least `k` rows miss
+the support (`scaledFlatteningProfile_diagTransform_le_iff`), and a
+profile of at most `n * k` confines the support to at most `k * k`
+points (`card_support_le_sq_of_scaledFlatteningProfile_diagTransform_le`).
+This mirrors the coordinate cross condition: there the killed set
+had to contain a cross, here the surviving support has to avoid
+one.
+
 ## Not yet formalised
 
 - Border rank and stronger lower-bound certificates (Young
