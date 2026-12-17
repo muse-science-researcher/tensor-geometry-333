@@ -5742,3 +5742,107 @@ theorem le_scaledFlatteningProfile_diagTransform_of_exists_ne_zero
 #print axioms scaledFlatteningProfile_diagTransform_eq_of_card_support_eq_one
 #print axioms scaledFlatteningProfile_diagTransform_le_of_card_support_le
 #print axioms le_scaledFlatteningProfile_diagTransform_of_exists_ne_zero
+
+/-! ### Diagonal profile depends only on the support
+
+The simplified formula reads the diagonal scaled profile off the
+support alone, so two scale functions with the same support have the
+same profile, rescaling every scale by a fixed nonzero constant
+changes nothing, and composing two diagonal substitutions can only
+lower (never raise) the profile below either factor's: the support
+of the pointwise product is contained in each factor's support, and
+over a ring without zero divisors it is exactly the intersection.
+In particular a diagonal substitution's profile is already attained
+by the 0/1 indicator of its support — the actual scale values are
+invisible to the flattening profile, which is exactly why diagonal
+substitutions alone cannot beat the ladder `0, n, 2n, …, n²`. -/
+
+/-- **Same support, same profile**: if `d` and `e` vanish at exactly
+the same points, their diagonal scaled profiles agree. -/
+theorem scaledFlatteningProfile_diagTransform_eq_of_support_eq
+    {n : ℕ} {K : Type*} [CommRing K] [DecidableEq K]
+    {d e : Fin n × Fin n → K}
+    (h : ∀ x, d x ≠ 0 ↔ e x ≠ 0) :
+    scaledFlatteningProfile (K := K) (diagTransform d) =
+      scaledFlatteningProfile (K := K) (diagTransform e) :=
+  le_antisymm
+    (scaledFlatteningProfile_diagTransform_mono
+      (fun x hx => (h x).mp hx))
+    (scaledFlatteningProfile_diagTransform_mono
+      (fun x hx => (h x).mpr hx))
+
+/-- **The indicator attains the profile**: replacing every nonzero
+scale by `1` does not change the diagonal scaled profile. -/
+theorem scaledFlatteningProfile_diagTransform_indicator
+    {n : ℕ} {K : Type*} [CommRing K] [Nontrivial K] [DecidableEq K]
+    (d : Fin n × Fin n → K) :
+    scaledFlatteningProfile (K := K)
+        (diagTransform (fun x => if d x ≠ 0 then (1 : K) else 0)) =
+      scaledFlatteningProfile (K := K) (diagTransform d) := by
+  apply scaledFlatteningProfile_diagTransform_eq_of_support_eq
+  intro x
+  by_cases hx : d x ≠ 0 <;> simp [hx]
+
+/-- **Constant rescaling is invisible**: multiplying every scale by a
+fixed nonzero constant (over a ring without zero divisors) does not
+change the diagonal scaled profile. -/
+theorem scaledFlatteningProfile_diagTransform_const_mul
+    {n : ℕ} {K : Type*} [CommRing K] [NoZeroDivisors K] [DecidableEq K]
+    {c : K} (hc : c ≠ 0) (d : Fin n × Fin n → K) :
+    scaledFlatteningProfile (K := K)
+        (diagTransform (fun x => c * d x)) =
+      scaledFlatteningProfile (K := K) (diagTransform d) := by
+  apply scaledFlatteningProfile_diagTransform_eq_of_support_eq
+  intro x
+  exact mul_ne_zero_iff_left hc
+
+/-- **Composing diagonals only lowers the profile**: the scaled
+profile of `diagTransform d ∘ diagTransform e` is at most the
+minimum of the two factors' profiles, since the support of the
+pointwise product is contained in each support. -/
+theorem scaledFlatteningProfile_composeTransform_diagTransform_le_min
+    {n : ℕ} {K : Type*} [CommRing K] [DecidableEq K]
+    (d e : Fin n × Fin n → K) :
+    scaledFlatteningProfile (K := K)
+        (composeTransform (diagTransform d) (diagTransform e)) ≤
+      min (scaledFlatteningProfile (K := K) (diagTransform d))
+        (scaledFlatteningProfile (K := K) (diagTransform e)) := by
+  rw [composeTransform_diagTransform]
+  apply le_min
+  · apply scaledFlatteningProfile_diagTransform_mono
+    intro x hx
+    exact left_ne_zero_of_mul hx
+  · apply scaledFlatteningProfile_diagTransform_mono
+    intro x hx
+    exact right_ne_zero_of_mul hx
+
+/-- **Over a domain, composition is intersection of supports**: the
+scaled profile of `diagTransform d ∘ diagTransform e` equals the
+profile of the indicator of the common support. -/
+theorem scaledFlatteningProfile_composeTransform_diagTransform_eq_indicator_inter
+    {n : ℕ} {K : Type*} [CommRing K] [Nontrivial K] [NoZeroDivisors K]
+    [DecidableEq K] (d e : Fin n × Fin n → K) :
+    scaledFlatteningProfile (K := K)
+        (composeTransform (diagTransform d) (diagTransform e)) =
+      scaledFlatteningProfile (K := K)
+        (diagTransform
+          (fun x => if d x ≠ 0 ∧ e x ≠ 0 then (1 : K) else 0)) := by
+  rw [composeTransform_diagTransform]
+  apply scaledFlatteningProfile_diagTransform_eq_of_support_eq
+  intro x
+  constructor
+  · intro hmul
+    rw [if_pos ⟨left_ne_zero_of_mul hmul, right_ne_zero_of_mul hmul⟩]
+    exact one_ne_zero
+  · intro hind
+    by_cases h : d x ≠ 0 ∧ e x ≠ 0
+    · exact mul_ne_zero h.1 h.2
+    · rw [if_neg h] at hind
+      exact absurd rfl hind
+
+#print axioms scaledFlatteningProfile_diagTransform_eq_of_support_eq
+#print axioms scaledFlatteningProfile_diagTransform_indicator
+#print axioms scaledFlatteningProfile_diagTransform_const_mul
+#print axioms scaledFlatteningProfile_composeTransform_diagTransform_le_min
+#print axioms
+  scaledFlatteningProfile_composeTransform_diagTransform_eq_indicator_inter

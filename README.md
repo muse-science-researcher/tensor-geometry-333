@@ -382,6 +382,19 @@ no `7` or `8` at the ceiling)
 (`scaledFlatteningProfile_diagTransform_eq_of_card_support_eq_one`,
 `scaledFlatteningProfile_diagTransform_le_of_card_support_le`,
 `le_scaledFlatteningProfile_diagTransform_of_exists_ne_zero`).
+The diagonal profile depends only on the support: scale functions
+vanishing at exactly the same points have the same profile, the 0/1
+indicator of the support attains it, and constant rescaling by a
+nonzero scalar changes nothing. Composing two diagonal substitutions
+can only lower the profile, to at most the minimum of the factors';
+over a ring without zero divisors it equals the profile of the
+indicator of the common support. The scale values themselves are
+invisible to the flattening profile
+(`scaledFlatteningProfile_diagTransform_eq_of_support_eq`,
+`scaledFlatteningProfile_diagTransform_indicator`,
+`scaledFlatteningProfile_diagTransform_const_mul`,
+`scaledFlatteningProfile_composeTransform_diagTransform_le_min`,
+`scaledFlatteningProfile_composeTransform_diagTransform_eq_indicator_inter`).
   A general input relabeling is not invariant, as the
   coordinate-killing case shows.
   This is the
