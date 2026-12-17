@@ -5258,3 +5258,101 @@ theorem scaledFlatteningProfile_diagTransform_eq_sq_iff
 #print axioms scaledFlatteningProfile_diagTransform_three_mem
 #print axioms scaledFlatteningProfile_diagTransform_eq_zero_iff
 #print axioms scaledFlatteningProfile_diagTransform_eq_sq_iff
+
+/-! ### Diagonal ladder: attainment, transpose, support monotonicity
+
+The diagonal ladder has no empty rung either: coordinate killing is
+the `0`/`1` diagonal substitution
+(`diagTransform_indicator_eq_coordProj`) and scaled equals exact
+there (`scaledFlatteningProfile_coordProj`), so attainment transfers
+from `exists_flatteningProfile_coordProj_eq_mul_of_le`.  The
+simplified formula is symmetric in rows and columns, so transposing
+the scale function does not change the profile, and enlarging the
+support can only raise it. -/
+
+/-- **Every diagonal rung is attained**: for every `k ≤ n` there is a
+scale function whose diagonal scaled profile is exactly `n * k`. -/
+theorem exists_scaledFlatteningProfile_diagTransform_eq_mul_of_le
+    {n k : ℕ} {K : Type*} [CommRing K] [Nontrivial K]
+    [DecidableEq K] (hk : k ≤ n) :
+    ∃ d : Fin n × Fin n → K,
+      scaledFlatteningProfile (K := K) (diagTransform d) = n * k := by
+  obtain ⟨S, hS⟩ := exists_flatteningProfile_coordProj_eq_mul_of_le
+    (K := K) hk
+  refine ⟨fun x => if x ∈ S then (0 : K) else 1, ?_⟩
+  rw [diagTransform_indicator_eq_coordProj,
+    scaledFlatteningProfile_coordProj]
+  exact hS
+
+/-- **The exact set of diagonal scaled profiles**: a natural number
+is the scaled profile of some diagonal substitution iff it is
+`n * k` for some `k ≤ n`.  The forward direction reads the rung off
+the simplified formula; attainment is the previous theorem. -/
+theorem mem_setOf_scaledFlatteningProfile_diagTransform_iff
+    {n : ℕ} {K : Type*} [CommRing K] [Nontrivial K]
+    [DecidableEq K] {v : ℕ} :
+    (∃ d : Fin n × Fin n → K,
+        scaledFlatteningProfile (K := K) (diagTransform d) = v) ↔
+      ∃ k ≤ n, v = n * k := by
+  constructor
+  · rintro ⟨d, rfl⟩
+    rw [scaledFlatteningProfile_diagTransform_eq]
+    refine ⟨max (Finset.univ.filter
+          (fun r₀ => ∃ t, d (t, r₀) ≠ 0)).card
+        (Finset.univ.filter
+          (fun t₀ => ∃ q, d (t₀, q) ≠ 0)).card, ?_, rfl⟩
+    apply max_le
+    · have h := Finset.card_le_card
+        (Finset.filter_subset (fun r₀ => ∃ t, d (t, r₀) ≠ 0)
+          Finset.univ)
+      simpa using h
+    · have h := Finset.card_le_card
+        (Finset.filter_subset (fun t₀ => ∃ q, d (t₀, q) ≠ 0)
+          Finset.univ)
+      simpa using h
+  · rintro ⟨k, hk, rfl⟩
+    exact exists_scaledFlatteningProfile_diagTransform_eq_mul_of_le
+      (K := K) hk
+
+/-- **Transpose symmetry, diagonal case**: transposing the scale
+function swaps the rows and columns meeting the support, so the
+scaled profile is unchanged. -/
+theorem scaledFlatteningProfile_diagTransform_swap {n : ℕ}
+    {K : Type*} [CommRing K] [DecidableEq K]
+    (d : Fin n × Fin n → K) :
+    scaledFlatteningProfile (K := K)
+        (diagTransform (fun x => d (x.2, x.1))) =
+      scaledFlatteningProfile (K := K) (diagTransform d) := by
+  rw [scaledFlatteningProfile_diagTransform_eq,
+    scaledFlatteningProfile_diagTransform_eq, max_comm]
+
+/-- **Support monotonicity, diagonal case**: if every nonzero scale
+of `d` is also nonzero for `e`, the scaled profile of `diagTransform
+d` is at most that of `diagTransform e`.  Only the zero pattern
+matters, and a larger support meets at least as many rows and
+columns. -/
+theorem scaledFlatteningProfile_diagTransform_mono {n : ℕ}
+    {K : Type*} [CommRing K] [DecidableEq K]
+    {d e : Fin n × Fin n → K}
+    (h : ∀ x, d x ≠ 0 → e x ≠ 0) :
+    scaledFlatteningProfile (K := K) (diagTransform d) ≤
+      scaledFlatteningProfile (K := K) (diagTransform e) := by
+  rw [scaledFlatteningProfile_diagTransform_eq,
+    scaledFlatteningProfile_diagTransform_eq]
+  apply Nat.mul_le_mul_left
+  apply max_le_max
+  · apply Finset.card_le_card
+    intro r₀ hr₀
+    obtain ⟨t, ht⟩ := (Finset.mem_filter.mp hr₀).2
+    exact Finset.mem_filter.mpr
+      ⟨Finset.mem_univ r₀, t, h (t, r₀) ht⟩
+  · apply Finset.card_le_card
+    intro t₀ ht₀
+    obtain ⟨q, hq⟩ := (Finset.mem_filter.mp ht₀).2
+    exact Finset.mem_filter.mpr
+      ⟨Finset.mem_univ t₀, q, h (t₀, q) hq⟩
+
+#print axioms exists_scaledFlatteningProfile_diagTransform_eq_mul_of_le
+#print axioms mem_setOf_scaledFlatteningProfile_diagTransform_iff
+#print axioms scaledFlatteningProfile_diagTransform_swap
+#print axioms scaledFlatteningProfile_diagTransform_mono

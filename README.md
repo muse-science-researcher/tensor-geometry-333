@@ -333,6 +333,14 @@ and depending only on the standard axioms (`propext`,
   `scaledFlatteningProfile_diagTransform_three_mem`,
   `scaledFlatteningProfile_diagTransform_eq_zero_iff`,
   `scaledFlatteningProfile_diagTransform_eq_sq_iff`).
+  Every diagonal rung is attained, the set of diagonal scaled
+  profiles is exactly `{n * k | k ≤ n}`, transposing the scale
+  function preserves the profile, and enlarging the support can
+  only raise it
+  (`exists_scaledFlatteningProfile_diagTransform_eq_mul_of_le`,
+  `mem_setOf_scaledFlatteningProfile_diagTransform_iff`,
+  `scaledFlatteningProfile_diagTransform_swap`,
+  `scaledFlatteningProfile_diagTransform_mono`).
   A general input relabeling is not invariant, as the
   coordinate-killing case shows.
   This is the
