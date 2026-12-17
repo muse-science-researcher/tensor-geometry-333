@@ -79,9 +79,14 @@
         "scaledFlatteningProfile_monomial_both_sides",
         "scaledFlatteningProfile_diagTransform_right_prodComm",
         "scaledFlatteningProfile_prodComm_diagTransform_right",
-        "scaledFlatteningProfile_monomial_both_sides'"
+        "scaledFlatteningProfile_monomial_both_sides'",
+        "scaledFlatteningProfile_idTransform",
+        "scaledFlatteningProfile_zero",
+        "scaledFlatteningProfile_diagTransform_of_forall_ne_zero",
+        "scaledFlatteningProfile_diagTransform_permTransform_self",
+        "scaledFlatteningProfile_permTransform_diagTransform_self"
       ],
-      "scope": "Output permutation combined with separable/transposed input relabeling also preserves the profile; the two relabelings commute. Monomial output transforms (diag o perm, perm o diag, all scales nonzero), also with separable / separable-then-transposed input relabeling, preserve the profile (scaledFlatteningProfile_diagTransform_permTransform et al., 2026-12-17). Monomial input transforms (diagonal rescaling with separable / separable-then-transposed relabeling, either nesting) and monomial transforms on both sides at once also preserve the profile (2026-12-17). The remaining nestings (transpose-only input relabeling with diagonal rescaling either order; monomial both sides in opposite nesting) also preserve the profile, exhausting nesting orders (2026-12-17)."
+      "scope": "Output permutation combined with separable/transposed input relabeling also preserves the profile; the two relabelings commute. Monomial output transforms (diag o perm, perm o diag, all scales nonzero), also with separable / separable-then-transposed input relabeling, preserve the profile (scaledFlatteningProfile_diagTransform_permTransform et al., 2026-12-17). Monomial input transforms (diagonal rescaling with separable / separable-then-transposed relabeling, either nesting) and monomial transforms on both sides at once also preserve the profile (2026-12-17). The remaining nestings (transpose-only input relabeling with diagonal rescaling either order; monomial both sides in opposite nesting) also preserve the profile, exhausting nesting orders (2026-12-17). Scaled endpoints: identity attains ceiling n*n, zero substitution profile 0, every monomial substitution (diag all scales nonzero o perm, either order) attains ceiling (2026-12-17)."
     },
     {
       "id": "claim-009",

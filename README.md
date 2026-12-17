@@ -313,6 +313,15 @@ and depending only on the standard axioms (`propext`,
   `scaledFlatteningProfile_monomial_both_sides'`), exhausting the
   nesting orders of diagonal rescaling with coordinate relabeling
   on each side.
+  The scaled endpoints match the exact ones: identity attains the
+  ceiling `n * n`, the zero substitution has profile `0`, and
+  every monomial substitution (diagonal, all scales nonzero,
+  composed with a permutation in either order) attains the
+  ceiling (`scaledFlatteningProfile_idTransform`,
+  `scaledFlatteningProfile_zero`,
+  `scaledFlatteningProfile_diagTransform_of_forall_ne_zero`,
+  `scaledFlatteningProfile_diagTransform_permTransform_self`,
+  `scaledFlatteningProfile_permTransform_diagTransform_self`).
   A general input relabeling is not invariant, as the
   coordinate-killing case shows.
   This is the

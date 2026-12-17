@@ -4888,3 +4888,124 @@ theorem
 #print axioms scaledFlatteningProfile_diagTransform_right_prodComm
 #print axioms scaledFlatteningProfile_prodComm_diagTransform_right
 #print axioms scaledFlatteningProfile_monomial_both_sides'
+
+/-! ### Scaled profile endpoints
+
+The scaled profile has the same endpoints as the exact profile:
+the identity substitution attains the ceiling `n * n`, the zero
+substitution certifies nothing, and every monomial substitution
+(diagonal with all scales nonzero, composed with a permutation in
+either order) attains the ceiling.  Together with
+`scaledFlatteningProfile_le_sq` this says the ceiling is sharp
+exactly on the substitutions that lose no coordinate information
+up to rescaling and relabeling, at least among monomial ones. -/
+
+/-- The identity substitution attains the scaled ceiling. -/
+theorem scaledFlatteningProfile_idTransform {n : ℕ} {K : Type*}
+    [CommRing K] [Nontrivial K] :
+    scaledFlatteningProfile (K := K) (idTransform (n := n)) =
+      n * n :=
+  le_antisymm (scaledFlatteningProfile_le_sq (K := K) _)
+    (flatteningProfile_idTransform (K := K) (n := n) ▸
+      flatteningProfile_le_scaledFlatteningProfile (K := K) _)
+
+/-- Killing everything admits no scaled first-flattening probe:
+the distinguished entry would have to be both `0` and nonzero. -/
+theorem firstScaledFlatteningProbeSet_zero {n : ℕ} {K : Type*}
+    [CommRing K] :
+    firstScaledFlatteningProbeSet (K := K)
+        ((fun _ _ => (0 : K)) :
+          (Fin n × Fin n) → (Fin n × Fin n) → K) = ∅ := by
+  apply Finset.eq_empty_of_forall_not_mem
+  intro pq hpq
+  obtain ⟨t, r', c, hc, h⟩ := mem_firstScaledFlatteningProbeSet.mp hpq
+  have h1 := h pq.1 pq.2
+  rw [Prod.mk.eta, if_pos rfl] at h1
+  exact hc h1.symm
+
+/-- Killing everything admits no scaled second-flattening probe. -/
+theorem secondScaledFlatteningProbeSet_zero {n : ℕ} {K : Type*}
+    [CommRing K] :
+    secondScaledFlatteningProbeSet (K := K)
+        ((fun _ _ => (0 : K)) :
+          (Fin n × Fin n) → (Fin n × Fin n) → K) = ∅ := by
+  apply Finset.eq_empty_of_forall_not_mem
+  intro r₀ hr₀
+  obtain ⟨p, q, t, c, hc, h⟩ :=
+    mem_secondScaledFlatteningProbeSet.mp hr₀
+  have h1 := h r₀
+  rw [if_pos rfl] at h1
+  exact hc h1.symm
+
+/-- Killing everything admits no scaled third-flattening probe. -/
+theorem thirdScaledFlatteningProbeSet_zero {n : ℕ} {K : Type*}
+    [CommRing K] :
+    thirdScaledFlatteningProbeSet (K := K)
+        ((fun _ _ => (0 : K)) :
+          (Fin n × Fin n) → (Fin n × Fin n) → K) = ∅ := by
+  apply Finset.eq_empty_of_forall_not_mem
+  intro t₀ ht₀
+  obtain ⟨p, q, r', c, hc, h⟩ :=
+    mem_thirdScaledFlatteningProbeSet.mp ht₀
+  have h1 := h t₀
+  rw [if_pos rfl] at h1
+  exact hc h1.symm
+
+/-- The other scaled endpoint: the zero substitution has scaled
+profile `0`. -/
+theorem scaledFlatteningProfile_zero {n : ℕ} {K : Type*}
+    [CommRing K] :
+    scaledFlatteningProfile (K := K)
+        ((fun _ _ => (0 : K)) :
+          (Fin n × Fin n) → (Fin n × Fin n) → K) = 0 := by
+  unfold scaledFlatteningProfile
+  rw [firstScaledFlatteningProbeSet_zero,
+    secondScaledFlatteningProbeSet_zero,
+    thirdScaledFlatteningProbeSet_zero]
+  simp
+
+/-- A diagonal substitution with every scale nonzero attains the
+scaled ceiling, generalizing the constant case
+`scaledFlatteningProfile_diagTransform_const_of_ne_zero`. -/
+theorem scaledFlatteningProfile_diagTransform_of_forall_ne_zero
+    {n : ℕ} {K : Type*} [CommRing K] {d : Fin n × Fin n → K}
+    (hd : ∀ x, d x ≠ 0) :
+    scaledFlatteningProfile (K := K) (diagTransform d) = n * n := by
+  classical
+  rw [scaledFlatteningProfile_diagTransform,
+    Finset.filter_true_of_mem (fun x _ => hd x),
+    Finset.filter_true_of_mem
+      (fun r₀ _ => ⟨r₀, hd (r₀, r₀)⟩),
+    Finset.filter_true_of_mem
+      (fun t₀ _ => ⟨t₀, hd (t₀, t₀)⟩)]
+  simp [Fintype.card_prod]
+
+/-- A monomial substitution, diagonal after permutation, attains
+the scaled ceiling. -/
+theorem scaledFlatteningProfile_diagTransform_permTransform_self
+    {n : ℕ} {K : Type*} [Field K] {d : Fin n × Fin n → K}
+    (hd : ∀ x, d x ≠ 0) (σ : Equiv.Perm (Fin n × Fin n)) :
+    scaledFlatteningProfile
+        (composeTransform (diagTransform (K := K) d)
+          (permTransform (K := K) σ)) = n * n := by
+  rw [scaledFlatteningProfile_composeTransform_diagTransform hd,
+    scaledFlatteningProfile_permTransform]
+
+/-- A monomial substitution, permutation after diagonal, attains
+the scaled ceiling. -/
+theorem scaledFlatteningProfile_permTransform_diagTransform_self
+    {n : ℕ} {K : Type*} [Field K] {d : Fin n × Fin n → K}
+    (hd : ∀ x, d x ≠ 0) (σ : Equiv.Perm (Fin n × Fin n)) :
+    scaledFlatteningProfile
+        (composeTransform (permTransform (K := K) σ)
+          (diagTransform (K := K) d)) = n * n := by
+  rw [scaledFlatteningProfile_composeTransform_permTransform,
+    scaledFlatteningProfile_diagTransform_of_forall_ne_zero hd]
+
+#print axioms scaledFlatteningProfile_idTransform
+#print axioms scaledFlatteningProfile_zero
+#print axioms scaledFlatteningProfile_diagTransform_of_forall_ne_zero
+#print axioms
+  scaledFlatteningProfile_diagTransform_permTransform_self
+#print axioms
+  scaledFlatteningProfile_permTransform_diagTransform_self

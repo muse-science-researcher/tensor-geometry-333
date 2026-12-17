@@ -307,6 +307,15 @@ both sides in the opposite nesting — also preserve it
 `scaledFlatteningProfile_monomial_both_sides'`), exhausting the
 nesting orders of diagonal rescaling with coordinate relabeling
 on each side.
+The scaled endpoints match the exact ones: the identity attains
+the ceiling `n * n` (`scaledFlatteningProfile_idTransform`), the
+zero substitution has profile `0`
+(`scaledFlatteningProfile_zero`), and every monomial substitution
+— diagonal with all scales nonzero composed with a permutation
+in either order — attains the ceiling
+(`scaledFlatteningProfile_diagTransform_of_forall_ne_zero`,
+`scaledFlatteningProfile_diagTransform_permTransform_self`,
+`scaledFlatteningProfile_permTransform_diagTransform_self`).
 A general
 input relabeling is not invariant, as the coordinate-killing case
 shows.
