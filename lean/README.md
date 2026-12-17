@@ -278,6 +278,18 @@ relabeling preserves the profile
 `scaledFlatteningProfile_permTransform_prodCongr_prodComm`), and the
 two relabelings commute
 (`composeTransform_permTransform_composeTransform_permTransform`).
+Monomial output transforms — diagonal rescaling composed with an
+output permutation in either order, every scale nonzero — also
+preserve the profile
+(`scaledFlatteningProfile_diagTransform_permTransform`,
+`scaledFlatteningProfile_permTransform_diagTransform`), including
+together with separable or separable-then-transposed input
+relabeling
+(`scaledFlatteningProfile_diagTransform_permTransform_prodCongr`,
+`scaledFlatteningProfile_diagTransform_permTransform_prodCongr_prodComm`):
+the scaled profile is invariant under the full monomial group on
+the output side and the coordinate relabeling group on the input
+side.
 A general
 input relabeling is not invariant, as the coordinate-killing case
 shows.

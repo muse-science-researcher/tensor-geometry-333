@@ -68,9 +68,13 @@
         "scaledFlatteningProfile_permTransform_prodCongr",
         "scaledFlatteningProfile_permTransform_prodComm",
         "scaledFlatteningProfile_permTransform_prodCongr_prodComm",
-        "composeTransform_permTransform_composeTransform_permTransform"
+        "composeTransform_permTransform_composeTransform_permTransform",
+        "scaledFlatteningProfile_diagTransform_permTransform",
+        "scaledFlatteningProfile_permTransform_diagTransform",
+        "scaledFlatteningProfile_diagTransform_permTransform_prodCongr",
+        "scaledFlatteningProfile_diagTransform_permTransform_prodCongr_prodComm"
       ],
-      "scope": "Output permutation combined with separable/transposed input relabeling also preserves the profile; the two relabelings commute."
+      "scope": "Output permutation combined with separable/transposed input relabeling also preserves the profile; the two relabelings commute. Monomial output transforms (diag o perm, perm o diag, all scales nonzero), also with separable / separable-then-transposed input relabeling, preserve the profile (scaledFlatteningProfile_diagTransform_permTransform et al., 2026-12-17)."
     },
     {
       "id": "claim-009",

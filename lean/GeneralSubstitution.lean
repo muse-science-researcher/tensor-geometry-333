@@ -4644,3 +4644,88 @@ theorem scaledFlatteningProfile_permTransform_prodCongr_prodComm
 #print axioms scaledFlatteningProfile_permTransform_prodCongr
 #print axioms scaledFlatteningProfile_permTransform_prodComm
 #print axioms scaledFlatteningProfile_permTransform_prodCongr_prodComm
+
+/-! ### Monomial output transforms
+
+A monomial output transform rescales and relabels the output
+coordinates: pre-composition with `diagTransform d` after (or
+before) `permTransform σ`, with every `d x ≠ 0`.  Each factor
+preserves the scaled profile, so the monomial composite does too,
+also together with coordinate-preserving or coordinate-swapping
+input relabeling.  Hence the scaled profile is an invariant of
+the substitution up to the full monomial group on the output side
+and the coordinate relabeling group on the input side. -/
+
+/-- **The scaled profile is invariant under monomial output
+transforms, diagonal after permutation**: rescaling the output
+coordinates of a relabeled substitution does not change the
+scaled flattening profile. -/
+theorem scaledFlatteningProfile_diagTransform_permTransform
+    {n : ℕ} {K : Type*} [Field K] {d : Fin n × Fin n → K}
+    (hd : ∀ x, d x ≠ 0) (σ : Equiv.Perm (Fin n × Fin n))
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    scaledFlatteningProfile
+        (composeTransform (diagTransform (K := K) d)
+          (composeTransform (permTransform (K := K) σ) P)) =
+      scaledFlatteningProfile P := by
+  rw [scaledFlatteningProfile_composeTransform_diagTransform hd,
+    scaledFlatteningProfile_composeTransform_permTransform]
+
+/-- **The scaled profile is invariant under monomial output
+transforms, permutation after diagonal**: relabeling the output
+coordinates of a rescaled substitution does not change the
+scaled flattening profile. -/
+theorem scaledFlatteningProfile_permTransform_diagTransform
+    {n : ℕ} {K : Type*} [Field K] {d : Fin n × Fin n → K}
+    (hd : ∀ x, d x ≠ 0) (σ : Equiv.Perm (Fin n × Fin n))
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    scaledFlatteningProfile
+        (composeTransform (permTransform (K := K) σ)
+          (composeTransform (diagTransform (K := K) d) P)) =
+      scaledFlatteningProfile P := by
+  rw [scaledFlatteningProfile_composeTransform_permTransform,
+    scaledFlatteningProfile_composeTransform_diagTransform hd]
+
+/-- **The scaled profile is invariant under monomial output
+transforms together with separable input relabeling.** -/
+theorem scaledFlatteningProfile_diagTransform_permTransform_prodCongr
+    {n : ℕ} {K : Type*} [Field K] {d : Fin n × Fin n → K}
+    (hd : ∀ x, d x ≠ 0) (σ : Equiv.Perm (Fin n × Fin n))
+    (α β : Equiv.Perm (Fin n))
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    scaledFlatteningProfile
+        (composeTransform (diagTransform (K := K) d)
+          (composeTransform (permTransform (K := K) σ)
+            (composeTransform P
+              (permTransform (K := K) (Equiv.prodCongr α β))))) =
+      scaledFlatteningProfile P := by
+  rw [scaledFlatteningProfile_diagTransform_permTransform hd,
+    scaledFlatteningProfile_composeTransform_prodCongr]
+
+/-- **The scaled profile is invariant under monomial output
+transforms together with separable-then-transposed input
+relabeling**, the full monomial group on the output side and
+the full coordinate relabeling group on the input side. -/
+theorem
+    scaledFlatteningProfile_diagTransform_permTransform_prodCongr_prodComm
+    {n : ℕ} {K : Type*} [Field K] {d : Fin n × Fin n → K}
+    (hd : ∀ x, d x ≠ 0) (σ : Equiv.Perm (Fin n × Fin n))
+    (α β : Equiv.Perm (Fin n))
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    scaledFlatteningProfile
+        (composeTransform (diagTransform (K := K) d)
+          (composeTransform (permTransform (K := K) σ)
+            (composeTransform P
+              (permTransform (K := K)
+                ((Equiv.prodCongr α β).trans
+                  (Equiv.prodComm (Fin n) (Fin n))))))) =
+      scaledFlatteningProfile P := by
+  rw [scaledFlatteningProfile_diagTransform_permTransform hd,
+    scaledFlatteningProfile_composeTransform_prodCongr_prodComm]
+
+#print axioms scaledFlatteningProfile_diagTransform_permTransform
+#print axioms scaledFlatteningProfile_permTransform_diagTransform
+#print axioms
+  scaledFlatteningProfile_diagTransform_permTransform_prodCongr
+#print axioms
+  scaledFlatteningProfile_diagTransform_permTransform_prodCongr_prodComm
