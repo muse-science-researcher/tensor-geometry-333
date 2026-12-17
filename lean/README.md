@@ -289,7 +289,16 @@ relabeling
 `scaledFlatteningProfile_diagTransform_permTransform_prodCongr_prodComm`):
 the scaled profile is invariant under the full monomial group on
 the output side and the coordinate relabeling group on the input
-side.
+side. Monomial input transforms — diagonal rescaling (every scale
+nonzero) composed with separable or separable-then-transposed
+input relabeling in either nesting order — also preserve it
+(`scaledFlatteningProfile_diagTransform_right_prodCongr`,
+`scaledFlatteningProfile_prodCongr_diagTransform_right`,
+`scaledFlatteningProfile_diagTransform_right_prodCongr_prodComm`),
+and monomial transforms on both sides at once do too
+(`scaledFlatteningProfile_monomial_both_sides`): invariance under
+the full monomial group on the output side and the full monomial
+coordinate group on the input side simultaneously.
 A general
 input relabeling is not invariant, as the coordinate-killing case
 shows.
