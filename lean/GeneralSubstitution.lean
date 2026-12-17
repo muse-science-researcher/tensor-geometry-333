@@ -5846,3 +5846,102 @@ theorem scaledFlatteningProfile_composeTransform_diagTransform_eq_indicator_inte
 #print axioms scaledFlatteningProfile_composeTransform_diagTransform_le_min
 #print axioms
   scaledFlatteningProfile_composeTransform_diagTransform_eq_indicator_inter
+
+/-! ### Diagonal substitution composed with coordinate killing
+
+Coordinate killing is itself the diagonal substitution with the
+indicator scale (`diagTransform_indicator_eq_coordProj`), so the
+support-intersection picture applies verbatim: scaling and killing
+commute, the composite is the diagonal substitution whose scale is
+`d` masked to the complement of `S`, and its scaled profile is read
+off the masked support — at most the minimum of the two factors'
+profiles.  In particular no ordering of "rescale, then kill" versus
+"kill, then rescale" can beat the ladder. -/
+
+/-- **Scaling after killing is masked scaling**:
+`diagTransform d ∘ coordProj S` is the diagonal substitution with
+scale `d` on the complement of `S` and `0` on `S`. -/
+theorem composeTransform_diagTransform_coordProj {n : ℕ}
+    {K : Type*} [CommRing K] (d : Fin n × Fin n → K)
+    (S : Finset (Fin n × Fin n)) :
+    composeTransform (diagTransform (K := K) d) (coordProj (K := K) S) =
+      diagTransform (K := K) (fun x => if x ∈ S then 0 else d x) := by
+  rw [← diagTransform_indicator_eq_coordProj,
+    composeTransform_diagTransform]
+  funext x
+  by_cases hx : x ∈ S <;> simp [hx]
+
+/-- **Killing after scaling is the same masked scaling**:
+`coordProj S ∘ diagTransform d` is the diagonal substitution with
+scale `d` on the complement of `S` and `0` on `S`. -/
+theorem composeTransform_coordProj_diagTransform {n : ℕ}
+    {K : Type*} [CommRing K] (d : Fin n × Fin n → K)
+    (S : Finset (Fin n × Fin n)) :
+    composeTransform (coordProj (K := K) S) (diagTransform (K := K) d) =
+      diagTransform (K := K) (fun x => if x ∈ S then 0 else d x) := by
+  rw [← diagTransform_indicator_eq_coordProj,
+    composeTransform_diagTransform]
+  funext x
+  by_cases hx : x ∈ S <;> simp [hx]
+
+/-- **Scaling and coordinate killing commute.** -/
+theorem composeTransform_diagTransform_coordProj_comm {n : ℕ}
+    {K : Type*} [CommRing K] (d : Fin n × Fin n → K)
+    (S : Finset (Fin n × Fin n)) :
+    composeTransform (diagTransform (K := K) d) (coordProj (K := K) S) =
+      composeTransform (coordProj (K := K) S)
+        (diagTransform (K := K) d) := by
+  rw [composeTransform_diagTransform_coordProj,
+    composeTransform_coordProj_diagTransform]
+
+/-- **Profile of scaling composed with killing**: it is the diagonal
+profile of the masked scale, i.e. `n` times the larger of the numbers
+of columns and rows meeting the support of `d` outside `S`. -/
+theorem scaledFlatteningProfile_composeTransform_diagTransform_coordProj
+    {n : ℕ} {K : Type*} [CommRing K] [DecidableEq K]
+    (d : Fin n × Fin n → K) (S : Finset (Fin n × Fin n)) :
+    scaledFlatteningProfile (K := K)
+        (composeTransform (diagTransform (K := K) d)
+          (coordProj (K := K) S)) =
+      n * max (Finset.univ.filter
+            (fun r₀ => ∃ t, (t, r₀) ∉ S ∧ d (t, r₀) ≠ 0)).card
+          (Finset.univ.filter
+            (fun t₀ => ∃ q, (t₀, q) ∉ S ∧ d (t₀, q) ≠ 0)).card := by
+  rw [composeTransform_diagTransform_coordProj,
+    scaledFlatteningProfile_diagTransform_eq]
+  congr 2 <;> congr 1 <;> ext y <;> simp [and_comm]
+
+/-- **Masking only lowers the profile**: the scaled profile of
+scaling composed with coordinate killing (either order) is at most
+the minimum of the diagonal profile and the coordinate profile. -/
+theorem scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le_min
+    {n : ℕ} {K : Type*} [CommRing K] [Nontrivial K] [DecidableEq K]
+    (d : Fin n × Fin n → K) (S : Finset (Fin n × Fin n)) :
+    scaledFlatteningProfile (K := K)
+        (composeTransform (diagTransform (K := K) d)
+          (coordProj (K := K) S)) ≤
+      min (scaledFlatteningProfile (K := K) (diagTransform d))
+        (scaledFlatteningProfile (K := K) (coordProj S)) := by
+  rw [composeTransform_diagTransform_coordProj,
+    ← diagTransform_indicator_eq_coordProj]
+  apply le_min
+  · apply scaledFlatteningProfile_diagTransform_mono
+    intro x hx
+    by_cases hxS : x ∈ S
+    · rw [if_pos hxS] at hx
+      exact absurd rfl hx
+    · rwa [if_neg hxS] at hx
+  · apply scaledFlatteningProfile_diagTransform_mono
+    intro x hx
+    by_cases hxS : x ∈ S
+    · rw [if_pos hxS] at hx
+      exact absurd rfl hx
+    · simp [hxS]
+
+#print axioms composeTransform_diagTransform_coordProj
+#print axioms composeTransform_coordProj_diagTransform
+#print axioms composeTransform_diagTransform_coordProj_comm
+#print axioms
+  scaledFlatteningProfile_composeTransform_diagTransform_coordProj
+#print axioms
+  scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le_min

@@ -395,6 +395,20 @@ invisible to the flattening profile
 `scaledFlatteningProfile_diagTransform_const_mul`,
 `scaledFlatteningProfile_composeTransform_diagTransform_le_min`,
 `scaledFlatteningProfile_composeTransform_diagTransform_eq_indicator_inter`).
+
+Scaling composed with coordinate killing is masked scaling: since
+coordinate killing is the diagonal substitution with the indicator
+scale, `diagTransform d` and `coordProj S` commute, either composite
+is the diagonal substitution with scale `d` outside `S` and `0` on
+`S`, its scaled profile is `n` times the larger of the numbers of
+columns and rows meeting the support of `d` outside `S`, and it is at
+most the minimum of the two factors' profiles. No ordering of
+"rescale, then kill" versus "kill, then rescale" beats the ladder
+(`composeTransform_diagTransform_coordProj`,
+`composeTransform_coordProj_diagTransform`,
+`composeTransform_diagTransform_coordProj_comm`,
+`scaledFlatteningProfile_composeTransform_diagTransform_coordProj`,
+`scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le_min`).
   A general input relabeling is not invariant, as the
   coordinate-killing case shows.
   This is the
