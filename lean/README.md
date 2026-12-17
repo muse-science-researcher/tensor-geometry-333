@@ -466,6 +466,11 @@ cheapest way up
 (`card_columns_meeting_support_le`, `card_rows_meeting_support_le`,
 `scaledFlatteningProfile_diagTransform_le_mul_card_support`,
 `le_card_support_of_mul_le_scaledFlatteningProfile_diagTransform`).
+The bound is sharp at every rung: unit scales on `k` diagonal points
+have support of size exactly `k` and profile exactly `n * k`, so the
+ceiling `n * n` is attained with exactly `n` nonzero scales
+(`exists_diagTransform_card_support_eq_and_profile_eq_mul`,
+`exists_diagTransform_profile_eq_sq_and_card_support_eq`).
 
 ## Not yet formalised
 

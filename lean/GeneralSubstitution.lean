@@ -5588,3 +5588,81 @@ theorem le_card_support_of_mul_le_scaledFlatteningProfile_diagTransform
 #print axioms card_rows_meeting_support_le
 #print axioms scaledFlatteningProfile_diagTransform_le_mul_card_support
 #print axioms le_card_support_of_mul_le_scaledFlatteningProfile_diagTransform
+
+/-- **Each rung is attained with exactly `k` nonzero scales**: for
+`k ≤ n` there is a diagonal substitution whose support has exactly
+`k` points and whose scaled profile is exactly `n * k` — take unit
+scales on `k` diagonal points.  So the bound
+`scaledFlatteningProfile_diagTransform_le_mul_card_support` is sharp
+at every rung, and the ceiling `n * n` is attained with exactly `n`
+nonzero scales, matching
+`le_card_support_of_mul_le_scaledFlatteningProfile_diagTransform`. -/
+theorem exists_diagTransform_card_support_eq_and_profile_eq_mul
+    {n k : ℕ} {K : Type*} [CommRing K] [Nontrivial K]
+    [DecidableEq K] (hk : k ≤ n) :
+    ∃ d : Fin n × Fin n → K,
+      (Finset.univ.filter (fun x => d x ≠ 0)).card = k ∧
+        scaledFlatteningProfile (K := K) (diagTransform d) = n * k := by
+  obtain ⟨P, -, hP⟩ := Finset.exists_subset_card_eq
+    (s := (Finset.univ : Finset (Fin n))) (n := k) (by simp [hk])
+  refine ⟨fun x => if x.2 = x.1 ∧ x.1 ∈ P then (1 : K) else 0, ?_, ?_⟩
+  · have hsupp : Finset.univ.filter
+        (fun x : Fin n × Fin n =>
+          (if x.2 = x.1 ∧ x.1 ∈ P then (1 : K) else 0) ≠ 0) =
+        P.image (fun t => (t, t)) := by
+      ext x
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and,
+        Finset.mem_image]
+      constructor
+      · intro hx
+        by_cases h : x.2 = x.1 ∧ x.1 ∈ P
+        · exact ⟨x.1, h.2, by ext <;> simp [h.1]⟩
+        · simp [h] at hx
+      · rintro ⟨t, ht, rfl⟩
+        simp [ht]
+    rw [hsupp, Finset.card_image_of_injective _ (fun a b h =>
+      (Prod.mk.injEq ..).mp h |>.1), hP]
+  · rw [scaledFlatteningProfile_diagTransform_eq]
+    have hcol : Finset.univ.filter
+        (fun r₀ : Fin n => ∃ t,
+          (if r₀ = t ∧ t ∈ P then (1 : K) else 0) ≠ 0) = P := by
+      ext r₀
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      constructor
+      · rintro ⟨t, ht⟩
+        by_cases h : r₀ = t ∧ t ∈ P
+        · rw [h.1]; exact h.2
+        · simp [h] at ht
+      · intro hr
+        exact ⟨r₀, by simp [hr]⟩
+    have hrow : Finset.univ.filter
+        (fun t₀ : Fin n => ∃ q,
+          (if q = t₀ ∧ t₀ ∈ P then (1 : K) else 0) ≠ 0) = P := by
+      ext t₀
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      constructor
+      · rintro ⟨q, hq⟩
+        by_cases h : q = t₀ ∧ t₀ ∈ P
+        · exact h.2
+        · simp [h] at hq
+      · intro ht
+        exact ⟨t₀, by simp [ht]⟩
+    rw [hcol, hrow, hP, max_self]
+
+/-- **The ceiling is attained with exactly `n` nonzero scales**:
+some diagonal substitution has scaled profile `n * n` and support
+of size exactly `n`, so the lower bound on the support size at the
+ceiling cannot be improved. -/
+theorem exists_diagTransform_profile_eq_sq_and_card_support_eq
+    {n : ℕ} {K : Type*} [CommRing K] [Nontrivial K]
+    [DecidableEq K] :
+    ∃ d : Fin n × Fin n → K,
+      scaledFlatteningProfile (K := K) (diagTransform d) = n * n ∧
+        (Finset.univ.filter (fun x => d x ≠ 0)).card = n := by
+  obtain ⟨d, hcard, hprof⟩ :=
+    exists_diagTransform_card_support_eq_and_profile_eq_mul
+      (K := K) (n := n) (k := n) le_rfl
+  exact ⟨d, hprof, hcard⟩
+
+#print axioms exists_diagTransform_card_support_eq_and_profile_eq_mul
+#print axioms exists_diagTransform_profile_eq_sq_and_card_support_eq
