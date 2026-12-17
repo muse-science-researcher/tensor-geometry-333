@@ -271,6 +271,10 @@ and depending only on the standard axioms (`propext`,
   Transposing the input coordinates (`Equiv.prodComm`) also
   preserves the profile, swapping the second and third scaled
   probe sets (`scaledFlatteningProfile_composeTransform_prodComm`).
+  Composites of the separable and transposition relabelings, in
+  either order, also preserve the profile
+  (`scaledFlatteningProfile_composeTransform_prodCongr_prodComm`,
+  `scaledFlatteningProfile_composeTransform_prodComm_prodCongr`).
   A general input relabeling is not invariant, as the
   coordinate-killing case shows.
   This is the

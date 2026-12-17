@@ -4457,3 +4457,113 @@ theorem scaledFlatteningProfile_composeTransform_prodComm
 #print axioms secondScaledFlatteningProbeSet_composeTransform_prodComm
 #print axioms thirdScaledFlatteningProbeSet_composeTransform_prodComm
 #print axioms scaledFlatteningProfile_composeTransform_prodComm
+
+/-! ### Combined input relabelings: separable and transposed
+
+The separable (`Equiv.prodCongr α β`) and transposition
+(`Equiv.prodComm`) input relabelings each preserve the scaled
+profile.  Their composites do too, in either order: these are
+exactly the input relabelings that preserve or swap the two
+coordinates (the monomial relabelings of the pair).  The proof is
+iteration plus associativity of `composeTransform`, which also
+identifies the two-step relabeling with the single permutation
+`σ.trans τ`. -/
+
+/-- Composition of substitutions is associative. -/
+theorem composeTransform_assoc {n : ℕ} {K : Type*} [CommRing K]
+    (P₃ P₂ P₁ : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    composeTransform (composeTransform P₃ P₂) P₁ =
+      composeTransform P₃ (composeTransform P₂ P₁) := by
+  funext x x'
+  simp only [composeTransform, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun x'' _ =>
+    Finset.sum_congr rfl fun x''' _ => by ring
+
+/-- Two successive input relabelings are the single relabeling
+`σ.trans τ`. -/
+theorem composeTransform_composeTransform_permTransform
+    {n : ℕ} {K : Type*} [CommRing K]
+    (σ τ : Equiv.Perm (Fin n × Fin n))
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    composeTransform (composeTransform P (permTransform (K := K) σ))
+        (permTransform (K := K) τ) =
+      composeTransform P (permTransform (K := K) (σ.trans τ)) := by
+  rw [composeTransform_assoc, composeTransform_permTransform]
+
+/-- Input relabeling by a separable permutation followed by
+transposition, `(Equiv.prodCongr α β).trans (Equiv.prodComm _ _)`,
+swaps the second and third scaled probe sets up to the renamings
+`α` and `β`: the second probe set becomes the `α`-image of the
+third, and the third becomes the `β`-image of the second. -/
+theorem secondScaledFlatteningProbeSet_composeTransform_prodCongr_prodComm
+    {n : ℕ} {K : Type*} [CommRing K]
+    (α β : Equiv.Perm (Fin n))
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    secondScaledFlatteningProbeSet
+        (composeTransform P
+          (permTransform (K := K)
+            ((Equiv.prodCongr α β).trans
+              (Equiv.prodComm (Fin n) (Fin n))))) =
+      (thirdScaledFlatteningProbeSet P).image α := by
+  rw [← composeTransform_composeTransform_permTransform,
+    secondScaledFlatteningProbeSet_composeTransform_prodComm,
+    thirdScaledFlatteningProbeSet_composeTransform_prodCongr]
+
+/-- The third scaled probe set under separable-then-transposed
+input relabeling is the `β`-image of the second. -/
+theorem thirdScaledFlatteningProbeSet_composeTransform_prodCongr_prodComm
+    {n : ℕ} {K : Type*} [CommRing K]
+    (α β : Equiv.Perm (Fin n))
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    thirdScaledFlatteningProbeSet
+        (composeTransform P
+          (permTransform (K := K)
+            ((Equiv.prodCongr α β).trans
+              (Equiv.prodComm (Fin n) (Fin n))))) =
+      (secondScaledFlatteningProbeSet P).image β := by
+  rw [← composeTransform_composeTransform_permTransform,
+    thirdScaledFlatteningProbeSet_composeTransform_prodComm,
+    secondScaledFlatteningProbeSet_composeTransform_prodCongr]
+
+/-- **The scaled profile is invariant under separable-then-
+transposed input relabeling.** -/
+theorem scaledFlatteningProfile_composeTransform_prodCongr_prodComm
+    {n : ℕ} {K : Type*} [CommRing K]
+    (α β : Equiv.Perm (Fin n))
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    scaledFlatteningProfile
+        (composeTransform P
+          (permTransform (K := K)
+            ((Equiv.prodCongr α β).trans
+              (Equiv.prodComm (Fin n) (Fin n))))) =
+      scaledFlatteningProfile P := by
+  rw [← composeTransform_composeTransform_permTransform,
+    scaledFlatteningProfile_composeTransform_prodComm,
+    scaledFlatteningProfile_composeTransform_prodCongr]
+
+/-- **The scaled profile is invariant under transposed-then-
+separable input relabeling**,
+`(Equiv.prodComm _ _).trans (Equiv.prodCongr α β)`.  Together with
+the previous theorem, every input relabeling that preserves or
+swaps the two coordinates preserves the scaled profile. -/
+theorem scaledFlatteningProfile_composeTransform_prodComm_prodCongr
+    {n : ℕ} {K : Type*} [CommRing K]
+    (α β : Equiv.Perm (Fin n))
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    scaledFlatteningProfile
+        (composeTransform P
+          (permTransform (K := K)
+            ((Equiv.prodComm (Fin n) (Fin n)).trans
+              (Equiv.prodCongr α β)))) =
+      scaledFlatteningProfile P := by
+  rw [← composeTransform_composeTransform_permTransform,
+    scaledFlatteningProfile_composeTransform_prodCongr,
+    scaledFlatteningProfile_composeTransform_prodComm]
+
+#print axioms composeTransform_assoc
+#print axioms composeTransform_composeTransform_permTransform
+#print axioms secondScaledFlatteningProbeSet_composeTransform_prodCongr_prodComm
+#print axioms thirdScaledFlatteningProbeSet_composeTransform_prodCongr_prodComm
+#print axioms scaledFlatteningProfile_composeTransform_prodCongr_prodComm
+#print axioms scaledFlatteningProfile_composeTransform_prodComm_prodCongr

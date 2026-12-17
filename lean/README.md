@@ -264,7 +264,12 @@ relabeling that also preserves the profile: it swaps the second and
 third scaled probe sets
 (`secondScaledFlatteningProbeSet_composeTransform_prodComm`,
 `thirdScaledFlatteningProbeSet_composeTransform_prodComm`,
-`scaledFlatteningProfile_composeTransform_prodComm`).  A general
+`scaledFlatteningProfile_composeTransform_prodComm`).  Composites
+of the two, in either order — every input relabeling that preserves
+or swaps the two coordinates — also preserve the profile
+(`scaledFlatteningProfile_composeTransform_prodCongr_prodComm`,
+`scaledFlatteningProfile_composeTransform_prodComm_prodCongr`, via
+associativity `composeTransform_assoc`).  A general
 input relabeling is not invariant, as the coordinate-killing case
 shows.
 This
