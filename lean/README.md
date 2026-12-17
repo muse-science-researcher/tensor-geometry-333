@@ -246,6 +246,12 @@ either order, has scaled profile equal to the coordinate ladder
 value of `S`, resp. of the image set `S.image σ`
 (`scaledFlatteningProfile_composeTransform_permTransform_coordProj`,
 `scaledFlatteningProfile_composeTransform_coordProj_permTransform`).
+Finally, relabeling the *output* coordinates of an arbitrary
+substitution leaves the scaled profile unchanged
+(`scaledFlatteningProfile_composeTransform_permTransform`): the
+first scaled probe set is renamed by `σ⁻¹` and the second and
+third are literally the same sets.  Relabeling before the
+substitution is the other order and is not invariant in general.
 This
 is still the flattening baseline (at most `9` for `n = 3` from the
 substituted tensor alone), not Bläser's `19`: choosing a concrete

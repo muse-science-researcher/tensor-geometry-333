@@ -4006,3 +4006,166 @@ theorem scaledFlatteningProfile_composeTransform_coordProj_permTransform
     rw [composeTransform_coordProj_permTransform_apply]
     split <;> simp),
     flatteningProfile_composeTransform_coordProj_permTransform_eq]
+
+/-! ### Scaled profile invariance under relabeling output coordinates
+
+Relabeling after a coordinate killing left the profile unchanged
+(`flatteningProfile_composeTransform_permTransform_coordProj`).
+The same holds for an arbitrary substitution `P` and the scaled
+profile: pre-composing with `permTransform σ` only renames the
+output coordinates, so the first scaled probe set is renamed by
+`σ⁻¹` (same cardinality) and the second and third scaled probe
+sets are literally unchanged (a probe row for the composite is a
+probe row for `P` at the renamed row, and conversely by
+surjectivity of `σ`).  Relabeling *before* the substitution is
+the other order and is not invariant in general: it changes which
+input coordinates `P` sees, as the coordinate-killing case
+already showed. -/
+
+/-- Pre-composing with a relabeling renames rows:
+the `(x, x')` entry of `composeTransform (permTransform σ) P`
+is `P (σ x) x'`. -/
+theorem composeTransform_permTransform_apply {n : ℕ} {K : Type*}
+    [CommRing K] (σ : Equiv.Perm (Fin n × Fin n))
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K)
+    (x x' : Fin n × Fin n) :
+    composeTransform (permTransform (K := K) σ) P x x' =
+      P (σ x) x' := by
+  show (∑ x'', permTransform (K := K) σ x x'' * P x'' x') =
+    P (σ x) x'
+  rw [Finset.sum_eq_single (σ x)]
+  · simp [permTransform]
+  · intro x'' _ hx''
+    simp [permTransform, hx'']
+  · simp
+
+/-- The first scaled probe set under output relabeling is the
+`σ⁻¹`-image of the original: `pq` is isolated after relabeling
+iff `σ pq` was isolated before. -/
+theorem firstScaledFlatteningProbeSet_composeTransform_permTransform
+    {n : ℕ} {K : Type*} [CommRing K]
+    (σ : Equiv.Perm (Fin n × Fin n))
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    firstScaledFlatteningProbeSet
+        (composeTransform (permTransform (K := K) σ) P) =
+      (firstScaledFlatteningProbeSet P).image σ.symm := by
+  ext pq
+  constructor
+  · intro h
+    obtain ⟨t, r', c, hc, h⟩ := mem_firstScaledFlatteningProbeSet.mp h
+    refine Finset.mem_image.mpr ⟨σ pq, ?_, by simp⟩
+    refine mem_firstScaledFlatteningProbeSet.mpr
+      ⟨t, r', c, hc, fun p q => ?_⟩
+    have h' := h (σ.symm (p, q)).1 (σ.symm (p, q)).2
+    rw [Prod.mk.eta, composeTransform_permTransform_apply,
+      Equiv.apply_symm_apply] at h'
+    by_cases hpq : (p, q) = σ pq
+    · rw [if_pos hpq, hpq]
+      rw [hpq] at h'
+      simpa using h'
+    · have hne : σ.symm (p, q) ≠ pq := by
+        intro he
+        apply hpq
+        rw [← he]
+        simp
+      rw [if_neg hne] at h'
+      rw [if_neg hpq]
+      exact h'
+  · intro h
+    obtain ⟨y, hy, rfl⟩ := Finset.mem_image.mp h
+    obtain ⟨t, r', c, hc, h⟩ := mem_firstScaledFlatteningProbeSet.mp hy
+    refine mem_firstScaledFlatteningProbeSet.mpr
+      ⟨t, r', c, hc, fun p q => ?_⟩
+    rw [composeTransform_permTransform_apply]
+    have h' := h (σ (p, q)).1 (σ (p, q)).2
+    rw [Prod.mk.eta] at h'
+    by_cases hpq : (p, q) = σ.symm y
+    · rw [if_pos hpq]
+      rw [if_pos (by rw [hpq]; simp)] at h'
+      exact h'
+    · have hne : σ (p, q) ≠ y := by
+        intro he
+        apply hpq
+        rw [← he]
+        simp
+      rw [if_neg hne] at h'
+      rw [if_neg hpq]
+      exact h'
+
+/-- The second scaled probe set is unchanged by output
+relabeling: probe rows are renamed, the probed row index is not. -/
+theorem secondScaledFlatteningProbeSet_composeTransform_permTransform
+    {n : ℕ} {K : Type*} [CommRing K]
+    (σ : Equiv.Perm (Fin n × Fin n))
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    secondScaledFlatteningProbeSet
+        (composeTransform (permTransform (K := K) σ) P) =
+      secondScaledFlatteningProbeSet P := by
+  ext r₀
+  constructor
+  · intro h
+    obtain ⟨p, q, t, c, hc, h⟩ :=
+      mem_secondScaledFlatteningProbeSet.mp h
+    refine mem_secondScaledFlatteningProbeSet.mpr
+      ⟨(σ (p, q)).1, (σ (p, q)).2, t, c, hc, fun r' => ?_⟩
+    have h' := h r'
+    rw [composeTransform_permTransform_apply] at h'
+    rwa [Prod.mk.eta]
+  · intro h
+    obtain ⟨p, q, t, c, hc, h⟩ :=
+      mem_secondScaledFlatteningProbeSet.mp h
+    refine mem_secondScaledFlatteningProbeSet.mpr
+      ⟨(σ.symm (p, q)).1, (σ.symm (p, q)).2, t, c, hc,
+        fun r' => ?_⟩
+    rw [composeTransform_permTransform_apply, Prod.mk.eta,
+      Equiv.apply_symm_apply]
+    exact h r'
+
+/-- The third scaled probe set is unchanged by output
+relabeling, symmetrically. -/
+theorem thirdScaledFlatteningProbeSet_composeTransform_permTransform
+    {n : ℕ} {K : Type*} [CommRing K]
+    (σ : Equiv.Perm (Fin n × Fin n))
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    thirdScaledFlatteningProbeSet
+        (composeTransform (permTransform (K := K) σ) P) =
+      thirdScaledFlatteningProbeSet P := by
+  ext t₀
+  constructor
+  · intro h
+    obtain ⟨p, q, r', c, hc, h⟩ :=
+      mem_thirdScaledFlatteningProbeSet.mp h
+    refine mem_thirdScaledFlatteningProbeSet.mpr
+      ⟨(σ (p, q)).1, (σ (p, q)).2, r', c, hc, fun t => ?_⟩
+    have h' := h t
+    rw [composeTransform_permTransform_apply] at h'
+    rwa [Prod.mk.eta]
+  · intro h
+    obtain ⟨p, q, r', c, hc, h⟩ :=
+      mem_thirdScaledFlatteningProbeSet.mp h
+    refine mem_thirdScaledFlatteningProbeSet.mpr
+      ⟨(σ.symm (p, q)).1, (σ.symm (p, q)).2, r', c, hc,
+        fun t => ?_⟩
+    rw [composeTransform_permTransform_apply, Prod.mk.eta,
+      Equiv.apply_symm_apply]
+    exact h t
+
+/-- **The scaled profile is invariant under relabeling output
+coordinates**: for any substitution `P` and any permutation `σ`
+of the first-factor coordinates, pre-composing with the
+relabeling does not change the scaled flattening profile.  This
+generalises the coordinate-killing case
+`flatteningProfile_composeTransform_permTransform_coordProj` to
+arbitrary `P`. -/
+theorem scaledFlatteningProfile_composeTransform_permTransform
+    {n : ℕ} {K : Type*} [CommRing K]
+    (σ : Equiv.Perm (Fin n × Fin n))
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    scaledFlatteningProfile
+        (composeTransform (permTransform (K := K) σ) P) =
+      scaledFlatteningProfile P := by
+  unfold scaledFlatteningProfile
+  rw [firstScaledFlatteningProbeSet_composeTransform_permTransform,
+    secondScaledFlatteningProbeSet_composeTransform_permTransform,
+    thirdScaledFlatteningProbeSet_composeTransform_permTransform,
+    Finset.card_image_of_injective _ σ.symm.injective]

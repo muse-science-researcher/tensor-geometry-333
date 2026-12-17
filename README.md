@@ -258,6 +258,12 @@ and depending only on the standard axioms (`propext`,
   killing, in either order, has scaled profile equal to the
   coordinate ladder value of `S`, resp. of the image set
   `S.image σ`.
+  More generally, relabeling the output coordinates of an
+  arbitrary substitution leaves the scaled profile unchanged
+  (`scaledFlatteningProfile_composeTransform_permTransform`):
+  the first scaled probe set is renamed by `σ⁻¹`, the second and
+  third are literally unchanged.  Relabeling before the
+  substitution is not invariant in general.
   This is the
   general-subspace form of the flattening baseline, still at most
   `9` for `n = 3` from the substituted tensor alone — not
