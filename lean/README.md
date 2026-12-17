@@ -457,6 +457,16 @@ This mirrors the coordinate cross condition: there the killed set
 had to contain a cross, here the surviving support has to avoid
 one.
 
+From the other side, the profile is at most `n` times the number of
+nonzero scales — the columns (rows) meeting the support are second
+(first) coordinates of support points — so a profile of at least
+`n * k` needs at least `k` nonzero scales; for `n = 3` the ceiling
+`9` needs at least `3`, one full row or column of support being the
+cheapest way up
+(`card_columns_meeting_support_le`, `card_rows_meeting_support_le`,
+`scaledFlatteningProfile_diagTransform_le_mul_card_support`,
+`le_card_support_of_mul_le_scaledFlatteningProfile_diagTransform`).
+
 ## Not yet formalised
 
 - Border rank and stronger lower-bound certificates (Young

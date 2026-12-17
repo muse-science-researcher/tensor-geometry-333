@@ -361,6 +361,11 @@ and depending only on the standard axioms (`propext`,
   (`scaledFlatteningProfile_diagTransform_lt_sq_iff`,
   `scaledFlatteningProfile_diagTransform_le_iff`,
   `card_support_le_sq_of_scaledFlatteningProfile_diagTransform_le`).
+  From the other side the profile is at most `n` times the number
+  of nonzero scales, so profile at least `n * k` needs at least
+  `k` nonzero scales (for `n = 3`, ceiling `9` needs at least `3`)
+  (`scaledFlatteningProfile_diagTransform_le_mul_card_support`,
+  `le_card_support_of_mul_le_scaledFlatteningProfile_diagTransform`).
   A general input relabeling is not invariant, as the
   coordinate-killing case shows.
   This is the

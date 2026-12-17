@@ -5512,3 +5512,79 @@ theorem card_support_le_sq_of_scaledFlatteningProfile_diagTransform_le
 #print axioms scaledFlatteningProfile_diagTransform_lt_sq_iff
 #print axioms scaledFlatteningProfile_diagTransform_le_iff
 #print axioms card_support_le_sq_of_scaledFlatteningProfile_diagTransform_le
+
+/-- The columns meeting the support are the second coordinates of
+support points, so there are at most as many as support points. -/
+theorem card_columns_meeting_support_le {n : ℕ} {K : Type*}
+    [CommRing K] [DecidableEq K] (d : Fin n × Fin n → K) :
+    (Finset.univ.filter (fun r₀ => ∃ t, d (t, r₀) ≠ 0)).card ≤
+      (Finset.univ.filter (fun x => d x ≠ 0)).card := by
+  have himg : Finset.univ.filter (fun r₀ => ∃ t, d (t, r₀) ≠ 0) =
+      (Finset.univ.filter (fun x => d x ≠ 0)).image Prod.snd := by
+    ext r₀
+    constructor
+    · intro hr
+      obtain ⟨t, ht⟩ := (Finset.mem_filter.mp hr).2
+      exact Finset.mem_image.mpr
+        ⟨(t, r₀), Finset.mem_filter.mpr ⟨Finset.mem_univ _, ht⟩, rfl⟩
+    · intro hr
+      obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hr
+      exact Finset.mem_filter.mpr
+        ⟨Finset.mem_univ _, x.1, (Finset.mem_filter.mp hx).2⟩
+  rw [himg]
+  exact Finset.card_image_le
+
+/-- The rows meeting the support are the first coordinates of
+support points, so there are at most as many as support points. -/
+theorem card_rows_meeting_support_le {n : ℕ} {K : Type*}
+    [CommRing K] [DecidableEq K] (d : Fin n × Fin n → K) :
+    (Finset.univ.filter (fun t₀ => ∃ q, d (t₀, q) ≠ 0)).card ≤
+      (Finset.univ.filter (fun x => d x ≠ 0)).card := by
+  have himg : Finset.univ.filter (fun t₀ => ∃ q, d (t₀, q) ≠ 0) =
+      (Finset.univ.filter (fun x => d x ≠ 0)).image Prod.fst := by
+    ext t₀
+    constructor
+    · intro ht
+      obtain ⟨q, hq⟩ := (Finset.mem_filter.mp ht).2
+      exact Finset.mem_image.mpr
+        ⟨(t₀, q), Finset.mem_filter.mpr ⟨Finset.mem_univ _, hq⟩, rfl⟩
+    · intro ht
+      obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp ht
+      exact Finset.mem_filter.mpr
+        ⟨Finset.mem_univ _, x.2, (Finset.mem_filter.mp hx).2⟩
+  rw [himg]
+  exact Finset.card_image_le
+
+/-- **Large profile needs a large support**: the scaled profile of a
+diagonal substitution is at most `n` times the number of nonzero
+scales.  In particular the ceiling `n * n` (for `n = 3`, profile `9`)
+needs at least `n` nonzero scales — one full row or column of support
+is the cheapest way up, matching the confinement bound
+`card_support_le_sq_of_scaledFlatteningProfile_diagTransform_le`
+from the other side. -/
+theorem scaledFlatteningProfile_diagTransform_le_mul_card_support
+    {n : ℕ} {K : Type*} [CommRing K] [DecidableEq K]
+    (d : Fin n × Fin n → K) :
+    scaledFlatteningProfile (K := K) (diagTransform d) ≤
+      n * (Finset.univ.filter (fun x => d x ≠ 0)).card := by
+  rw [scaledFlatteningProfile_diagTransform_eq]
+  apply Nat.mul_le_mul_left
+  exact max_le (card_columns_meeting_support_le d)
+    (card_rows_meeting_support_le d)
+
+/-- **Each rung needs its support**: if the scaled profile of a
+diagonal substitution is at least `n * k` (with `n > 0`), at least
+`k` scales are nonzero.  For `n = 3`: profile `9` needs `≥ 3`
+nonzero scales, profile `6` needs `≥ 2`. -/
+theorem le_card_support_of_mul_le_scaledFlatteningProfile_diagTransform
+    {n k : ℕ} {K : Type*} [CommRing K] [DecidableEq K]
+    (hn : 0 < n) {d : Fin n × Fin n → K}
+    (h : n * k ≤ scaledFlatteningProfile (K := K) (diagTransform d)) :
+    k ≤ (Finset.univ.filter (fun x => d x ≠ 0)).card := by
+  have hle := scaledFlatteningProfile_diagTransform_le_mul_card_support d
+  exact Nat.le_of_mul_le_mul_left (le_trans h hle) hn
+
+#print axioms card_columns_meeting_support_le
+#print axioms card_rows_meeting_support_le
+#print axioms scaledFlatteningProfile_diagTransform_le_mul_card_support
+#print axioms le_card_support_of_mul_le_scaledFlatteningProfile_diagTransform
