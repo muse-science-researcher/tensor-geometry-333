@@ -258,7 +258,13 @@ probe set is unchanged for every `σ`
 and for a separable relabeling `Equiv.prodCongr α β` the second
 and third probe sets are renamed by `β` resp. `α`, so the scaled
 profile is invariant
-(`scaledFlatteningProfile_composeTransform_prodCongr`).  A general
+(`scaledFlatteningProfile_composeTransform_prodCongr`).  Transposing
+the input coordinates (`Equiv.prodComm`) is a non-separable
+relabeling that also preserves the profile: it swaps the second and
+third scaled probe sets
+(`secondScaledFlatteningProbeSet_composeTransform_prodComm`,
+`thirdScaledFlatteningProbeSet_composeTransform_prodComm`,
+`scaledFlatteningProfile_composeTransform_prodComm`).  A general
 input relabeling is not invariant, as the coordinate-killing case
 shows.
 This

@@ -4378,3 +4378,82 @@ theorem scaledFlatteningProfile_composeTransform_prodCongr
 #print axioms secondScaledFlatteningProbeSet_composeTransform_prodCongr
 #print axioms thirdScaledFlatteningProbeSet_composeTransform_prodCongr
 #print axioms scaledFlatteningProfile_composeTransform_prodCongr
+
+/-- Input relabeling by transposition (`Equiv.prodComm`) swaps the
+second and third scaled probe sets: a probe along the second
+coordinate of the transposed substitution is a probe along the
+first coordinate before transposing. -/
+theorem secondScaledFlatteningProbeSet_composeTransform_prodComm
+    {n : ℕ} {K : Type*} [CommRing K]
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    secondScaledFlatteningProbeSet
+        (composeTransform P
+          (permTransform (K := K) (Equiv.prodComm (Fin n) (Fin n)))) =
+      thirdScaledFlatteningProbeSet P := by
+  ext r₀
+  constructor
+  · intro h
+    obtain ⟨p, q, t, c, hc, h⟩ :=
+      mem_secondScaledFlatteningProbeSet.mp h
+    refine mem_thirdScaledFlatteningProbeSet.mpr
+      ⟨p, q, t, c, hc, fun s => ?_⟩
+    have h' := h s
+    rw [composeTransform_permTransform_right_apply] at h'
+    simpa [Equiv.prodComm] using h'
+  · intro h
+    obtain ⟨p, q, r', c, hc, h⟩ :=
+      mem_thirdScaledFlatteningProbeSet.mp h
+    refine mem_secondScaledFlatteningProbeSet.mpr
+      ⟨p, q, r', c, hc, fun s => ?_⟩
+    rw [composeTransform_permTransform_right_apply]
+    simpa [Equiv.prodComm] using h s
+
+/-- Input relabeling by transposition swaps the third scaled probe
+set with the second. -/
+theorem thirdScaledFlatteningProbeSet_composeTransform_prodComm
+    {n : ℕ} {K : Type*} [CommRing K]
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    thirdScaledFlatteningProbeSet
+        (composeTransform P
+          (permTransform (K := K) (Equiv.prodComm (Fin n) (Fin n)))) =
+      secondScaledFlatteningProbeSet P := by
+  ext t₀
+  constructor
+  · intro h
+    obtain ⟨p, q, r', c, hc, h⟩ :=
+      mem_thirdScaledFlatteningProbeSet.mp h
+    refine mem_secondScaledFlatteningProbeSet.mpr
+      ⟨p, q, r', c, hc, fun s => ?_⟩
+    have h' := h s
+    rw [composeTransform_permTransform_right_apply] at h'
+    simpa [Equiv.prodComm] using h'
+  · intro h
+    obtain ⟨p, q, t, c, hc, h⟩ :=
+      mem_secondScaledFlatteningProbeSet.mp h
+    refine mem_thirdScaledFlatteningProbeSet.mpr
+      ⟨p, q, t, c, hc, fun s => ?_⟩
+    rw [composeTransform_permTransform_right_apply]
+    simpa [Equiv.prodComm] using h s
+
+/-- **The scaled profile is invariant under input transposition**:
+transposing the input coordinates before the substitution swaps
+the second and third flattenings and leaves the first unchanged,
+so the profile (a maximum over the three) does not move.  This is
+a non-separable input relabeling that still preserves the profile,
+complementing the separable case. -/
+theorem scaledFlatteningProfile_composeTransform_prodComm
+    {n : ℕ} {K : Type*} [CommRing K]
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    scaledFlatteningProfile
+        (composeTransform P
+          (permTransform (K := K) (Equiv.prodComm (Fin n) (Fin n)))) =
+      scaledFlatteningProfile P := by
+  unfold scaledFlatteningProfile
+  rw [firstScaledFlatteningProbeSet_composeTransform_permTransform_right,
+    secondScaledFlatteningProbeSet_composeTransform_prodComm,
+    thirdScaledFlatteningProbeSet_composeTransform_prodComm]
+  omega
+
+#print axioms secondScaledFlatteningProbeSet_composeTransform_prodComm
+#print axioms thirdScaledFlatteningProbeSet_composeTransform_prodComm
+#print axioms scaledFlatteningProfile_composeTransform_prodComm

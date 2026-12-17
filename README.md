@@ -268,6 +268,9 @@ and depending only on the standard axioms (`propext`,
   relabeling `Equiv.prodCongr α β` the second and third probe
   sets are renamed by `β` resp. `α`, so the scaled profile is
   invariant (`scaledFlatteningProfile_composeTransform_prodCongr`).
+  Transposing the input coordinates (`Equiv.prodComm`) also
+  preserves the profile, swapping the second and third scaled
+  probe sets (`scaledFlatteningProfile_composeTransform_prodComm`).
   A general input relabeling is not invariant, as the
   coordinate-killing case shows.
   This is the
