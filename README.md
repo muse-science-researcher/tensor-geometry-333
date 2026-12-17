@@ -322,6 +322,17 @@ and depending only on the standard axioms (`propext`,
   `scaledFlatteningProfile_diagTransform_of_forall_ne_zero`,
   `scaledFlatteningProfile_diagTransform_permTransform_self`,
   `scaledFlatteningProfile_permTransform_diagTransform_self`).
+  The diagonal case simplifies to the same ladder: the scaled
+  profile of `diagTransform d` is `n * max(#{columns meeting the
+  support}, #{rows meeting the support})`
+  (`scaledFlatteningProfile_diagTransform_eq`), a multiple of `n`
+  taking only `0, 3, 6, 9` for `n = 3`, zero iff every scale
+  vanishes, and attaining the ceiling iff every column or every
+  row meets the support
+  (`dvd_scaledFlatteningProfile_diagTransform`,
+  `scaledFlatteningProfile_diagTransform_three_mem`,
+  `scaledFlatteningProfile_diagTransform_eq_zero_iff`,
+  `scaledFlatteningProfile_diagTransform_eq_sq_iff`).
   A general input relabeling is not invariant, as the
   coordinate-killing case shows.
   This is the

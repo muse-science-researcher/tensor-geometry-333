@@ -424,6 +424,19 @@ TAR_OPTIONS=--no-same-owner lake exe cache get
   is `1` iff `q = r`, `t = p`, `u = s` (third factor `e_{ik}`, not
   `e_{ki}`).
 
+The diagonal case also simplifies to the coordinate ladder: the
+scaled profile of `diagTransform d` is
+`n * max(#{columns meeting the support}, #{rows meeting the support})`
+(`scaledFlatteningProfile_diagTransform_eq`), since the support-size
+term is dominated. Hence it is a multiple of `n`, takes only
+`0, 3, 6, 9` for `n = 3`, is `0` iff every scale vanishes, and
+attains the ceiling `n * n` iff every column or every row meets the
+support — strictly weaker than every scale being nonzero
+(`dvd_scaledFlatteningProfile_diagTransform`,
+`scaledFlatteningProfile_diagTransform_three_mem`,
+`scaledFlatteningProfile_diagTransform_eq_zero_iff`,
+`scaledFlatteningProfile_diagTransform_eq_sq_iff`).
+
 ## Not yet formalised
 
 - Border rank and stronger lower-bound certificates (Young
