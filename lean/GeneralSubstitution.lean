@@ -4821,3 +4821,70 @@ theorem
 #print axioms
   scaledFlatteningProfile_diagTransform_right_prodCongr_prodComm
 #print axioms scaledFlatteningProfile_monomial_both_sides
+
+/-! ### Remaining monomial nestings
+
+The transpose-only input relabeling with diagonal rescaling in
+either nesting, and monomial transforms on both sides in the
+opposite nesting order from `scaledFlatteningProfile_monomial_both_sides`.
+Together these exhaust the nesting orders of diagonal rescaling
+with coordinate relabeling on each side. -/
+
+/-- **The scaled profile is invariant under monomial input
+transforms, diagonal after transposed relabeling.** -/
+theorem scaledFlatteningProfile_diagTransform_right_prodComm
+    {n : ℕ} {K : Type*} [Field K] {d : Fin n × Fin n → K}
+    (hd : ∀ x, d x ≠ 0)
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    scaledFlatteningProfile
+        (composeTransform
+          (composeTransform P
+            (permTransform (K := K)
+              (Equiv.prodComm (Fin n) (Fin n))))
+          (diagTransform (K := K) d)) =
+      scaledFlatteningProfile P := by
+  rw [scaledFlatteningProfile_composeTransform_diagTransform_right hd,
+    scaledFlatteningProfile_composeTransform_prodComm]
+
+/-- **The scaled profile is invariant under monomial input
+transforms, transposed relabeling after diagonal.** -/
+theorem scaledFlatteningProfile_prodComm_diagTransform_right
+    {n : ℕ} {K : Type*} [Field K] {d : Fin n × Fin n → K}
+    (hd : ∀ x, d x ≠ 0)
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    scaledFlatteningProfile
+        (composeTransform
+          (composeTransform P (diagTransform (K := K) d))
+          (permTransform (K := K)
+            (Equiv.prodComm (Fin n) (Fin n)))) =
+      scaledFlatteningProfile P := by
+  rw [scaledFlatteningProfile_composeTransform_prodComm,
+    scaledFlatteningProfile_composeTransform_diagTransform_right hd]
+
+/-- **The scaled profile is invariant under monomial transforms
+on both sides in the opposite nesting**: permutation after
+diagonal on the output side, diagonal before
+separable-then-transposed relabeling on the input side. -/
+theorem
+    scaledFlatteningProfile_monomial_both_sides'
+    {n : ℕ} {K : Type*} [Field K]
+    {d₁ d₂ : Fin n × Fin n → K}
+    (hd₁ : ∀ x, d₁ x ≠ 0) (hd₂ : ∀ x, d₂ x ≠ 0)
+    (σ : Equiv.Perm (Fin n × Fin n)) (α β : Equiv.Perm (Fin n))
+    (P : (Fin n × Fin n) → (Fin n × Fin n) → K) :
+    scaledFlatteningProfile
+        (composeTransform (permTransform (K := K) σ)
+          (composeTransform (diagTransform (K := K) d₁)
+            (composeTransform
+              (composeTransform P (diagTransform (K := K) d₂))
+              (permTransform (K := K)
+                ((Equiv.prodCongr α β).trans
+                  (Equiv.prodComm (Fin n) (Fin n))))))) =
+      scaledFlatteningProfile P := by
+  rw [scaledFlatteningProfile_permTransform_diagTransform hd₁,
+    scaledFlatteningProfile_composeTransform_prodCongr_prodComm,
+    scaledFlatteningProfile_composeTransform_diagTransform_right hd₂]
+
+#print axioms scaledFlatteningProfile_diagTransform_right_prodComm
+#print axioms scaledFlatteningProfile_prodComm_diagTransform_right
+#print axioms scaledFlatteningProfile_monomial_both_sides'

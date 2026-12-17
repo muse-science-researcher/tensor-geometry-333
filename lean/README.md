@@ -299,6 +299,14 @@ and monomial transforms on both sides at once do too
 (`scaledFlatteningProfile_monomial_both_sides`): invariance under
 the full monomial group on the output side and the full monomial
 coordinate group on the input side simultaneously.
+The remaining nestings — transpose-only input relabeling with
+diagonal rescaling in either order, and monomial transforms on
+both sides in the opposite nesting — also preserve it
+(`scaledFlatteningProfile_diagTransform_right_prodComm`,
+`scaledFlatteningProfile_prodComm_diagTransform_right`,
+`scaledFlatteningProfile_monomial_both_sides'`), exhausting the
+nesting orders of diagonal rescaling with coordinate relabeling
+on each side.
 A general
 input relabeling is not invariant, as the coordinate-killing case
 shows.
