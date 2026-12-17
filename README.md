@@ -372,6 +372,16 @@ and depending only on the standard axioms (`propext`,
   nonzero scales
   (`exists_diagTransform_card_support_eq_and_profile_eq_mul`,
   `exists_diagTransform_profile_eq_sq_and_card_support_eq`).
+
+The bottom of the ladder is pinned by support size alone: exactly one
+nonzero scale gives profile exactly `n`, at most `k` nonzero scales
+give profile at most `n * k`, and any single nonzero scale already
+forces profile at least `n` — there is no diagonal profile strictly
+between `0` and `n` (`n = 3`: no `1` or `2`, mirroring the gap with
+no `7` or `8` at the ceiling)
+(`scaledFlatteningProfile_diagTransform_eq_of_card_support_eq_one`,
+`scaledFlatteningProfile_diagTransform_le_of_card_support_le`,
+`le_scaledFlatteningProfile_diagTransform_of_exists_ne_zero`).
   A general input relabeling is not invariant, as the
   coordinate-killing case shows.
   This is the

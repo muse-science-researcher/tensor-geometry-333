@@ -5666,3 +5666,79 @@ theorem exists_diagTransform_profile_eq_sq_and_card_support_eq
 
 #print axioms exists_diagTransform_card_support_eq_and_profile_eq_mul
 #print axioms exists_diagTransform_profile_eq_sq_and_card_support_eq
+
+/-- **One nonzero scale already gives the first rung**: if exactly one
+scale is nonzero, exactly one column and one row meet the support, so
+the scaled profile of the diagonal substitution is exactly `n`
+(for `n = 3`, profile `3`).  Together with
+`scaledFlatteningProfile_diagTransform_eq_zero_iff` this pins the
+bottom two values of the diagonal ladder by support size alone. -/
+theorem scaledFlatteningProfile_diagTransform_eq_of_card_support_eq_one
+    {n : ℕ} {K : Type*} [CommRing K] [DecidableEq K]
+    {d : Fin n × Fin n → K}
+    (h : (Finset.univ.filter (fun x => d x ≠ 0)).card = 1) :
+    scaledFlatteningProfile (K := K) (diagTransform d) = n := by
+  rw [scaledFlatteningProfile_diagTransform_eq]
+  have hcol : (Finset.univ.filter
+      (fun r₀ => ∃ t, d (t, r₀) ≠ 0)).card = 1 := by
+    apply le_antisymm
+    · calc (Finset.univ.filter (fun r₀ => ∃ t, d (t, r₀) ≠ 0)).card
+          ≤ (Finset.univ.filter (fun x => d x ≠ 0)).card :=
+            card_columns_meeting_support_le d
+        _ = 1 := h
+    · obtain ⟨x, hx⟩ := Finset.card_pos.mp (by rw [h]; exact one_pos)
+      have hdx : d x ≠ 0 := (Finset.mem_filter.mp hx).2
+      apply Finset.card_pos.mpr
+      exact ⟨x.2, Finset.mem_filter.mpr
+        ⟨Finset.mem_univ _, x.1, hdx⟩⟩
+  have hrow : (Finset.univ.filter
+      (fun t₀ => ∃ q, d (t₀, q) ≠ 0)).card = 1 := by
+    apply le_antisymm
+    · calc (Finset.univ.filter (fun t₀ => ∃ q, d (t₀, q) ≠ 0)).card
+          ≤ (Finset.univ.filter (fun x => d x ≠ 0)).card :=
+            card_rows_meeting_support_le d
+        _ = 1 := h
+    · obtain ⟨x, hx⟩ := Finset.card_pos.mp (by rw [h]; exact one_pos)
+      have hdx : d x ≠ 0 := (Finset.mem_filter.mp hx).2
+      apply Finset.card_pos.mpr
+      exact ⟨x.1, Finset.mem_filter.mpr
+        ⟨Finset.mem_univ _, x.2, hdx⟩⟩
+  rw [hcol, hrow, max_self, Nat.mul_one]
+
+/-- **Small support caps the profile**: at most `k` nonzero scales
+give scaled profile at most `n * k` — the contrapositive form of
+`le_card_support_of_mul_le_scaledFlatteningProfile_diagTransform`
+at the level of an upper bound on the support. -/
+theorem scaledFlatteningProfile_diagTransform_le_of_card_support_le
+    {n k : ℕ} {K : Type*} [CommRing K] [DecidableEq K]
+    {d : Fin n × Fin n → K}
+    (h : (Finset.univ.filter (fun x => d x ≠ 0)).card ≤ k) :
+    scaledFlatteningProfile (K := K) (diagTransform d) ≤ n * k :=
+  le_trans (scaledFlatteningProfile_diagTransform_le_mul_card_support d)
+    (Nat.mul_le_mul_left n h)
+
+/-- **A single nonzero scale is already visible**: if some scale is
+nonzero, the scaled profile is at least `n` — the
+diagonal ladder has no values strictly between `0` and `n`, matching
+the gap at the ceiling (`n = 3`: no profile `1` or `2`, just as
+there is no `7` or `8`). -/
+theorem le_scaledFlatteningProfile_diagTransform_of_exists_ne_zero
+    {n : ℕ} {K : Type*} [CommRing K] [DecidableEq K]
+    {d : Fin n × Fin n → K} (h : ∃ x, d x ≠ 0) :
+    n ≤ scaledFlatteningProfile (K := K) (diagTransform d) := by
+  obtain ⟨x, hx⟩ := h
+  rw [scaledFlatteningProfile_diagTransform_eq]
+  have hcol : 1 ≤ (Finset.univ.filter
+      (fun r₀ => ∃ t, d (t, r₀) ≠ 0)).card :=
+    Finset.card_pos.mpr ⟨x.2, Finset.mem_filter.mpr
+      ⟨Finset.mem_univ _, x.1, hx⟩⟩
+  calc n = n * 1 := (Nat.mul_one n).symm
+    _ ≤ n * max (Finset.univ.filter
+            (fun r₀ => ∃ t, d (t, r₀) ≠ 0)).card
+          (Finset.univ.filter
+            (fun t₀ => ∃ q, d (t₀, q) ≠ 0)).card :=
+        Nat.mul_le_mul_left n (le_trans hcol (le_max_left _ _))
+
+#print axioms scaledFlatteningProfile_diagTransform_eq_of_card_support_eq_one
+#print axioms scaledFlatteningProfile_diagTransform_le_of_card_support_le
+#print axioms le_scaledFlatteningProfile_diagTransform_of_exists_ne_zero
