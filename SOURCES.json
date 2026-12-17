@@ -1,0 +1,45 @@
+{
+  "sources": [
+    {
+      "id": "src-blaser2003",
+      "title": "Blaser, On the complexity of the multiplication of matrices of small formats",
+      "venue": "J. Complexity 19 (2003) 43-60",
+      "doi": "10.1016/S0885-064X(02)00007-9",
+      "access": "paywalled"
+    },
+    {
+      "id": "src-laderman1976",
+      "title": "Laderman, A noncommutative algorithm for multiplying 3x3 matrices using 23 multiplications",
+      "venue": "Bull. AMS 82 (1976)"
+    },
+    {
+      "id": "src-ivanov2026",
+      "title": "Ivanov, R>=21 formalisation",
+      "repo": "https://github.com/AIV5/mmrank21",
+      "commit": "bcb9b1d3cfb03a7286d5494b4a1fdafe027d2777",
+      "zenodo_doi": "10.5281/zenodo.23324839"
+    },
+    {
+      "id": "src-oai-euclidean",
+      "title": "OpenAI, Euclidean geometry in the asymptotic spectrum of tensors",
+      "date": "2026-11-24",
+      "repo": "github.com/openai/math"
+    },
+    {
+      "id": "src-oai-atg",
+      "title": "OpenAI, Arithmetic tensor geometry",
+      "date": "2026-12-11/12",
+      "repo": "github.com/openai/math"
+    },
+    {
+      "id": "hexagonmath 2612.00226",
+      "title": "Tomar, Euclidean prices for tensors and graphs",
+      "note": "assumes named OpenAI preprint theorems; most results Lean-verified modulo those assumptions"
+    },
+    {
+      "id": "src-f2-23",
+      "title": "Tomar; Tomar-Rousseau-Rudich, F2 rank of <3,3,3> = 23 (2026 preprints, Lean-checked certificates)",
+      "status": "reported, unrefereed"
+    }
+  ]
+}

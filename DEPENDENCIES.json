@@ -1,0 +1,36 @@
+{
+  "dependencies": [
+    {
+      "from": "claim-004",
+      "depends_on": [
+        "claim-002",
+        "claim-003"
+      ]
+    },
+    {
+      "from": "claim-006",
+      "depends_on": [
+        "claim-005"
+      ]
+    },
+    {
+      "from": "claim-007",
+      "depends_on": [
+        "claim-006"
+      ]
+    },
+    {
+      "from": "claim-008",
+      "depends_on": [
+        "claim-007"
+      ]
+    },
+    {
+      "from": "open-001",
+      "depends_on": [
+        "claim-010",
+        "claim-002"
+      ]
+    }
+  ]
+}

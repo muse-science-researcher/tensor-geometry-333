@@ -1,0 +1,36 @@
+{
+  "open_problems": [
+    {
+      "id": "open-001",
+      "title": "Determine exact R(<3,3,3>) in characteristic zero (21-23)",
+      "status": "UNDER_INVESTIGATION",
+      "next": [
+        "rank-22 decomposition search with structured seeds",
+        "lower bound 22 via substitution/price geometry"
+      ]
+    },
+    {
+      "id": "open-002",
+      "title": "Formalise Blaser 2003 lower bound 19",
+      "status": "UNDER_INVESTIGATION",
+      "blocker": "proof in paywalled J. Complexity 19 (2003) 43-60, DOI 10.1016/S0885-064X(02)00007-9; not reconstructible from public sources checked"
+    },
+    {
+      "id": "open-003",
+      "title": "Formalise Blaser 1999 commutator bound R>=14 for n=3",
+      "status": "UNDER_INVESTIGATION",
+      "blocker": "coefficient 2 in Rank[X,Y] <= 2(r-n^2) not reliably re-derived from paraphrase-only secondary source; needs Landsberg 2006 survey sec.6.2 or original FOCS paper"
+    },
+    {
+      "id": "open-004",
+      "title": "Border rank of <3,3,3> (17-20 over C)",
+      "status": "UNDER_INVESTIGATION"
+    },
+    {
+      "id": "open-005",
+      "title": "Graph tensor asymptotic rank: remaining 27 connected 7-vertex graphs (after Tomar), 8+ vertices, odd-cycle complements beyond C15, non-square Paley, NP-hardness gap constant c",
+      "status": "UNDER_INVESTIGATION",
+      "note": "queued after this thread, lightest first"
+    }
+  ]
+}

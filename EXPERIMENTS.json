@@ -1,0 +1,28 @@
+{
+  "experiments": [
+    {
+      "id": "exp-als",
+      "method": "alternating least squares, rank 22",
+      "result": "unstable, residuals 1e5-1e9",
+      "status": "failed approach, retained to avoid repetition"
+    },
+    {
+      "id": "exp-lm",
+      "method": "full-parameter Levenberg-Marquardt (594 params)",
+      "result": "perturbed Laderman recovery residual 1.4e-5 (pipeline valid); rank-22 random best 2.216; Laderman-minus-one residual 1.0, no improvement",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-symmetry",
+      "method": "structured/symmetry-ansatz initialisations, seed 20261217",
+      "result": "no rank-22 decomposition; none beat drop-one residual 1.0",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-ivanov-replay",
+      "method": "clean clone + lake exe cache get + scripts/check.sh + axiom audit",
+      "result": "PASS, 3345 jobs, 1942 declarations standard axioms only",
+      "status": "VERIFIED_COMPUTATIONAL"
+    }
+  ]
+}

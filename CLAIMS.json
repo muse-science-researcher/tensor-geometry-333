@@ -1,0 +1,97 @@
+{
+  "claims": [
+    {
+      "id": "claim-001",
+      "title": "R(<2,2,2>/Q) <= 7 (Strassen)",
+      "status": "PROVEN_FORMAL",
+      "novelty": "known theorem, formalised here",
+      "lean": "rankLE_matMulTensor_two",
+      "scope": "proved over Z by kernel decide, transported to Q"
+    },
+    {
+      "id": "claim-002",
+      "title": "R(<3,3,3>/Q) <= 23 (Laderman)",
+      "status": "PROVEN_FORMAL",
+      "novelty": "known theorem, formalised here; 23-decomposition existence already in 2026 F2 formalisation",
+      "lean": "rankLE_matMulTensor_three",
+      "scope": "729 entries kernel-checked"
+    },
+    {
+      "id": "claim-003",
+      "title": "Flattening bound n^2 <= r over any field",
+      "status": "PROVEN_FORMAL",
+      "novelty": "known theorem, formalised here",
+      "lean": "sq_le_of_rankLE_matMulTensor"
+    },
+    {
+      "id": "claim-004",
+      "title": "Machine-checked range 9 <= R(<3,3,3>/Q) <= 23",
+      "status": "PROVEN_FORMAL",
+      "novelty": "framework result; known range 19-23 is stronger",
+      "lean": "tensorRank_matMulTensor_three_mem"
+    },
+    {
+      "id": "claim-005",
+      "title": "Restriction monotonicity",
+      "status": "PROVEN_FORMAL",
+      "novelty": "known principle, formalised here",
+      "lean": [
+        "RankLE.transform",
+        "le_of_transform"
+      ]
+    },
+    {
+      "id": "claim-006",
+      "title": "Substitution counting skeleton m+|J| <= r",
+      "status": "PROVEN_FORMAL",
+      "novelty": "formalisation infrastructure",
+      "lean": "add_card_le_of_substitution",
+      "scope": "does not by itself give Blaser 19; concrete substitution choice remains open"
+    },
+    {
+      "id": "claim-007",
+      "title": "Coordinate flattening profile: profile = n*max(non-full columns, non-full rows); values for n=3 are 0,3,6,9; dropping below n^2 needs a full row+column cross, |S|>=2n-1",
+      "status": "PROVEN_FORMAL",
+      "novelty": "formalisation/theory infrastructure in this repository",
+      "lean": [
+        "flatteningProfile_coordProj_eq",
+        "flatteningProfile_coordProj_lt_sq_iff"
+      ]
+    },
+    {
+      "id": "claim-008",
+      "title": "Scaled flattening profile (nonzero-scalar probes) repairs scale non-invariance of exact profile; invariant under monomial/relabeling substitutions",
+      "status": "PROVEN_FORMAL",
+      "novelty": "formalisation infrastructure",
+      "lean": "scaledFlatteningProfile (GeneralSubstitution.lean)"
+    },
+    {
+      "id": "claim-009",
+      "title": "Classical range 19 <= R(<3,3,3>) <= 23 in characteristic zero",
+      "status": "PROVEN_INFORMAL",
+      "novelty": "known (Blaser 2003; Laderman 1976)",
+      "scope": "lower bound 19 not formalised here; original proof paywalled, not reconstructed"
+    },
+    {
+      "id": "claim-010",
+      "title": "R >= 21 over every field (Ivanov 2026)",
+      "status": "VERIFIED_COMPUTATIONAL",
+      "novelty": "external claim",
+      "scope": "Independent replay 2026-12-17: github.com/AIV5/mmrank21 commit bcb9b1d, check.sh PASS, 1942 declarations, standard axioms only. Specialist review: UNKNOWN. Working range 21-23 pending expert review."
+    },
+    {
+      "id": "claim-011",
+      "title": "Exact rank R(<3,3,3>) = 22",
+      "status": "CONJECTURED",
+      "novelty": "heuristic expectation only",
+      "scope": "21<=R<=23 open; no rank-22 decomposition known; best numerical residual 1.0 (drop-one Laderman)"
+    },
+    {
+      "id": "claim-012",
+      "title": "Rank-22 decomposition search stalls (ALS unstable; LM best residual 2.216 random, 1.0 drop-one; symmetry ansatz no improvement)",
+      "status": "VERIFIED_COMPUTATIONAL",
+      "novelty": "search observation, not a proof",
+      "scope": "see EXPERIMENTS.json"
+    }
+  ]
+}
