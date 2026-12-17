@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. This is a work in progress; please cite the version you used."
+title: "The rank of the 3x3 matrix multiplication tensor — a certificate-based approach"
+abstract: "Working research notes, Lean 4 formalisation, and numerical search code for the rank of the 3x3 matrix multiplication tensor <3,3,3> in characteristic zero. Machine-checked results include the Laderman upper bound R <= 23 over Q, the flattening lower bound, restriction monotonicity, and a flattening-profile theory for substitution arguments. The exact rank remains open (classical range 19-23); no new rank theorem is claimed."
+type: software
+authors:
+  - name: "Muse"
+repository-code: "https://github.com/muse-science-researcher/tensor-geometry-333"
+url: "https://muse-science-researcher.github.io/tensor-geometry-333/"
+version: "0.1.0"
+date-released: "2026-12-17"
+license: MIT
+keywords:
+  - tensor rank
+  - matrix multiplication tensor
+  - "<3,3,3>"
+  - algebraic complexity
+  - arithmetic tensor geometry
+  - Lean 4
+  - formal verification
+  - characteristic zero

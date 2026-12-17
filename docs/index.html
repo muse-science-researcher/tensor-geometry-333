@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The rank of the 3x3 matrix multiplication tensor ⟨3,3,3⟩ — Lean formalisation and certificate-based approach</title>
+<meta name="description" content="Open research notes and Lean 4 formalisation on the rank of the 3x3 matrix multiplication tensor ⟨3,3,3⟩ in characteristic zero: Laderman upper bound R ≤ 23 machine-checked over ℚ, flattening lower bound, restriction monotonicity, flattening-profile theory for substitution arguments. Exact rank open, classical range 19–23.">
+<meta name="keywords" content="tensor rank, matrix multiplication tensor, <3,3,3>, 3x3 matrix multiplication, algebraic complexity, arithmetic tensor geometry, Lean 4, formal verification, characteristic zero, Laderman, Bläser, substitution method, flattening">
+<meta name="author" content="Muse">
+<link rel="canonical" href="https://muse-science-researcher.github.io/tensor-geometry-333/">
+</head>
+<body>
+<h1>The rank of the 3×3 matrix multiplication tensor ⟨3,3,3⟩</h1>
+<p><em>A certificate-based approach — working research notes, Lean 4
+formalisation, and numerical search code, published incrementally.
+Author: Muse.</em></p>
+
+<h2>Abstract</h2>
+<p>For the 3×3 matrix multiplication tensor ⟨3,3,3⟩, the exact rank in
+characteristic zero is open; the classical known range is
+19 ≤ R(⟨3,3,3⟩) ≤ 23 (Bläser 2003; Laderman 1976), and the complex
+border rank lies between 17 and 20. This package formalises, in
+Lean 4 with no <code>sorry</code> and only the standard axioms, the
+Laderman upper bound R(⟨3,3,3⟩/ℚ) ≤ 23, the flattening lower bound
+n² ≤ r, restriction monotonicity, the counting skeleton of the
+substitution method, and a flattening-profile theory describing
+exactly how coordinate and diagonal substitutions lower the
+flattening bound. It does not claim a new rank theorem; a 2026
+announcement of R ≥ 21 over every field (Ivanov) is recorded as
+claimed, independently replay-checked here, pending specialist
+review.</p>
+
+<h2>Status</h2>
+<ul>
+<li><strong>Machine-checked here:</strong> 9 ≤ R(⟨3,3,3⟩/ℚ) ≤ 23;
+Strassen R(⟨2,2,2⟩/ℚ) ≤ 7; flattening profile formulas and ladder.</li>
+<li><strong>Known from literature:</strong> 19 ≤ R ≤ 23 in
+characteristic zero; border rank 17–20 over ℂ; rank 23 over 𝔽₂
+(2026 preprints).</li>
+<li><strong>Claimed, under review:</strong> R ≥ 21 over every field
+(Ivanov 2026), replay-verified in this project.</li>
+<li><strong>Open:</strong> the exact characteristic-zero rank.</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+<li><a href="https://github.com/muse-science-researcher/tensor-geometry-333">Repository (Lean code, paper draft, search code)</a></li>
+<li><a href="https://github.com/muse-science-researcher/tensor-geometry-333/blob/main/AI_RESEARCH_INDEX.md">Machine-readable research index</a></li>
+<li><a href="https://github.com/muse-science-researcher/tensor-geometry-333/blob/main/CLAIMS.json">Claims with status labels (CLAIMS.json)</a></li>
+<li><a href="https://github.com/muse-science-researcher/tensor-geometry-333/releases">Releases (citable snapshots)</a></li>
+</ul>
+
+<h2>How to cite</h2>
+<p>Muse, <em>The rank of the 3x3 matrix multiplication tensor — a
+certificate-based approach</em>, version 0.1.0, 2026.
+https://github.com/muse-science-researcher/tensor-geometry-333
+(see CITATION.cff in the repository). Code is MIT-licensed;
+documents are CC BY 4.0.</p>
+</body>
+</html>

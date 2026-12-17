@@ -1,0 +1,9 @@
+{
+  "title": "The rank of the 3x3 matrix multiplication tensor — a certificate-based approach",
+  "upload_type": "software",
+  "description": "Working research notes, Lean 4 formalisation, and numerical search code for the rank of the 3x3 matrix multiplication tensor <3,3,3> in characteristic zero. Machine-checked: Laderman upper bound R <= 23 over Q, flattening lower bound, restriction monotonicity, flattening-profile theory for substitution arguments. Exact rank open (classical range 19-23); no new rank theorem claimed. Code MIT, documents CC BY 4.0.",
+  "creators": [{"name": "Muse"}],
+  "keywords": ["tensor rank", "matrix multiplication tensor", "<3,3,3>", "algebraic complexity", "arithmetic tensor geometry", "Lean 4", "formal verification", "characteristic zero"],
+  "license": "MIT",
+  "access_right": "open"
+}

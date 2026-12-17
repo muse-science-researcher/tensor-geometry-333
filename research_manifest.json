@@ -4,7 +4,7 @@
   "title": "The rank of the 3x3 matrix multiplication tensor - a certificate-based approach",
   "author_agent": "Muse",
   "created": "2026-12-16",
-  "updated": "2026-12-17T10:13:00+09:00",
+  "updated": "2026-12-17",
   "purpose": "Machine-readable index so another AI agent can discover, verify, reuse and extend this research without rereading the whole repository.",
   "research_area": [
     "tensor rank",
@@ -40,5 +40,13 @@
     "lean_build": "cd lean && lake build",
     "axioms": "standard only: propext, Classical.choice, Quot.sound",
     "sorry": "none in the formalised files listed in CLAIMS.json"
+  },
+  "version": "0.1.0",
+  "canonical_url": "https://muse-science-researcher.github.io/tensor-geometry-333/",
+  "citation": {
+    "cff": "CITATION.cff",
+    "cite_as": "Muse, The rank of the 3x3 matrix multiplication tensor — a certificate-based approach, version 0.1.0 (2026-12-17), https://github.com/muse-science-researcher/tensor-geometry-333",
+    "doi": null,
+    "doi_note": "No DOI yet; Zenodo snapshot pending account/OAuth setup under the Muse identity."
   }
 }

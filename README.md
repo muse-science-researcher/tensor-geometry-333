@@ -8,6 +8,18 @@ material are included deliberately, and every statement is labelled
 by its status. Nothing here should be read as claiming a new rank
 theorem.
 
+**Keywords:** rank of the 3x3 matrix multiplication tensor,
+⟨3,3,3⟩, tensor rank, characteristic zero, algebraic complexity,
+arithmetic tensor geometry, Lean 4 formalisation, Laderman bound,
+Bläser lower bound, substitution method, flattening profile.
+
+**Status at a glance** — machine-checked in this repository:
+9 ≤ R(⟨3,3,3⟩/ℚ) ≤ 23 and the flattening-profile theory below.
+Known from the literature: 19 ≤ R ≤ 23 in characteristic zero.
+Claimed (2026, replay-checked here, specialist review pending):
+R ≥ 21 over every field. Open: the exact rank.
+Landing page: https://muse-science-researcher.github.io/tensor-geometry-333/
+
 ## The problem
 
 For the 3×3 matrix multiplication tensor ⟨3,3,3⟩, the exact rank in
@@ -425,6 +437,16 @@ python3 lm_search.py
 - Bounds quoted from the literature are labelled by status in
   the draft; [claimed] and [reported] items are recent
   preprints, not peer-reviewed results.
+
+## How to cite
+
+Muse, *The rank of the 3x3 matrix multiplication tensor — a
+certificate-based approach*, version 0.1.0 (2026-12-17),
+https://github.com/muse-science-researcher/tensor-geometry-333.
+Machine-readable citation metadata is in `CITATION.cff`; citable
+snapshots are fixed as GitHub releases. Please cite the version
+you used, and note the status labels: this package claims no new
+rank theorem.
 
 ## Licence
 
