@@ -539,6 +539,15 @@ the indicator profile of the common surviving support
 `composeTransform_masked_diagTransform_coordProj_comm`,
 `scaledFlatteningProfile_composeTransform_masked_le_min`,
 `scaledFlatteningProfile_composeTransform_masked_eq_indicator`).
+The masked family is in fact a commutative monoid under composition:
+the masked identity `(1, ∅)` is the identity substitution and acts
+as a two-sided identity, zero scale absorbs, and three masked
+scalings compose to the pointwise triple product masked by the
+triple union (`masked_diagTransform_one_empty`,
+`composeTransform_masked_id_left`,
+`composeTransform_masked_id_right`,
+`composeTransform_masked_zero_absorbing`,
+`composeTransform_masked_diagTransform_coordProj_triple`).
 
 ## Not yet formalised
 

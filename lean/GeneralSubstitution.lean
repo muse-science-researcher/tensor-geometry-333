@@ -6427,3 +6427,98 @@ theorem scaledFlatteningProfile_composeTransform_masked_eq_indicator
 #print axioms scaledFlatteningProfile_composeTransform_masked_le_min
 #print axioms
   scaledFlatteningProfile_composeTransform_masked_eq_indicator
+
+/-! ### The masked diagonal family is a commutative monoid
+
+Closure and commutativity above, plus the identity `(1, ∅)`, the
+absorbing zero scale, and the threefold composition formula below,
+say the masked diagonal substitutions form a commutative monoid
+under `composeTransform`, with parameters multiplying pointwise and
+killed sets unioning.  In particular iterating masked substitutions
+never leaves the family and never raises the scaled profile. -/
+
+/-- **The masked identity is the identity substitution**: scale `1`
+everywhere and kill nothing. -/
+theorem masked_diagTransform_one_empty
+    {n : ℕ} {K : Type*} [CommRing K] :
+    composeTransform (diagTransform (K := K) (fun _ => (1 : K)))
+        (coordProj (K := K) (∅ : Finset (Fin n × Fin n))) =
+      idTransform (n := n) (K := K) := by
+  rw [composeTransform_diagTransform_coordProj]
+  simp only [Finset.not_mem_empty, if_false]
+  exact diagTransform_const_one
+
+/-- **Masked identity on the left**: composing the masked identity
+before a masked scaling changes nothing. -/
+theorem composeTransform_masked_id_left
+    {n : ℕ} {K : Type*} [CommRing K]
+    (d : Fin n × Fin n → K) (S : Finset (Fin n × Fin n)) :
+    composeTransform
+        (composeTransform (diagTransform (K := K) (fun _ => (1 : K)))
+          (coordProj (K := K) (∅ : Finset (Fin n × Fin n))))
+        (composeTransform (diagTransform (K := K) d)
+          (coordProj (K := K) S)) =
+      composeTransform (diagTransform (K := K) d)
+        (coordProj (K := K) S) := by
+  rw [composeTransform_masked_diagTransform_coordProj]
+  simp only [Finset.empty_union, one_mul]
+
+/-- **Masked identity on the right**: composing the masked identity
+after a masked scaling changes nothing. -/
+theorem composeTransform_masked_id_right
+    {n : ℕ} {K : Type*} [CommRing K]
+    (d : Fin n × Fin n → K) (S : Finset (Fin n × Fin n)) :
+    composeTransform
+        (composeTransform (diagTransform (K := K) d)
+          (coordProj (K := K) S))
+        (composeTransform (diagTransform (K := K) (fun _ => (1 : K)))
+          (coordProj (K := K) (∅ : Finset (Fin n × Fin n)))) =
+      composeTransform (diagTransform (K := K) d)
+        (coordProj (K := K) S) := by
+  rw [composeTransform_masked_diagTransform_coordProj]
+  simp only [Finset.union_empty, mul_one]
+
+/-- **Zero scale absorbs**: a masked scaling with scale `0`
+everywhere composed with any masked scaling is the zero diagonal
+substitution, whatever the killed sets. -/
+theorem composeTransform_masked_zero_absorbing
+    {n : ℕ} {K : Type*} [CommRing K]
+    (e : Fin n × Fin n → K) (S T : Finset (Fin n × Fin n)) :
+    composeTransform
+        (composeTransform (diagTransform (K := K) (fun _ => (0 : K)))
+          (coordProj (K := K) S))
+        (composeTransform (diagTransform (K := K) e)
+          (coordProj (K := K) T)) =
+      diagTransform (K := K) (fun _ => (0 : K)) := by
+  rw [composeTransform_masked_diagTransform_coordProj,
+    composeTransform_diagTransform_coordProj]
+  simp
+
+/-- **Three masked scalings compose to one**: scales multiply
+pointwise and killed sets union, in either association. -/
+theorem composeTransform_masked_diagTransform_coordProj_triple
+    {n : ℕ} {K : Type*} [CommRing K]
+    (d e f : Fin n × Fin n → K)
+    (S T U : Finset (Fin n × Fin n)) :
+    composeTransform
+        (composeTransform
+          (composeTransform (diagTransform (K := K) d)
+            (coordProj (K := K) S))
+          (composeTransform (diagTransform (K := K) e)
+            (coordProj (K := K) T)))
+        (composeTransform (diagTransform (K := K) f)
+          (coordProj (K := K) U)) =
+      composeTransform
+        (diagTransform (K := K) (fun x => d x * e x * f x))
+        (coordProj (K := K) (S ∪ T ∪ U)) := by
+  rw [composeTransform_assoc,
+    composeTransform_masked_diagTransform_coordProj,
+    composeTransform_masked_diagTransform_coordProj,
+    Finset.union_assoc]
+  simp only [← mul_assoc]
+
+#print axioms masked_diagTransform_one_empty
+#print axioms composeTransform_masked_id_left
+#print axioms composeTransform_masked_id_right
+#print axioms composeTransform_masked_zero_absorbing
+#print axioms composeTransform_masked_diagTransform_coordProj_triple
