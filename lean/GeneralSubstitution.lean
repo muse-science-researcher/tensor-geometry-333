@@ -6888,6 +6888,188 @@ theorem fourteen_le_rank_S1_rk1 {K : Type*} [Field K] {r : ℕ}
   omega
 
 
+/-! ## One substitution step, `dim S = 2` coordinate layers
+
+The singleton theorem above generalises verbatim to an arbitrary
+killed coordinate set `S` disjoint from the probe row `p0`: the
+surviving coordinates outside row `p0` still have independent
+coordinate vectors, so `|U|` terms can be killed while the residual
+keeps second flattening `n²`.  For `n = 3` and `|S| = 2` this is
+`13 ≤ r` (`thirteen_le_rank_S2_row`, `thirteen_le_rank_S2_diag`),
+the coordinate representatives of the `dim S = 2` layers of the
+capacity-and-profile stratification (see
+`docs/capacity-profile.md`).  The bound is uniform across those
+layers; the fully general `dim S = 2` statement (arbitrary subspace,
+adaptively chosen probe row) is not formalised here. -/
+
+/-- One substitution step beyond flattening, killed-set form.  Kill
+the first-factor coordinates in `S`, none of them in row `p0`.  The
+remaining coordinates outside row `p0` (the set `U` below) have
+linearly independent coordinate vectors in any decomposition, so a
+substitution `A_u := ∑ q, α u q • A (p0, q)` can be solved to kill
+`|U|` terms, while the residual tensor still has second flattening
+`n²`.  Hence `n² + |U| ≤ r`. -/
+theorem sq_add_card_le_of_rankLE_coordProj_of_fst_ne
+    {n r : ℕ} {K : Type*} [Field K] (p0 : Fin n)
+    {S : Finset (Fin n × Fin n)} (hS : ∀ x ∈ S, x.1 ≠ p0)
+    (h : RankLE (transformTensor (coordProj S) idTransform
+      idTransform (matMulTensor n K)) r) :
+    n * n + (Finset.univ.filter
+      (fun x : Fin n × Fin n => x.1 ≠ p0 ∧ x ∉ S)).card ≤ r := by
+  classical
+  obtain ⟨a, b, c, ha⟩ := h
+  set U : Finset (Fin n × Fin n) := Finset.univ.filter
+    (fun x : Fin n × Fin n => x.1 ≠ p0 ∧ x ∉ S) with hU
+  have hUmem : ∀ x : Fin n × Fin n, x ∈ U ↔ x.1 ≠ p0 ∧ x ∉ S := by
+    intro x
+    simp [hU]
+  -- The `U`-coordinate vectors are linearly independent (first
+  -- flattening of the substituted tensor).
+  have hv : LinearIndependent K
+      (fun u : U => fun i => a i u.1.1 u.1.2) := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg ⟨⟨p, q⟩, hu⟩
+    have hu' : (p, q) ∉ S := ((hUmem (p, q)).mp hu).2
+    have hgi : ∀ i, ∑ u : U, g u * a i u.1.1 u.1.2 = 0 := by
+      intro i
+      have hi := congrFun hg i
+      simpa [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using hi
+    have key : g ⟨(p, q), hu⟩ =
+        ∑ u : U, g u * transformTensor (coordProj S) idTransform
+          idTransform (matMulTensor n K) u.1 (q, p0) (p, p0) := by
+      rw [Finset.sum_eq_single ⟨(p, q), hu⟩]
+      · rw [transformTensor_coordProj_matMulTensor]
+        simp [matMulTensor, hu']
+      · intro u _ hne
+        obtain ⟨⟨p', q'⟩, hu'⟩ := u
+        have hux : (p', q') ∉ S := ((hUmem (p', q')).mp hu').2
+        rw [transformTensor_coordProj_matMulTensor]
+        simp only [hux, if_false, matMulTensor]
+        split_ifs with hcond
+        · exact absurd (Subtype.ext (show (p', q') = (p, q) from Prod.ext hcond.2.1.symm hcond.1)) hne
+        · simp
+      · simp
+    rw [key]
+    have hterm : ∀ u : U,
+        g u * transformTensor (coordProj S) idTransform
+            idTransform (matMulTensor n K) u.1 (q, p0) (p, p0) =
+          ∑ i, (g u * a i u.1.1 u.1.2) * (b i q p0 * c i p p0) := by
+      intro ⟨⟨p', q'⟩, _⟩
+      rw [ha p' q' q p0 p p0, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    simp_rw [hterm]
+    rw [Finset.sum_comm]
+    exact Finset.sum_eq_zero fun i _ => by
+      rw [← Finset.sum_mul, hgi i, zero_mul]
+  -- Choose `|U|` terms to kill and solve for the substitution.
+  obtain ⟨J, hJcard, hcoeff⟩ :=
+    exists_finset_card_eq_and_forall_exists_coeff hv
+  have hα : ∀ q : Fin n, ∃ α : U → K, ∀ i ∈ J,
+      -a i p0 q = ∑ u, α u * a i u.1.1 u.1.2 :=
+    fun q => hcoeff (fun i => -a i p0 q)
+  choose α hα using hα
+  set P : (Fin n × Fin n) → (Fin n × Fin n) → K := fun x x' =>
+    if x.1 = p0 then
+      (if x' = x then 1 else 0) +
+        (if h : x' ∈ U then α x.2 ⟨x', h⟩ else 0)
+    else 0 with hP
+  have hJkill : ∀ i ∈ J, ∀ p q,
+      ∑ x', P (p, q) x' * a i x'.1 x'.2 = 0 := by
+    intro i hi p q
+    by_cases hp : p = p0
+    · obtain rfl : p0 = p := hp.symm
+      have hsum : (∑ x', P (p0, q) x' * a i x'.1 x'.2) =
+          a i p0 q + ∑ u : U, α q u * a i u.1.1 u.1.2 := by
+        rw [Finset.sum_congr rfl (g := fun x' =>
+          (if x' = (p0, q) then (1 : K) else 0) * a i x'.1 x'.2 +
+            (if h : x' ∈ U then α q ⟨x', h⟩ else 0) * a i x'.1 x'.2)
+          (fun x' _ => by simp [hP, add_mul])]
+        rw [Finset.sum_add_distrib]
+        congr 1
+        · rw [Finset.sum_eq_single (p0, q)]
+          · simp
+          · intro x' _ hx'
+            simp [hx']
+          · simp
+        · rw [← Finset.sum_subset (Finset.subset_univ U)
+              (fun x' _ hx' => by simp [hx'])]
+          rw [← Finset.sum_attach U
+            (fun x' => (if h : x' ∈ U then α q ⟨x', h⟩ else 0) *
+              a i x'.1 x'.2)]
+          apply Finset.sum_congr rfl
+          intro u _
+          simp
+      rw [hsum, ← hα q i hi]
+      ring
+    · apply Finset.sum_eq_zero
+      intro x' _
+      simp [hP, hp]
+  -- The residual tensor still has second flattening `n²`.
+  have hm : ∀ s, RankLE (transformTensor P idTransform idTransform
+      (transformTensor (coordProj S) idTransform idTransform
+        (matMulTensor n K))) s → n * n ≤ s := by
+    intro s hs
+    rw [transformTensor_compose_first_factor] at hs
+    apply sq_le_of_rankLE_linProj_of_second_flattening_survives _ hs
+    intro r0
+    refine ⟨p0, r0, p0, ?_⟩
+    intro rr
+    have hmem : (p0, rr) ∉ S := fun hmem => hS _ hmem rfl
+    have hnotU : (p0, rr) ∉ U := by
+      simp [hUmem]
+    show composeTransform P (coordProj S) (p0, r0) (p0, rr) = _
+    rw [composeTransform, Finset.sum_eq_single (p0, rr)]
+    · simp [coordProj, hmem, hP, hnotU, Prod.ext_iff]
+    · intro x'' _ hx''
+      have hne : x'' ≠ (p0, rr) := hx''
+      simp [coordProj, hne]
+    · simp
+  have hle := add_card_le_of_substitution P idTransform idTransform
+    ha J hJkill hm
+  rwa [hJcard, Fintype.card_coe] at hle
+
+/-- `dim S = 2` row-type coordinate representative: killing the two
+first-factor coordinates `(0, 0)` and `(0, 1)` of `⟨3,3,3⟩` still
+leaves rank at least `13` over any field — one substitution step
+(killing `4` terms) beyond the flattening bound `9`.
+Equivalently `m(S) ≤ r - 13` for `S = span(e00, e01)`. -/
+theorem thirteen_le_rank_S2_row {K : Type*} [Field K] {r : ℕ}
+    (h : RankLE (transformTensor (coordProj {(0, 0), (0, 1)})
+      idTransform idTransform (matMulTensor 3 K)) r) :
+    13 ≤ r := by
+  have hle := sq_add_card_le_of_rankLE_coordProj_of_fst_ne
+    (K := K) 2 (S := {(0, 0), (0, 1)}) (by decide) h
+  have hcard : (Finset.univ.filter
+      (fun x : Fin 3 × Fin 3 =>
+        x.1 ≠ 2 ∧ x ∉ ({(0, 0), (0, 1)} :
+          Finset (Fin 3 × Fin 3)))).card = 4 := by
+    decide
+  rw [hcard] at hle
+  omega
+
+/-- `dim S = 2` diagonal-type coordinate representative: killing the
+two first-factor coordinates `(0, 0)` and `(1, 1)` of `⟨3,3,3⟩`
+still leaves rank at least `13` over any field — one substitution
+step (killing `4` terms) beyond the flattening bound `9`.
+Equivalently `m(S) ≤ r - 13` for `S = span(e00, e11)`. -/
+theorem thirteen_le_rank_S2_diag {K : Type*} [Field K] {r : ℕ}
+    (h : RankLE (transformTensor (coordProj {(0, 0), (1, 1)})
+      idTransform idTransform (matMulTensor 3 K)) r) :
+    13 ≤ r := by
+  have hle := sq_add_card_le_of_rankLE_coordProj_of_fst_ne
+    (K := K) 2 (S := {(0, 0), (1, 1)}) (by decide) h
+  have hcard : (Finset.univ.filter
+      (fun x : Fin 3 × Fin 3 =>
+        x.1 ≠ 2 ∧ x ∉ ({(0, 0), (1, 1)} :
+          Finset (Fin 3 × Fin 3)))).card = 4 := by
+    decide
+  rw [hcard] at hle
+  omega
+
+#print axioms sq_add_card_le_of_rankLE_coordProj_of_fst_ne
+#print axioms thirteen_le_rank_S2_row
+#print axioms thirteen_le_rank_S2_diag
+
 #print axioms exists_finset_card_eq_and_forall_exists_coeff
 #print axioms sq_add_card_le_of_rankLE_coordProj_singleton_of_fst_ne
 #print axioms fourteen_le_rank_S1_rk1

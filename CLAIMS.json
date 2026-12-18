@@ -177,6 +177,19 @@
       "scope": "T_S = coordProj {(0,0)} applied to <3,3,3> over any field; U = {(0,1),(0,2),(1,0),(1,1),(1,2)} coordinate vectors are linearly independent by the first flattening, some 5 columns J make the U x J submatrix invertible (exists_finset_card_eq_and_forall_exists_coeff), substitution A_u := sum_q alpha_{uq} A_{2q} solved to kill the 5 terms in J, residual second flattening 9 via SecondFlatteningSurvives probe on row 2; hence r >= 5+9 = 14, m(S) <= r-14 (m(S) <= 8 if r=22). General form sq_add_card_le_of_rankLE_coordProj_singleton_of_fst_ne: any n, row p0, killed coordinate outside the row gives n^2 + |U| <= r. Lean: lake build succeeds, no sorry, standard axioms only. Stronger L(S) >= 15 follows from known R(<2,3,3>) >= 15 (Hopcroft-Kerr/Blaser) by restriction, recorded separately as known-theorem-dependent.",
       "lean": "fourteen_le_rank_S1_rk1",
       "date": "2026-12-18"
+    },
+    {
+      "id": "claim-014",
+      "title": "Capacity bound dim S=2 coordinate layers: L(S) >= 13 for S = span(e00,e01) and S = span(e00,e11) over any field (one substitution step + flattening 9)",
+      "status": "PROVEN_FORMAL",
+      "novelty": "standard substitution method; general killed-set form of claim-013. Uniform dim S=2 bound L>=13 for arbitrary subspaces is proven informally (adaptive probe-row choice, needs infinite field) but not formalised; only coordinate representatives are formal here",
+      "scope": "General form sq_add_card_le_of_rankLE_coordProj_of_fst_ne: any n, probe row p0, killed coordinate set S disjoint from row p0 gives n^2 + |U| <= r where U = surviving coordinates outside row p0. For n=3, |S|=2: U has 4 elements, 4 terms killed, residual second flattening 9, hence r >= 13 and m(S) <= r-13 (m(S) <= 9 if r=22). Flattening baseline corrected: A-side 7 but B/C-side 9, so baseline is 9 and one step adds 4. Stronger L>=15 for rank-one-only layers via known R(<2,3,3>)>=15 restriction, known-theorem-dependent, not formalised. Lean: lake build succeeds, no sorry, standard axioms only (propext, Classical.choice, Quot.sound).",
+      "lean": [
+        "thirteen_le_rank_S2_row",
+        "thirteen_le_rank_S2_diag",
+        "sq_add_card_le_of_rankLE_coordProj_of_fst_ne"
+      ],
+      "date": "2026-12-18"
     }
   ]
 }
