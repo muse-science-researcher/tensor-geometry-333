@@ -166,6 +166,49 @@ step or a residual bound above flattening could raise them, as the
 row/column `15`s already show. For counting, the relevant question
 is which layer a subspace carrying many first factors is forced into.
 
+## Coordinate layers refined by Koszul flattening (claim-019)
+
+The one-step scheme values above are not the best certified bounds on
+coordinate layers.  For a coordinate set `S` with coordinate projection
+`pi_S` killing `S`, and any linear map `phi: A -> V`, `dim V = 5`,
+`R((pi_S (x) id (x) id)<3,3,3>) >= R((phi pi_S (x) id (x) id)<3,3,3>)`,
+and the `p = 2` Koszul flattening `B* (x) Lambda^2 V -> Lambda^3 V (x) C`
+of the latter has rank at most `C(4,2) = 6` per rank-one term
+(Landsberg-Ottaviani, as in claim-017).  Hence
+`L(S) >= ceil(rank(Koszul map)/6)`.  With the two projections
+`phi_sum(e_{p,q}) = f_{p+q}` and `phi_diff(e_{p,q}) = f_{p-q+2}`
+(ranks computed modulo two primes, which agree; a minor nonzero mod p
+is a nonzero integer minor, so this bounds the rank over Q from below;
+`verify_koszul_layers.py`, positive control: no killing gives 90/6=15):
+
+- `dim S = 2` (36 sets): Koszul exceeds the scheme value 13 on exactly
+  6 sets, giving `L(S) >= 14` there: the pairs on a common diagonal
+  (either direction) not involving the centre `(1,1)`, i.e.
+  `{(0,0),(2,2)}`, `{(0,2),(2,0)}`, `{(0,1),(1,0)}`, `{(0,1),(1,2)}`,
+  `{(1,0),(2,1)}`, `{(1,2),(2,1)}`.  Combined bound: 30 sets at 13,
+  6 sets at 14.
+- `dim S = 3` (84 sets): Koszul exceeds the scheme on 14 sets,
+  including all 6 permutation-diagonal sets (scheme 10; Koszul 12 for
+  the two monotone diagonals `{(0,0),(1,1),(2,2)}` and
+  `{(0,2),(1,1),(2,0)}`, 13 for the other four).  Combined bound:
+  **every dim-3 coordinate set has `L(S) >= 12`** (72 sets at 12,
+  12 sets at 13), where the scheme alone left 6 sets at 10.
+
+Neighbourhood form: `m(S) <= r - R(T_pi)` holds for every projection
+`pi` with `ker pi = S` and `pi = id mod S`, so `L(S)` may be taken as
+a supremum over such `pi`.  For `S` near a coordinate set, projection
+along `S` onto the coordinate complement is defined (transversality is
+open) and the Koszul matrix entries vary continuously, while
+`rank >= k` is an open condition; the disjoint-row/column locus giving
+scheme value 12 is likewise open.  Hence every dim-3 coordinate set
+has a neighbourhood in the Grassmannian on which `L(S) >= 12`, and
+the 6 dim-2 sets above have neighbourhoods with `L(S) >= 14`.  This
+does not by itself give a uniform `L(S) >= 12` for all dim-3 `S`
+(neighbourhoods of coordinate points do not cover the Grassmannian);
+the uniform bound remains `L(S) >= 10` informal / 12 on the
+disjoint-row locus.  Status: VERIFIED_COMPUTATIONAL (claim-019), not
+formalised in Lean.
+
 ## Simultaneous counting: what is still missing for `r = 22`
 
 With the uniform bounds formalised (`dim S = 1`: `L ≥ 14`;

@@ -29,6 +29,12 @@
       "method": "enumerate all C(9,2)=36 and C(9,3)=84 coordinate sets, one-step scheme value over 6 probe lines (verify_coord_layers.py)",
       "result": "dim2 all 13 (18 same row/col, 18 diagonal-type); dim3: 6 permutation-diagonal at 10, 78 others at 12 (incl. 6 full row/col)",
       "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-koszul-layers-20261219",
+      "method": "Koszul flattening rank (mod 1000003 and 999983, agreeing) for all C(9,2)+C(9,3) coordinate killed sets, projections phi_sum/phi_diff (verify_koszul_layers.py); positive control no-kill rank 90",
+      "result": "combined with one-step scheme: dim2 30 sets L>=13, 6 sets L>=14; dim3 all 84 sets L>=12 (72 at 12, 12 at 13)",
+      "status": "VERIFIED_COMPUTATIONAL"
     }
   ]
 }

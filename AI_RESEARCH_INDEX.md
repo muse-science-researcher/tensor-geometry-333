@@ -30,7 +30,12 @@ independent replay of Ivanov's R≥21 Lean formalisation
   dim S = 3 is still informal. Coordinate layers: one-step scheme
   value exactly 13 for all dim-2 coordinate sets, 10 (permutation
   diagonal) / 12 (others) for dim-3: VERIFIED_COMPUTATIONAL,
-  claim-018 (scheme values, not upper bounds for L(S)).
+  claim-018 (scheme values, not upper bounds for L(S)). Koszul
+  flattening of the killed tensors refines this (claim-019,
+  VERIFIED_COMPUTATIONAL): every dim-3 coordinate set has L(S) >= 12
+  (12 sets >= 13), 6 dim-2 diagonal pairs have L(S) >= 14, with
+  neighbourhood forms in the Grassmannian; uniform dim-3 L >= 12 for
+  arbitrary S remains open.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
