@@ -85,12 +85,105 @@ Reaching `14` for general `dim S = 2` would need a residual-rank
 bound above flattening `9` or a second, decomposition-adapted
 substitution step.
 
-## Open layers
-- `dim S = 3`: row/column layers reduce to `⟨2,3,3⟩` / `⟨3,2,3⟩`
-  (known-theorem-dependent 15); general layers unverified.
-- Simultaneous application across layers (the counting step that could
-  exclude `r = 22`) is the next task.  Lean formalisation of
-  claim-013 is done (`fourteen_le_rank_S1_rk1`, standard axioms only).
+## `dim S = 3` layers: uniform `L(S) ≥ 10`, `12` on the open locus
+
+Dimension `3` is where the disjoint-probe-row argument stops being
+uniform: a 3-dimensional `S` can meet every coordinate row block
+`Z_p` (matrices supported in row `p`), e.g. the diagonal subspace.
+Write `d_p = dim (S ∩ Z_p)`.  The subspaces `S ∩ Z_p` have disjoint
+supports, hence are independent, so `d_0 + d_1 + d_2 ≤ 3` and some
+row has `d_p ≤ 1` (same for column blocks, by transpose symmetry).
+
+Partial-probe bound (one substitution step): with probe row `p`,
+annihilator functionals `μ` for `S + Z_p` number
+`9 − dim(S + Z_p) = 3 + d_p`, and probe functionals `lam` vanishing
+on `S` and reading the probe row exist in `3 − d_p` independent
+directions, giving residual second flattening `3(3 − d_p)`.
+Killing `3 + d_p` terms therefore yields
+
+    L(S) ≥ (3 + d_p) + 3(3 − d_p) = 12 − 2 d_p   for every row p,
+
+hence `L(S) ≥ 10` uniformly for `dim S = 3`
+(`PROVEN_INFORMAL`; the partial-probe quotient form is not yet
+formalised), and `L(S) ≥ 12` whenever some row block is disjoint
+from `S`.  The disjointness locus `{S : ∃p, S ∩ Z_p = 0}` is open
+in the Grassmannian, so the certified bound (`12` on that open
+locus, `10` everywhere) is lower semicontinuous, matching the
+direction in which flattening ranks can drop on closures.  The true
+rank `R(T_S)` itself has no such semicontinuity in general
+(border-rank phenomena), and can exceed the certified bound inside
+the open locus (row type below).
+
+Representatives (`r = 22` column: `m(S) ≤ 22 − L(S)`):
+
+| layer | example `S` | certified `L(S)` | status | `m(S) ≤` |
+|---|---|---|---|---|
+| row | `span(e00,e01,e02)` | `12` formalised; true value `15` (`T_S = ⟨2,3,3⟩`, exact rank known) | formal / known-theorem-dependent | `10` / `7` |
+| column | `span(e00,e10,e20)` | `15` (`T_S = ⟨3,2,3⟩`) | known-theorem-dependent | `7` |
+| diagonal | diagonal matrices | `10` formalised for the coordinate representative `{(0,0),(1,1),(2,2)}`; naive upper bound `18`; true value unknown | formal / open | `12` |
+| skew-symmetric | `Aᵀ = −A` | `12` (disjoint from every row block) | formal (conditional theorem) | `10` |
+| circulant | circulant matrices | `12` (disjoint from every row block) | formal (conditional theorem) | `10` |
+| general | arbitrary `dim S = 3` | `10` uniform; `12` if some row block is disjoint | informal uniform / formal conditional | `12` / `10` |
+
+Flattening ranks of the coordinate representatives (A/B/C sides,
+recomputed exactly): row `(6,9,6)`, column `(6,6,9)`, diagonal
+`(6,9,9)`.  So flattening alone gives `9` for the diagonal layer
+and the substitution step adds exactly `1` there; reaching `12`
+for diagonal-type `S` would need a residual-rank bound above the
+partial flattening `6`, or a second substitution step.
+
+Formalised (claim-016, `PROVEN_FORMAL`, any field, standard axioms
+only): `mul_card_add_card_le_of_rankLE_coordProj_partial`
+(`n·|Q| + |U| ≤ r` for a killed coordinate set meeting the probe
+row), corollaries `ten_le_rank_S3_diag` and `twelve_le_rank_S3_row`,
+and `twelve_le_of_rankLE_quotient_finrank_eq_three_of_disjoint`
+(arbitrary 3-dimensional `S` disjoint from some row block).
+
+## Simultaneous counting: what is still missing for `r = 22`
+
+With the uniform bounds formalised (`dim S = 1`: `L ≥ 14`;
+`dim S = 2`: `L ≥ 13`; `dim S = 3`: `L ≥ 10` informal uniform,
+`12` on the disjoint-row locus), a hypothetical decomposition of
+length `r = 22` satisfies, for every subspace `S` of the
+first-factor space,
+
+    m(S) ≤ 8   (dim S = 1),   m(S) ≤ 9   (dim S = 2),
+    m(S) ≤ 12  (dim S = 3),   m(S) ≤ 10  (dim S = 3, disjoint row).
+
+In words: no line contains more than `8` first factors, no plane
+more than `9`, no 3-space more than `12`.  These are
+anti-clustering statements only.  They do not exclude `r = 22`,
+for a quantitative reason: incidence averaging over a family `F`
+of subspaces, each first factor lying in at least `t` members,
+gives `t·r ≤ |F|·(r − L)`, i.e. a contradiction needs
+`L > r(1 − t/|F|)`.  With `L ≤ 14` and `r = 22` this requires
+coverage `t/|F| > 4/11` by subspaces of dimension at most `2`
+(or `> 5/11` in dimension `3` at `L = 12`).  No such
+decomposition-adapted family is known: subspaces spanned by pairs
+of first factors have coverage `2` out of a large family, and
+fixed families (coordinate row/column blocks) only count first
+factors supported in a single row or column, which a general
+decomposition need not have.
+
+What is missing, in order of leverage:
+
+1. A residual-rank bound above flattening `9` (Young flattening
+   `15` / apolarity `17` certificates for the residual or the
+   original tensor), which would raise every `L(S)` above by the
+   same amount and lower the required coverage.
+2. A second, decomposition-adapted substitution step (the mechanism
+   behind Bläser's `19` and the claimed `21`): substitutions chosen
+   from the decomposition itself, so coverage is high by
+   construction rather than by averaging over a fixed family.
+3. Structural information about near-optimal decompositions
+   (e.g. rank-type counts `(n1,n2,n3)` beyond the flattening
+   constraint `n1 + 2n2 + 3n3 ≥ 27`, or clustering forced by the
+   B- and C-side analogues of the bounds above applied
+   simultaneously to all three factors).
+
+Until at least one of these is in place, the capacity bounds
+certify anti-clustering of first factors but cannot close the
+`21–23` range.
 
 ## Finite check (flattening only)
 

@@ -204,6 +204,20 @@
         "nine_add_le_of_rankLE_linProj_quotient"
       ],
       "date": "2026-12-18"
+    },
+    {
+      "id": "claim-016",
+      "title": "Capacity bound dim S=3 layers: L(S)>=12 if S disjoint from some row block (arbitrary S, formalised), L(S)>=10 for diagonal coordinate representative (formalised), uniform L(S)>=10 for all dim S=3 (informal)",
+      "status": "PROVEN_FORMAL",
+      "novelty": "standard one-step substitution with partial probe row; dim S=3 is where disjoint probe row stops being uniform",
+      "scope": "Partial-probe killed-set form mul_card_add_card_le_of_rankLE_coordProj_partial: n*|Q|+|U|<=r where Q=surviving probe-row columns, U=surviving coordinates outside probe row; for n=3, |S|=3, probe row meeting S in k coordinates gives 12-2k<=r. Corollaries ten_le_rank_S3_diag (diagonal killed set, every row met once) and twelve_le_rank_S3_row. Arbitrary subspace: twelve_le_of_rankLE_quotient_finrank_eq_three_of_disjoint, dim S=3 and no nonzero element of S supported in probe row p0 implies 12<=r for pi-substituted tensor, any field. Uniform bound: d_p=dim(S cap row block p), sum d_p<=3 so min d_p<=1, partial-probe bound L(S)>=12-2*d_p for each row gives L(S)>=10 for all dim S=3 (PROVEN_INFORMAL, partial-probe quotient form not formalised); certified bound 12 on open disjointness locus, 10 everywhere, lower semicontinuous. Row/column layers true value 15 via R(<2,3,3>)=15 known-theorem-dependent. Diagonal layer true value unknown, naive upper bound 18, flattening ranks (6,9,9) recomputed exactly. m(S)<=r-L(S): r=22 gives m(S)<=12 general dim3, <=10 disjoint-row. Lean: new section checked against existing GeneralSubstitution olean (module check, exit 0), no sorry, standard axioms only (propext, Classical.choice, Quot.sound); full-file lake build not rerun due to CPU contention with parallel search.",
+      "lean": [
+        "mul_card_add_card_le_of_rankLE_coordProj_partial",
+        "ten_le_rank_S3_diag",
+        "twelve_le_rank_S3_row",
+        "twelve_le_of_rankLE_quotient_finrank_eq_three_of_disjoint"
+      ],
+      "date": "2026-12-18"
     }
   ]
 }
