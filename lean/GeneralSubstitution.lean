@@ -6900,7 +6900,8 @@ the coordinate representatives of the `dim S = 2` layers of the
 capacity-and-profile stratification (see
 `docs/capacity-profile.md`).  The bound is uniform across those
 layers; the fully general `dim S = 2` statement (arbitrary subspace,
-adaptively chosen probe row) is not formalised here. -/
+adaptively chosen probe row) is formalised in the next section
+(`thirteen_le_of_rankLE_quotient_finrank_eq_two`). -/
 
 /-- One substitution step beyond flattening, killed-set form.  Kill
 the first-factor coordinates in `S`, none of them in row `p0`.  The
@@ -7078,3 +7079,419 @@ theorem thirteen_le_rank_S2_diag {K : Type*} [Field K] {r : ℕ}
 #print axioms composeTransform_masked_id_right
 #print axioms composeTransform_masked_zero_absorbing
 #print axioms composeTransform_masked_diagTransform_coordProj_triple
+
+
+/-! ## One substitution step, arbitrary subspace `S` (uniform bound)
+
+The coordinate layers above are special cases of a uniform bound
+for an arbitrary subspace `S` of the first-factor space
+`(Fin 3 × Fin 3) → K` of dimension at most `2`.  The restriction
+tensor `T_S` is represented by any linear map `π` congruent to the
+identity modulo `S` (e.g. a projection along `S`); the substituted
+tensor is `transformTensor (fun x x' => π (Pi.single x' 1) x)`.
+The proof chooses a coordinate row block `Z` disjoint from `S`
+(possible over any field: nonzero elements supported in distinct
+rows are independent, so `dim S ≤ 2` leaves a free row — no
+infinitude or projective-direction argument is needed), takes `μ`
+a basis of the annihilator of `S ⊔ Z` and `lam` functionals
+vanishing on `S` and reading off the probe row, and kills
+`dim (S ⊔ Z)^⊥ = 6 - dim S` terms by one substitution step while
+the residual keeps second flattening `9`.  Hence
+`15 - dim S ≤ r`: `13 ≤ r` for `dim S = 2` uniformly over all
+layers (rank-one-only, rank-2- and rank-3-containing), and
+`14 ≤ r` for `dim S = 1`, generalising both coordinate
+representatives above. -/
+
+/-- A dual vector on a finite product, expanded in the coordinate
+basis: `μ a = ∑ x, μ (e_x) * a x`. -/
+theorem dual_apply_eq_sum_single {K ι : Type*} [Field K] [Fintype ι]
+    [DecidableEq ι] (μ : Module.Dual K (ι → K)) (a : ι → K) :
+    μ a = ∑ x, μ (Pi.single x 1) * a x := by
+  have ha : a = ∑ x, a x • (Pi.single x (1 : K) : ι → K) := by
+    funext y
+    rw [Finset.sum_apply]
+    simp [Pi.single_apply, Finset.sum_ite_eq, Finset.sum_ite_eq']
+  conv_lhs => rw [ha]
+  rw [map_sum]
+  apply Finset.sum_congr rfl
+  intro x _
+  rw [map_smul, smul_eq_mul, mul_comm]
+
+/-- One substitution step for a general quotient of the first-factor
+space.  `π` is any linear map congruent to the identity modulo `S`
+(e.g. a projection along `S`, so `transformTensor (matrix of π)` is
+the restriction tensor `T_S`); `μ` is an independent family of
+functionals vanishing on `S` and on the probe row block `p0`; `lam`
+is a family of functionals vanishing on `S` and reading off the
+probe-row coordinates.  Then a decomposition of the substituted
+tensor needs at least `9 + m` terms: `m` terms are killed by a
+substitution adapted to the decomposition, and the residual keeps
+second flattening `9`. -/
+theorem nine_add_le_of_rankLE_linProj_quotient {K : Type*} [Field K]
+    {r m : ℕ} (p0 : Fin 3)
+    (S : Submodule K ((Fin 3 × Fin 3) → K))
+    (π : ((Fin 3 × Fin 3) → K) →ₗ[K] ((Fin 3 × Fin 3) → K))
+    (hπ : ∀ x, x - π x ∈ S)
+    (μ : Fin m → Module.Dual K ((Fin 3 × Fin 3) → K))
+    (hμS : ∀ j, ∀ x ∈ S, μ j x = 0)
+    (hμZ : ∀ j q, μ j (Pi.single (p0, q) 1) = 0)
+    (hμ : LinearIndependent K μ)
+    (lam : Fin 3 → Module.Dual K ((Fin 3 × Fin 3) → K))
+    (hlamS : ∀ q, ∀ x ∈ S, lam q x = 0)
+    (hlamZ : ∀ q r', lam q (Pi.single (p0, r') 1) =
+      if r' = q then 1 else 0)
+    (h : RankLE (transformTensor (fun x x' => π (Pi.single x' 1) x)
+      idTransform idTransform (matMulTensor 3 K)) r) :
+    9 + m ≤ r := by
+  classical
+  obtain ⟨a, b, c, ha⟩ := h
+  set a' : Fin r → (Fin 3 × Fin 3) → K :=
+    fun i x => a i x.1 x.2 with ha'
+  -- A functional vanishing on `S` does not see `π`.
+  have hνπ : ∀ ν : Module.Dual K ((Fin 3 × Fin 3) → K),
+      (∀ x ∈ S, ν x = 0) → ∀ x, ν (π x) = ν x := by
+    intro ν hν x
+    have h1 : ν (x - π x) = 0 := hν _ (hπ x)
+    rw [map_sub] at h1
+    exact (eq_of_sub_eq_zero h1).symm
+  -- The `μ`-coordinate vectors are linearly independent.
+  have hv : LinearIndependent K (fun j => fun i => μ j (a' i)) := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg j₀
+    have hgi : ∀ i, ∑ j, g j * μ j (a' i) = 0 := by
+      intro i
+      have hi := congrFun hg i
+      simpa [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using hi
+    set ν : Module.Dual K ((Fin 3 × Fin 3) → K) :=
+      ∑ j, g j • μ j with hν
+    have hνa : ∀ i, ν (a' i) = 0 := by
+      intro i
+      simp [hν, Finset.sum_apply, hgi i]
+    have hνS : ∀ x ∈ S, ν x = 0 := by
+      intro x hx
+      simp [hν, Finset.sum_apply, hμS _ x hx]
+    have hν0 : ν = 0 := by
+      apply LinearMap.ext
+      intro y
+      rw [dual_apply_eq_sum_single]
+      apply Finset.sum_eq_zero
+      intro x _
+      obtain ⟨p, q⟩ := x
+      have hprobe : ν (Pi.single (p, q) 1) = 0 := by
+        rw [← hνπ ν hνS, dual_apply_eq_sum_single]
+        have hentry : ∀ x : Fin 3 × Fin 3,
+            (π (Pi.single (p, q) 1)) x =
+              transformTensor (fun x x' => π (Pi.single x' 1) x)
+                idTransform idTransform (matMulTensor 3 K)
+                x (q, p0) (p, p0) := by
+          intro x
+          obtain ⟨p', q'⟩ := x
+          rw [transformTensor_linProj_matMulTensor]
+          simp
+        simp_rw [hentry]
+        have hexp : ∀ x : Fin 3 × Fin 3,
+            ν (Pi.single x 1) *
+                transformTensor (fun x x' => π (Pi.single x' 1) x)
+                  idTransform idTransform (matMulTensor 3 K)
+                  x (q, p0) (p, p0) =
+              ∑ i, (ν (Pi.single x 1) * a' i x) *
+                (b i q p0 * c i p p0) := by
+          intro x
+          obtain ⟨p', q'⟩ := x
+          rw [ha p' q' q p0 p p0, Finset.mul_sum]
+          exact Finset.sum_congr rfl fun i _ => by ring
+        simp_rw [hexp]
+        rw [Finset.sum_comm]
+        apply Finset.sum_eq_zero
+        intro i _
+        have hsum : (∑ x, ν (Pi.single x 1) * a' i x) = 0 := by
+          rw [← dual_apply_eq_sum_single]
+          exact hνa i
+        rw [← Finset.sum_mul, hsum, zero_mul]
+      rw [hprobe, zero_mul]
+    have hg0 : (∑ j, g j • μ j) = 0 := hν0
+    exact (Fintype.linearIndependent_iff.mp hμ) g hg0 j₀
+  -- Choose `m` terms to kill and solve for the substitution.
+  obtain ⟨J, hJcard, hcoeff⟩ :=
+    exists_finset_card_eq_and_forall_exists_coeff hv
+  have hα : ∀ q : Fin 3, ∃ α : Fin m → K, ∀ i ∈ J,
+      -lam q (a' i) = ∑ j, α j * μ j (a' i) :=
+    fun q => hcoeff (fun i => -lam q (a' i))
+  choose α hα using hα
+  set Ψ : (Fin 3 × Fin 3) → (Fin 3 × Fin 3) → K := fun x x' =>
+    if x.1 = p0 then
+      lam x.2 (Pi.single x' 1) +
+        ∑ j, α x.2 j * μ j (Pi.single x' 1)
+    else 0 with hΨ
+  have hΨapply : ∀ (q : Fin 3) (y : (Fin 3 × Fin 3) → K),
+      (∑ x', Ψ (p0, q) x' * y x') =
+        lam q y + ∑ j, α q j * μ j y := by
+    intro q y
+    have hterm : ∀ x' : Fin 3 × Fin 3,
+        Ψ (p0, q) x' * y x' =
+          lam q (Pi.single x' 1) * y x' +
+            ∑ j, (α q j * μ j (Pi.single x' 1)) * y x' := by
+      intro x'
+      simp [hΨ, add_mul, Finset.sum_mul]
+    simp_rw [hterm]
+    rw [Finset.sum_add_distrib, ← dual_apply_eq_sum_single]
+    congr 1
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [dual_apply_eq_sum_single (μ j) y, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro x' _
+    ring
+  have hJkill : ∀ i ∈ J, ∀ p q,
+      ∑ x', Ψ (p, q) x' * a i x'.1 x'.2 = 0 := by
+    intro i hi p q
+    by_cases hp : p = p0
+    · have hsum : (∑ x', Ψ (p, q) x' * a i x'.1 x'.2) =
+          lam q (a' i) + ∑ j, α q j * μ j (a' i) := by
+        rw [hp]
+        exact hΨapply q (a' i)
+      rw [hsum, ← hα q i hi]
+      ring
+    · apply Finset.sum_eq_zero
+      intro x' _
+      simp [hΨ, hp]
+  -- The residual tensor still has second flattening `9`.
+  have hm : ∀ s, RankLE (transformTensor Ψ idTransform idTransform
+      (transformTensor (fun x x' => π (Pi.single x' 1) x)
+        idTransform idTransform (matMulTensor 3 K))) s → 9 ≤ s := by
+    intro s hs
+    rw [transformTensor_compose_first_factor] at hs
+    have h9 := sq_le_of_rankLE_linProj_of_second_flattening_survives
+      (P := composeTransform Ψ (fun x x' => π (Pi.single x' 1) x))
+      ?_ hs
+    · simpa using h9
+    · intro r0
+      refine ⟨p0, r0, p0, fun r' => ?_⟩
+      show composeTransform Ψ (fun x x' => π (Pi.single x' 1) x)
+          (p0, r0) (p0, r') = if r' = r0 then 1 else 0
+      rw [composeTransform]
+      have hsum := hΨapply r0 (π (Pi.single (p0, r') 1))
+      rw [hsum, hνπ (lam r0) (hlamS r0), hlamZ]
+      have hμ0 : ∀ j, μ j (π (Pi.single (p0, r') 1)) = 0 := by
+        intro j
+        rw [hνπ (μ j) (hμS j), hμZ]
+      simp [hμ0]
+  have hle := add_card_le_of_substitution Ψ idTransform idTransform
+    ha J hJkill hm
+  rw [hJcard, Fintype.card_fin] at hle
+  omega
+
+/-- Uniform capacity bound for an arbitrary subspace `S` of the
+first-factor space of dimension at most `2`: any linear map `π`
+congruent to the identity modulo `S` (in particular any projection
+along `S`, giving the restriction tensor `T_S`) satisfies
+`15 - dim S ≤ rank (π-substituted ⟨3,3,3⟩)`.  For `dim S = 2` this
+is `13 ≤ r` uniformly over all layers; for `dim S = 1`, `14 ≤ r`.
+No infinitude of `K` is needed: a probe row block disjoint from `S`
+exists among the three coordinate row blocks, since nonzero elements
+supported in distinct rows are linearly independent. -/
+theorem fifteen_sub_finrank_le_of_rankLE_quotient {K : Type*}
+    [Field K] {r : ℕ}
+    (S : Submodule K ((Fin 3 × Fin 3) → K))
+    (hd : Module.finrank K S ≤ 2)
+    (π : ((Fin 3 × Fin 3) → K) →ₗ[K] ((Fin 3 × Fin 3) → K))
+    (hπ : ∀ x, x - π x ∈ S)
+    (h : RankLE (transformTensor (fun x x' => π (Pi.single x' 1) x)
+      idTransform idTransform (matMulTensor 3 K)) r) :
+    15 - Module.finrank K S ≤ r := by
+  classical
+  -- A coordinate row block disjoint from `S`.
+  obtain ⟨p0, hp0⟩ : ∃ p0 : Fin 3, ∀ x ∈ S,
+      (∀ p q, p ≠ p0 → x (p, q) = 0) → x = 0 := by
+    by_contra hcon
+    push_neg at hcon
+    choose x hxS hxsupp hxne using hcon
+    have hq : ∀ p : Fin 3, ∃ q : Fin 3, x p (p, q) ≠ 0 := by
+      intro p
+      by_contra hcon'
+      push_neg at hcon'
+      apply hxne p
+      funext ⟨p', q⟩
+      by_cases hp' : p' = p
+      · subst hp'
+        exact hcon' q
+      · exact hxsupp p p' q hp'
+    choose q hq using hq
+    have hind : LinearIndependent K
+        (fun p => (⟨x p, hxS p⟩ : S)) := by
+      rw [Fintype.linearIndependent_iff]
+      intro g hg p₀
+      have hval : (∑ p, g p * x p (p₀, q p₀)) = 0 := by
+        have h1 := congrArg Subtype.val hg
+        have h2 := congrFun h1 (p₀, q p₀)
+        simpa [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using h2
+      rw [Finset.sum_eq_single p₀] at hval
+      · exact (mul_eq_zero.mp hval).resolve_right (hq p₀)
+      · intro p _ hpne
+        rw [hxsupp p p₀ (q p₀) (fun he => hpne he.symm), mul_zero]
+      · simp
+    have hcard := hind.fintype_card_le_finrank
+    simp at hcard
+    omega
+  -- The probe row block `Z`, packaged opaquely.
+  obtain ⟨Z, hZmem, hZsupp, hZrank⟩ :
+      ∃ Z : Submodule K ((Fin 3 × Fin 3) → K),
+        (∀ q, Pi.single (p0, q) (1 : K) ∈ Z) ∧
+        (∀ x ∈ Z, ∀ p q, p ≠ p0 → x (p, q) = 0) ∧
+        Module.finrank K ↥Z = 3 := by
+    refine ⟨Submodule.span K (Set.range fun q =>
+      (Pi.single (p0, q) (1 : K) : (Fin 3 × Fin 3) → K)),
+      fun q => Submodule.subset_span ⟨q, rfl⟩, ?_, ?_⟩
+    · intro x hx
+      induction hx using Submodule.span_induction with
+      | mem x hx =>
+        obtain ⟨q, rfl⟩ := hx
+        intro p q' hp
+        simp [Pi.single_apply, Prod.ext_iff, hp]
+      | zero => simp
+      | add x y _ _ ihx ihy =>
+        intro p q hp
+        simp [ihx p q hp, ihy p q hp]
+      | smul r x _ ih =>
+        intro p q hp
+        simp [ih p q hp]
+    · have hindZ : LinearIndependent K
+          (fun q => (Pi.single (p0, q) (1 : K) :
+            (Fin 3 × Fin 3) → K)) := by
+        have h := (Pi.basisFun K (Fin 3 × Fin 3)).linearIndependent.comp
+          (fun q => (p0, q))
+          (fun a b hab => by simpa using congrArg Prod.snd hab)
+        have h2 : (fun q => (Pi.single (p0, q) (1 : K) :
+              (Fin 3 × Fin 3) → K)) =
+            (Pi.basisFun K (Fin 3 × Fin 3)) ∘ (fun q => (p0, q)) := by
+          funext q
+          simp
+        rw [h2]
+        exact h
+      rw [finrank_span_eq_card hindZ]
+      simp
+  have hdisj : Disjoint S Z :=
+    Submodule.disjoint_def.mpr fun x hxS hxZ =>
+      hp0 x hxS (hZsupp x hxZ)
+  have hsuprank : Module.finrank K ↥(S ⊔ Z) =
+      Module.finrank K ↥S + 3 := by
+    have h := Submodule.finrank_sup_add_finrank_inf_eq S Z
+    have hinf : S ⊓ Z = ⊥ :=
+      le_antisymm (disjoint_iff_inf_le.mp hdisj) bot_le
+    rw [hinf, finrank_bot, hZrank] at h
+    omega
+  -- Functionals `μ`: a basis of the annihilator of `S ⊔ Z`,
+  -- packaged with its cardinality.
+  obtain ⟨m, μ, hμann, hμind, hmrank⟩ :
+      ∃ m : ℕ, ∃ μ : Fin m →
+          Module.Dual K ((Fin 3 × Fin 3) → K),
+        (∀ j, ∀ x ∈ S ⊔ Z, μ j x = 0) ∧ LinearIndependent K μ ∧
+        Module.finrank K ↥(S ⊔ Z) + m = 9 := by
+    set A : Submodule K (Module.Dual K ((Fin 3 × Fin 3) → K)) :=
+      (S ⊔ Z).dualAnnihilator with hA
+    have hArank : Module.finrank K ↥(S ⊔ Z) +
+        Module.finrank K ↥A = 9 := by
+      have h := Subspace.finrank_add_finrank_dualAnnihilator_eq (S ⊔ Z)
+      have hV : Module.finrank K ((Fin 3 × Fin 3) → K) = 9 := by
+        rw [Module.finrank_fintype_fun_eq_card]
+        simp
+      rw [hV] at h
+      exact h
+    haveI := Module.Free.of_divisionRing K A
+    refine ⟨Module.finrank K ↥A,
+      fun j => ((Module.finBasisOfFinrankEq K A rfl) j : A),
+      fun j => (Submodule.mem_dualAnnihilator _).mp
+        ((Module.finBasisOfFinrankEq K A rfl) j).2, ?_, hArank⟩
+    exact (Module.finBasisOfFinrankEq K A rfl).linearIndependent.map'
+      A.subtype (Submodule.ker_subtype A)
+  -- Functionals `lam`: read off the probe row, vanish on `S`.
+  obtain ⟨W, hW⟩ := (S ⊔ Z).exists_isCompl
+  have hcompl : IsCompl Z (S ⊔ W) := by
+    constructor
+    · rw [Submodule.disjoint_def]
+      intro z hzZ hzSW
+      obtain ⟨s, hsS, w, hwW, hsw⟩ := Submodule.mem_sup.mp hzSW
+      have hw : w ∈ S ⊔ Z := by
+        have h1 : w = z - s := by rw [← hsw]; abel
+        rw [h1]
+        exact Submodule.sub_mem _
+          (Submodule.mem_sup_right hzZ) (Submodule.mem_sup_left hsS)
+      have hw0 : w = 0 :=
+        Submodule.disjoint_def.mp hW.disjoint w hw hwW
+      have hz : z = s := by rw [← hsw, hw0, add_zero]
+      exact Submodule.disjoint_def.mp hdisj z (hz ▸ hsS) hzZ
+    · rw [codisjoint_iff, ← sup_assoc, sup_comm Z S]
+      exact codisjoint_iff.mp hW.codisjoint
+  obtain ⟨lam, hlamS, hlamZ⟩ : ∃ lam : Fin 3 →
+        Module.Dual K ((Fin 3 × Fin 3) → K),
+      (∀ q, ∀ x ∈ S, lam q x = 0) ∧
+      (∀ q r', lam q (Pi.single (p0, r') 1) =
+        if r' = q then 1 else 0) := by
+    refine ⟨fun q => (LinearMap.proj (p0, q)) ∘ₗ Z.subtype ∘ₗ
+      Z.linearProjOfIsCompl (S ⊔ W) hcompl, ?_, ?_⟩
+    · intro q x hx
+      have h1 : Z.linearProjOfIsCompl (S ⊔ W) hcompl x = 0 :=
+        Z.linearProjOfIsCompl_apply_right' hcompl x
+          (Submodule.mem_sup_left hx)
+      simp [h1]
+    · intro q r'
+      have h1 : Z.linearProjOfIsCompl (S ⊔ W) hcompl
+            (Pi.single (p0, r') (1 : K) : (Fin 3 × Fin 3) → K) =
+          (⟨(Pi.single (p0, r') (1 : K) : (Fin 3 × Fin 3) → K),
+            hZmem r'⟩ : Z) :=
+        Z.linearProjOfIsCompl_apply_left hcompl
+          ⟨(Pi.single (p0, r') (1 : K) : (Fin 3 × Fin 3) → K),
+            hZmem r'⟩
+      simp only [LinearMap.comp_apply, LinearMap.proj_apply,
+        Submodule.subtype_apply, h1]
+      by_cases hrq : r' = q
+      · subst hrq
+        simp
+      · have hne : (p0, q) ≠ (p0, r') := by
+          intro he
+          exact hrq (Prod.ext_iff.mp he).2.symm
+        simp [Pi.single_apply, hne, hrq]
+  have hle := nine_add_le_of_rankLE_linProj_quotient p0 S π hπ μ
+    (fun j x hx => hμann j x (Submodule.mem_sup_left hx))
+    (fun j q => hμann j _ (Submodule.mem_sup_right (hZmem q)))
+    hμind lam hlamS hlamZ h
+  omega
+
+/-- Claim-015 (dim `S = 2`): the uniform bound `L(S) ≥ 13` for an
+arbitrary 2-dimensional subspace `S` of the first-factor space,
+over any field — all layers of the capacity-and-profile
+stratification at once.  Equivalently `m(S) ≤ r - 13`. -/
+theorem thirteen_le_of_rankLE_quotient_finrank_eq_two {K : Type*}
+    [Field K] {r : ℕ}
+    (S : Submodule K ((Fin 3 × Fin 3) → K))
+    (hd : Module.finrank K S = 2)
+    (π : ((Fin 3 × Fin 3) → K) →ₗ[K] ((Fin 3 × Fin 3) → K))
+    (hπ : ∀ x, x - π x ∈ S)
+    (h : RankLE (transformTensor (fun x x' => π (Pi.single x' 1) x)
+      idTransform idTransform (matMulTensor 3 K)) r) :
+    13 ≤ r := by
+  have hle := fifteen_sub_finrank_le_of_rankLE_quotient S
+    (by omega) π hπ h
+  omega
+
+/-- The `dim S = 1` case: `L(S) ≥ 14` for an arbitrary
+1-dimensional subspace `S`, over any field, generalising the
+coordinate representative `fourteen_le_rank_S1_rk1`. -/
+theorem fourteen_le_of_rankLE_quotient_finrank_eq_one {K : Type*}
+    [Field K] {r : ℕ}
+    (S : Submodule K ((Fin 3 × Fin 3) → K))
+    (hd : Module.finrank K S = 1)
+    (π : ((Fin 3 × Fin 3) → K) →ₗ[K] ((Fin 3 × Fin 3) → K))
+    (hπ : ∀ x, x - π x ∈ S)
+    (h : RankLE (transformTensor (fun x x' => π (Pi.single x' 1) x)
+      idTransform idTransform (matMulTensor 3 K)) r) :
+    14 ≤ r := by
+  have hle := fifteen_sub_finrank_le_of_rankLE_quotient S
+    (by omega) π hπ h
+  omega
+
+#print axioms nine_add_le_of_rankLE_linProj_quotient
+#print axioms fifteen_sub_finrank_le_of_rankLE_quotient
+#print axioms thirteen_le_of_rankLE_quotient_finrank_eq_two
+#print axioms fourteen_le_of_rankLE_quotient_finrank_eq_one

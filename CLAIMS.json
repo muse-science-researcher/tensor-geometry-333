@@ -182,12 +182,26 @@
       "id": "claim-014",
       "title": "Capacity bound dim S=2 coordinate layers: L(S) >= 13 for S = span(e00,e01) and S = span(e00,e11) over any field (one substitution step + flattening 9)",
       "status": "PROVEN_FORMAL",
-      "novelty": "standard substitution method; general killed-set form of claim-013. Uniform dim S=2 bound L>=13 for arbitrary subspaces is proven informally (adaptive probe-row choice, needs infinite field) but not formalised; only coordinate representatives are formal here",
+      "novelty": "standard substitution method; general killed-set form of claim-013. Uniform dim S=2 bound for arbitrary subspaces is now formalised as claim-015 (no infinite-field hypothesis needed)",
       "scope": "General form sq_add_card_le_of_rankLE_coordProj_of_fst_ne: any n, probe row p0, killed coordinate set S disjoint from row p0 gives n^2 + |U| <= r where U = surviving coordinates outside row p0. For n=3, |S|=2: U has 4 elements, 4 terms killed, residual second flattening 9, hence r >= 13 and m(S) <= r-13 (m(S) <= 9 if r=22). Flattening baseline corrected: A-side 7 but B/C-side 9, so baseline is 9 and one step adds 4. Stronger L>=15 for rank-one-only layers via known R(<2,3,3>)>=15 restriction, known-theorem-dependent, not formalised. Lean: lake build succeeds, no sorry, standard axioms only (propext, Classical.choice, Quot.sound).",
       "lean": [
         "thirteen_le_rank_S2_row",
         "thirteen_le_rank_S2_diag",
         "sq_add_card_le_of_rankLE_coordProj_of_fst_ne"
+      ],
+      "date": "2026-12-18"
+    },
+    {
+      "id": "claim-015",
+      "title": "Uniform capacity bound for arbitrary subspace S, dim S<=2: 15-dim S <= rank of pi-substituted <3,3,3>; in particular L(S)>=13 for every 2-dimensional S and L(S)>=14 for every 1-dimensional S, over any field",
+      "status": "PROVEN_FORMAL",
+      "novelty": "standard one-step substitution method, uniform over all dim S=2 layers (rank-one-only, rank-2-containing, rank-3-containing); adaptive probe-row choice formalised. No infinitude of the field is needed: a coordinate row block disjoint from S exists among the three rows since nonzero elements supported in distinct rows are linearly independent and dim S<=2",
+      "scope": "S a subspace of the first-factor coordinate space (Fin 3 x Fin 3) -> K with finrank<=2; pi any linear map congruent to identity modulo S (e.g. a projection along S, so the pi-substituted tensor is the restriction tensor T_S). Choose a coordinate row block Z disjoint from S; mu a basis of the annihilator of S+Z (dimension 6-dim S), lam functionals vanishing on S and reading off the probe row; mu-coordinate vectors are independent by the first flattening, some 6-dim S columns J make the submatrix invertible, substitution solved to kill those terms, residual second flattening 9 via SecondFlatteningSurvives probe on the probe row; hence r>=9+(6-dim S)=15-dim S and m(S)<=r-(15-dim S) (dim S=2: m(S)<=9 if r=22). Generalises claim-013/014 coordinate representatives. Stronger L>=15 for rank-one-only dim S=2 layers via known R(<2,3,3>)>=15 remains known-theorem-dependent and unformalised. Lean: lake build succeeds, no sorry, standard axioms only (propext, Classical.choice, Quot.sound).",
+      "lean": [
+        "fifteen_sub_finrank_le_of_rankLE_quotient",
+        "thirteen_le_of_rankLE_quotient_finrank_eq_two",
+        "fourteen_le_of_rankLE_quotient_finrank_eq_one",
+        "nine_add_le_of_rankLE_linProj_quotient"
       ],
       "date": "2026-12-18"
     }

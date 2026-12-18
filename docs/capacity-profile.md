@@ -55,7 +55,7 @@ giving `L(S) ≥ 13` uniformly across the rank-one-only,
 rank-2-containing, and rank-3-containing layers; hence
 `m(S) ≤ r − 13` (e.g. `m(S) ≤ 9` if `r = 22`).
 
-Formalised so far (claim-014, `PROVEN_FORMAL`): the general killed-set
+Formalised (claim-014, `PROVEN_FORMAL`): the general killed-set
 form `sq_add_card_le_of_rankLE_coordProj_of_fst_ne` — any `n`, probe
 row `p0`, killed coordinate set `S` disjoint from row `p0` gives
 `n² + |U| ≤ r` — and its `n = 3`, `|S| = 2` corollaries
@@ -63,15 +63,27 @@ row `p0`, killed coordinate set `S` disjoint from row `p0` gives
 `thirteen_le_rank_S2_diag` (`S = span(e00, e11)`), over any field,
 standard axioms only.
 
-The uniform bound for arbitrary 2-dimensional `S` (not just coordinate
-representatives) is proven informally: choose a row block disjoint
-from `S` (possible over an infinite field, since `S` meets only
-finitely many row-block directions), then run the same step. That
-adaptive choice is not yet formalised. For the rank-one-only layer
+The uniform bound for arbitrary `S` is now also formalised
+(claim-015, `PROVEN_FORMAL`):
+`fifteen_sub_finrank_le_of_rankLE_quotient` gives
+`15 − dim S ≤ r` for every subspace `S` of dimension at most `2`
+and every linear map `π` congruent to the identity modulo `S`
+(e.g. a projection along `S`, so the substituted tensor is `T_S`),
+over any field. Corollaries:
+`thirteen_le_of_rankLE_quotient_finrank_eq_two` (`L(S) ≥ 13` for
+every 2-dimensional `S`, all layers at once) and
+`fourteen_le_of_rankLE_quotient_finrank_eq_one` (`L(S) ≥ 14` for
+every 1-dimensional `S`). No infinitude of the field is needed:
+a coordinate row block disjoint from `S` exists among the three
+rows, since nonzero elements supported in distinct rows are
+linearly independent and `dim S ≤ 2`; the annihilator of `S ⊕ Z`
+then supplies `6 − dim S` independent functionals to kill that
+many terms in one substitution step. For the rank-one-only layer
 the stronger `L(S) ≥ 15` follows from the known `R(⟨2,3,3⟩) ≥ 15`
-by restriction (known-theorem-dependent). Reaching `14` in general
-would need a residual-rank bound above flattening `9` or a second,
-decomposition-adapted substitution step.
+by restriction (known-theorem-dependent, not formalised).
+Reaching `14` for general `dim S = 2` would need a residual-rank
+bound above flattening `9` or a second, decomposition-adapted
+substitution step.
 
 ## Open layers
 - `dim S = 3`: row/column layers reduce to `⟨2,3,3⟩` / `⟨3,2,3⟩`
