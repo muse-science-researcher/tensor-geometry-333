@@ -6517,6 +6517,380 @@ theorem composeTransform_masked_diagTransform_coordProj_triple
     Finset.union_assoc]
   simp only [← mul_assoc]
 
+/-! ## One substitution step beyond flattening: the `S-1-rk1` layer
+
+The infrastructure above never exhibits a concrete non-coordinate
+substitution adapted to a hypothetical decomposition.  This section
+does, for the first layer of the capacity-and-profile stratification
+(see `docs/capacity-profile.md`): killing the single first-factor
+coordinate `(0, 0)` of `⟨3,3,3⟩` still leaves rank at least `14`
+over any field, one substitution step (killing `5` terms) beyond
+the flattening bound `9`.  The general form
+(`sq_add_card_le_of_rankLE_coordProj_singleton_of_fst_ne`) works for
+any `n`, any row `p0`, and any killed coordinate outside that row;
+`fourteen_le_rank_S1_rk1` is the `n = 3` case.  The linear-algebra
+heart is `exists_finset_card_eq_and_forall_exists_coeff`: an
+independent family of coordinate vectors has an invertible
+submatrix, so the substitution coefficients can be solved to kill
+as many terms as there are coordinates. -/
+
+/-- Choosing columns that see a linearly independent family: if
+`v : ι → (Fin r → K)` is linearly independent, some set `J` of
+`|ι|` coordinates already determines every vector in the span, in
+the sense that any prescribed values on `J` are realised by a
+combination of the `v u`.  This is the linear-algebra step of the
+substitution method: the `U × J` submatrix is invertible. -/
+theorem exists_finset_card_eq_and_forall_exists_coeff {K ι : Type*}
+    [Field K] [Fintype ι] {r : ℕ} {v : ι → Fin r → K}
+    (hv : LinearIndependent K v) :
+    ∃ J : Finset (Fin r), J.card = Fintype.card ι ∧
+      ∀ w : Fin r → K, ∃ α : ι → K, ∀ i ∈ J, w i = ∑ u, α u * v u i := by
+  classical
+  -- Choose `J` minimal such that the restricted family is independent.
+  set P : Finset (Fin r) → Prop := fun J =>
+    LinearIndependent K (fun u => fun i : J => v u i.1) with hP
+  have hPuniv : P Finset.univ := by
+    show LinearIndependent K (fun u => fun i : (Finset.univ : Finset (Fin r)) => v u i.1)
+    rw [Fintype.linearIndependent_iff] at hv ⊢
+    intro g hg u
+    refine hv g ?_ u
+    funext i
+    have hi := congrFun hg ⟨i, Finset.mem_univ i⟩
+    simpa [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using hi
+  obtain ⟨J, hJmem, hJmin⟩ := Finset.exists_min_image
+    (Finset.univ.filter P) Finset.card
+    ⟨Finset.univ, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hPuniv⟩⟩
+  rw [Finset.mem_filter] at hJmem
+  have hJ : P J := hJmem.2
+  have hmin : ∀ J' : Finset (Fin r), P J' → J.card ≤ J'.card := by
+    intro J' hJ'
+    exact hJmin J' (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hJ'⟩)
+  -- `|ι| ≤ |J|`: the restricted family is independent in `K^J`.
+  have hge : Fintype.card ι ≤ J.card := by
+    have h := hJ.fintype_card_le_finrank
+    rwa [Module.finrank_fintype_fun_eq_card, Fintype.card_coe] at h
+  -- `|J| ≤ |ι|`: minimality produces, for each `j ∈ J`, a combination
+  -- of the `v u` vanishing on `J \ {j}` but not at `j`; these are
+  -- independent in the span.
+  have hdep : ∀ j : J, ∃ α : ι → K,
+      (∑ u, α u • (fun i : (J.erase j.1) => v u i.1)) = 0 ∧
+      ∃ u, α u ≠ 0 := by
+    intro j
+    have hnot : ¬ P (J.erase j.1) := by
+      intro hcon
+      have hle := hmin _ hcon
+      rw [Finset.card_erase_of_mem j.2] at hle
+      have hpos : 0 < J.card := Finset.card_pos.mpr ⟨j.1, j.2⟩
+      omega
+    exact Fintype.not_linearIndependent_iff.mp hnot
+  choose α hαrel hαne using hdep
+  set y : J → (Fin r → K) := fun j => ∑ u, α j u • v u with hy
+  have hy_apply : ∀ (j : J) (i : Fin r), y j i = ∑ u, α j u * v u i := by
+    intro j i
+    simp [hy, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+  have hy0 : ∀ (j : J) {i : Fin r}, i ∈ J → i ≠ j.1 → y j i = 0 := by
+    intro j i hi hne
+    rw [hy_apply]
+    have h := congrFun (hαrel j) ⟨i, Finset.mem_erase.mpr ⟨hne, hi⟩⟩
+    simpa [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using h
+  have hyne : ∀ j : J, y j j.1 ≠ 0 := by
+    intro j hj
+    obtain ⟨u₀, hu₀⟩ := hαne j
+    apply hu₀
+    have hrel : (∑ u, α j u • (fun i : J => v u i.1)) = 0 := by
+      funext ⟨i, hi⟩
+      by_cases hne : i = j.1
+      · subst hne
+        simpa [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, hy_apply] using hj
+      · simpa [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, hy_apply]
+          using hy0 j hi hne
+    exact (Fintype.linearIndependent_iff.mp hJ) (α j) hrel u₀
+  set S : Submodule K (Fin r → K) := Submodule.span K (Set.range v) with hS
+  have hyS : ∀ j : J, y j ∈ S := by
+    intro j
+    apply Submodule.sum_mem
+    intro u _
+    apply Submodule.smul_mem
+    exact Submodule.subset_span ⟨u, rfl⟩
+  have hxli : LinearIndependent K (fun j : J => (⟨y j, hyS j⟩ : S)) := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg j₀
+    have hval : (∑ j, g j * y j j₀.1) = 0 := by
+      have h := congrArg Subtype.val hg
+      have h2 := congrFun h j₀.1
+      simpa [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using h2
+    rw [Finset.sum_eq_single j₀] at hval
+    · exact (mul_eq_zero.mp hval).resolve_right (hyne j₀)
+    · intro j _ hjne
+      rw [hy0 j j₀.2 (fun he => hjne (Subtype.ext he.symm)), mul_zero]
+    · simp
+  have hle : J.card ≤ Fintype.card ι := by
+    have h := hxli.fintype_card_le_finrank
+    rw [Fintype.card_coe, Module.finrank_eq_card_basis (Basis.span hv)] at h
+    exact h
+  have hcard : J.card = Fintype.card ι := le_antisymm hle hge
+  refine ⟨J, hcard, ?_⟩
+  -- Restriction `S → K^J` is injective between spaces of equal
+  -- dimension, hence surjective.
+  intro w
+  let T : S →ₗ[K] (J → K) :=
+    { toFun := fun x i => x.1 i.1
+      map_add' := fun x z => rfl
+      map_smul' := fun c x => rfl }
+  have hTinj : Function.Injective T := by
+    rw [← LinearMap.ker_eq_bot]
+    rw [LinearMap.ker_eq_bot']
+    intro x hx
+    -- Write `x` in the basis `Basis.span hv`.
+    have hxeq : x = ∑ u, ((Basis.span hv).repr x u) • (Basis.span hv) u :=
+      ((Basis.span hv).sum_repr x).symm
+    have hcoeff : ∀ u, (Basis.span hv).repr x u = 0 := by
+      have hrel : (∑ u, (Basis.span hv).repr x u •
+          (fun i : J => v u i.1)) = 0 := by
+        funext ⟨i, hi⟩
+        have hxi : x.1 i = 0 := congrFun hx ⟨i, hi⟩
+        have hsum : x.1 i = ∑ u, (Basis.span hv).repr x u * v u i := by
+          conv_lhs => rw [hxeq]
+          simp [Finset.sum_apply, Pi.smul_apply, smul_eq_mul,
+            Basis.span_apply]
+        rw [hxi] at hsum
+        simpa [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using hsum.symm
+      exact (Fintype.linearIndependent_iff.mp hJ) _ hrel
+    rw [hxeq]
+    simp [hcoeff]
+  have hTrange : LinearMap.range T = ⊤ := by
+    apply Submodule.eq_top_of_finrank_eq
+    rw [LinearMap.finrank_range_of_inj hTinj,
+      Module.finrank_eq_card_basis (Basis.span hv),
+      Module.finrank_fintype_fun_eq_card, Fintype.card_coe, hcard]
+  obtain ⟨x, hx⟩ := by
+    have : (fun i : J => w i.1) ∈ LinearMap.range T := by
+      rw [hTrange]; exact Submodule.mem_top
+    exact this
+  refine ⟨fun u => (Basis.span hv).repr x u, ?_⟩
+  intro i hi
+  have hxi : x.1 i = w i := congrFun hx ⟨i, hi⟩
+  rw [← hxi]
+  conv_lhs => rw [((Basis.span hv).sum_repr x).symm]
+  simp [Finset.sum_apply, Pi.smul_apply, smul_eq_mul,
+    Basis.span_apply]
+
+/-- A first-factor transform, entrywise: only the first index is
+summed over. -/
+theorem transformTensor_first_factor_apply {n : ℕ} {K : Type*}
+    [CommRing K] (P : (Fin n × Fin n) → (Fin n × Fin n) → K)
+    (T : Tensor3 n K) (x y z : Fin n × Fin n) :
+    transformTensor P idTransform idTransform T x y z =
+      ∑ x', P x x' * T x' y z := by
+  obtain ⟨p, q⟩ := x
+  obtain ⟨r', s⟩ := y
+  obtain ⟨t, u⟩ := z
+  show (∑ x', ∑ y', ∑ z',
+      P (p, q) x' * idTransform (r', s) y' *
+        idTransform (t, u) z' * T x' y' z') = _
+  apply Finset.sum_congr rfl
+  intro x' _
+  have hz : ∀ y' : Fin n × Fin n,
+      (∑ z', idTransform (t, u) z' * (P (p, q) x' * T x' y' z')) =
+        P (p, q) x' * T x' y' (t, u) := by
+    intro y'
+    rw [Finset.sum_eq_single (t, u)]
+    · simp [idTransform]
+    · intro z' _ hzz
+      have hzz' : (t, u) ≠ z' := fun he => hzz he.symm
+      simp [idTransform, hzz']
+    · simp
+  have reshuffle :
+      (∑ y', ∑ z', P (p, q) x' * idTransform (r', s) y' *
+          idTransform (t, u) z' * T x' y' z') =
+        ∑ y', idTransform (r', s) y' *
+          (∑ z', idTransform (t, u) z' * (P (p, q) x' * T x' y' z')) := by
+    apply Finset.sum_congr rfl
+    intro y' _
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro z' _
+    ring
+  rw [reshuffle]
+  simp_rw [hz]
+  rw [Finset.sum_eq_single (r', s)]
+  · simp [idTransform]
+  · intro y' _ hyy
+    have hyy' : (r', s) ≠ y' := fun he => hyy he.symm
+    simp [idTransform, hyy']
+  · simp
+
+/-- First-factor transforms compose: substituting `Q` and then `P`
+is substituting `composeTransform P Q`. -/
+theorem transformTensor_compose_first_factor {n : ℕ} {K : Type*}
+    [CommRing K] (P Q : (Fin n × Fin n) → (Fin n × Fin n) → K)
+    (T : Tensor3 n K) :
+    transformTensor P idTransform idTransform
+        (transformTensor Q idTransform idTransform T) =
+      transformTensor (composeTransform P Q) idTransform idTransform T := by
+  funext x y z
+  rw [transformTensor_first_factor_apply,
+    transformTensor_first_factor_apply]
+  simp_rw [transformTensor_first_factor_apply, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro x'' _
+  rw [composeTransform, Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro x' _
+  ring
+
+/-- One substitution step beyond flattening, general form.  Kill a
+single first-factor coordinate `x0` outside row `p0`.  The remaining
+coordinates outside row `p0` (the set `U` below) have linearly
+independent coordinate vectors in any decomposition, so a
+substitution `A_u := ∑ q, α u q • A (p0, q)` can be solved to kill
+`|U|` terms, while the residual tensor still has second flattening
+`n²` (the probe row `p0` is untouched).  Hence
+`n² + |U| ≤ r`; for `n = 3` this is `14 ≤ r`
+(`fourteen_le_rank_S1_rk1`). -/
+theorem sq_add_card_le_of_rankLE_coordProj_singleton_of_fst_ne
+    {n r : ℕ} {K : Type*} [Field K] (p0 : Fin n)
+    {x0 : Fin n × Fin n} (hx0 : x0.1 ≠ p0)
+    (h : RankLE (transformTensor (coordProj {x0}) idTransform
+      idTransform (matMulTensor n K)) r) :
+    n * n + (Finset.univ.filter
+      (fun x : Fin n × Fin n => x.1 ≠ p0 ∧ x ≠ x0)).card ≤ r := by
+  classical
+  obtain ⟨a, b, c, ha⟩ := h
+  set U : Finset (Fin n × Fin n) := Finset.univ.filter
+    (fun x : Fin n × Fin n => x.1 ≠ p0 ∧ x ≠ x0) with hU
+  have hUmem : ∀ x : Fin n × Fin n, x ∈ U ↔ x.1 ≠ p0 ∧ x ≠ x0 := by
+    intro x
+    simp [hU]
+  -- The `U`-coordinate vectors are linearly independent (first
+  -- flattening of the substituted tensor).
+  have hv : LinearIndependent K
+      (fun u : U => fun i => a i u.1.1 u.1.2) := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg ⟨⟨p, q⟩, hu⟩
+    have hu' : (p, q) ≠ x0 := ((hUmem (p, q)).mp hu).2
+    have hgi : ∀ i, ∑ u : U, g u * a i u.1.1 u.1.2 = 0 := by
+      intro i
+      have hi := congrFun hg i
+      simpa [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using hi
+    have key : g ⟨(p, q), hu⟩ =
+        ∑ u : U, g u * transformTensor (coordProj {x0}) idTransform
+          idTransform (matMulTensor n K) u.1 (q, p0) (p, p0) := by
+      rw [Finset.sum_eq_single ⟨(p, q), hu⟩]
+      · rw [transformTensor_coordProj_matMulTensor]
+        simp [matMulTensor, hu']
+      · intro u _ hne
+        obtain ⟨⟨p', q'⟩, hu'⟩ := u
+        have hux : (p', q') ≠ x0 := ((hUmem (p', q')).mp hu').2
+        rw [transformTensor_coordProj_matMulTensor]
+        simp only [Finset.mem_singleton, hux, if_false, matMulTensor]
+        split_ifs with hcond
+        · exact absurd (Subtype.ext (show (p', q') = (p, q) from Prod.ext hcond.2.1.symm hcond.1)) hne
+        · simp
+      · simp
+    rw [key]
+    have hterm : ∀ u : U,
+        g u * transformTensor (coordProj {x0}) idTransform
+            idTransform (matMulTensor n K) u.1 (q, p0) (p, p0) =
+          ∑ i, (g u * a i u.1.1 u.1.2) * (b i q p0 * c i p p0) := by
+      intro ⟨⟨p', q'⟩, _⟩
+      rw [ha p' q' q p0 p p0, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    simp_rw [hterm]
+    rw [Finset.sum_comm]
+    exact Finset.sum_eq_zero fun i _ => by
+      rw [← Finset.sum_mul, hgi i, zero_mul]
+  -- Choose `|U|` terms to kill and solve for the substitution.
+  obtain ⟨J, hJcard, hcoeff⟩ :=
+    exists_finset_card_eq_and_forall_exists_coeff hv
+  have hα : ∀ q : Fin n, ∃ α : U → K, ∀ i ∈ J,
+      -a i p0 q = ∑ u, α u * a i u.1.1 u.1.2 :=
+    fun q => hcoeff (fun i => -a i p0 q)
+  choose α hα using hα
+  set P : (Fin n × Fin n) → (Fin n × Fin n) → K := fun x x' =>
+    if x.1 = p0 then
+      (if x' = x then 1 else 0) +
+        (if h : x' ∈ U then α x.2 ⟨x', h⟩ else 0)
+    else 0 with hP
+  have hJkill : ∀ i ∈ J, ∀ p q,
+      ∑ x', P (p, q) x' * a i x'.1 x'.2 = 0 := by
+    intro i hi p q
+    by_cases hp : p = p0
+    · obtain rfl : p0 = p := hp.symm
+      have hsum : (∑ x', P (p0, q) x' * a i x'.1 x'.2) =
+          a i p0 q + ∑ u : U, α q u * a i u.1.1 u.1.2 := by
+        rw [Finset.sum_congr rfl (g := fun x' =>
+          (if x' = (p0, q) then (1 : K) else 0) * a i x'.1 x'.2 +
+            (if h : x' ∈ U then α q ⟨x', h⟩ else 0) * a i x'.1 x'.2)
+          (fun x' _ => by simp [hP, add_mul])]
+        rw [Finset.sum_add_distrib]
+        congr 1
+        · rw [Finset.sum_eq_single (p0, q)]
+          · simp
+          · intro x' _ hx'
+            simp [hx']
+          · simp
+        · rw [← Finset.sum_subset (Finset.subset_univ U)
+              (fun x' _ hx' => by simp [hx'])]
+          rw [← Finset.sum_attach U
+            (fun x' => (if h : x' ∈ U then α q ⟨x', h⟩ else 0) *
+              a i x'.1 x'.2)]
+          apply Finset.sum_congr rfl
+          intro u _
+          simp
+      rw [hsum, ← hα q i hi]
+      ring
+    · apply Finset.sum_eq_zero
+      intro x' _
+      simp [hP, hp]
+  -- The residual tensor still has second flattening `n²`.
+  have hm : ∀ s, RankLE (transformTensor P idTransform idTransform
+      (transformTensor (coordProj {x0}) idTransform idTransform
+        (matMulTensor n K))) s → n * n ≤ s := by
+    intro s hs
+    rw [transformTensor_compose_first_factor] at hs
+    apply sq_le_of_rankLE_linProj_of_second_flattening_survives _ hs
+    intro r0
+    refine ⟨p0, r0, p0, ?_⟩
+    intro rr
+    have hmem : (p0, rr) ∉ ({x0} : Finset (Fin n × Fin n)) := by
+      simp only [Finset.mem_singleton]
+      intro he
+      exact hx0 (congrArg Prod.fst he).symm
+    have hnotU : (p0, rr) ∉ U := by
+      simp [hUmem]
+    show composeTransform P (coordProj {x0}) (p0, r0) (p0, rr) = _
+    rw [composeTransform, Finset.sum_eq_single (p0, rr)]
+    · simp [coordProj, hmem, hP, hnotU, Prod.ext_iff]
+    · intro x'' _ hx''
+      have hne : x'' ≠ (p0, rr) := hx''
+      simp [coordProj, hne]
+    · simp
+  have hle := add_card_le_of_substitution P idTransform idTransform
+    ha J hJkill hm
+  rwa [hJcard, Fintype.card_coe] at hle
+
+/-- Claim-013: killing the single first-factor coordinate `(0, 0)`
+of `⟨3,3,3⟩` still leaves rank at least `14` over any field — one
+substitution step (killing `5` terms) beyond the flattening bound
+`9`.  Equivalently `m(S) ≤ r - 14` for `S = span(e00)`. -/
+theorem fourteen_le_rank_S1_rk1 {K : Type*} [Field K] {r : ℕ}
+    (h : RankLE (transformTensor (coordProj {(0, 0)}) idTransform
+      idTransform (matMulTensor 3 K)) r) :
+    14 ≤ r := by
+  have hle := sq_add_card_le_of_rankLE_coordProj_singleton_of_fst_ne
+    (K := K) 2 (x0 := (0, 0)) (by decide) h
+  have hcard : (Finset.univ.filter
+      (fun x : Fin 3 × Fin 3 => x.1 ≠ 2 ∧ x ≠ (0, 0))).card = 5 := by
+    decide
+  rw [hcard] at hle
+  omega
+
+
+#print axioms exists_finset_card_eq_and_forall_exists_coeff
+#print axioms sq_add_card_le_of_rankLE_coordProj_singleton_of_fst_ne
+#print axioms fourteen_le_rank_S1_rk1
 #print axioms masked_diagTransform_one_empty
 #print axioms composeTransform_masked_id_left
 #print axioms composeTransform_masked_id_right

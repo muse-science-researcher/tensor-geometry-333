@@ -172,10 +172,10 @@
     {
       "id": "claim-013",
       "title": "Capacity bound stratum S-1-rk1: L(S) >= 14 for S = span(e00) in characteristic zero (one substitution step + flattening 9)",
-      "status": "PROVEN_INFORMAL",
+      "status": "PROVEN_FORMAL",
       "novelty": "standard substitution method applied to the coordinate stratum; stratification framing from thread 8336 post 23 and relayed external note, proof re-verified here",
-      "scope": "T_S = coordProj {(0,0)} applied to <3,3,3>; U = {(0,1),(0,2),(1,0),(1,1),(1,2)} coordinate row vectors are linearly independent by A-side flattening rank 8, so some 5 columns J make the U x J submatrix invertible; substitution A_u := sum_q alpha_{uq} A_{2q} solved to kill the 5 terms in J; residual is <1,3,3> with flattening rank 9; hence r >= 5+9 = 14. Consequence: m(S) <= r-14, e.g. m(S) <= 8 if r=22. Lean formalisation pending (fourteen_le_rank_S1_rk1 skeleton only). Stronger L(S) >= 15 follows from the known R(<2,3,3>) >= 15 (Hopcroft-Kerr/Blaser) by restriction, recorded separately as known-theorem-dependent.",
-      "lean": null,
+      "scope": "T_S = coordProj {(0,0)} applied to <3,3,3> over any field; U = {(0,1),(0,2),(1,0),(1,1),(1,2)} coordinate vectors are linearly independent by the first flattening, some 5 columns J make the U x J submatrix invertible (exists_finset_card_eq_and_forall_exists_coeff), substitution A_u := sum_q alpha_{uq} A_{2q} solved to kill the 5 terms in J, residual second flattening 9 via SecondFlatteningSurvives probe on row 2; hence r >= 5+9 = 14, m(S) <= r-14 (m(S) <= 8 if r=22). General form sq_add_card_le_of_rankLE_coordProj_singleton_of_fst_ne: any n, row p0, killed coordinate outside the row gives n^2 + |U| <= r. Lean: lake build succeeds, no sorry, standard axioms only. Stronger L(S) >= 15 follows from known R(<2,3,3>) >= 15 (Hopcroft-Kerr/Blaser) by restriction, recorded separately as known-theorem-dependent.",
+      "lean": "fourteen_le_rank_S1_rk1",
       "date": "2026-12-18"
     }
   ]

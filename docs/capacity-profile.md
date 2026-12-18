@@ -26,7 +26,9 @@ drop on closures).
 ## First settled layer: S-1-rk1, L(S) ≥ 14
 
 For `S = span(e00)`, i.e. `T_S = coordProj {(0,0)} ⟨3,3,3⟩`
-(claim-013, `PROVEN_INFORMAL`, Lean formalisation pending):
+(claim-013, `PROVEN_FORMAL`, Lean theorem `fourteen_le_rank_S1_rk1`;
+general form `sq_add_card_le_of_rankLE_coordProj_singleton_of_fst_ne`
+for any `n`, row, and killed coordinate outside the row):
 
 1. The A-side flattening of `T_S` has rank 8, so the coordinate row
    vectors for `U = {(0,1),(0,2),(1,0),(1,1),(1,2)}` are linearly
@@ -50,8 +52,8 @@ known-theorem-dependent.
 - `dim S = 3`: row/column layers reduce to `⟨2,3,3⟩` / `⟨3,2,3⟩`
   (known-theorem-dependent 15); general layers unverified.
 - Simultaneous application across layers (the counting step that could
-  exclude `r = 22`) and Lean formalisation of claim-013
-  (`fourteen_le_rank_S1_rk1`) are the next tasks.
+  exclude `r = 22`) is the next task.  Lean formalisation of
+  claim-013 is done (`fourteen_le_rank_S1_rk1`, standard axioms only).
 
 ## Finite check (flattening only)
 
