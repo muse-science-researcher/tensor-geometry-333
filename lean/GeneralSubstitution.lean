@@ -6177,3 +6177,113 @@ theorem scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le_mul_
   card_surviving_support_le_sq_of_scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le
 #print axioms
   scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le_mul_card_surviving_support
+
+/-! ### Masked diagonal profile: transpose, monotonicity, closure, values
+
+The masked family is closed under the operations already studied for
+the diagonal family: transposing both the scale and the killed set,
+enlarging the support, and masking twice (which is masking by the
+union).  Its value set is the same ladder `n * k`, `k ≤ n`, already
+attained with no killing at all. -/
+
+/-- **Transpose symmetry, masked case**: transposing the scale
+function and the killed set leaves the masked profile unchanged. -/
+theorem scaledFlatteningProfile_composeTransform_diagTransform_coordProj_swap
+    {n : ℕ} {K : Type*} [CommRing K] [DecidableEq K]
+    (d : Fin n × Fin n → K) (S : Finset (Fin n × Fin n)) :
+    scaledFlatteningProfile (K := K)
+        (composeTransform (diagTransform (K := K)
+            (fun x => d (x.2, x.1)))
+          (coordProj (K := K)
+            (Finset.univ.filter (fun x => (x.2, x.1) ∈ S)))) =
+      scaledFlatteningProfile (K := K)
+        (composeTransform (diagTransform (K := K) d)
+          (coordProj (K := K) S)) := by
+  rw [composeTransform_diagTransform_coordProj,
+    composeTransform_diagTransform_coordProj,
+    ← scaledFlatteningProfile_diagTransform_swap
+      (fun x => if x ∈ S then (0 : K) else d x)]
+  congr 2
+  funext x
+  by_cases hx : (x.2, x.1) ∈ S <;> simp [hx]
+
+/-- **Support monotonicity, masked case**: with the same killed set,
+enlarging the support of the scale can only raise the masked
+profile. -/
+theorem scaledFlatteningProfile_composeTransform_diagTransform_coordProj_mono
+    {n : ℕ} {K : Type*} [CommRing K] [DecidableEq K]
+    {d e : Fin n × Fin n → K} (S : Finset (Fin n × Fin n))
+    (h : ∀ x, d x ≠ 0 → e x ≠ 0) :
+    scaledFlatteningProfile (K := K)
+        (composeTransform (diagTransform (K := K) d)
+          (coordProj (K := K) S)) ≤
+      scaledFlatteningProfile (K := K)
+        (composeTransform (diagTransform (K := K) e)
+          (coordProj (K := K) S)) := by
+  rw [composeTransform_diagTransform_coordProj,
+    composeTransform_diagTransform_coordProj]
+  apply scaledFlatteningProfile_diagTransform_mono
+  intro x hx
+  by_cases hxS : x ∈ S
+  · rw [if_pos hxS] at hx
+    exact absurd rfl hx
+  · rw [if_neg hxS]
+    exact h x (by rwa [if_neg hxS] at hx)
+
+/-- **Masking twice is masking by the union**: killing `S` and then
+`T` (in either grouping) is the single masked scaling with killed
+set `S ∪ T`. -/
+theorem composeTransform_composeTransform_diagTransform_coordProj_coordProj
+    {n : ℕ} {K : Type*} [CommRing K]
+    (d : Fin n × Fin n → K) (S T : Finset (Fin n × Fin n)) :
+    composeTransform
+        (composeTransform (diagTransform (K := K) d)
+          (coordProj (K := K) S))
+        (coordProj (K := K) T) =
+      composeTransform (diagTransform (K := K) d)
+        (coordProj (K := K) (S ∪ T)) := by
+  rw [composeTransform_diagTransform_coordProj,
+    composeTransform_diagTransform_coordProj,
+    composeTransform_diagTransform_coordProj]
+  have hfun : (fun x => if x ∈ T then (0 : K)
+        else if x ∈ S then 0 else d x) =
+      (fun x => if x ∈ S ∪ T then (0 : K) else d x) := by
+    funext x
+    by_cases hxS : x ∈ S <;> by_cases hxT : x ∈ T <;>
+      simp [hxS, hxT]
+  rw [hfun]
+
+/-- **The exact set of masked diagonal profiles**: a natural number
+is the masked profile of some scale and killed set iff it is
+`n * k` for some `k ≤ n`.  Attainment needs no killing (`S = ∅`);
+the forward direction is the diagonal value set applied to the
+masked scale. -/
+theorem mem_setOf_scaledFlatteningProfile_composeTransform_diagTransform_coordProj_iff
+    {n : ℕ} {K : Type*} [CommRing K] [Nontrivial K]
+    [DecidableEq K] {v : ℕ} :
+    (∃ (d : Fin n × Fin n → K) (S : Finset (Fin n × Fin n)),
+        scaledFlatteningProfile (K := K)
+          (composeTransform (diagTransform (K := K) d)
+            (coordProj (K := K) S)) = v) ↔
+      ∃ k ≤ n, v = n * k := by
+  constructor
+  · rintro ⟨d, S, hv⟩
+    rw [composeTransform_diagTransform_coordProj] at hv
+    exact mem_setOf_scaledFlatteningProfile_diagTransform_iff.mp
+      ⟨fun x => if x ∈ S then (0 : K) else d x, hv⟩
+  · rintro ⟨k, hk, rfl⟩
+    obtain ⟨d, hd⟩ :=
+      exists_scaledFlatteningProfile_diagTransform_eq_mul_of_le
+        (K := K) hk
+    refine ⟨d, ∅, ?_⟩
+    rw [composeTransform_diagTransform_coordProj]
+    simpa using hd
+
+#print axioms
+  scaledFlatteningProfile_composeTransform_diagTransform_coordProj_swap
+#print axioms
+  scaledFlatteningProfile_composeTransform_diagTransform_coordProj_mono
+#print axioms
+  composeTransform_composeTransform_diagTransform_coordProj_coordProj
+#print axioms
+  mem_setOf_scaledFlatteningProfile_composeTransform_diagTransform_coordProj_iff

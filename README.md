@@ -422,6 +422,14 @@ times the number of surviving nonzero scales
 (`..._lt_sq_iff`, `..._le_iff`,
 `card_surviving_support_le_sq_of_..._le`,
 `..._le_mul_card_surviving_support`).
+ The masked family is closed under transposing
+both the scale and the killed set, enlarging the support can only
+raise the masked profile, masking twice is masking by the union of
+the killed sets, and its exact value set is the same ladder
+`{n * k | k <= n}`, already attained with no killing
+(`..._swap`, `..._mono`,
+`composeTransform_composeTransform_diagTransform_coordProj_coordProj`,
+`mem_setOf_scaledFlatteningProfile_composeTransform_diagTransform_coordProj_iff`).
   A general input relabeling is not invariant, as the
   coordinate-killing case shows.
   This is the
