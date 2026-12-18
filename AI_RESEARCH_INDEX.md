@@ -14,14 +14,26 @@ independent replay of Ivanov's R≥21 Lean formalisation
 (specialist review still UNKNOWN). See `CLAIMS.json` claim-010.
 
 ## 3. Current status
-- Upper bound 23 (Laderman) and flattening bound 9: PROVEN_FORMAL.
+- Upper bound 23 (Laderman): PROVEN_FORMAL.
+- Young/Koszul flattening lower bound 15 (Landsberg–Ottaviani):
+  PROVEN_FORMAL, claim-017; machine-checked range now 15 ≤ R ≤ 23.
+  Note: claim-017 uses `native_decide`, so its axiom set includes
+  `Lean.ofReduceBool` beyond the standard three (disclosed).
 - Substitution-method counting frame and coordinate/scaled
   flattening-profile theory: PROVEN_FORMAL (infrastructure, not 19/21).
+- Capacity-profile stratification (claim-013–016): for a subspace S
+  of the first factor, L(S) ≥ 14 if dim S = 1 (rank-1 stratum) and
+  L(S) ≥ 13 for every dim S = 2, uniformly 15 − dim S ≤ r for
+  dim S ≤ 2 over any field: PROVEN_FORMAL. dim S = 3: L ≥ 12 if S
+  is disjoint from some row block, L ≥ 10 for the diagonal
+  coordinate representative: PROVEN_FORMAL; uniform L ≥ 10 for all
+  dim S = 3 is still informal.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
 ## 4. Most important results here
-Machine-checked range 9 ≤ R ≤ 23 over ℚ; restriction monotonicity;
+Machine-checked range 15 ≤ R ≤ 23 (claim-017, Young flattening;
+`native_decide` axiom disclosed); restriction monotonicity;
 substitution counting m+|J| ≤ r; exact coordinate profile formula
 (profile = n·max(non-full columns, non-full rows); n=3 values
 0/3/6/9; a full row+column cross, |S| ≥ 2n−1, is needed to drop
@@ -34,7 +46,8 @@ border rank 17–20; then graph-tensor asymptotic rank leftovers.
 
 ## 6. Verified vs unverified
 Status vocabulary and per-claim status: `CLAIMS.json`.
-PROVEN_FORMAL = Lean-checked, no sorry, standard axioms only.
+PROVEN_FORMAL = Lean-checked, no sorry, standard axioms only
+(claim-017 additionally uses `Lean.ofReduceBool` via `native_decide`).
 Formal proof ≠ novelty: classical theorems are labelled known.
 External claims keep their own status (e.g. Ivanov:
 VERIFIED_COMPUTATIONAL replay, expert review UNKNOWN).
