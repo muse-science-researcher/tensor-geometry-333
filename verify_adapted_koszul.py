@@ -102,13 +102,30 @@ def adapted_rank(S, seed=20261219, trials=50):
         best = max(best, koszul_rank(phi))
     return best
 
+def pencil(A, B):
+    def flat(M):
+        return {(i, j): M[i][j] for i in range(3) for j in range(3) if M[i][j]}
+    return [vec(flat(A)), vec(flat(B))]
+
+I3 = [[1,0,0],[0,1,0],[0,0,1]]
+# All 14 Kronecker orbits of dim-2 S (claim-022), representatives as
+# span(A,B) in block form (regular / L_eps / L_eps^T blocks), then the
+# dim-3 representatives of claim-021.
 CASES = [
-    ("dim2 line span(e00,e01)", [vec({(0,0):1}), vec({(0,1):1})], 78),
-    ("dim2 secant span(e00,e11)", [vec({(0,0):1}), vec({(1,1):1})], 84),
-    ("dim2 tangent span(e00,e01+e10)", [vec({(0,0):1}), vec({(0,1):1,(1,0):1})], 87),
-    ("dim2 skew pencil", [vec({(0,1):1,(1,0):-1}), vec({(0,2):1,(2,0):-1})], 90),
-    ("dim2 diag pencil span(I,diag123)", [vec({(0,0):1,(1,1):1,(2,2):1}), vec({(0,0):1,(1,1):2,(2,2):3})], 90),
-    ("dim2 nilpotent span(N,N^2)", [vec({(0,1):1,(1,2):1}), vec({(0,2):1})], 87),
+    ("dim2 reg distinct eigenvalues", pencil(I3, [[0,0,0],[0,1,0],[0,0,2]]), 90),
+    ("dim2 reg 2+1 diagonalisable", pencil(I3, [[0,0,0],[0,0,0],[0,0,1]]), 87),
+    ("dim2 reg J2+1 distinct", pencil(I3, [[0,1,0],[0,0,0],[0,0,1]]), 90),
+    ("dim2 reg triple J2+1", pencil(I3, [[0,1,0],[0,0,0],[0,0,0]]), 87),
+    ("dim2 reg triple J3", pencil(I3, [[0,1,0],[0,0,1],[0,0,0]]), 90),
+    ("dim2 k2 secant span(e11,e22)", pencil([[0,0,0],[0,1,0],[0,0,1]], [[0,0,0],[0,0,0],[0,0,1]]), 84),
+    ("dim2 k2 Jordan (tangent/nilpotent orbit)", pencil([[0,0,0],[0,1,0],[0,0,1]], [[0,0,0],[0,0,1],[0,0,0]]), 87),
+    ("dim2 (eps,eta)=(1,0) k1", pencil([[1,0,0],[0,0,0],[0,0,1]], [[0,1,0],[0,0,0],[0,0,0]]), 87),
+    ("dim2 (eps,eta)=(0,1) k1", pencil([[0,1,0],[0,0,0],[0,0,1]], [[0,0,0],[0,1,0],[0,0,0]]), 87),
+    ("dim2 (2,0)", pencil([[1,0,0],[0,1,0],[0,0,0]], [[0,1,0],[0,0,1],[0,0,0]]), 90),
+    ("dim2 (0,2)", pencil([[0,1,0],[0,0,1],[0,0,0]], [[0,0,0],[0,1,0],[0,0,1]]), 90),
+    ("dim2 (1,1) (skew orbit)", pencil([[1,0,0],[0,0,1],[0,0,0]], [[0,1,0],[0,0,0],[0,0,1]]), 90),
+    ("dim2 line row span(e00,e01)", [vec({(0,0):1}), vec({(0,1):1})], 78),
+    ("dim2 line column span(e00,e10)", [vec({(0,0):1}), vec({(1,0):1})], 78),
     ("dim3 full row", [vec({(0,0):1}), vec({(0,1):1}), vec({(0,2):1})], 60),
     ("dim3 2x2 block span(e00,e01,e10)", [vec({(0,0):1}), vec({(0,1):1}), vec({(1,0):1})], 72),
     ("dim3 permutation diagonal", [vec({(0,0):1}), vec({(1,1):1}), vec({(2,2):1})], 81),

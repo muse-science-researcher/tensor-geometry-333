@@ -43,8 +43,12 @@ independent replay of Ivanov's R≥21 Lean formalisation
   extend this to GL3xGL3 orbits of representatives: dim-2 secant
   >= 14, tangent/nilpotent/skew/diag-pencil >= 15; dim-3 2x2-block
   >= 12, permutation-diagonal >= 14, skew >= 15 (line/full-row types
-  >= 15 known-theorem).  Uniform bounds for arbitrary S (dim-2 >= 14,
-  dim-3 >= 12) are conjectured, pending pencil-orbit classification.
+  >= 15 known-theorem).  Dim-2 is now uniform (claim-022,
+  VERIFIED_COMPUTATIONAL): all 14 Kronecker pencil orbits certified
+  (secant 84 unique minimum, eleven orbits 87/90, line types 78
+  Koszul / 15 known), so every dim-2 S has L(S) >= 14 in
+  characteristic zero.  Dim-3 uniform >= 12 remains conjectured
+  (continuous moduli, no finite orbit list).
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

@@ -331,10 +331,32 @@ coordinate sets) each bound holds on the representative's whole orbit:
 
 Script: `verify_adapted_koszul.py` (positive control `S=0`,
 `phi_sum`, rank 90).  Status: VERIFIED_COMPUTATIONAL for
-representatives/orbits.  The uniform bounds dim2 `L>=14`, dim3
-`L>=12` for arbitrary `S` are conjectured, pending exhaustiveness of
-the matrix-pencil orbit list or a direct kernel argument; the
-uncovered case of thread discussion (dim-2 `S` with at most one
-rank-1 point) is exactly where adapted `phi` gains most (87-90).
+representatives/orbits.
+
+### Dim-2 uniform L(S) >= 14 via Kronecker orbits (claim-022, 2026-12-19)
+
+The orbit list is finite in dimension 2: by the Kronecker canonical
+form for 3x3 matrix pencils (classical), 2-dimensional subspaces of
+`Mat_3` over an algebraically closed field of characteristic zero
+form 14 `GL3 x GL3` orbits (11 up to transpose): 5 regular
+(distinct eigenvalues / 2+1 diagonalisable / J2+1 distinct / triple
+J2+1 / triple J3), 7 with one singular pair (2x2 regular block:
+secant and Jordan; `(eps,eta) = (1,0),(0,1)` with a 1x1 regular
+block; `(2,0),(0,2),(1,1)`), and 2 line types (row/column).
+Adapted Koszul ranks for block-form representatives of all 14,
+independently recomputed: regular 90/87/90/87/90, secant 84,
+Jordan 87, `(1,0)/(0,1)` 87, `(2,0)/(0,2)/(1,1)` 90, line types
+78 (Koszul `>=13`, known-theorem `>=15`).  Hence **every
+2-dimensional `S` has `L(S) >= 14`** in characteristic zero
+(base-change to the algebraic closure; integer `phi` certificates
+have a minor nonzero mod 1000003, hence over the closure;
+`R_Q(T_S) >= R_closure(T_S)`), so `m(S) <= r-14` (`<=8` at `r=22`).
+The secant orbit is the unique minimiser.  Status:
+VERIFIED_COMPUTATIONAL (classification classical, not formalised).
+
+Dimension 3 is different: `G(3,9)` is 18-dimensional, the effective
+`GL3 x GL3` action 17-dimensional, so general `S` has continuous
+moduli and no finite representative list suffices; uniform dim-3
+`L>=12` remains conjectured, needing a moduli-crossing argument.
 Even uniform, `m(S)<=8/10` at `r=22` does not exclude `r=22`
 (separation above stands).
