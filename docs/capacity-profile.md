@@ -185,6 +185,24 @@ Until at least one of these is in place, the capacity bounds
 certify anti-clustering of first factors but cannot close the
 `21–23` range.
 
+### Separation: dimension-only table cannot exclude `r = 22`
+
+Recorded 2026-12-18 (thread discussion, independently checked):
+even with a uniform `dim S = 3` bound `L >= 10` (so `m(S) <= 12`),
+the dimension-only table `m <= 8/9/12` for `dim S = 1/2/3`,
+together with the rank-count constraint `n1 + 2n2 + 3n3 >= 27`,
+does not logically exclude `r = 22`.  Witness at the level of
+configurations (not a decomposition): 22 first factors in general
+position, all of rank 3, have `m(S) <= dim S` for every `S` and
+`n1 + 2n2 + 3n3 = 66 >= 27`, satisfying every bound with slack.
+Hence "completing the `L(S)` table" and "excluding `r = 22`" are
+separate goals; the latter needs additional input, e.g.
+(a) an argument forcing many first factors into some small `S`
+from the decomposition equations (no finite-field pigeonhole in
+characteristic 0), (b) refinement of `L(S)` by internal structure
+of `S` (e.g. containing rank-1 matrices), or (c) simultaneous
+capacity conditions on all three factors.
+
 ## Finite check (flattening only)
 
 For first-factor rank counts `(n1,n2,n3)` with `n1+n2+n3 = r` and
