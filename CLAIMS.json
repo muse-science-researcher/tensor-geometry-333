@@ -233,6 +233,14 @@
       "scope": "p=2 Koszul flattening after projecting the first factor A=Mat3 onto the 5-dimensional quotient pi(e_{p,q})=f_{p+q} (polynomial multiplication S^2W* x S^2W* -> S^4W*); the Koszul map B* (x) Lambda^2 V -> Lambda^3 V (x) C is an isomorphism (90-dimensional, block-diagonal with three identical 30x30 blocks of determinant -1, explicit integer inverse); each rank-one term contributes at most C(4,2)=6 dimensions, so 90 <= 6r. Border rank is not formalised; the certificate applies verbatim to decompositions. Weaker than Blaser 19 / claimed Ivanov 21.",
       "axioms": "propext, Classical.choice, Quot.sound, plus Lean.ofReduceBool from the two native_decide 30x30 block-inverse checks (koszulBlock_mul_inv, koszulBlockInv_mul). Kernel decide replacements were attempted 2026-12-18 and did not finish in reasonable time / hit recursion-depth limits; removing ofReduceBool is an open cleanup task. No sorry.",
       "date": "2026-12-18"
+    },
+    {
+      "id": "claim-018",
+      "title": "Coordinate-subspace layers: one-step substitution scheme value is exactly 13 for all 36 dim-2 coordinate sets, and 10 for the 6 permutation-diagonal / 12 for the other 78 dim-3 coordinate sets; row/column-contained sets have known-theorem-dependent L(S)>=15",
+      "status": "VERIFIED_COMPUTATIONAL",
+      "novelty": "finite enumeration of the claim-014/016 one-step scheme over all coordinate sets; layer split by rank-1 locus type, not merely containing rank-1",
+      "scope": "Scheme value = max over 6 probe lines of |U|+3|Q| (U surviving coordinates outside probe line, Q surviving on it). Exact for the scheme, hence a lower bound for L(S); NOT an upper bound for L(S) itself (second step / stronger residual bound could raise it; row/column types already reach 15 via R(<2,3,3>)>=15, known-theorem-dependent). Script: verify_coord_layers.py",
+      "date": "2026-12-18"
     }
   ]
 }

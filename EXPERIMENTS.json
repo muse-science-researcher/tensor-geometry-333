@@ -23,6 +23,12 @@
       "method": "clean clone + lake exe cache get + scripts/check.sh + axiom audit",
       "result": "PASS, 3345 jobs, 1942 declarations standard axioms only",
       "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-coord-layers-20261218",
+      "method": "enumerate all C(9,2)=36 and C(9,3)=84 coordinate sets, one-step scheme value over 6 probe lines (verify_coord_layers.py)",
+      "result": "dim2 all 13 (18 same row/col, 18 diagonal-type); dim3: 6 permutation-diagonal at 10, 78 others at 12 (incl. 6 full row/col)",
+      "status": "VERIFIED_COMPUTATIONAL"
     }
   ]
 }

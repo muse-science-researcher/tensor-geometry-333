@@ -139,6 +139,33 @@ row), corollaries `ten_le_rank_S3_diag` and `twelve_le_rank_S3_row`,
 and `twelve_le_of_rankLE_quotient_finrank_eq_three_of_disjoint`
 (arbitrary 3-dimensional `S` disjoint from some row block).
 
+## Coordinate layers: one-step scheme values (claim-018)
+
+For coordinate subspaces the one-step substitution scheme of
+claim-014/016 (probe row or column, substitute every surviving
+coordinate outside the probe line, residual flattening `3|Q|`) has
+exact values, enumerated over all coordinate sets
+(`verify_coord_layers.py`, independently recomputed 2026-12-18):
+
+- `dim S = 2` (36 sets): scheme value exactly `13` for every set.
+  The 18 sets contained in one row or column have the stronger
+  known-theorem-dependent `L(S) ≥ 15` (two full rows/columns survive,
+  containing `⟨2,3,3⟩`); the 18 diagonal-type sets are at `13` by this
+  scheme. "Containing a rank-1 matrix" alone does not raise the
+  dim-2 value above `13`; the type of the rank-1 locus does.
+- `dim S = 3` (84 sets): scheme value `10` for exactly the 6
+  permutation-diagonal sets (every row and column met once), `12`
+  for the other 78 (some row or column is empty, giving
+  `|U| = 3` killed terms plus residual flattening `9`). The 6 full
+  row/column sets additionally have known-theorem-dependent
+  `L(S) ≥ 15`.
+
+These are exact values of the one-step scheme, hence lower bounds
+for `L(S)`, not upper bounds for `L(S)` itself: a second substitution
+step or a residual bound above flattening could raise them, as the
+row/column `15`s already show. For counting, the relevant question
+is which layer a subspace carrying many first factors is forced into.
+
 ## Simultaneous counting: what is still missing for `r = 22`
 
 With the uniform bounds formalised (`dim S = 1`: `L ≥ 14`;

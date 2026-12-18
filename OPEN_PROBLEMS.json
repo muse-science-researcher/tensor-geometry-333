@@ -7,7 +7,7 @@
       "next": [
         "rank-22 decomposition search with structured seeds",
         "lower bound 22 via substitution/price geometry",
-        "L(S) refinement for S containing rank-1 matrices (dim 2,3)",
+        "L(S) refinement by rank-1 locus type (dim 2,3); coordinate layers settled for one-step scheme (claim-018), general S open",
         "apolarity 17 certificate"
       ],
       "note": "Dimension-only capacity table m(S)<=8/9/12 (dim 1/2/3) plus rank counts cannot exclude r=22 (general-position all-rank-3 configuration witness, 2026-12-18); needs forced clustering, structure-refined L(S), or 3-factor simultaneous capacity. See docs/capacity-profile.md."

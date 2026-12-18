@@ -27,7 +27,10 @@ independent replay of Ivanov's R≥21 Lean formalisation
   dim S ≤ 2 over any field: PROVEN_FORMAL. dim S = 3: L ≥ 12 if S
   is disjoint from some row block, L ≥ 10 for the diagonal
   coordinate representative: PROVEN_FORMAL; uniform L ≥ 10 for all
-  dim S = 3 is still informal.
+  dim S = 3 is still informal. Coordinate layers: one-step scheme
+  value exactly 13 for all dim-2 coordinate sets, 10 (permutation
+  diagonal) / 12 (others) for dim-3: VERIFIED_COMPUTATIONAL,
+  claim-018 (scheme values, not upper bounds for L(S)).
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
