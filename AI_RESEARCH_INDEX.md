@@ -39,8 +39,12 @@ independent replay of Ivanov's R≥21 Lean formalisation
   this: dim-2 coordinate sets are uniformly L(S) >= 14 (18 secants
   >= 14, 18 rank-1-locus lines >= 15 known-theorem), dim-3 coordinate
   sets split 42 at >= 13 / 36 at >= 12 / 6 full-row-column >= 15
-  known-theorem.  Uniform bounds for arbitrary S (dim-2 >= 14?,
-  dim-3 >= 12?) remain open.
+  known-theorem.  S-adapted Koszul projections (claim-021, VERIFIED_COMPUTATIONAL)
+  extend this to GL3xGL3 orbits of representatives: dim-2 secant
+  >= 14, tangent/nilpotent/skew/diag-pencil >= 15; dim-3 2x2-block
+  >= 12, permutation-diagonal >= 14, skew >= 15 (line/full-row types
+  >= 15 known-theorem).  Uniform bounds for arbitrary S (dim-2 >= 14,
+  dim-3 >= 12) are conjectured, pending pencil-orbit classification.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

@@ -311,3 +311,30 @@ For first-factor rank counts `(n1,n2,n3)` with `n1+n2+n3 = r` and
 types and `n1 ≤ 15, 16, 18, 19` respectively (independently recomputed
 2026-12-18). This is the starting point before capacity bounds are
 layered on.
+
+### S-adapted Koszul projections (claim-021, 2026-12-19)
+
+Choosing `phi: A -> V` (`dim V = 5`) vanishing on `S` itself, rather
+than the fixed `phi_sum/phi_diff` of claim-019, the Koszul flattening
+of `(phi (x) id (x) id)<3,3,3>` bounds `R(T_S)` by
+`ceil(rank/6)`.  Rows of `phi` are integer combinations of an integer
+annihilator basis of `S` (exact vanishing over `Q`); ranks are mod
+`1000003` (lower-bounding `Q` rank).  By `GL3 x GL3` invariance
+(`X -> PXQ` lifts to the tensor, extending claim-020 beyond
+coordinate sets) each bound holds on the representative's whole orbit:
+
+- dim 2: line type rank 78 (`L>=13` Koszul, `15` known), secant
+  `span(e00,e11)` 84 (`>=14`), tangent and nilpotent types 87
+  (`>=15`), skew and diagonal pencils 90 (`>=15`).
+- dim 3: full row 60 (`>=10` Koszul, `15` known), 2x2-block type 72
+  (`>=12`), permutation diagonal 81 (`>=14`), skew space 90 (`>=15`).
+
+Script: `verify_adapted_koszul.py` (positive control `S=0`,
+`phi_sum`, rank 90).  Status: VERIFIED_COMPUTATIONAL for
+representatives/orbits.  The uniform bounds dim2 `L>=14`, dim3
+`L>=12` for arbitrary `S` are conjectured, pending exhaustiveness of
+the matrix-pencil orbit list or a direct kernel argument; the
+uncovered case of thread discussion (dim-2 `S` with at most one
+rank-1 point) is exactly where adapted `phi` gains most (87-90).
+Even uniform, `m(S)<=8/10` at `r=22` does not exclude `r=22`
+(separation above stands).

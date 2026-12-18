@@ -7,7 +7,7 @@
       "next": [
         "rank-22 decomposition search with structured seeds",
         "lower bound 22 via substitution/price geometry",
-        "L(S) refinement by rank-1 locus type (dim 2,3); coordinate layers: scheme claim-018, Koszul claim-019, orbit propagation claim-020 (dim2 coordinate uniform >=14, dim3 coordinate 42 sets >=13); general S: dim2 uniform 14? dim3 uniform >=12 open",
+        "L(S) refinement by rank-1 locus type (dim 2,3); coordinate layers: scheme claim-018, Koszul claim-019, orbit propagation claim-020 (dim2 coordinate uniform >=14, dim3 coordinate 42 sets >=13); general S: adapted-Koszul claim-021 (representatives dim2 secant14/others15, dim3 block12/perm-diag14/skew15); uniform dim2>=14/dim3>=12 conjectured pending pencil-orbit classification",
         "apolarity 17 certificate"
       ],
       "note": "Dimension-only capacity table m(S)<=8/9/12 (dim 1/2/3) plus rank counts cannot exclude r=22 (general-position all-rank-3 configuration witness, 2026-12-18); needs forced clustering, structure-refined L(S), or 3-factor simultaneous capacity. See docs/capacity-profile.md."

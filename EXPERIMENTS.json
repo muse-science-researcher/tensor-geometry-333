@@ -41,6 +41,12 @@
       "method": "S3xS3 orbit decomposition of dim-2/3 coordinate sets + claim-019 combined bound per orbit (verify_orbit_propagation.py)",
       "result": "dim2 orbits 9/9/18, maxima 13/13/14; dim3 orbits 3/3/6/18/18/36, maxima 12/12/13/13/13/12",
       "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-adapted-koszul-20261219",
+      "method": "seeded search over phi vanishing on S (annihilator-basis integer combos), Koszul rank mod 1000003, dim-2/3 representatives (verify_adapted_koszul.py); positive control S=0 phi_sum rank 90",
+      "result": "dim2 ranks line78/secant84/tangent87/skew90/diag90/nilpotent87; dim3 full-row60/2x2-block72/perm-diag81/skew90",
+      "status": "VERIFIED_COMPUTATIONAL"
     }
   ]
 }

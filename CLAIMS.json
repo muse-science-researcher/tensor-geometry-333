@@ -257,6 +257,14 @@
       "novelty": "L(S) is invariant under row/column permutations of A-coordinates (lifts to C/B factors), so claim-019 bounds propagate over S3xS3 orbits (dim2 sizes 9/9/18, dim3 sizes 3/3/6/18/18/36); the 6-vs-18 split was an artefact of the fixed projections phi_sum/phi_diff. Intrinsic dim-2 split: rank-1 locus lines (same row/column, 15) vs secants (distinct row/column, 14)",
       "scope": "Coordinate sets and their Grassmannian neighbourhoods only; NOT a uniform bound for arbitrary S (dim2 uniform remains 13 formal, dim3 uniform >=10 informal / 12 disjoint-row). 15s are known-theorem dependent (<2,3,3> containment). Script: verify_orbit_propagation.py",
       "date": "2026-12-19"
+    },
+    {
+      "id": "claim-021",
+      "title": "S-adapted Koszul projections: dim-2 representatives secant L>=14, tangent/nilpotent >=15, skew/diag-pencil >=15 (line type 13 by Koszul, 15 known); dim-3 representatives 2x2-block >=12, permutation-diagonal >=14, skew >=15 (full row 10 by Koszul, 15 known)",
+      "status": "VERIFIED_COMPUTATIONAL",
+      "novelty": "phi: A->V (dim V=5) chosen vanishing on S (rows = integer combos of annihilator basis, exact over Q), not the fixed phi_sum/phi_diff of claim-019; Koszul rank mod 1000003 lower-bounds Q rank; GL3xGL3 invariance (X->PXQ lifts) propagates each bound over the representative's orbit, extending claim-020 beyond coordinate sets",
+      "scope": "Representatives and their GL3xGL3 orbits only. Uniform dim2 L>=14 / dim3 L>=12 for arbitrary S is CONJECTURED, pending matrix-pencil orbit classification exhaustiveness or a direct kernel argument. Even uniform, m(S)<=8/10 at r=22 does not exclude r=22 (separation). Script: verify_adapted_koszul.py",
+      "date": "2026-12-19"
     }
   ]
 }
