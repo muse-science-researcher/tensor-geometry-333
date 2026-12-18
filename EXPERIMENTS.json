@@ -53,6 +53,12 @@
       "method": "all 14 Kronecker orbits of dim-2 S as block-form representatives, S-adapted Koszul rank mod 1000003, seeded search (verify_adapted_koszul.py)",
       "result": "regular 90/87/90/87/90, secant 84, Jordan 87, (1,0)/(0,1) 87, (2,0)/(0,2)/(1,1) 90, line row/col 78; uniform dim2 L>=14 with line types >=15 known-theorem",
       "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-canonical-koszul-dim3-20261219",
+      "method": "canonical V=A/S Koszul rank mod 1000003 for all 84 dim-3 coordinate sets + transpose, seeded random/structured families, sparse counterexample hunt (verify_canonical_koszul_dim3.py)",
+      "result": "coordinate 90x3/105x3/114x36/117x18/120x18/126x6 (low=6 line types); max(rank,rank^T) 105x6/114x36/120x36/126x6; random 135, common kernel/image/two-rows 126, sparse hunt min 123; no non-line rank<=110 found",
+      "status": "VERIFIED_COMPUTATIONAL"
     }
   ]
 }

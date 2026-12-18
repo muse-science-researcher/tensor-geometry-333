@@ -48,7 +48,11 @@ independent replay of Ivanov's R≥21 Lean formalisation
   (secant 84 unique minimum, eleven orbits 87/90, line types 78
   Koszul / 15 known), so every dim-2 S has L(S) >= 14 in
   characteristic zero.  Dim-3 uniform >= 12 remains conjectured
-  (continuous moduli, no finite orbit list).
+  (continuous moduli, no finite orbit list), but is reduced by the
+  canonical V=A/S Koszul flattening (claim-023,
+  VERIFIED_COMPUTATIONAL) to kernel dim <= 21 for non-line S:
+  coordinate census exact (non-line minimum rank 114, line types
+  90/105 and >= 15 known-theorem), families >= 114.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

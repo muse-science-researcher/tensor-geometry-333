@@ -360,3 +360,23 @@ moduli and no finite representative list suffices; uniform dim-3
 `L>=12` remains conjectured, needing a moduli-crossing argument.
 Even uniform, `m(S)<=8/10` at `r=22` does not exclude `r=22`
 (separation above stands).
+
+### Canonical Koszul flattening, dim 3 (claim-023, 2026-12-19)
+
+For `dim S = 3` the quotient `V = A/S` is 6-dimensional, so the
+`phi: A -> V5` choice of claim-021 can be dropped: the Koszul map
+`B* (x) Lambda^2 V -> Lambda^3 V (x) C` (135 -> 180) is choice-free
+up to `GL(V)`, each rank-one term contributes at most `C(5,2) = 10`,
+and `L(S) >= ceil(rank/10)`; rank `>= 111` gives `L(S) >= 12`
+(proposed in thread 8336 post 37, independently recomputed here).
+Coordinate census (mod 1000003): `90x3, 105x3, 114x36, 117x18,
+120x18, 126x6`; the low cases are exactly the 6 full rows/columns
+(Segre line type, `L >= 15` known-theorem).  Since `T_{S^T}` is
+isomorphic to `T_S`, `max(rank(S), rank(S^T))` is also a bound and
+symmetrises the census to `105x6, 114x36, 120x36, 126x6`.  Seeded
+families: random `S` rank 135, common-kernel/common-image/two-rows
+126, sparse small-entry hunt minimum 123; no non-line `S` with
+rank `<= 110` found.  Uniform dim-3 `L >= 12` is thereby reduced to
+one statement -- canonical Koszul kernel dimension `<= 21` for
+non-line `S` -- but remains **conjectured** across the continuous
+moduli.  Script: `verify_canonical_koszul_dim3.py`.

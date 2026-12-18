@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Canonical (choice-free) Koszul flattening for dim-3 S (claim-023).
+
+For dim S = 3 the quotient V = A/S is itself 6-dimensional, so no
+projection phi: A -> V5 need be chosen: with phi any basis of the
+annihilator of S (i.e. V = A/S), the p=2 Koszul map
+B* (x) Lambda^2 V -> Lambda^3 V (x) C is 135 -> 180 dimensional,
+choice-free up to GL(V), and each rank-one term contributes rank
+at most C(5,2) = 10.  Hence L(S) >= ceil(rank/10), and rank >= 111
+gives L(S) >= 12.  Ranks are mod 1000003 (lower-bounding Q rank).
+
+Proposed split (thread 8336 post 37, independently recomputed here):
+Segre line type S (full row/column, known-theorem L >= 15) is the
+only low case; every other S should have canonical rank >= 114
+(kernel dim <= 21).  This script verifies the coordinate census and
+samples structured/random families; the uniform statement for
+arbitrary S is CONJECTURED, not proved (continuous moduli).
+
+Transpose: T_{S^T} is isomorphic to T_S (transpose on A), so
+max(rank(S), rank(S^T)) is also a valid bound and symmetrises the
+row/column asymmetry of the Koszul choice.
+"""
+import itertools, random
+from collections import Counter
+
+P = 1000003
+
+def rank_mod(M):
+    rows = [r[:] for r in M]; n, m, r = len(rows), len(rows[0]), 0
+    for c in range(m):
+        piv = next((i for i in range(r, n) if rows[i][c] % P), None)
+        if piv is None: continue
+        rows[r], rows[piv] = rows[piv], rows[r]
+        inv = pow(rows[r][c] % P, -1, P)
+        rows[r] = [(x * inv) % P for x in rows[r]]
+        for i in range(n):
+            if i != r and rows[i][c] % P:
+                f = rows[i][c] % P
+                rows[i] = [(a - f * b) % P for a, b in zip(rows[i], rows[r])]
+        r += 1
+        if r == n: break
+    return r
+
+def annihilator_basis(S):
+    rows = [r[:] for r in S]; piv = []; r = 0
+    for c in range(9):
+        pv = next((i for i in range(r, len(rows)) if rows[i][c] % P), None)
+        if pv is None: continue
+        rows[r], rows[pv] = rows[pv], rows[r]
+        inv = pow(rows[r][c], -1, P); rows[r] = [(x * inv) % P for x in rows[r]]
+        for i in range(len(rows)):
+            if i != r and rows[i][c]:
+                f = rows[i][c]; rows[i] = [(a - f * b) % P for a, b in zip(rows[i], rows[r])]
+        piv.append(c); r += 1
+    basis = []
+    for fc in range(9):
+        if fc in piv: continue
+        w = [0] * 9; w[fc] = 1
+        for i, pc in enumerate(piv): w[pc] = (-rows[i][fc]) % P
+        basis.append(w)
+    return basis
+
+def koszul_rank(phi):
+    V = len(phi)
+    pairs = list(itertools.combinations(range(V), 2))
+    trips = list(itertools.combinations(range(V), 3))
+    dom = [(beta, pr) for beta in itertools.product(range(3), repeat=2) for pr in pairs]
+    cod = [(tr, g) for tr in trips for g in itertools.product(range(3), repeat=2)]
+    cidx = {c: i for i, c in enumerate(cod)}
+    M = [[0] * len(dom) for _ in cod]
+    for di, ((q, s), (i, j)) in enumerate(dom):
+        for p in range(3):
+            for f in range(V):
+                v = phi[f][p * 3 + q]
+                if not v or f in (i, j): continue
+                trip = tuple(sorted((f, i, j))); perm = [f, i, j]
+                inv = sum(1 for a in range(3) for b in range(a + 1, 3) if perm[a] > perm[b])
+                M[cidx[(trip, (s, p))]][di] = (M[cidx[(trip, (s, p))]][di] + (-v if inv % 2 else v)) % P
+    return rank_mod(M)
+
+def canon(S):
+    return koszul_rank(annihilator_basis(S))
+
+def transpose(S):
+    return [[S[k][j * 3 + i] for i in range(3) for j in range(3)] for k in range(3)]
+
+def vec(cells):
+    v = [0] * 9
+    for (p, q) in cells: v[p * 3 + q] = 1
+    return v
+
+if __name__ == "__main__":
+    cells9 = [(p, q) for p in range(3) for q in range(3)]
+    dist, distT, low = Counter(), Counter(), []
+    for cells in itertools.combinations(cells9, 3):
+        S = [vec([c]) for c in cells]
+        rk, rkT = canon(S), canon(transpose(S))
+        dist[rk] += 1; distT[max(rk, rkT)] += 1
+        if rk <= 105: low.append((rk, cells))
+    print("coordinate 84:", dict(sorted(dist.items())))
+    print("coordinate 84 max(rank,rank^T):", dict(sorted(distT.items())))
+    print("low (<=105):", low)
+    assert dict(dist) == {90: 3, 105: 3, 114: 36, 117: 18, 120: 18, 126: 6}
+    assert dict(distT) == {105: 6, 114: 36, 120: 36, 126: 6}
+    # low cases are exactly the 6 full rows/columns (Segre line type)
+    assert len(low) == 6
+    rng = random.Random(20261219)
+    def randS(mask=None):
+        S = []
+        for _ in range(3):
+            v = [rng.randrange(-3, 4) for _ in range(9)]
+            if mask: v = [x if m else 0 for x, m in zip(v, mask)]
+            S.append(v)
+        return S
+    fams = [("random", None), ("upper-triangular", [1,1,1,0,1,1,0,0,1]),
+            ("common kernel", [0,1,1,0,1,1,0,1,1]),
+            ("common image", [0,0,0,1,1,1,1,1,1]),
+            ("two rows", [1,1,1,1,1,1,0,0,0])]
+    for name, mask in fams:
+        vals = Counter(canon(randS(mask)) for _ in range(20))
+        print(name, dict(sorted(vals.items())))
+        assert min(vals) >= 114
+    # sparse small-entry hunt for a non-line counterexample (rank <= 110)
+    mn, vals = 999, Counter()
+    for _ in range(200):
+        S = [[rng.choice([0, 0, 1, -1]) for _ in range(9)] for _ in range(3)]
+        if len(annihilator_basis(S)) != 6: continue
+        rk = canon(S); vals[rk] += 1; mn = min(mn, rk)
+    print("sparse hunt min:", mn, dict(sorted(vals.items())))
+    assert mn >= 114
+    print("PASS: coordinate census + families; uniform dim3 L>=12 remains CONJECTURED")
