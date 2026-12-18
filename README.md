@@ -14,7 +14,9 @@ arithmetic tensor geometry, Lean 4 formalisation, Laderman bound,
 Bläser lower bound, substitution method, flattening profile.
 
 **Status at a glance** — machine-checked in this repository:
-9 ≤ R(⟨3,3,3⟩/ℚ) ≤ 23 and the flattening-profile theory below.
+15 ≤ R(⟨3,3,3⟩/ℚ) ≤ 23 (Young/Koszul flattening lower bound,
+Landsberg–Ottaviani, formalised here; see the axiom note below)
+and the flattening-profile theory below.
 Known from the literature: 19 ≤ R ≤ 23 in characteristic zero.
 Claimed (2026, replay-checked here, specialist review pending):
 R ≥ 21 over every field. Open: the exact rank.
@@ -47,9 +49,10 @@ restriction monotonicity) are classical, and the existence of a
 23-term decomposition was already part of the 2026 𝔽₂
 formalisation. What this package adds is a Lean framework
 (`tensorRank`, transport along ring homomorphisms and linear maps)
-with the following machine-checked statements, all with no `sorry`
-and depending only on the standard axioms (`propext`,
-`Classical.choice`, `Quot.sound`):
+with the following machine-checked statements, all with no `sorry`.
+Except for the Young-flattening item noted below, they depend only
+on the standard axioms (`propext`, `Classical.choice`,
+`Quot.sound`):
 
 - `rankLE_matMulTensor_two`: R(⟨2,2,2⟩/ℚ) ≤ 7 (Strassen),
   proved over ℤ by kernel `decide` and transported to ℚ.
@@ -57,9 +60,24 @@ and depending only on the standard axioms (`propext`,
   same pattern; all 729 entries checked by kernel computation.
 - `sq_le_of_rankLE_matMulTensor`: n² ≤ r over any field
   (flattening bound), hence 9 ≤ R(⟨3,3,3⟩).
-- `tensorRank_matMulTensor_three_mem`: the machine-checked range
-  **9 ≤ R(⟨3,3,3⟩/ℚ) ≤ 23**. (The known range 19–23 is stronger;
-  the gap is exactly the unformalised lower-bound work.)
+- `tensorRank_matMulTensor_three_mem`: the flattening-only
+  machine-checked range 9 ≤ R(⟨3,3,3⟩/ℚ) ≤ 23, superseded by:
+- `YoungFlattening.fifteen_le_of_rankLE` /
+  `YoungFlattening.fifteen_le_tensorRank_three`: **15 ≤ R(⟨3,3,3⟩)**
+  over any field, by the Landsberg–Ottaviani Koszul (Young)
+  flattening, formalised here (`lean/YoungFlattening.lean`): project
+  the first factor onto the 5-dimensional quotient
+  π(e_{p,q}) = f_{p+q}; the Koszul map is an isomorphism
+  (90-dimensional; three identical 30×30 blocks of determinant −1
+  with explicit integer inverse) and each rank-one term contributes
+  at most C(4,2) = 6 dimensions, so 90 ≤ 6r. This raises the
+  machine-checked range to **15 ≤ R(⟨3,3,3⟩/ℚ) ≤ 23**. (The known
+  range 19–23 is stronger; the gap is exactly the unformalised
+  lower-bound work.) **Axiom note:** the two 30×30 block-inverse
+  identities are checked by `native_decide`, so this item also
+  depends on `Lean.ofReduceBool`; kernel `decide` replacements were
+  attempted and did not finish in reasonable time, and removing
+  this dependency is an open cleanup task. No `sorry` is used.
 - `RankLE.transform` / `le_of_transform`: restriction
   monotonicity — applying linear maps to the three factors cannot
   increase rank, so a lower bound for a transform is a lower bound
@@ -455,8 +473,8 @@ compose to the pointwise triple product masked by the triple union
   Bläser's `19`, which needs a concrete `P` adapted to a
   hypothetical decomposition and a sharper substituted bound.
 
-Not yet formalised: border rank, Young flattenings (15),
-apolarity (17), and the substitution argument (19). The paper
+Not yet formalised: border rank, apolarity (17), and the
+substitution argument (19). The paper
 draft (`paper/main.tex`) records definitions, conventions, the
 sourced bounds with status labels ([known] / [reported] /
 [claimed] / [goal] / [open]), and a programme for narrowing the
@@ -466,7 +484,7 @@ remaining gaps. No new theorem is claimed in the draft.
 
 - `paper/main.tex` — draft paper (LaTeX; no PDF included).
 - `lean/` — Lean 4 formalisation (`TensorGeometry.lean`,
-  `GeneralSubstitution.lean`), pinned
+  `GeneralSubstitution.lean`, `YoungFlattening.lean`), pinned
   to Lean v4.15.0 + Mathlib v4.15.0. See `lean/README.md` for
   setup and proof notes. Build artefacts (`.lake/`, ≈5.3 GB with
   the Mathlib cache) are not included.

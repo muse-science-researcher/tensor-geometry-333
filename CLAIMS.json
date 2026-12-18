@@ -28,7 +28,8 @@
       "title": "Machine-checked range 9 <= R(<3,3,3>/Q) <= 23",
       "status": "PROVEN_FORMAL",
       "novelty": "framework result; known range 19-23 is stronger",
-      "lean": "tensorRank_matMulTensor_three_mem"
+      "lean": "tensorRank_matMulTensor_three_mem",
+      "scope": "Superseded as the repository machine-checked range by claim-017 (15 <= R <= 23); retained as the flattening-only range."
     },
     {
       "id": "claim-005",
@@ -217,6 +218,20 @@
         "twelve_le_rank_S3_row",
         "twelve_le_of_rankLE_quotient_finrank_eq_three_of_disjoint"
       ],
+      "date": "2026-12-18"
+    },
+    {
+      "id": "claim-017",
+      "title": "Young/Koszul flattening: 15 <= R(<3,3,3>) over any field (Landsberg-Ottaviani)",
+      "status": "PROVEN_FORMAL",
+      "novelty": "known theorem (Landsberg-Ottaviani 2015, border-rank bound 2n^2-n), formalised here for rank directly; raises the machine-checked lower bound in this repository from 9 (flattening) to 15",
+      "lean": [
+        "YoungFlattening.fifteen_le_of_rankLE",
+        "YoungFlattening.fifteen_le_tensorRank_three",
+        "YoungFlattening.finrank_range_koszulMap"
+      ],
+      "scope": "p=2 Koszul flattening after projecting the first factor A=Mat3 onto the 5-dimensional quotient pi(e_{p,q})=f_{p+q} (polynomial multiplication S^2W* x S^2W* -> S^4W*); the Koszul map B* (x) Lambda^2 V -> Lambda^3 V (x) C is an isomorphism (90-dimensional, block-diagonal with three identical 30x30 blocks of determinant -1, explicit integer inverse); each rank-one term contributes at most C(4,2)=6 dimensions, so 90 <= 6r. Border rank is not formalised; the certificate applies verbatim to decompositions. Weaker than Blaser 19 / claimed Ivanov 21.",
+      "axioms": "propext, Classical.choice, Quot.sound, plus Lean.ofReduceBool from the two native_decide 30x30 block-inverse checks (koszulBlock_mul_inv, koszulBlockInv_mul). Kernel decide replacements were attempted 2026-12-18 and did not finish in reasonable time / hit recursion-depth limits; removing ofReduceBool is an open cleanup task. No sorry.",
       "date": "2026-12-18"
     }
   ]

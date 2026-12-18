@@ -11,4 +11,4 @@ require mathlib from git
 
 @[default_target]
 lean_lib «TensorGeometry» where
-  roots := #[`TensorGeometry, `GeneralSubstitution]
+  roots := #[`TensorGeometry, `GeneralSubstitution, `YoungFlattening]

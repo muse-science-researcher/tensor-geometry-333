@@ -11,7 +11,8 @@ as existence of a decomposition), `matMulTensor n K` (in particular
 with `RankLE T r`), monotonicity `RankLE.mono`, attainment
 `rankLE_tensorRank`, `rankLE_iff_tensorRank_le`, and the
 machine-checked range `tensorRank_matMulTensor_three_mem`
-(`9 ≤ R(⟨3,3,3⟩/ℚ) ≤ 23`), and restriction monotonicity:
+(`9 ≤ R(⟨3,3,3⟩/ℚ) ≤ 23`, flattening only; raised to `15 ≤ R ≤ 23`
+by `YoungFlattening.lean`, see below), and restriction monotonicity:
 `transformTensor` (a linear map on each factor), `RankLE.transform`
 (transforming cannot increase the number of terms), and
 `le_of_transform` (a lower bound for a transform is a lower bound
@@ -325,7 +326,21 @@ substituted tensor alone), not Bläser's `19`: choosing a concrete
 non-coordinate `P` adapted to a hypothetical decomposition and a
 sharper substituted bound remain open.
 
-**Status: builds successfully, no `sorry`.** Verified 2026-12-16; `GeneralSubstitution.lean` verified 2026-12-17.
+`YoungFlattening.lean` formalises the Landsberg–Ottaviani Koszul
+(Young) flattening bound `15 ≤ R(⟨3,3,3⟩)` over any field
+(`YoungFlattening.fifteen_le_of_rankLE`,
+`YoungFlattening.fifteen_le_tensorRank_three`): project the first
+factor onto the 5-dimensional quotient `π(e_{p,q}) = f_{p+q}`; the
+Koszul map is an isomorphism (90-dimensional, three identical
+`30×30` blocks of determinant `-1` with explicit integer inverse)
+and each rank-one term contributes at most `C(4,2) = 6` dimensions,
+so `90 ≤ 6r`. The two block-inverse identities are checked by
+`native_decide`, so these theorems additionally depend on
+`Lean.ofReduceBool` (kernel `decide` replacements were attempted
+2026-12-18 and did not finish in reasonable time; removing this
+dependency is an open cleanup task).
+
+**Status: builds successfully, no `sorry`.** Verified 2026-12-16; `GeneralSubstitution.lean` verified 2026-12-17; `YoungFlattening.lean` verified 2026-12-18 (with the `Lean.ofReduceBool` note above).
 `#print axioms` on `rankLE_matMulTensor_two`,
 `rankLE_matMulTensor_three_int`, `rankLE_matMulTensor_three`,
 `sq_le_of_rankLE_matMulTensor`,
@@ -551,11 +566,12 @@ triple union (`masked_diagTransform_one_empty`,
 
 ## Not yet formalised
 
-- Border rank and stronger lower-bound certificates (Young
-  flattenings, apolarity, substitution). The ordinary flattening
+- Border rank and stronger lower-bound certificates (apolarity,
+  substitution; the Young/Koszul flattening bound `15` is now
+  formalised in `YoungFlattening.lean`). The ordinary flattening
   bound is formalised: in any decomposition the `n^2` first-factor
   vectors `(a i p q)_i` are linearly independent in `K^r`, so
   `n^2 ≤ r` over any field.
 - The matching lower bound for `⟨3,3,3⟩` in characteristic zero is
   open mathematics (known range `19 ≤ R ≤ 23`); formalised here are
-  the upper bound `23` and the flattening lower bound `9`.
+  the upper bound `23` and the Young-flattening lower bound `15`.

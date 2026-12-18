@@ -225,7 +225,18 @@ independent, as the decomposition equations force.  Landsberg--Ottaviani used Ko
 flattenings, equivalently explicit equations for secant varieties
 coming from algebraic geometry and representation theory, to prove
 $\brank(M_{\langle n,n,n\rangle}) \ge 2n^2-n$
-\cite{LandsbergOttaviani2015}; for $n=3$ this is $15$.
+\cite{LandsbergOttaviani2015}; for $n=3$ this is $15$.  The rank
+statement $15 \le R(\matmul{3}{3}{3})$ over any field is formalised
+in the accompanying Lean file (\texttt{YoungFlattening.fifteen\_le\_of\_rankLE}):
+projecting the first factor onto the $5$-dimensional quotient
+$\pi(e_{p,q}) = f_{p+q}$, the $p=2$ Koszul map is an isomorphism
+($90$-dimensional, three identical $30\times30$ blocks of
+determinant $-1$ with explicit integer inverse) and each rank-one
+term contributes at most $\binom{4}{2} = 6$ dimensions, so
+$90 \le 6r$.  Border rank itself is not formalised; the certificate
+applies verbatim to decompositions.  The two block-inverse
+identities are checked by \texttt{native\_decide}, so this item
+additionally depends on the \texttt{Lean.ofReduceBool} axiom.
 Landsberg--Micha{\l}ek then used normal forms for border-rank
 algorithms and a border substitution method to improve the general
 bound to $2n^2-n+1$ \cite{LandsbergMichalek2017}; for $n=3$ this is
