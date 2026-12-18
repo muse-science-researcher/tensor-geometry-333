@@ -530,6 +530,15 @@ the killed sets, and its exact value set is the same ladder
 (`..._swap`, `..._mono`,
 `composeTransform_composeTransform_diagTransform_coordProj_coordProj`,
 `mem_setOf_scaledFlatteningProfile_composeTransform_diagTransform_coordProj_iff`).
+Two masked scalings with different scales and killed sets also
+compose inside the family: scales multiply pointwise, killed sets
+union, the two orders agree, the composite profile is at most the
+minimum of the two masked profiles, and over a domain it equals
+the indicator profile of the common surviving support
+(`composeTransform_masked_diagTransform_coordProj`,
+`composeTransform_masked_diagTransform_coordProj_comm`,
+`scaledFlatteningProfile_composeTransform_masked_le_min`,
+`scaledFlatteningProfile_composeTransform_masked_eq_indicator`).
 
 ## Not yet formalised
 

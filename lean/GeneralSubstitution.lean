@@ -6287,3 +6287,143 @@ theorem mem_setOf_scaledFlatteningProfile_composeTransform_diagTransform_coordPr
   composeTransform_composeTransform_diagTransform_coordProj_coordProj
 #print axioms
   mem_setOf_scaledFlatteningProfile_composeTransform_diagTransform_coordProj_iff
+
+/-! ### Two masked diagonal scalings compose inside the family
+
+Masked scalings with different scales and different killed sets
+still compose to a single masked scaling: scales multiply pointwise
+and killed sets union.  Hence two masked scalings commute, the
+composite profile is at most the minimum of the two profiles, and
+over a domain it is read off the common surviving support. -/
+
+/-- **Two masked scalings compose to one**: `(d masked by S)` after
+`(e masked by T)` is the pointwise product scale masked by
+`S ∪ T`. -/
+theorem composeTransform_masked_diagTransform_coordProj
+    {n : ℕ} {K : Type*} [CommRing K]
+    (d e : Fin n × Fin n → K) (S T : Finset (Fin n × Fin n)) :
+    composeTransform
+        (composeTransform (diagTransform (K := K) d)
+          (coordProj (K := K) S))
+        (composeTransform (diagTransform (K := K) e)
+          (coordProj (K := K) T)) =
+      composeTransform (diagTransform (K := K) (fun x => d x * e x))
+        (coordProj (K := K) (S ∪ T)) := by
+  rw [composeTransform_diagTransform_coordProj,
+    composeTransform_diagTransform_coordProj,
+    composeTransform_diagTransform_coordProj,
+    composeTransform_diagTransform]
+  have hfun : (fun x => (if x ∈ S then (0 : K) else d x) *
+        (if x ∈ T then 0 else e x)) =
+      (fun x => if x ∈ S ∪ T then (0 : K) else d x * e x) := by
+    funext x
+    by_cases hxS : x ∈ S <;> by_cases hxT : x ∈ T <;>
+      simp [hxS, hxT]
+  rw [hfun]
+
+/-- **Masked scalings commute**: the order of two masked diagonal
+scalings does not matter, since pointwise multiplication and union
+both commute. -/
+theorem composeTransform_masked_diagTransform_coordProj_comm
+    {n : ℕ} {K : Type*} [CommRing K]
+    (d e : Fin n × Fin n → K) (S T : Finset (Fin n × Fin n)) :
+    composeTransform
+        (composeTransform (diagTransform (K := K) d)
+          (coordProj (K := K) S))
+        (composeTransform (diagTransform (K := K) e)
+          (coordProj (K := K) T)) =
+      composeTransform
+        (composeTransform (diagTransform (K := K) e)
+          (coordProj (K := K) T))
+        (composeTransform (diagTransform (K := K) d)
+          (coordProj (K := K) S)) := by
+  rw [composeTransform_masked_diagTransform_coordProj,
+    composeTransform_masked_diagTransform_coordProj,
+    Finset.union_comm S T]
+  have hfun : (fun x => d x * e x) = (fun x => e x * d x) := by
+    funext x
+    exact mul_comm (d x) (e x)
+  rw [hfun]
+
+/-- **Composing masked scalings only lowers the profile**: the
+composite profile is at most the minimum of the two masked
+profiles. -/
+theorem scaledFlatteningProfile_composeTransform_masked_le_min
+    {n : ℕ} {K : Type*} [CommRing K] [DecidableEq K]
+    (d e : Fin n × Fin n → K) (S T : Finset (Fin n × Fin n)) :
+    scaledFlatteningProfile (K := K)
+        (composeTransform
+          (composeTransform (diagTransform (K := K) d)
+            (coordProj (K := K) S))
+          (composeTransform (diagTransform (K := K) e)
+            (coordProj (K := K) T))) ≤
+      min (scaledFlatteningProfile (K := K)
+            (composeTransform (diagTransform (K := K) d)
+              (coordProj (K := K) S)))
+          (scaledFlatteningProfile (K := K)
+            (composeTransform (diagTransform (K := K) e)
+              (coordProj (K := K) T))) := by
+  rw [composeTransform_masked_diagTransform_coordProj,
+    composeTransform_diagTransform_coordProj,
+    composeTransform_diagTransform_coordProj,
+    composeTransform_diagTransform_coordProj]
+  apply le_min <;>
+    apply scaledFlatteningProfile_diagTransform_mono <;>
+    intro x hx
+  · by_cases hxU : x ∈ S ∪ T
+    · rw [if_pos hxU] at hx
+      exact absurd rfl hx
+    · rw [if_neg hxU] at hx
+      rw [if_neg (fun hS => hxU (Finset.mem_union_left T hS))]
+      exact left_ne_zero_of_mul hx
+  · by_cases hxU : x ∈ S ∪ T
+    · rw [if_pos hxU] at hx
+      exact absurd rfl hx
+    · rw [if_neg hxU] at hx
+      rw [if_neg (fun hT => hxU (Finset.mem_union_right S hT))]
+      exact right_ne_zero_of_mul hx
+
+/-- **Over a domain, masked composition is common surviving
+support**: the composite profile equals the profile of the
+indicator of the coordinates where both scales are nonzero and
+neither mask kills. -/
+theorem scaledFlatteningProfile_composeTransform_masked_eq_indicator
+    {n : ℕ} {K : Type*} [CommRing K] [Nontrivial K]
+    [NoZeroDivisors K] [DecidableEq K]
+    (d e : Fin n × Fin n → K) (S T : Finset (Fin n × Fin n)) :
+    scaledFlatteningProfile (K := K)
+        (composeTransform
+          (composeTransform (diagTransform (K := K) d)
+            (coordProj (K := K) S))
+          (composeTransform (diagTransform (K := K) e)
+            (coordProj (K := K) T))) =
+      scaledFlatteningProfile (K := K)
+        (diagTransform
+          (fun x => if d x ≠ 0 ∧ e x ≠ 0 ∧ x ∉ S ∧ x ∉ T
+            then (1 : K) else 0)) := by
+  rw [composeTransform_masked_diagTransform_coordProj,
+    composeTransform_diagTransform_coordProj]
+  apply scaledFlatteningProfile_diagTransform_eq_of_support_eq
+  intro x
+  constructor
+  · intro hx
+    by_cases hxU : x ∈ S ∪ T
+    · rw [if_pos hxU] at hx
+      exact absurd rfl hx
+    · rw [if_neg hxU] at hx
+      rw [Finset.mem_union, not_or] at hxU
+      rw [if_pos ⟨left_ne_zero_of_mul hx, right_ne_zero_of_mul hx,
+        hxU.1, hxU.2⟩]
+      exact one_ne_zero
+  · intro hx
+    by_cases h : d x ≠ 0 ∧ e x ≠ 0 ∧ x ∉ S ∧ x ∉ T
+    · rw [if_neg (by simp [h.2.2.1, h.2.2.2])]
+      exact mul_ne_zero h.1 h.2.1
+    · rw [if_neg h] at hx
+      exact absurd rfl hx
+
+#print axioms composeTransform_masked_diagTransform_coordProj
+#print axioms composeTransform_masked_diagTransform_coordProj_comm
+#print axioms scaledFlatteningProfile_composeTransform_masked_le_min
+#print axioms
+  scaledFlatteningProfile_composeTransform_masked_eq_indicator
