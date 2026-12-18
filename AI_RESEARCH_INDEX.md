@@ -34,8 +34,13 @@ independent replay of Ivanov's R≥21 Lean formalisation
   flattening of the killed tensors refines this (claim-019,
   VERIFIED_COMPUTATIONAL): every dim-3 coordinate set has L(S) >= 12
   (12 sets >= 13), 6 dim-2 diagonal pairs have L(S) >= 14, with
-  neighbourhood forms in the Grassmannian; uniform dim-3 L >= 12 for
-  arbitrary S remains open.
+  neighbourhood forms in the Grassmannian.  Orbit propagation under
+  row/column permutations (claim-020, VERIFIED_COMPUTATIONAL) sharpens
+  this: dim-2 coordinate sets are uniformly L(S) >= 14 (18 secants
+  >= 14, 18 rank-1-locus lines >= 15 known-theorem), dim-3 coordinate
+  sets split 42 at >= 13 / 36 at >= 12 / 6 full-row-column >= 15
+  known-theorem.  Uniform bounds for arbitrary S (dim-2 >= 14?,
+  dim-3 >= 12?) remain open.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

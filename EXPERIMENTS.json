@@ -35,6 +35,12 @@
       "method": "Koszul flattening rank (mod 1000003 and 999983, agreeing) for all C(9,2)+C(9,3) coordinate killed sets, projections phi_sum/phi_diff (verify_koszul_layers.py); positive control no-kill rank 90",
       "result": "combined with one-step scheme: dim2 30 sets L>=13, 6 sets L>=14; dim3 all 84 sets L>=12 (72 at 12, 12 at 13)",
       "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-orbit-propagation-20261219",
+      "method": "S3xS3 orbit decomposition of dim-2/3 coordinate sets + claim-019 combined bound per orbit (verify_orbit_propagation.py)",
+      "result": "dim2 orbits 9/9/18, maxima 13/13/14; dim3 orbits 3/3/6/18/18/36, maxima 12/12/13/13/13/12",
+      "status": "VERIFIED_COMPUTATIONAL"
     }
   ]
 }

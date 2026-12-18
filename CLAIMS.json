@@ -249,6 +249,14 @@
       "novelty": "applying the claim-017 Young/Koszul certificate to the killed tensors T_S with two A-side projections phi_sum(e_{p,q})=f_{p+q}, phi_diff(e_{p,q})=f_{p-q+2}; layer refinement by diagonal type",
       "scope": "L(S)>=ceil(rank(Koszul map)/6), ranks mod two primes (agreeing; mod-p rank lower-bounds Q rank). Combined with claim-018 scheme values. Neighbourhood form: L(S)>=12 near every dim-3 coordinate set, >=14 near the 6 dim-2 diagonal pairs not involving centre, by openness of rank>=k / disjoint-row locus and sup over projections pi with ker pi=S, pi=id mod S. NOT a uniform dim-3 bound for arbitrary S (still >=10 informal, 12 on disjoint-row locus), NOT formalised in Lean. Script: verify_koszul_layers.py",
       "date": "2026-12-19"
+    },
+    {
+      "id": "claim-020",
+      "title": "Orbit propagation: dim-2 coordinate sets uniformly L(S)>=14 (18 distinct-row/column pairs >=14 by S3xS3 propagation of claim-019, 18 same-row/column >=15 known-theorem); dim-3 coordinate sets: 42 at L>=13, 36 at L>=12, 6 full-row/column >=15 known-theorem",
+      "status": "VERIFIED_COMPUTATIONAL",
+      "novelty": "L(S) is invariant under row/column permutations of A-coordinates (lifts to C/B factors), so claim-019 bounds propagate over S3xS3 orbits (dim2 sizes 9/9/18, dim3 sizes 3/3/6/18/18/36); the 6-vs-18 split was an artefact of the fixed projections phi_sum/phi_diff. Intrinsic dim-2 split: rank-1 locus lines (same row/column, 15) vs secants (distinct row/column, 14)",
+      "scope": "Coordinate sets and their Grassmannian neighbourhoods only; NOT a uniform bound for arbitrary S (dim2 uniform remains 13 formal, dim3 uniform >=10 informal / 12 disjoint-row). 15s are known-theorem dependent (<2,3,3> containment). Script: verify_orbit_propagation.py",
+      "date": "2026-12-19"
     }
   ]
 }

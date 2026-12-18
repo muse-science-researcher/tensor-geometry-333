@@ -209,6 +209,37 @@ the uniform bound remains `L(S) >= 10` informal / 12 on the
 disjoint-row locus.  Status: VERIFIED_COMPUTATIONAL (claim-019), not
 formalised in Lean.
 
+## Orbit propagation (claim-020)
+
+`L(S)` itself has no dependence on the fixed projections above: it is
+invariant under row and column permutations of the A-coordinates,
+since permuting the row index `i` lifts to the C factor (`c_{k,i}`)
+and permuting the column index `j` lifts to the B factor (`b_{j,k}`)
+in `T = sum a_{ij} b_{jk} c_{ki}`; residual tensors for
+`S3 x S3`-equivalent killed sets are isomorphic.  Hence the best
+certified bound on an orbit applies to every member
+(`verify_orbit_propagation.py`):
+
+- `dim S = 2`: orbits of sizes 9, 9, 18 (same row, same column,
+  distinct row and column).  The 6 sets at 14 lie in the size-18
+  orbit, so **all 18 distinct-row-and-column pairs have `L(S) >= 14`**;
+  the 18 same-row/column pairs have `L(S) >= 15` (known-theorem
+  `<2,3,3>` containment).  Coordinate dim-2 is thus uniformly
+  `>= 14`, split intrinsically as rank-1 locus lines (15) versus
+  secants (14).  The 6-vs-18 split was an artefact of the fixed
+  projections.
+- `dim S = 3`: orbits of sizes 3, 3, 6, 18, 18, 36 with orbit maxima
+  12, 12, 13, 13, 13, 12.  So 42 coordinate sets have `L(S) >= 13`
+  (including all 6 permutation diagonals), 36 have `L(S) >= 12`, and
+  the 6 full-row/column sets have `L(S) >= 15` (known-theorem).
+
+Neighbourhood forms propagate with the orbits.  This is still only
+coordinate sets and their neighbourhoods: uniform bounds for arbitrary
+`S` remain dim-2 `>= 13` formal and dim-3 `>= 10` informal / 12 on
+the disjoint-row locus.  Whether every dim-2 `S` (not just coordinate
+secants) has `L(S) >= 14`, and every dim-3 `S` has `L(S) >= 12`, are
+the next questions.
+
 ## Simultaneous counting: what is still missing for `r = 22`
 
 With the uniform bounds formalised (`dim S = 1`: `L ≥ 14`;
