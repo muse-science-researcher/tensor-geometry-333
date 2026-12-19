@@ -305,6 +305,14 @@
       "novelty": "Extension of claim-023/024/025 construction to lower Koszul degree p=1/p=0 past the dim-6 p=2 wall; proposed in thread 8336 post 53, independently recomputed here (censuses match exactly, same-row/same-column split and seeded random max-rank 9 also recorded)",
       "scope": "Coordinate censuses exact mod 1000003 (lower-bounds characteristic-0 rank); uniform bounds hand proof in docs/capacity-profile.md, not Lean-formalised. Does not exclude r=22. Script: verify_canonical_koszul_dim78.py PASS.",
       "date": "2026-12-20"
+    },
+    {
+      "id": "claim-027",
+      "title": "All-p canonical Koszul census for coordinate S dims1-8 (V=A/S, per-term C(8-dimS,p), max of orientations, mod 1000003): best method bounds dim1 13 (p3/4), dim2 13 (p3), dim3 11 (p1-4), dim4 10 (p2), dim5 8 (p1/2), dim6 6 (p0/2; p1 only 5), dim7 6, dim8 3; no p raises the dimension-only capacity table m(S)<=r-14/r-12/r-10/r-8/r-6/r-6/r-3 (dim2/3 stronger via claim-022/023); minimizers dim5 compl 2-row x 2-col subgrid (9), dim6 compl L-tromino (36), dim4 p1 S subgrid (9)",
+      "status": "VERIFIED_COMPUTATIONAL",
+      "novelty": "Completeness check over Koszul degree p for the claim-023..026 construction; shows canonical Koszul + torus degeneration is exhausted for dimension-only bounds",
+      "scope": "Coordinate censuses exact mod 1000003 (lower-bounds characteristic-0 rank); p=2 positive controls reproduce claim-023/024/025/026. Uniform bounds remain claim-022..026 (hand proofs, not Lean-formalised). Does not exclude r=22. Script: verify_canonical_koszul_allp.py PASS.",
+      "date": "2026-12-20"
     }
   ]
 }

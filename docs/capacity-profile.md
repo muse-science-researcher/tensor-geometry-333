@@ -708,3 +708,26 @@ and still does not exclude `r = 22`.  Status: PROVEN_INFORMAL (hand
 proof as sketched, resting on the coordinate censuses,
 VERIFIED_COMPUTATIONAL mod 1000003); not formalised in Lean.
 Proposed in thread post 53, independently recomputed here.
+
+### All-p canonical Koszul census: the table is method-optimal (claim-027, 2026-12-20)
+
+For every dim `S = 1..8` and every Koszul degree `p = 0..8-dim S`
+(per-term contribution `C(8-dim S, p)`), the coordinate census of
+`max(rank, rank^T)` was computed mod 1000003
+(`verify_canonical_koszul_allp.py`; p=2 positive controls reproduce
+claim-023/024/025/026 censuses exactly).  Best bound per dimension
+from this method: dim1 `13` (p=3,4; formal claim-015 gives 14),
+dim2 `13` (p=3; claim-022 gives 14), dim3 `11` (p=1..4; claim-023
+gives 12), dim4 `10` (p=2), dim5 `8` (p=1,2), dim6 `6` (p=0,2;
+p=1 drops to 5, minimum 9 at the 6 permutation-diagonal
+complements), dim7 `6` (p=0,1), dim8 `3`.  So no choice of `p`
+raises the dimension-only capacity table
+`m(S) <= r-14/r-12/r-10/r-8/r-6/r-6/r-3` (dim2..8) via canonical
+Koszul plus torus degeneration; further progress needs structure
+beyond dimension (forced clustering, internal structure of `S`, or
+3-factor simultaneous capacity).  Minimizers: dim5 minimum 24
+exactly when the complement is a 2-row x 2-column subgrid (9 sets,
+residual `<2,2,3>`); dim6 p=2 minimum 6 exactly when the complement
+is an L-tromino in such a subgrid (36 sets); dim4 p=1 minimum 36
+exactly for subgrid `S` (9 sets).  Status: VERIFIED_COMPUTATIONAL
+(census); the uniform bounds themselves remain claim-022..026.

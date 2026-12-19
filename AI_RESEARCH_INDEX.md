@@ -87,7 +87,11 @@ independent replay of Ivanov's R≥21 Lean formalisation
   36 coordinate sets, uniform L(S) >= 6; dim 8 p=0 census 3,
   uniform L(S) >= 3; both sharp.  Dimension-only capacity table
   m(S) <= r-14/r-12/r-10/r-8/r-6/r-6/r-3 for dim S = 2/3/4/5/6/7/8;
-  still does not exclude r = 22.
+  still does not exclude r = 22.  All-p census (claim-027,
+  VERIFIED_COMPUTATIONAL): no Koszul degree p raises this table via
+  canonical Koszul + torus degeneration (best method bounds
+  13/13/11/10/8/6/6/3 for dim1..8); next needs structure beyond
+  dimension.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
