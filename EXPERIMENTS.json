@@ -71,6 +71,12 @@
       "method": "hand proof (degeneration via rank-2 row functional + det M_phi cubic dichotomy) with example checks in verify_dim3_uniform.py: det formulae, one degeneration S->S0, rank-2 phi over F7 for companion example",
       "result": "uniform dim3 L(S)>=12 for every S (line orbit >=15 known-theorem, otherwise canonical Koszul rank>=114); example canon ranks row-line105/diag126/toeplitz126/L114, degeneration 135>=123, companion F7 rank-2 phi count 48",
       "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-canonical-koszul-dim4-20261219",
+      "method": "canonical V=A/S Koszul rank mod 1000003 for all 126 dim-4 coordinate sets + transpose, seeded random/structured families, sparse hunt (verify_canonical_koszul_dim4.py)",
+      "result": "coordinate 57x45/66x45/69x36 (57 exactly full-row/col-plus-one and 2x2 blocks); random 90, upper-triangular min 66, common-kernel 72, sparse min 72; uniform dim4 L>=10 conjectured",
+      "status": "VERIFIED_COMPUTATIONAL"
     }
   ]
 }

@@ -14,7 +14,9 @@ Segre line type S (full row/column, known-theorem L >= 15) is the
 only low case; every other S should have canonical rank >= 114
 (kernel dim <= 21).  This script verifies the coordinate census and
 samples structured/random families; the uniform statement for
-arbitrary S is CONJECTURED, not proved (continuous moduli).
+arbitrary S was conjectured when this script was written and is
+proved in docs/capacity-profile.md (2026-12-19, degeneration +
+det M_phi cubic; claim-023 PROVEN_INFORMAL).
 
 Transpose: T_{S^T} is isomorphic to T_S (transpose on A), so
 max(rank(S), rank(S^T)) is also a valid bound and symmetrises the

@@ -357,7 +357,8 @@ VERIFIED_COMPUTATIONAL (classification classical, not formalised).
 Dimension 3 is different: `G(3,9)` is 18-dimensional, the effective
 `GL3 x GL3` action 17-dimensional, so general `S` has continuous
 moduli and no finite representative list suffices; uniform dim-3
-`L>=12` remains conjectured, needing a moduli-crossing argument.
+`L>=12` was then conjectured, needing a moduli-crossing argument
+(superseded below: proved 2026-12-19 by degeneration + det cubic).
 Even uniform, `m(S)<=8/10` at `r=22` does not exclude `r=22`
 (separation above stands).
 
@@ -376,10 +377,11 @@ isomorphic to `T_S`, `max(rank(S), rank(S^T))` is also a bound and
 symmetrises the census to `105x6, 114x36, 120x36, 126x6`.  Seeded
 families: random `S` rank 135, common-kernel/common-image/two-rows
 126, sparse small-entry hunt minimum 123; no non-line `S` with
-rank `<= 110` found.  Uniform dim-3 `L >= 12` is thereby reduced to
+rank `<= 110` found.  Uniform dim-3 `L >= 12` was thereby reduced to
 one statement -- canonical Koszul kernel dimension `<= 21` for
-non-line `S` -- but remains **conjectured** across the continuous
-moduli.  Script: `verify_canonical_koszul_dim3.py`.
+non-line `S` -- conjectured at that point across the continuous
+moduli, and proved below (2026-12-19).  Script:
+`verify_canonical_koszul_dim3.py`.
 
 Fixed-pair strata (thread 8336 post 39, independently recomputed):
 for `S = span(pair, X)` with `X` ranging over the lattice
@@ -578,3 +580,28 @@ canonical ranks (`VERIFIED_COMPUTATIONAL`, mod 1000003);
 examples (det formulae, one degeneration, rank-2 `phi` over `F7`
 for the companion example, where no rank-2 `phi` exists over `Q`).
 Not formalised in Lean.
+
+
+### Canonical Koszul flattening, dim 4 (claim-024, 2026-12-19)
+
+For `dim S = 4` the quotient `V = A/S` is 5-dimensional and the same
+choice-free Koszul map `B* (x) Lambda^2 V -> Lambda^3 V (x) C` is
+90 -> 90 dimensional; each rank-one term contributes at most
+`C(4,2) = 6`, so `L(S) >= ceil(rank/6)` (rank `>= 55` gives
+`L(S) >= 10`, rank `>= 61` gives `>= 11`).  Coordinate census
+(mod 1000003, all `C(9,4) = 126` sets): `57x45, 66x45, 69x36`,
+unchanged under `max(rank(S), rank(S^T))`.  The rank-57 sets are
+exactly the 18 full-row-plus-one sets, the 18 full-column-plus-one
+sets, and the 9 embedded 2x2 blocks (asserted set-by-set in the
+script); hence every dim-4 coordinate set has `L(S) >= 10` and 81
+of them `>= 11`.  Seeded families: random `S` rank 90 (30/30),
+upper-triangular minimum 66, common-kernel 72, two-rows-plus-one
+minimum 78; a sparse small-entry hunt (300 samples) found minimum
+72, no rank `<= 60` off the coordinate minimum types.  Uniform
+`L(S) >= 10` for arbitrary dim-4 `S` -- which would extend the
+capacity table to `m(S) <= r - 10` (`<= 12` at `r = 22`) -- is
+**conjectured**, not proved: `G(4,9)` has continuous moduli, and
+the dim-3 degeneration/det-cubic argument does not transfer
+verbatim (the row-functional matrix is now 4x3).  Script:
+`verify_canonical_koszul_dim4.py`.  Status: VERIFIED_COMPUTATIONAL
+(census and samples); uniform statement CONJECTURED.
