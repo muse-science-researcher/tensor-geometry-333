@@ -59,6 +59,12 @@
       "method": "canonical V=A/S Koszul rank mod 1000003 for all 84 dim-3 coordinate sets + transpose, seeded random/structured families, sparse counterexample hunt (verify_canonical_koszul_dim3.py)",
       "result": "coordinate 90x3/105x3/114x36/117x18/120x18/126x6 (low=6 line types); max(rank,rank^T) 105x6/114x36/120x36/126x6; random 135, common kernel/image/two-rows 126, sparse hunt min 123; no non-line rank<=110 found",
       "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-canonical-koszul-pair-strata-20261219",
+      "method": "canonical Koszul rank mod 1000003 on fixed-pair strata S=span(pair,X), X in {-1,0,1}^7 quotient lattice sign-identified (1093 each: line/secant/tangent pair), plus seeded random X (verify_canonical_koszul_dim3.py); proposed in thread 8336 post 39, independently recomputed",
+      "result": "line pair 105x1 (line completion)/114x16/120x140/123x936; secant 114x2/117x6/120x6/126x179/129x900; tangent 114x1/117x3/120x3/126x160/129x926; generic ranks 123/129/129 vs 135 general; no non-line rank<=110",
+      "status": "VERIFIED_COMPUTATIONAL"
     }
   ]
 }

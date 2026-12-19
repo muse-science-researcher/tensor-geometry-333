@@ -276,10 +276,10 @@
     },
     {
       "id": "claim-023",
-      "title": "Canonical Koszul flattening for dim S=3 (V=A/S, 6-dim, 135->180, per-term <=10, L(S)>=ceil(rank/10)): coordinate census 90x3/105x3/114x36/117x18/120x18/126x6, low cases exactly the 6 full rows/columns (Segre line type, L>=15 known-theorem); max(rank(S),rank(S^T)) census 105x6/114x36/120x36/126x6; random/structured families >=114 (random 135, common kernel/image 126)",
+      "title": "Canonical Koszul flattening for dim S=3 (V=A/S, 6-dim, 135->180, per-term <=10, L(S)>=ceil(rank/10)): coordinate census 90x3/105x3/114x36/117x18/120x18/126x6, low cases exactly the 6 full rows/columns (Segre line type, L>=15 known-theorem); max(rank(S),rank(S^T)) census 105x6/114x36/120x36/126x6; random/structured families >=114 (random 135, common kernel/image 126); fixed-pair lattices (1093 pts each): line pair 105x1/114x16/rest>=120, secant min 114x2, tangent min 114x1, no non-line rank<=110; generic stratum ranks 123 (line pair) / 129 (secant, tangent) vs 135 general",
       "status": "VERIFIED_COMPUTATIONAL",
       "novelty": "Choice-free form of claim-021 for dim 3: no phi:A->V5 search, V=A/S itself; rank is a GL invariant of S. Split proposed in thread 8336 post 37, independently recomputed here; transpose symmetrisation max(rank,rank^T) added here (T_{S^T} isomorphic to T_S). Ranks mod 1000003 lower-bound Q ranks; rank>=111 would give L(S)>=12, observed non-line minimum 114 (kernel dim <=21)",
-      "scope": "Coordinate census exact; families sampled (seeded). Uniform dim3 L(S)>=12 for arbitrary S remains CONJECTURED: needs kernel-dim<=21 for all non-line S across continuous moduli (stratification/semicontinuity or direct kernel argument). Line type via known R(<2,3,3>)>=15. Does not exclude r=22 (separation). Script: verify_canonical_koszul_dim3.py",
+      "scope": "Coordinate census exact; families sampled (seeded). Uniform dim3 L(S)>=12 for arbitrary S remains CONJECTURED: needs kernel-dim<=21 for all non-line S across continuous moduli (stratification/semicontinuity or direct kernel argument). Line type via known R(<2,3,3>)>=15. Does not exclude r=22 (separation). Script: verify_canonical_koszul_dim3.py Fixed-pair lattice census exact for the stated lattice; generic values seeded samples. Intermediate target: line-pair family rank>=114 by explicit minor.",
       "date": "2026-12-19"
     }
   ]

@@ -380,3 +380,20 @@ rank `<= 110` found.  Uniform dim-3 `L >= 12` is thereby reduced to
 one statement -- canonical Koszul kernel dimension `<= 21` for
 non-line `S` -- but remains **conjectured** across the continuous
 moduli.  Script: `verify_canonical_koszul_dim3.py`.
+
+Fixed-pair strata (thread 8336 post 39, independently recomputed):
+for `S = span(pair, X)` with `X` ranging over the lattice
+`{-1,0,1}^7` in quotient coordinates, sign-identified (1093 points
+each), canonical ranks are: line pair `span(e00,e01,X)`:
+`105x1` (the line completion `X=e02` itself), `114x16`, rest
+`>= 120`; secant pair `span(e00,e11,X)`: minimum `114x2`, rest
+`>= 117`; tangent pair `span(e00,e01+e10,X)`: minimum `114x1`,
+rest `>= 117`.  No non-line point of these lattices has rank
+`<= 110`.  Generic points of the strata (seeded sample) have rank
+123 (line pair) and 129 (secant/tangent pair), against 135 for
+general `S`: kernel dimension jumps only on the line type itself,
+not on the stratum containing a line pair.  Finite-lattice and
+sample evidence, not a proof; the intermediate target is the
+line-pair family `X in P^6` minus the completion point, rank
+`>= 114` by an explicit minor.  Script:
+`verify_canonical_koszul_dim3.py`.

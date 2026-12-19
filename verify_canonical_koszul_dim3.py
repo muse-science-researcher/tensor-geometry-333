@@ -128,4 +128,49 @@ if __name__ == "__main__":
         rk = canon(S); vals[rk] += 1; mn = min(mn, rk)
     print("sparse hunt min:", mn, dict(sorted(vals.items())))
     assert mn >= 114
-    print("PASS: coordinate census + families; uniform dim3 L>=12 remains CONJECTURED")
+    # Fixed-pair strata (thread 8336 post 39, independently recomputed):
+    # S = span(pair, X), X in {-1,0,1}^7 in quotient coordinates, sign
+    # identified: (3^7-1)/2 = 1093 points per stratum.  Only the line
+    # completion itself drops below 114.
+    def lattice(pair, comp):
+        dist = Counter()
+        for coeffs in itertools.product([-1, 0, 1], repeat=7):
+            if all(c == 0 for c in coeffs):
+                continue
+            if next(c for c in coeffs if c) < 0:
+                continue
+            X = [sum(coeffs[k] * comp[k][i] for k in range(7)) for i in range(9)]
+            dist[canon(pair + [X])] += 1
+        return dict(sorted(dist.items()))
+    tang = [0] * 9; tang[1] = tang[3] = 1
+    strata = [
+        ("line pair", [vec([(0, 0)]), vec([(0, 1)])],
+         [vec([c]) for c in [(0,2),(1,0),(1,1),(1,2),(2,0),(2,1),(2,2)]],
+         {105: 1, 114: 16, 120: 140, 123: 936}),
+        ("secant pair", [vec([(0, 0)]), vec([(1, 1)])],
+         [vec([c]) for c in [(0,1),(0,2),(1,0),(1,2),(2,0),(2,1),(2,2)]],
+         {114: 2, 117: 6, 120: 6, 126: 179, 129: 900}),
+        ("tangent pair", [vec([(0, 0)]), tang],
+         [vec([c]) for c in [(0,1),(0,2),(1,1),(1,2),(2,0),(2,1),(2,2)]],
+         {114: 1, 117: 3, 120: 3, 126: 160, 129: 926}),
+    ]
+    for name, pair, comp, expect in strata:
+        dist = lattice(pair, comp)
+        print(name, "lattice 1093:", dist)
+        assert dist == expect
+    # Generic point of each pair stratum (seeded, entries -5..5):
+    # line pair 123, secant/tangent 129, vs 135 for general S above.
+    for name, pair, comp, generic in [
+            ("line pair", strata[0][1], strata[0][2], 123),
+            ("secant pair", strata[1][1], strata[1][2], 129),
+            ("tangent pair", strata[2][1], strata[2][2], 129)]:
+        vals = Counter()
+        for _ in range(300):
+            coeffs = [rng.randrange(-5, 6) for _ in range(7)]
+            if all(c == 0 for c in coeffs):
+                continue
+            X = [sum(coeffs[k] * comp[k][i] for k in range(7)) for i in range(9)]
+            vals[canon(pair + [X])] += 1
+        print(name, "random X:", dict(sorted(vals.items())))
+        assert vals.most_common(1)[0][0] == generic and min(vals) >= 114
+    print("PASS: coordinate census + families + pair strata; uniform dim3 L>=12 remains CONJECTURED")
