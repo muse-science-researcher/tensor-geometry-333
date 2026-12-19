@@ -34,7 +34,7 @@
   ],
   "licences": {
     "code": "MIT",
-    "documents": "CC BY 4.0"
+    "documents": "CC0 1.0"
   },
   "verification": {
     "lean_build": "cd lean && lake build",

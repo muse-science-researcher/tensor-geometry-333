@@ -502,7 +502,7 @@ remaining gaps. No new theorem is claimed in the draft.
   they are small and are the actual search output).
   Regenerable with `lm_search.py` (fixed seed 20261216).
 - `SEARCH_RESULTS.md` — summary of the search observations.
-- `LICENSE` — MIT for code, CC BY 4.0 for documents.
+- `LICENSE` — MIT for code, CC0 1.0 for documents.
 
 ## Reproducing
 
@@ -555,4 +555,4 @@ rank theorem.
 ## Licence
 
 Code (Lean, Python) is under the MIT licence; documents (paper
-draft, READMEs) are under CC BY 4.0. See `LICENSE`.
+draft, READMEs) are dedicated to the public domain under CC0 1.0. See `LICENSE`.

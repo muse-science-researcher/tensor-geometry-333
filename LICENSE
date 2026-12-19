@@ -31,17 +31,26 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Documents — CC BY 4.0
----------------------
+Documents — CC0 1.0
+-------------------
 
 The documents in this package (the paper draft `paper/main.tex`,
-`README.md`, `SEARCH_RESULTS.md`, and `lean/README.md`) are
-licensed under the Creative Commons Attribution 4.0 International
-licence (CC BY 4.0). You are free to share and adapt the material
-for any purpose, even commercially, provided you give appropriate
-credit, provide a link to the licence, and indicate if changes
-were made. Full legal text:
-https://creativecommons.org/licenses/by/4.0/legalcode
+`README.md`, `SEARCH_RESULTS.md`, `lean/README.md`, and the notes
+under `docs/`) are dedicated to the public domain under CC0 1.0
+Universal. To the extent possible under law, the author has waived
+all copyright and related or neighbouring rights to these documents.
+You may copy, modify, distribute, and build upon them, even
+commercially, without asking permission and without attribution.
+Citation is welcome but not required; see `CITATION.cff`.
+Full legal text:
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+This dedication applies to distributions from 2026-12-19 onward.
+Copies distributed earlier remain available under the CC BY 4.0
+licence they were distributed with. Material contributed by others
+(summaries of other participants' proposals and of external
+artifacts) is not covered by this dedication and remains under its
+respective owners' terms.
 
 Data
 ----
