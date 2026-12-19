@@ -80,10 +80,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   independently recomputed): coordinate max(rank,rank^T) censuses
   24x9/27x45/30x72 (dim 5, per-term <= 3) and 6x36/9x48 (dim 6,
   per-term <= 1), so the same torus degeneration gives uniform
-  L(S) >= 8 (dim 5) and L(S) >= 6 (dim 6); dim 7 is vacuous for
-  this p=2 map (Lambda^3 of a 2-dim V).  Dimension-only capacity
-  table m(S) <= r-14/r-12/r-10/r-8/r-6 for dim S = 2/3/4/5/6 is
-  closed; still does not exclude r = 22.
+  L(S) >= 8 (dim 5) and L(S) >= 6 (dim 6).  Dim-7/8 lower-p
+  canonical Koszul (claim-026, PROVEN_INFORMAL; census
+  VERIFIED_COMPUTATIONAL, thread post 53, independently
+  recomputed): dim 7 p=1 both sides census 3x9/6x27, max 6 for all
+  36 coordinate sets, uniform L(S) >= 6; dim 8 p=0 census 3,
+  uniform L(S) >= 3; both sharp.  Dimension-only capacity table
+  m(S) <= r-14/r-12/r-10/r-8/r-6/r-6/r-3 for dim S = 2/3/4/5/6/7/8;
+  still does not exclude r = 22.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

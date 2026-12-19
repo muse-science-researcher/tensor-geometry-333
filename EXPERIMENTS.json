@@ -83,6 +83,12 @@
       "method": "canonical V=A/S Koszul rank mod 1000003 for all dim-5 (126) and dim-6 (84) coordinate sets + transpose (verify_canonical_koszul_dim56.py); proposed in thread 8336 post 51, independently recomputed",
       "result": "dim5 max(rank,rank^T) 24x9/27x45/30x72 (single 21x18/24x27/27x27/30x54); dim6 max 6x36/9x48 (single 3x3/6x54/9x27); uniform L>=8 (dim5) and L>=6 (dim6) by torus degeneration (claim-025 PROVEN_INFORMAL)",
       "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-canonical-koszul-dim78-20261220",
+      "method": "canonical V=A/S Koszul rank mod 1000003, p=1 both sides for all 36 dim-7 coordinate sets and p=0 both sides for all 9 dim-8 coordinate sets, seeded random samples (verify_canonical_koszul_dim78.py); proposed in thread 8336 post 53, independently recomputed",
+      "result": "dim7 each side 3x9/6x27, max 6 for all 36 (B-side 3 iff complement same row, C-side 3 iff same column, 18 both 6); dim8 both ranks 3 for all 9; random max-rank 9 both dims; uniform L>=6 (dim7) and L>=3 (dim8) by torus degeneration (claim-026 PROVEN_INFORMAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
     }
   ]
 }

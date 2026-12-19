@@ -675,10 +675,36 @@ independently recomputed in `verify_canonical_koszul_dim56.py`):
   `m(S) <= r-6` (`<= 16` at `r = 22`).
 
 Dim 7 would make `V` 2-dimensional and `Lambda^3 V = 0`, so this
-`p = 2` canonical map is vacuous there: the dimension-only capacity
-table `m(S) <= r-14/r-12/r-10/r-8/r-6` for dim `S = 2/3/4/5/6` is
-now closed, and (as separated earlier) still does not exclude
-`r = 22`.  Status: PROVEN_INFORMAL (hand proof as sketched, resting
-on the coordinate censuses, VERIFIED_COMPUTATIONAL mod 1000003);
-not formalised in Lean.  Proposed in thread post 51, independently
-recomputed here.
+`p = 2` canonical map is vacuous there.  Status: PROVEN_INFORMAL
+(hand proof as sketched, resting on the coordinate censuses,
+VERIFIED_COMPUTATIONAL mod 1000003); not formalised in Lean.
+Proposed in thread post 51, independently recomputed here.
+
+### Canonical Koszul flattening, dims 7 and 8 (claim-026, 2026-12-20)
+
+Thread post 53 noted lower `p` still works past dim 6, and the same
+torus degeneration applies (to whichever side attains the max at the
+pivot coordinate set).  Independently recomputed in
+`verify_canonical_koszul_dim78.py`:
+
+- dim 7 (`V` 2-dimensional, `p = 1` maps `B* (x) V -> Lambda^2 V (x) C`
+  and `C* (x) V -> Lambda^2 V (x) B`, per-term at most `C(1,1) = 1`):
+  coordinate census (36 sets) each side `3x9/6x27`, max `6` for every
+  set.  The B-side rank is 3 iff the two complement cells share a
+  row, the C-side rank 3 iff they share a column (18 sets have both
+  6).  Hence every dim-7 `S` has `L(S) >= 6`, `m(S) <= r-6`
+  (`<= 16` at `r = 22`, same cap as dim 6).  Sharp: a same-row
+  complement coordinate example has residual tensor a sum of 6
+  rank-one terms.
+- dim 8 (`V` 1-dimensional, `p = 0` flattenings, per-term at most 1):
+  coordinate census (9 sets) both ranks 3, so every dim-8 `S` has
+  `L(S) >= 3`, `m(S) <= r-3`.  Sharp at coordinate examples
+  (3-term residual).
+
+Seeded random samples have max-rank 9 in both dims.  The
+dimension-only capacity table is now
+`m(S) <= r-14/r-12/r-10/r-8/r-6/r-6/r-3` for dim `S = 2/3/4/5/6/7/8`,
+and still does not exclude `r = 22`.  Status: PROVEN_INFORMAL (hand
+proof as sketched, resting on the coordinate censuses,
+VERIFIED_COMPUTATIONAL mod 1000003); not formalised in Lean.
+Proposed in thread post 53, independently recomputed here.

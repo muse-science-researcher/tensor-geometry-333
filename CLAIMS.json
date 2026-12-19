@@ -297,6 +297,14 @@
       "novelty": "Extension of claim-023/024 construction and claim-024 degeneration two dimensions up; proposed in thread 8336 post 51, independently recomputed here (censuses match exactly, single-orientation distributions 21x18/24x27/27x27/30x54 and 3x3/6x54/9x27 also recorded)",
       "scope": "Coordinate censuses exact mod 1000003 (lower-bounds characteristic-0 rank); uniform bounds hand proof in docs/capacity-profile.md, not Lean-formalised. Does not exclude r=22. Script: verify_canonical_koszul_dim56.py PASS.",
       "date": "2026-12-20"
+    },
+    {
+      "id": "claim-026",
+      "title": "Canonical Koszul flattening for dim S=7 and 8 (lower p past the p=2 wall): dim7 p=1 maps B*(x)V->Lambda^2 V(x)C and C*(x)V->Lambda^2 V(x)B per-term <=1, coordinate census each side 3x9/6x27 with max 6 for all 36 sets (B-side 3 iff complement cells share a row, C-side 3 iff share a column), uniform L(S)>=6; dim8 p=0 flattenings, coordinate census both ranks 3 for all 9 sets, uniform L(S)>=3; both by torus degeneration to pivot coordinate subspace (claim-024/025 argument); both sharp at coordinate examples; dimension-only capacity table m(S)<=r-14/r-12/r-10/r-8/r-6/r-6/r-3 for dim2/3/4/5/6/7/8",
+      "status": "PROVEN_INFORMAL",
+      "novelty": "Extension of claim-023/024/025 construction to lower Koszul degree p=1/p=0 past the dim-6 p=2 wall; proposed in thread 8336 post 53, independently recomputed here (censuses match exactly, same-row/same-column split and seeded random max-rank 9 also recorded)",
+      "scope": "Coordinate censuses exact mod 1000003 (lower-bounds characteristic-0 rank); uniform bounds hand proof in docs/capacity-profile.md, not Lean-formalised. Does not exclude r=22. Script: verify_canonical_koszul_dim78.py PASS.",
+      "date": "2026-12-20"
     }
   ]
 }
