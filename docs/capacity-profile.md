@@ -429,9 +429,9 @@ coordinate census and pair lattices but remains unproved on all of
 covering `P6` minus the completion point, nonzero also on the
 quadric.
 
-Line-pair and secant-pair strata proved by finite stabiliser orbits
+Pair strata proved by finite stabiliser orbits
 (2026-12-19): the lattice evidence above is upgraded to a proof for
-two of the three pair strata, because the stabiliser of the pair in
+all three pair strata, because the stabiliser of the pair in
 `GL3 x GL3` has finitely many orbits on the `P6` of third directions
 and the canonical rank is a GL invariant.  Checking representatives
 therefore checks the whole stratum; no explicit 114-minor family is
@@ -469,14 +469,35 @@ orbits.  All 28 representatives have rank `>= 114` (distribution
 two rank-1 matrices with distinct row and column factors (a secant
 pair) also has `L(S) >= 12` via canonical rank `>= 114`.
 
+*Tangent pair* `S = span(e00, e01+e10, X)`.  Write `X` modulo the
+pair as `[[0,u,a],[0,c,d],[e,f,g]]` with `u = x01-x10`.  The
+stabiliser is Borel x Borel: upper-triangular `A, B` (diagonals
+`alpha,q,t` and `beta,q',t'`) with `alpha q' = beta q`, acting by
+`X -> A X B^T`.  Then `g` scales; `d, f` scale when `g = 0`; and
+the shifts kill coordinates as follows.  If `g != 0`: shifts kill
+`d, f, e, a`, leaving `Delta = cg-df` (the reduced `c`, up to scale)
+and, when `Delta = 0`, `I = gu+de-af` (the reduced `u`, up to the
+common scale `alpha q' = beta q`); when `Delta != 0` the shift
+parameter in `A` kills `u`.  Three orbits.  If `g = 0` and
+`d, f != 0`: shifts kill `a, e, c, u`.  If `g = f = 0, d != 0`:
+shifts kill `a, c, u`, leaving `e = 0` or not.  If `g = d = 0,
+f != 0`: shifts kill `e, c, u`, leaving `a = 0` or not.  If
+`g = d = f = 0`: `a, e, c` scale independently (7 nonzero zero
+patterns, `u` killable whenever one is nonzero), and `a = e = c = 0`
+leaves `u != 0`.  Sixteen orbits in total, canonical ranks
+`114x1, 117x1, 120x1, 126x8, 129x5`, minimum only at `X = e01`,
+the L-tromino orbit.  So every dim-3 `S` containing a tangent pair
+(a rank-1 matrix together with a tangent direction to the Segre
+variety at it, inside `S`) also has `L(S) >= 12` via canonical
+rank `>= 114`.  A seeded check (200 random `X` classified by the
+invariants above) matches representative ranks with no mismatches.
+
 Representatives are checked in `verify_canonical_koszul_dim3.py`.
-Status: the orbit classification is a hand proof (sketched above);
+Status: the orbit classifications are hand proofs (sketched above);
 representative ranks are `VERIFIED_COMPUTATIONAL` (mod 1000003,
 lower-bounding characteristic-0 rank).  Remaining for uniform dim-3
-`L >= 12`: the tangent-pair stratum `span(e00, e01+e10, X)` (finite
-stabiliser orbits expected by the same method, case split not yet
-written) and, the real remainder, `S` containing no such pair at all
--- over an algebraic closure a general `S` contains no rank-1 matrix,
-so pair strata alone cannot close the uniform statement; the
+`L >= 12`: only `S` containing no such pair at all -- over an
+algebraic closure a general `S` contains no rank-1 matrix, so pair
+strata alone cannot close the uniform statement; the
 kernel-dimension `<= 21` statement on all of `G(3,9)` minus the line
 type remains conjectured.

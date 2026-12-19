@@ -345,4 +345,62 @@ if __name__ == "__main__":
           dict(sorted(vals.items())))
     assert len(reps) == 28
     assert dict(vals) == {114: 2, 117: 2, 120: 2, 126: 10, 129: 12}
-    print("PASS: coordinate census + families + pair strata; line/secant strata proved by finite stabiliser orbits; uniform dim3 L>=12 remains CONJECTURED")
+    # Tangent-pair stratum also has finitely many stabiliser orbits
+    # (2026-12-19).  Pair span(e00, e01+e10); write X modulo the pair
+    # as [[0,u,a],[0,c,d],[e,f,g]] with u = x01-x10.  The stabiliser
+    # is Borel x Borel (upper-triangular A, B with alpha*q' = beta*q
+    # for the tangent coefficient), acting by X -> A X B^T.  Case
+    # split (docs/capacity-profile.md): g != 0 by Delta = cg-df and
+    # I = gu+de-af; g = 0 by the zero pattern of (d, f), then of the
+    # surviving invariant among (a, e, c) / u.  Sixteen orbits, ranks
+    # >= 114, minimum only at X = e01 (the L-tromino orbit).
+    tangent_pair = [vec([(0, 0)]), [0, 1, 0, 1, 0, 0, 0, 0, 0]]
+    def xmat(u, a, c, d, e, f, g):
+        return [0, u, a, 0, c, d, e, f, g]
+    tangent_reps = [
+        (0, 0, 1, 0, 0, 0, 1),   # g!=0, Delta!=0: 129
+        (1, 0, 0, 0, 0, 0, 1),   # g!=0, Delta=0, I!=0: 129
+        (0, 0, 0, 0, 0, 0, 1),   # g!=0, Delta=0, I=0: 126
+        (0, 0, 0, 1, 0, 1, 0),   # g=0, d,f!=0: 129
+        (0, 0, 0, 1, 0, 0, 0),   # g=0, d!=0, f=e=0: 126
+        (0, 0, 0, 1, 1, 0, 0),   # g=0, d,e!=0, f=0: 129
+        (0, 0, 0, 0, 0, 1, 0),   # g=0, f!=0, d=a=0: 126
+        (0, 1, 0, 0, 0, 1, 0),   # g=0, f,a!=0, d=0: 129
+    ] + [(0, a, c, 0, e, 0, 0) for a in (0, 1) for e in (0, 1)
+         for c in (0, 1) if a or e or c] + [(1, 0, 0, 0, 0, 0, 0)]
+    vals = Counter(canon(tangent_pair + [xmat(*coords)])
+                   for coords in tangent_reps)
+    print(f"tangent-pair orbit representatives ({len(tangent_reps)}):",
+          dict(sorted(vals.items())))
+    assert len(tangent_reps) == 16
+    assert dict(vals) == {114: 1, 117: 1, 120: 1, 126: 8, 129: 5}
+    # Seeded check of the classification: random X, classified by the
+    # invariants above, must have the representative's rank.
+    def tangent_class(u, a, c, d, e, f, g):
+        if g:
+            if c * g - d * f:
+                return tangent_reps[0]
+            return tangent_reps[1] if g * u + d * e - a * f \
+                else tangent_reps[2]
+        if d and f:
+            return tangent_reps[3]
+        if d:
+            return tangent_reps[5] if e else tangent_reps[4]
+        if f:
+            return tangent_reps[7] if a else tangent_reps[6]
+        if a or e or c:
+            return (0, int(bool(a)), int(bool(c)), 0,
+                    int(bool(e)), 0, 0)
+        return tangent_reps[-1]
+    rep_rank = {coords: canon(tangent_pair + [xmat(*coords)])
+                for coords in tangent_reps}
+    mism = 0
+    for _ in range(200):
+        coords = tuple(rng.choice([0, 0, 1, -1, 2]) for _ in range(7))
+        if not any(coords):
+            continue
+        mism += canon(tangent_pair + [xmat(*coords)]) != \
+            rep_rank[tangent_class(*coords)]
+    print("tangent classification seeded check mismatches:", mism)
+    assert mism == 0
+    print("PASS: coordinate census + families + pair strata; line/secant/tangent strata proved by finite stabiliser orbits; uniform dim3 L>=12 remains CONJECTURED (pair-free S)")
