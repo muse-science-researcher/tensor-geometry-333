@@ -7,7 +7,7 @@
       "next": [
         "rank-22 decomposition search with structured seeds",
         "lower bound 22 via substitution/price geometry",
-        "L(S) refinement: dim2 uniform L>=14 settled (claim-022); dim3 uniform L>=12 open but reduced to canonical-Koszul kernel dim<=21 for non-line S (claim-023: coordinate census exact, families >=114, line type >=15 known-theorem; line/secant/tangent pair strata proved by finite stabiliser orbits 2026-12-19 (7/28/16 orbits, ranks >=114 off line completion), pair-free S remains); coordinate layers claim-018/019/020",
+        "L(S) refinement: dim2 uniform L>=14 settled (claim-022); dim3 uniform L>=12 settled 2026-12-19 (claim-023: pair strata by finite stabiliser orbits + degeneration/det-cubic argument for pair-free S; line orbit >=15 known-theorem); capacity table m(S)<=8/8/10 at r=22 (dim1/2/3) still does not exclude r=22; coordinate layers claim-018/019/020",
         "apolarity 17 certificate"
       ],
       "note": "Dimension-only capacity table m(S)<=8/9/12 (dim 1/2/3) plus rank counts cannot exclude r=22 (general-position all-rank-3 configuration witness, 2026-12-18); needs forced clustering, structure-refined L(S), or 3-factor simultaneous capacity. See docs/capacity-profile.md."

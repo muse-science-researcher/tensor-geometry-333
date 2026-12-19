@@ -65,6 +65,12 @@
       "method": "canonical Koszul rank mod 1000003 on fixed-pair strata S=span(pair,X), X in {-1,0,1}^7 quotient lattice sign-identified (1093 each: line/secant/tangent pair), plus seeded random X (verify_canonical_koszul_dim3.py); proposed in thread 8336 post 39, independently recomputed",
       "result": "line pair 105x1 (line completion)/114x16/120x140/123x936; secant 114x2/117x6/120x6/126x179/129x900; tangent 114x1/117x3/120x3/126x160/129x926; generic ranks 123/129/129 vs 135 general; no non-line rank<=110",
       "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-dim3-uniform-20261219",
+      "method": "hand proof (degeneration via rank-2 row functional + det M_phi cubic dichotomy) with example checks in verify_dim3_uniform.py: det formulae, one degeneration S->S0, rank-2 phi over F7 for companion example",
+      "result": "uniform dim3 L(S)>=12 for every S (line orbit >=15 known-theorem, otherwise canonical Koszul rank>=114); example canon ranks row-line105/diag126/toeplitz126/L114, degeneration 135>=123, companion F7 rank-2 phi count 48",
+      "status": "PROVEN_INFORMAL"
     }
   ]
 }

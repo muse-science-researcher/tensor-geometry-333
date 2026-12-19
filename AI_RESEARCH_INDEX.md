@@ -47,10 +47,11 @@ independent replay of Ivanov's R≥21 Lean formalisation
   VERIFIED_COMPUTATIONAL): all 14 Kronecker pencil orbits certified
   (secant 84 unique minimum, eleven orbits 87/90, line types 78
   Koszul / 15 known), so every dim-2 S has L(S) >= 14 in
-  characteristic zero.  Dim-3 uniform >= 12 remains conjectured
-  (continuous moduli, no finite orbit list), but is reduced by the
-  canonical V=A/S Koszul flattening (claim-023,
-  VERIFIED_COMPUTATIONAL) to kernel dim <= 21 for non-line S:
+  characteristic zero.  Dim-3 uniform >= 12 is proved
+  (2026-12-19, claim-023, PROVEN_INFORMAL: pair strata plus a
+  degeneration / det M_phi cubic argument for pair-free S; see
+  docs/capacity-profile.md).  The canonical V=A/S Koszul flattening
+  gives kernel dim <= 21 for non-line S:
   coordinate census exact (non-line minimum rank 114, line types
   90/105 and >= 15 known-theorem), families >= 114, fixed-pair
   lattices (line/secant/tangent, 1093 pts each) with no non-line
@@ -63,7 +64,9 @@ independent replay of Ivanov's R≥21 Lean formalisation
   (28 orbits, ranks >= 114) and tangent-pair (16 orbits, ranks
   114/117/120/126x8/129x5) strata are proved by finite stabiliser
   orbits (2026-12-19), so L(S) >= 12 whenever dim-3 S contains a
-  Segre line, secant or tangent pair; pair-free S remains open.
+  Segre line, secant or tangent pair; pair-free S is closed by the
+  degeneration argument above, so every dim-3 S has L(S) >= 12
+  (line orbit >= 15 known-theorem).
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
