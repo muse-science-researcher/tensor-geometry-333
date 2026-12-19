@@ -75,7 +75,7 @@
     {
       "id": "exp-canonical-koszul-dim4-20261219",
       "method": "canonical V=A/S Koszul rank mod 1000003 for all 126 dim-4 coordinate sets + transpose, seeded random/structured families, sparse hunt (verify_canonical_koszul_dim4.py)",
-      "result": "coordinate 57x45/66x45/69x36 (57 exactly full-row/col-plus-one and 2x2 blocks); random 90, upper-triangular min 66, common-kernel 72, sparse min 72; uniform dim4 L>=10 conjectured",
+      "result": "coordinate 57x45/66x45/69x36 (57 exactly full-row/col-plus-one and 2x2 blocks); random 90, upper-triangular min 66, common-kernel 72, sparse min 72; uniform dim4 L>=10 proved 2026-12-20 by torus degeneration (claim-024 PROVEN_INFORMAL); script extended with line representatives 57/60 and pivot examples, PASS",
       "status": "VERIFIED_COMPUTATIONAL"
     }
   ]

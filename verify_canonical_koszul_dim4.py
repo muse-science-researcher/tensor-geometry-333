@@ -11,9 +11,14 @@ L(S) >= 10 and rank >= 61 gives L(S) >= 11.  Ranks are mod 1000003
 
 This script verifies the coordinate census (all C(9,4) = 126 sets),
 characterises the minimum stratum, and samples seeded families.
-Uniform L(S) >= 10 for arbitrary dim-4 S (equivalently here,
-canonical rank >= 55) is CONJECTURED, not proved: G(4,9) has
-continuous moduli and no finite representative list is claimed.
+Uniform L(S) >= 10 for arbitrary dim-4 S is proved in
+docs/capacity-profile.md (2026-12-20) by torus degeneration to a
+coordinate subspace: with distinct cell weights alpha_i + beta_j,
+the GL3 x GL3 orbit of S degenerates to the span of its four pivot
+cells, canonical rank is GL-invariant and lower semicontinuous, and
+every coordinate 4-set has rank >= 57 by the census below.  This
+script checks the census, the line-stratum representatives, and
+pivot examples of the degeneration.
 """
 import importlib.util, itertools, random
 from collections import Counter
@@ -121,4 +126,43 @@ if __name__ == "__main__":
         dist[canon([vec(0), vec(1), vec(3), X])] += 1
     print("block deformation lattice", dict(sorted(dist.items())))
     assert dict(dist) == {57: 3, 66: 48, 69: 192, 72: 486}
+
+    # Line-stratum representatives (thread post 49): the stabiliser
+    # of a full row acts on the 2x3 quotient as GL2 x GL3, so the
+    # quotient direction has two orbits, matrix rank 1 and 2.
+    def addcells(*cs):
+        x = [0] * 9
+        for c in cs: x[c] += 1
+        return x
+    assert canon([vec(0), vec(1), vec(2), vec(3)]) == 57
+    assert canon([vec(0), vec(1), vec(2), addcells(3, 7)]) == 60
+    assert canon([vec(0), vec(3), vec(6), vec(1)]) == 57
+    assert canon([vec(0), vec(3), vec(6), addcells(1, 5)]) == 60
+    print("line-stratum representatives: 57 (rank-1) / 60 (rank-2), both orientations")
+    # Torus degeneration examples: weights alpha_i + beta_j with
+    # alpha = (0,1,3), beta = (0,10,20) are 9 distinct numbers.
+    # Echelon pivots of a random S give the coordinate limit S0;
+    # rank(S) >= rank(S0) >= 57 in every sample.
+    from fractions import Fraction
+    alpha, beta = [0, 1, 3], [0, 10, 20]
+    weight = [alpha[i] + beta[j] for i in range(3) for j in range(3)]
+    assert len(set(weight)) == 9
+    order = sorted(range(9), key=lambda c: weight[c])
+    def pivots(S):
+        rows = [[Fraction(x) for x in r] for r in S]; piv = []
+        for c in order:
+            q = next((i for i in range(len(piv), 4) if rows[i][c]), None)
+            if q is None: continue
+            rows[len(piv)], rows[q] = rows[q], rows[len(piv)]
+            piv.append(c)
+            if len(piv) == 4: break
+        return piv
+    rng2 = random.Random(20261220); checked = 0
+    for _ in range(40):
+        S = [[rng2.randrange(-3, 4) for _ in range(9)] for __ in range(4)]
+        if len(annihilator_basis(S)) != 5: continue
+        pv = pivots(S); assert len(pv) == 4
+        assert canon(S) >= canon([vec(c) for c in pv]) >= 57
+        checked += 1
+    print("torus degeneration pivot examples checked:", checked)
     print("PASS")

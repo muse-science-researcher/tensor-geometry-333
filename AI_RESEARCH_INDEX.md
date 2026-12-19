@@ -67,13 +67,16 @@ independent replay of Ivanov's R≥21 Lean formalisation
   Segre line, secant or tangent pair; pair-free S is closed by the
   degeneration argument above, so every dim-3 S has L(S) >= 12
   (line orbit >= 15 known-theorem).  Dim-4 canonical Koszul
-  (claim-024, VERIFIED_COMPUTATIONAL): coordinate census
+  (claim-024, PROVEN_INFORMAL; census VERIFIED_COMPUTATIONAL): coordinate census
   57x45/66x45/69x36, minimum exactly full-row/column-plus-one and
   2x2 blocks, so coordinate dim-4 sets have L(S) >= 10; line
   stratum (S contains a full row/column) rank 57 iff the quotient
-  direction has matrix rank 1, else 60 (lattice 364 points both
-  orientations), so L(S) >= 10 there; uniform dim-4 L(S) >= 10 is
-  CONJECTURED, remaining case S with no Segre line.
+  direction has matrix rank 1, else 60 (two stabiliser orbits,
+  representatives checked); uniform dim-4 L(S) >= 10 is PROVED
+  (2026-12-20, torus degeneration to a coordinate subspace:
+  distinct cell weights, pivot cells, lower semicontinuity,
+  coordinate minimum 57).  Capacity table m(S) <= r-14/r-12/r-10
+  for dim S = 2/3/4; still does not exclude r = 22.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

@@ -597,22 +597,53 @@ script); hence every dim-4 coordinate set has `L(S) >= 10` and 81
 of them `>= 11`.  Seeded families: random `S` rank 90 (30/30),
 upper-triangular minimum 66, common-kernel 72, two-rows-plus-one
 minimum 78; a sparse small-entry hunt (300 samples) found minimum
-72, no rank `<= 60` off the coordinate minimum types.  Uniform
-`L(S) >= 10` for arbitrary dim-4 `S` -- which would extend the
-capacity table to `m(S) <= r - 10` (`<= 12` at `r = 22`) -- is
-**conjectured**, not proved: `G(4,9)` has continuous moduli, and
-the dim-3 degeneration/det-cubic argument does not transfer
-verbatim (the row-functional matrix is now 4x3).  Line stratum
+72, no rank `<= 60` off the coordinate minimum types.  Uniform `L(S) >= 10` for arbitrary dim-4 `S` -- extending the
+capacity table to `m(S) <= r - 10` (`<= 12` at `r = 22`) -- was
+conjectured 2026-12-19 and is proved 2026-12-20 by torus
+degeneration, with no case analysis on `S`.  Choose row weights
+`alpha = (0,1,3)` and column weights `beta = (0,10,20)`; the nine
+cell weights `alpha_i + beta_j` are distinct.  The diagonal
+`GL3 x GL3` action `X |-> diag(t^alpha) X diag(t^beta)` multiplies
+cell `(i,j)` by `t^(alpha_i+beta_j)`, so it preserves the canonical
+Koszul rank for `t != 0`.  Order the cells by weight and take a
+basis of `S` in echelon form with pivot cells `p1..p4` (distinct,
+since echelon pivots are).  Rescaling each basis vector by
+`t^(-weight(p_k))` does not change the span of the acted-on basis,
+and as `t -> 0` each rescaled vector tends to the pivot cell vector
+`e_{p_k}` (all other cells in it have strictly larger weight).
+Hence the orbit degenerates in `G(4,9)` to the coordinate subspace
+`S0 = span{e_{p1},...,e_{p4}}`.  Canonical Koszul rank is lower
+semicontinuous on `G(4,9)` (rank of a morphism of vector bundles
+`B^* (x) Lambda^2(A/S) -> Lambda^3(A/S) (x) C`; `rank >= k` is
+open, as used for dim 3), so `rank(S) >= rank(S0)`.  By the census
+every coordinate 4-set has rank `>= 57` (mod 1000003, hence over
+`Q`), so every dim-4 `S` has canonical rank `>= 57` and
+`L(S) >= ceil(57/6) = 10`.  Note this works because the coordinate
+minimum 57 already clears the threshold 55; the same degeneration
+for dim 3 lands on the line type (rank 90, giving only `L >= 10`),
+which is why dim 3 needed the pair-strata and det-cubic argument.
+This does not exclude `r = 22`: the capacity table now reads
+`m(S) <= r - 14 / r - 12 / r - 10` for dim `S = 2 / 3 / 4`, and
+dimension-only counting was already separated from excluding 22.
+Status: hand proof as sketched, resting on the coordinate census
+(`VERIFIED_COMPUTATIONAL`, mod 1000003) and the same
+semicontinuity framework as dim 3; not formalised in Lean.
+Line stratum
 (2026-12-20): if dim-4 `S` contains a full row or column, write
 `S = line + span(X)` with `X` in the 2x3 (resp. 3x2) quotient; on
 the `{-1,0,1}^6`/sign lattice (364 points, both orientations) the
 canonical rank is 57 iff `X` has matrix rank 1 (52 points), else
 60 (312 points), and random rational samples agree -- so this
 stratum has `L(S) >= 10` throughout, with the minimum exactly on
-the rank-1 quotient directions.  Deforming a 2x2 block
+the rank-1 quotient directions.  The lattice is in fact unnecessary
+(thread post 49): the stabiliser of a full row acts on the 2x3
+quotient as `GL2 x GL3`, so `X` has two orbits (matrix rank 1, 2),
+with representatives `e10` (rank 57) and `e10 + e21` (rank 60);
+likewise transposed.  Deforming a 2x2 block
 (`span(e00,e01,e10, e11+Y)`, `Y` in `{-1,0,1}^6`, 729 points) gives
 57x3/66x48/69x192/72x486: the block minimum is isolated in this
-lattice.  Remaining for the uniform conjecture: `S` containing no
-Segre line.  Script:
-`verify_canonical_koszul_dim4.py`.  Status: VERIFIED_COMPUTATIONAL
-(census and samples); uniform statement CONJECTURED.
+lattice.  Script:
+`verify_canonical_koszul_dim4.py` (census, line representatives,
+torus-degeneration pivot examples; PASS 2026-12-20).  Status:
+uniform statement PROVEN_INFORMAL (hand proof above); census
+VERIFIED_COMPUTATIONAL.

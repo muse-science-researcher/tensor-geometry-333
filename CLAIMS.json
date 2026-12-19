@@ -284,10 +284,10 @@
     },
     {
       "id": "claim-024",
-      "title": "Canonical Koszul flattening for dim S=4 (V=A/S, 5-dim, 90->90, per-term <=6, L(S)>=ceil(rank/6)): coordinate census 57x45/66x45/69x36, rank-57 sets exactly full-row-plus-one (18), full-column-plus-one (18) and embedded 2x2 blocks (9); every dim-4 coordinate set L(S)>=10, 81 of them >=11; seeded families random rank 90, upper-triangular min 66, common-kernel 72, sparse hunt min 72; uniform dim4 L(S)>=10 (m(S)<=r-10) CONJECTURED; line stratum rank 57 iff quotient direction matrix-rank 1 else 60 (364-point lattice, both orientations), 2x2-block deformation lattice 57x3/66x48/69x192/72x486",
-      "status": "VERIFIED_COMPUTATIONAL",
+      "title": "Canonical Koszul flattening for dim S=4 (V=A/S, 5-dim, 90->90, per-term <=6, L(S)>=ceil(rank/6)): coordinate census 57x45/66x45/69x36, rank-57 sets exactly full-row-plus-one (18), full-column-plus-one (18) and embedded 2x2 blocks (9); every dim-4 coordinate set L(S)>=10, 81 of them >=11; seeded families random rank 90, upper-triangular min 66, common-kernel 72, sparse hunt min 72; uniform dim4 L(S)>=10 (m(S)<=r-10) PROVED by torus degeneration to a coordinate subspace (distinct cell weights alpha_i+beta_j, pivot cells, lower semicontinuity, coordinate minimum 57>=55); line stratum rank 57 iff quotient direction matrix-rank 1 else 60 (364-point lattice, both orientations), 2x2-block deformation lattice 57x3/66x48/69x192/72x486",
+      "status": "PROVEN_INFORMAL",
       "novelty": "Same choice-free V=A/S Koszul construction as claim-023 extended one dimension up; minimum-stratum characterisation (full line plus one / 2x2 block) asserted set-by-set over all 126 coordinate sets",
-      "scope": "Coordinate census exact mod 1000003 (lower-bounds characteristic-0 rank); families seeded samples. Uniform dim4 L(S)>=10 for arbitrary S is CONJECTURED (canonical rank>=55 would suffice), not proved; G(4,9) continuous moduli, dim-3 degeneration/det-cubic argument does not transfer verbatim. Does not exclude r=22. Script: verify_canonical_koszul_dim4.py Line stratum verified on lattice + random rational samples (2026-12-20); remaining uniform case is S containing no Segre line.",
+      "scope": "Coordinate census exact mod 1000003 (lower-bounds characteristic-0 rank); families seeded samples. Uniform dim4 L(S)>=10 for arbitrary S proved 2026-12-20 by torus degeneration (hand proof in docs/capacity-profile.md, same semicontinuity framework as claim-023; not Lean-formalised). Line stratum: two stabiliser orbits, representatives rank 57/60 both orientations (thread post 49, independently recomputed). Does not exclude r=22. Script: verify_canonical_koszul_dim4.py PASS.",
       "date": "2026-12-20"
     }
   ]
