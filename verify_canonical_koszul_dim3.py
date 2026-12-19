@@ -173,4 +173,40 @@ if __name__ == "__main__":
             vals[canon(pair + [X])] += 1
         print(name, "random X:", dict(sorted(vals.items())))
         assert vals.most_common(1)[0][0] == generic and min(vals) >= 114
+    # Line-pair rank-114 locus (2026-12-19): in the lattice, rank 114
+    # holds iff X has zero third column and its lower 2x2 block
+    # [[c1,c2],[c4,c5]] has rank <= 1 (16 points, no mismatches).
+    # Seeded samples agree: X rank-1 supported in columns 0-1 gives
+    # 114 (59/59), X general supported in columns 0-1 gives 123
+    # (58/60, exceptions rank-1 lower block), X general gives 123.
+    pair, comp = strata[0][1], strata[0][2]
+    n114 = mism = 0
+    for coeffs in itertools.product([-1, 0, 1], repeat=7):
+        if all(c == 0 for c in coeffs):
+            continue
+        if next(c for c in coeffs if c) < 0:
+            continue
+        X = [sum(coeffs[k] * comp[k][i] for k in range(7)) for i in range(9)]
+        rk = canon(pair + [X])
+        cond = (coeffs[0] == 0 and coeffs[3] == 0 and coeffs[6] == 0
+                and coeffs[1] * coeffs[5] == coeffs[2] * coeffs[4])
+        n114 += rk == 114
+        mism += (rk == 114) != cond
+    print("line-pair 114 locus: n114", n114, "mismatches", mism)
+    assert n114 == 16 and mism == 0
+    vals = Counter()
+    for _ in range(60):
+        u = [rng.randrange(-5, 6) for _ in range(3)]
+        w = [rng.randrange(-5, 6) for _ in range(2)]
+        if not any(u) or not any(w):
+            continue
+        X = [0] * 9
+        for i in range(3):
+            for j in range(2):
+                X[i * 3 + j] = u[i] * w[j]
+        if not any(X[3:]):
+            continue  # X in span(pair): dim S < 3, excluded
+        vals[canon(pair + [X])] += 1
+    print("X rank1 cols01:", dict(sorted(vals.items())))
+    assert set(vals) == {114}
     print("PASS: coordinate census + families + pair strata; uniform dim3 L>=12 remains CONJECTURED")

@@ -397,3 +397,12 @@ sample evidence, not a proof; the intermediate target is the
 line-pair family `X in P^6` minus the completion point, rank
 `>= 114` by an explicit minor.  Script:
 `verify_canonical_koszul_dim3.py`.
+
+Line-pair rank-114 locus (2026-12-19): in the lattice above, rank
+114 holds iff `X` has zero third column and its lower `2x2` block
+has rank `<= 1` (the 16 points, no mismatches); seeded samples
+agree (rank-1 `X` supported in columns 0-1: 114; general such `X`:
+123).  So on this stratum the kernel jumps to 21 exactly when `S`
+lies in the common-kernel subspace (third column zero) with the
+third direction rank-1 modulo the pair -- a concrete locus for the
+explicit-minor target.  Computational evidence, not a proof.
