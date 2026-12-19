@@ -406,3 +406,25 @@ agree (rank-1 `X` supported in columns 0-1: 114; general such `X`:
 lies in the common-kernel subspace (third column zero) with the
 third direction rank-1 modulo the pair -- a concrete locus for the
 explicit-minor target.  Computational evidence, not a proof.
+
+The rank-114 locus is a single `GL3 x GL3` orbit (thread 8336
+post 42, independently recomputed and extended): the L-tromino type
+`span(e00, e01, e10)`.  On the line-pair stratum the locus is the
+Segre quadric `P1 x P1` inside the third-column-zero `P3` of the
+`P6` quotient coordinates; modulo the pair, `X` is rank 1 with
+image in `span(e1, e2)` and functional supported on columns 0-1,
+and row/column mixing sends it to `e10` while preserving
+`span(e00, e01)`, so every quadric point (continuous parameters
+included) has rank exactly 114 by GL invariance.  The secant
+lattice minima (`X = e10, e01`) and the tangent minimum
+(`X = e01`, giving `span(e00, e01+e10, e01) = span(e00, e01, e10)`)
+are the same orbit, and the 36 coordinate rank-114 sets are exactly
+the L-trominoes (2 rows x 2 columns, one corner omitted).
+Seeded checks: quadric points 40/40 rank 114, random GL images of
+the L type 30/30 rank 114, generic perturbations jump to 135.
+The converse -- rank 114 implies this orbit, equivalently rank
+`>= 117` off it (line type excepted) -- is verified on the
+coordinate census and pair lattices but remains unproved on all of
+`G(3,9)`; the explicit-minor target is now a family of 114-minors
+covering `P6` minus the completion point, nonzero also on the
+quadric.

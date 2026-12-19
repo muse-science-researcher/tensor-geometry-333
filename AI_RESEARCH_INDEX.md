@@ -54,7 +54,12 @@ independent replay of Ivanov's R≥21 Lean formalisation
   coordinate census exact (non-line minimum rank 114, line types
   90/105 and >= 15 known-theorem), families >= 114, fixed-pair
   lattices (line/secant/tangent, 1093 pts each) with no non-line
-  rank <= 110 and generic stratum ranks 123/129/129.
+  rank <= 110 and generic stratum ranks 123/129/129.  The rank-114
+  locus is one GL3xGL3 orbit, the L-tromino span(e00,e01,e10)
+  (line-pair locus = Segre quadric P1xP1; secant/tangent minima
+  and all 36 coordinate 114 sets are the same orbit); rank >= 117
+  off this orbit is verified on census/lattices, unproved on
+  G(3,9).
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

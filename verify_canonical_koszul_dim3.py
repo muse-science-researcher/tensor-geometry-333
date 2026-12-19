@@ -209,4 +209,88 @@ if __name__ == "__main__":
         vals[canon(pair + [X])] += 1
     print("X rank1 cols01:", dict(sorted(vals.items())))
     assert set(vals) == {114}
+    # Rank-114 locus is one GL3xGL3 orbit (thread 8336 post 42,
+    # independently recomputed and extended here): the L-tromino type
+    # S = span(e00, e01, e10).  On the line-pair stratum the locus
+    # above is the Segre quadric P1xP1 (third column zero, lower 2x2
+    # determinant zero, in P6 quotient coordinates); modulo the pair
+    # X is rank 1 with image in span(e1,e2) and functional supported
+    # on columns 0-1, and row/column mixing sends it to e10 while
+    # preserving span(e00,e01).  Hence every point of the quadric
+    # (continuous parameters included) has rank exactly 114, since
+    # the canonical rank is a GL invariant and the coordinate type
+    # has rank 114.  The converse (rank 114 => on this orbit) is
+    # checked on the coordinate census and the pair lattices, not
+    # proved on all of G(3,9).
+    def is_L(cells):
+        return (len({p for p, q in cells}) == 2
+                and len({q for p, q in cells}) == 2)
+    mism = sum((canon([vec([c]) for c in cells]) == 114) != is_L(cells)
+               for cells in itertools.combinations(cells9, 3))
+    print("coordinate rank114 == L-tromino (36 sets): mismatches", mism)
+    assert mism == 0
+    L = [vec([(0, 0)]), vec([(0, 1)]), vec([(1, 0)])]
+    assert canon(L) == 114
+    # Seeded points on the quadric, with arbitrary first row added.
+    vals = Counter()
+    for _ in range(40):
+        u = [0, rng.randrange(-5, 6), rng.randrange(-5, 6)]
+        w = [rng.randrange(-5, 6), rng.randrange(-5, 6)]
+        if not any(u[1:]) or not any(w):
+            continue
+        X = [0] * 9
+        X[0], X[1] = rng.randrange(-5, 6), rng.randrange(-5, 6)
+        for i in range(3):
+            for j in range(2):
+                X[i * 3 + j] += u[i] * w[j]
+        vals[canon(pair + [X])] += 1
+    print("quadric points (seeded):", dict(sorted(vals.items())))
+    assert set(vals) == {114}
+    # The secant/tangent lattice minima are the same orbit:
+    # secant X = e10 or e01 gives span(e00,e11,e10) / its transpose
+    # (row permutation of L); tangent X = e01 gives
+    # span(e00, e01+e10, e01) = L itself.
+    for name, pair2, comp2, expect_hits in [
+            ("secant", strata[1][1], strata[1][2],
+             {(1, 0, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0, 0)}),
+            ("tangent", strata[2][1], strata[2][2],
+             {(1, 0, 0, 0, 0, 0, 0)})]:
+        hits = set()
+        for coeffs in itertools.product([-1, 0, 1], repeat=7):
+            if not any(coeffs) or next(c for c in coeffs if c) < 0:
+                continue
+            X = [sum(coeffs[k] * comp2[k][i] for k in range(7))
+                 for i in range(9)]
+            if canon(pair2 + [X]) == 114:
+                hits.add(coeffs)
+        print(name, "lattice 114 hits:", sorted(hits))
+        assert hits == expect_hits
+    # Random GL3xGL3 images of L keep rank 114; generic small
+    # perturbations jump to the general value 135 (seeded).
+    def rand_gl():
+        while True:
+            M = [[rng.randrange(-3, 4) for _ in range(3)]
+                 for _ in range(3)]
+            det = (M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1])
+                   - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0])
+                   + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]))
+            if det % P:
+                return M
+    def apply_gl(S, A, B):
+        out = []
+        for v in S:
+            X = [[v[i * 3 + j] for j in range(3)] for i in range(3)]
+            Y = [[sum(A[i][k] * X[k][l] * B[j][l]
+                      for k in range(3) for l in range(3))
+                  for j in range(3)] for i in range(3)]
+            out.append([Y[i][j] for i in range(3) for j in range(3)])
+        return out
+    vals = Counter(canon(apply_gl(L, rand_gl(), rand_gl()))
+                   for _ in range(30))
+    print("random GL images of L:", dict(sorted(vals.items())))
+    assert set(vals) == {114}
+    vals = Counter(canon([[1000 * x + rng.randrange(-3, 4) for x in v]
+                          for v in L]) for _ in range(60))
+    print("perturbed L:", dict(sorted(vals.items())))
+    assert set(vals) == {135}
     print("PASS: coordinate census + families + pair strata; uniform dim3 L>=12 remains CONJECTURED")
