@@ -647,3 +647,38 @@ lattice.  Script:
 torus-degeneration pivot examples; PASS 2026-12-20).  Status:
 uniform statement PROVEN_INFORMAL (hand proof above); census
 VERIFIED_COMPUTATIONAL.
+
+### Canonical Koszul flattening, dims 5 and 6 (claim-025, 2026-12-20)
+
+The torus degeneration above is dimension-free, and thread post 51
+pointed out it extends the uniform table two steps further, with the
+pivot existence made strict: ordering cells by weight, the subspaces
+`S_c = {x in S : x vanishes on cells before c}` drop in dimension by
+at most one per cell and by `dim S` in total, so at each dropping cell
+`p` there is an element of `S` whose minimum-weight support cell is
+exactly `p`; those elements form a basis, rescaling by `t^(-w(p))`
+sends each to `e_p` as `t -> 0` (other support cells have strictly
+larger weight), and `rank >= k` being open gives
+`rank(S) = rank(S_t) >= rank(S_0)` for the pivot coordinate subspace
+`S_0`, likewise transposed.  The same `V = A/S` Koszul map then gives,
+from the coordinate censuses (mod 1000003, `max(rank(S), rank(S^T))`,
+independently recomputed in `verify_canonical_koszul_dim56.py`):
+
+- dim 5 (`V` 4-dimensional, map 54 -> 36, per-term at most
+  `C(3,2) = 3`): census `24x9/27x45/30x72` (single orientation
+  `21x18/24x27/27x27/30x54`), so every dim-5 `S` has canonical
+  max-rank `>= 24` and `L(S) >= ceil(24/3) = 8`, `m(S) <= r-8`
+  (`<= 14` at `r = 22`).
+- dim 6 (`V` 3-dimensional, map 27 -> 9, per-term at most
+  `C(2,2) = 1`): census `6x36/9x48` (single orientation
+  `3x3/6x54/9x27`), so every dim-6 `S` has `L(S) >= 6`,
+  `m(S) <= r-6` (`<= 16` at `r = 22`).
+
+Dim 7 would make `V` 2-dimensional and `Lambda^3 V = 0`, so this
+`p = 2` canonical map is vacuous there: the dimension-only capacity
+table `m(S) <= r-14/r-12/r-10/r-8/r-6` for dim `S = 2/3/4/5/6` is
+now closed, and (as separated earlier) still does not exclude
+`r = 22`.  Status: PROVEN_INFORMAL (hand proof as sketched, resting
+on the coordinate censuses, VERIFIED_COMPUTATIONAL mod 1000003);
+not formalised in Lean.  Proposed in thread post 51, independently
+recomputed here.

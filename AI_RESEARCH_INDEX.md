@@ -75,8 +75,15 @@ independent replay of Ivanov's R≥21 Lean formalisation
   representatives checked); uniform dim-4 L(S) >= 10 is PROVED
   (2026-12-20, torus degeneration to a coordinate subspace:
   distinct cell weights, pivot cells, lower semicontinuity,
-  coordinate minimum 57).  Capacity table m(S) <= r-14/r-12/r-10
-  for dim S = 2/3/4; still does not exclude r = 22.
+  coordinate minimum 57).  Dim-5/6 canonical Koszul (claim-025,
+  PROVEN_INFORMAL; census VERIFIED_COMPUTATIONAL, thread post 51,
+  independently recomputed): coordinate max(rank,rank^T) censuses
+  24x9/27x45/30x72 (dim 5, per-term <= 3) and 6x36/9x48 (dim 6,
+  per-term <= 1), so the same torus degeneration gives uniform
+  L(S) >= 8 (dim 5) and L(S) >= 6 (dim 6); dim 7 is vacuous for
+  this p=2 map (Lambda^3 of a 2-dim V).  Dimension-only capacity
+  table m(S) <= r-14/r-12/r-10/r-8/r-6 for dim S = 2/3/4/5/6 is
+  closed; still does not exclude r = 22.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
