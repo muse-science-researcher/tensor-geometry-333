@@ -428,3 +428,55 @@ coordinate census and pair lattices but remains unproved on all of
 `G(3,9)`; the explicit-minor target is now a family of 114-minors
 covering `P6` minus the completion point, nonzero also on the
 quadric.
+
+Line-pair and secant-pair strata proved by finite stabiliser orbits
+(2026-12-19): the lattice evidence above is upgraded to a proof for
+two of the three pair strata, because the stabiliser of the pair in
+`GL3 x GL3` has finitely many orbits on the `P6` of third directions
+and the canonical rank is a GL invariant.  Checking representatives
+therefore checks the whole stratum; no explicit 114-minor family is
+needed on these strata.
+
+*Line pair* `S = span(e00, e01, X)`.  Write `X` modulo the pair as
+`(a, B)` with `a = x02` and `B` the lower `2x3` block, columns
+`B0, B1, B2`.  The stabiliser acts by: `B -> D B h^T` with
+`D in GL2`, `(B0, B1)` mixed by `GL2` and shifted by multiples of
+`B2`, `B2` scaled; and `a -> h22 (alpha a + u.B2)` with `u` free.
+Hence: if `B2 != 0` then `a` is killable and the orbit is determined
+by `rank B` (1 or 2); if `B2 = 0`, `B != 0`, the orbit is determined
+by `rank [B0 B1]` (1 or 2) and whether `a = 0`; if `B = 0` it is the
+line completion.  Seven orbits, canonical ranks: completion 105,
+`B2 != 0` rank 1: 120, rank 2: 123, `B2 = 0` rank 1 `a = 0`: 114
+(the L-tromino orbit), rank 1 `a != 0`: 120, rank 2: 123 either way.
+So on the whole line-pair stratum the rank is in `{105, 114, 120,
+123}`, 105 only at the completion (Segre line type, `L >= 15`
+known-theorem) and 114 only on the L orbit; in particular
+`L(S) >= 12` for every dim-3 `S` containing a Segre line pair.
+
+*Secant pair* `S = span(e00, e11, X)`, quotient coordinates
+`x01, x02, x10, x12, x20, x21, x22`.  The stabiliser (identity
+component) scales rows/columns and shifts `x02, x12` by multiples of
+`x22`, `x20, x21` by multiples of `x22`, `x01` by multiples of `x02`
+and `x21`, `x10` by multiples of `x12` and `x20`.  If `x22 != 0` the
+shifts kill `x02, x12, x20, x21`, and the reduced invariants
+`x01 - x02 x21 / x22`, `x10 - x12 x20 / x22` are each 0 or scalable
+to 1: 4 orbits, ranks 126/129.  If `x22 = 0` the zero pattern of
+`(x02, x12, x20, x21)` is the invariant, `x01` is killable iff `x02`
+or `x21` is nonzero, `x10` iff `x12` or `x20` is nonzero: 24 further
+orbits.  All 28 representatives have rank `>= 114` (distribution
+`114x2, 117x2, 120x2, 126x10, 129x12`), minimum exactly at
+`X = e01, e10`, the L-tromino orbit.  So every dim-3 `S` containing
+two rank-1 matrices with distinct row and column factors (a secant
+pair) also has `L(S) >= 12` via canonical rank `>= 114`.
+
+Representatives are checked in `verify_canonical_koszul_dim3.py`.
+Status: the orbit classification is a hand proof (sketched above);
+representative ranks are `VERIFIED_COMPUTATIONAL` (mod 1000003,
+lower-bounding characteristic-0 rank).  Remaining for uniform dim-3
+`L >= 12`: the tangent-pair stratum `span(e00, e01+e10, X)` (finite
+stabiliser orbits expected by the same method, case split not yet
+written) and, the real remainder, `S` containing no such pair at all
+-- over an algebraic closure a general `S` contains no rank-1 matrix,
+so pair strata alone cannot close the uniform statement; the
+kernel-dimension `<= 21` statement on all of `G(3,9)` minus the line
+type remains conjectured.

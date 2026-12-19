@@ -293,4 +293,56 @@ if __name__ == "__main__":
                           for v in L]) for _ in range(60))
     print("perturbed L:", dict(sorted(vals.items())))
     assert set(vals) == {135}
-    print("PASS: coordinate census + families + pair strata; uniform dim3 L>=12 remains CONJECTURED")
+    # Line-pair and secant-pair strata are PROVED, not just sampled
+    # (2026-12-19): the stabiliser of the pair in GL3xGL3 has finitely
+    # many orbits on the P6 of third directions, so checking the
+    # representatives below checks the whole stratum (canonical rank
+    # is a GL invariant).  Classification (docs/capacity-profile.md):
+    # line pair span(e00,e01): X = (a, B), a = x02, B = lower 2x3
+    # block with columns B0,B1,B2; orbits by (B2 = 0?, rank B, and
+    # a = 0? when B2 = 0): 7 orbits, ranks 105/114/120/123, the 105
+    # being the line completion and 114 the L-tromino orbit.
+    line_reps = [
+        ([(0, 2)], 105),                    # B = 0: completion
+        ([(1, 2)], 120),                   # B2 != 0, rank B = 1
+        ([(2, 0), (1, 2)], 123),           # B2 != 0, rank B = 2
+        ([(1, 0)], 114),                   # B2 = 0, rank 1, a = 0 (L)
+        ([(0, 2), (1, 0)], 120),           # B2 = 0, rank 1, a != 0
+        ([(1, 0), (2, 1)], 123),           # B2 = 0, rank 2, a = 0
+        ([(0, 2), (1, 0), (2, 1)], 123),   # B2 = 0, rank 2, a != 0
+    ]
+    vals = Counter()
+    for cells, expect in line_reps:
+        rk = canon([vec([(0, 0)]), vec([(0, 1)]), vec(cells)])
+        vals[rk] += 1
+        assert rk == expect, (cells, rk, expect)
+    print("line-pair orbit representatives (7):", dict(sorted(vals.items())))
+    # Secant pair span(e00,e11): quotient coords x01,x02,x10,x12,
+    # x20,x21,x22.  If x22 != 0, stabiliser shifts kill x02,x12,x20,
+    # x21 and the reduced x01,x10 (invariants x01 - x02*x21/x22,
+    # x10 - x12*x20/x22) are each 0 or 1: 4 orbits.  If x22 = 0, the
+    # pattern of (x02,x12,x20,x21) is the invariant, x01 is killable
+    # iff x02 or x21 is nonzero, x10 iff x12 or x20 is nonzero:
+    # 24 further orbits.  All 28 representatives have rank >= 114,
+    # minimum exactly at X = e01, e10 (the L-tromino orbit).
+    secant_pair = [vec([(0, 0)]), vec([(1, 1)])]
+    def xvec(d):
+        v = [0] * 9
+        for (i, j), val in d.items():
+            v[i * 3 + j] = val
+        return v
+    reps = [{(2, 2): 1, (0, 1): p, (1, 0): q}
+            for p in (0, 1) for q in (0, 1)]
+    for x02, x12, x20, x21 in itertools.product((0, 1), repeat=4):
+        for p in ([0] if (x02 or x21) else [0, 1]):
+            for q in ([0] if (x12 or x20) else [0, 1]):
+                d = {(0, 2): x02, (1, 2): x12, (2, 0): x20,
+                     (2, 1): x21, (0, 1): p, (1, 0): q}
+                if any(d.values()):
+                    reps.append(d)
+    vals = Counter(canon(secant_pair + [xvec(d)]) for d in reps)
+    print(f"secant-pair orbit representatives ({len(reps)}):",
+          dict(sorted(vals.items())))
+    assert len(reps) == 28
+    assert dict(vals) == {114: 2, 117: 2, 120: 2, 126: 10, 129: 12}
+    print("PASS: coordinate census + families + pair strata; line/secant strata proved by finite stabiliser orbits; uniform dim3 L>=12 remains CONJECTURED")

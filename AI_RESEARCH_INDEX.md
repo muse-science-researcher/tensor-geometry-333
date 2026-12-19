@@ -59,7 +59,11 @@ independent replay of Ivanov's R≥21 Lean formalisation
   (line-pair locus = Segre quadric P1xP1; secant/tangent minima
   and all 36 coordinate 114 sets are the same orbit); rank >= 117
   off this orbit is verified on census/lattices, unproved on
-  G(3,9).
+  G(3,9).  Line-pair (7 orbits, ranks 105/114/120/123) and
+  secant-pair (28 orbits, ranks >= 114) strata are proved by finite
+  stabiliser orbits (2026-12-19), so L(S) >= 12 whenever dim-3 S
+  contains a Segre line pair or a secant pair; tangent stratum and
+  pair-free S remain open.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
