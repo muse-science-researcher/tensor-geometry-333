@@ -602,6 +602,17 @@ minimum 78; a sparse small-entry hunt (300 samples) found minimum
 capacity table to `m(S) <= r - 10` (`<= 12` at `r = 22`) -- is
 **conjectured**, not proved: `G(4,9)` has continuous moduli, and
 the dim-3 degeneration/det-cubic argument does not transfer
-verbatim (the row-functional matrix is now 4x3).  Script:
+verbatim (the row-functional matrix is now 4x3).  Line stratum
+(2026-12-20): if dim-4 `S` contains a full row or column, write
+`S = line + span(X)` with `X` in the 2x3 (resp. 3x2) quotient; on
+the `{-1,0,1}^6`/sign lattice (364 points, both orientations) the
+canonical rank is 57 iff `X` has matrix rank 1 (52 points), else
+60 (312 points), and random rational samples agree -- so this
+stratum has `L(S) >= 10` throughout, with the minimum exactly on
+the rank-1 quotient directions.  Deforming a 2x2 block
+(`span(e00,e01,e10, e11+Y)`, `Y` in `{-1,0,1}^6`, 729 points) gives
+57x3/66x48/69x192/72x486: the block minimum is isolated in this
+lattice.  Remaining for the uniform conjecture: `S` containing no
+Segre line.  Script:
 `verify_canonical_koszul_dim4.py`.  Status: VERIFIED_COMPUTATIONAL
 (census and samples); uniform statement CONJECTURED.

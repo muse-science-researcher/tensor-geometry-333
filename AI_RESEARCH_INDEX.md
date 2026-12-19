@@ -69,8 +69,11 @@ independent replay of Ivanov's R≥21 Lean formalisation
   (line orbit >= 15 known-theorem).  Dim-4 canonical Koszul
   (claim-024, VERIFIED_COMPUTATIONAL): coordinate census
   57x45/66x45/69x36, minimum exactly full-row/column-plus-one and
-  2x2 blocks, so coordinate dim-4 sets have L(S) >= 10; uniform
-  dim-4 L(S) >= 10 is CONJECTURED.
+  2x2 blocks, so coordinate dim-4 sets have L(S) >= 10; line
+  stratum (S contains a full row/column) rank 57 iff the quotient
+  direction has matrix rank 1, else 60 (lattice 364 points both
+  orientations), so L(S) >= 10 there; uniform dim-4 L(S) >= 10 is
+  CONJECTURED, remaining case S with no Segre line.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
