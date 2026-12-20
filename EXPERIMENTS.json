@@ -125,6 +125,12 @@
       "method": "full coordinate census 84^3 flattening bounds with factor-shape conditioning; minimum-weight pivot triples of aligned and 60 seeded random integer subspace triples over random torus weights (verify_three_factor_pivot_shapes.py); census from thread 8336 post 69 independently recomputed",
       "result": "Distribution {3:1620,4:17658,5:107784,6:465642} matches post 69; minimizers all straight/L (216/1296/108), perm factor bound>=5, stair>=4; aligned triple pivot bound 3 at 500/500 weights, random triples best pivot bound 6 in 60/60 (claim-035 PROVEN_INFORMAL)",
       "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-pivot-shape-patterns-20261221",
+      "method": "full coordinate census 84^3 grouped by (#permutation,#stair) factor shapes; bound-4 shape multisets; additive-weight smallest-three sampling (20,000 weights) and random-basis pivot sampling (40,000 cases) (verify_pivot_shape_patterns.py); post 71 strengthenings independently recomputed",
+      "result": "Pattern minima 3,4,4,5/5,5,6/6,6/6; >=2 perm factors all bound 6 (8640), stair x3 {5:2160,6:44496}, union >=1 perm {5:21384,6:96768}; smallest three cells always straight/L; 109 perm/stair pivots each certify dependency among three smallest cells (claim-036 PROVEN_INFORMAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
     }
   ]
 }

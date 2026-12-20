@@ -377,6 +377,14 @@
       "novelty": "Full census and minimizer shapes from thread 8336 post 69 (independently recomputed here, exact match); shape-conditioned bounds (perm>=5, stair>=4) and the pivot lift to general subspaces added here",
       "scope": "Hand degeneration argument in docs/capacity-profile.md; verify_three_factor_pivot_shapes.py PASS (full census, seeded pivot sampling). Not Lean-formalised. Does not exclude r=22.",
       "date": "2026-12-21"
+    },
+    {
+      "id": "claim-036",
+      "title": "Pivot-shape pattern table by (#permutation factors, #stair factors): minimum flattening bound 3,4,4,5 / 5,5,6 / 6,6 / 6, so bound <=4 iff no permutation factor and at most two stair factors (19,278 triples); at least two permutation factors force bound 6 (8,640 triples) and three stair factors force >=5 (post 71, recomputed). Additive-order lemma: cell weights p_i-q_j form a sum matrix, so the three smallest cells are always straight/L; a permutation or stair pivot therefore certifies a dependency among the three smallest cells, and generic subspaces have only straight/L pivots. Residual rank <=4 forces every generic pivot triple to have no permutation factor and at most two stair factors",
+      "status": "PROVEN_INFORMAL",
+      "novelty": "Two strengthened cases, union counting and limit-identification detail from thread 8336 post 71 (independently recomputed here, exact match); full pattern table, bound-4 shape multisets and additive-order lemma added here",
+      "scope": "Hand argument in docs/capacity-profile.md; verify_pivot_shape_patterns.py PASS (full census pattern table, 20,000-weight and 40,000-case pivot sampling). Not Lean-formalised. Necessary conditions only; does not exclude r=22.",
+      "date": "2026-12-21"
     }
   ]
 }

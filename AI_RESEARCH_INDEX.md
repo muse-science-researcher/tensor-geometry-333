@@ -142,6 +142,12 @@ independent replay of Ivanov's R≥21 Lean formalisation
   factor >=4. Every generic torus pivot triple's bound
   lower-bounds residual rank, so residual 3 forces all pivots to
   be aligned minimizers; random triples reach pivot bound 6.
+  Pivot-shape patterns (claim-036, PROVEN_INFORMAL): pattern
+  minima by (#perm,#stair) factors 3,4,4,5/5,5,6/6,6/6; bound
+  <=4 iff no perm factor and <=2 stair factors. Additive-order
+  lemma: weights p_i-q_j make the three smallest cells always
+  straight/L, so a perm/stair pivot certifies a dependency among
+  them; generic subspaces have only straight/L pivots.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

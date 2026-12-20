@@ -1048,3 +1048,47 @@ Lean-formalised.  Does not exclude `r = 22`.  Next: whether
 "all pivots minimizers" plus the two-factor tight classification
 (claim-033, global components open) pins the residual-3 locus,
 or a direct apolarity/second-substitution input.
+
+### Pivot-shape pattern table and additive-order lemma (claim-036)
+
+Post 71 independently recomputed claim-035, corrected the
+counting (`{5:7128, 6:35208}` is one fixed factor
+permutation-shaped; the union over factors is 118,152 triples
+`{5:21384, 6:96768}`), strengthened two cases (at least two
+permutation factors force bound 6, 8,640 triples all 6; three
+stair factors force `>= 5`, `{5:2160, 6:44496}`), and made the
+limit identification in the pivot lift explicit (generic weights
+avoid finitely many hyperplanes, quotient identifications converge
+to the coordinate projections, flattening rank is lower
+semicontinuous).  All recomputed here and completed to the full
+pattern table by (#permutation factors, #stair factors):
+minimum bound is 3,4,4,5 for (0,0..3), 5,5,6 for (1,0..2), and 6
+whenever at least two factors are permutation-shaped (full
+distributions in `verify_pivot_shape_patterns.py`).  Hence bound
+`<= 4` iff no permutation factor and at most two stair factors
+(19,278 triples), so residual rank `<= 4` forces every generic
+pivot triple to have no permutation factor and at most two stair
+factors.  Bound exactly 4 shape multisets: `L+L+L` 4,320,
+`L+stair+straight` and `L+L+stair` 3,888 each,
+`L+L+straight` 2,592, `L+stair+stair` 1,296,
+`L+straight+straight` and `stair+stair+straight` 648 each,
+`stair+straight+straight` 324, `straight x3` 54.
+
+Additive-order lemma: one factor's cell weights are
+`w_ij = p_i - q_j`, a sum matrix `P_i + C_j` after sorting.
+The three smallest cells are always a straight line or an
+L-tromino ((2,2) in sorted position exceeds both (1,2) and
+(2,1), so it is never among the three smallest).  The greedy
+pivot takes the three smallest cells whenever independent, so a
+permutation or stair pivot certifies a linear dependency among
+the three smallest cells of that subspace at that weight; for a
+generic subspace every pivot is straight/L and only alignment of
+the three pivots matters.  Sampled: 20,000 random weights
+(smallest three always straight/L) and 40,000 random-basis pivot
+cases (109 permutation/stair pivots, each with the certified
+dependency).  Necessary conditions only: all-pivot-minimizer does
+not imply residual rank 3 (post 71).  Status: PROVEN_INFORMAL
+(census VERIFIED_COMPUTATIONAL, hand lemma, pivot lift as
+claim-035); not Lean-formalised.  Does not exclude `r = 22`.
+Next: classify `(S,T,U)` meeting the all-pivot necessary
+condition, or combine with the Koszul conditions.
