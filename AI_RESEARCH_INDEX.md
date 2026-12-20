@@ -168,6 +168,15 @@ independent replay of Ivanov's R≥21 Lean formalisation
   L vanish) yet (generic,skew,skew) keeps maximal Koszul ranks
   and (skew,skew,skew) has 84 at p=2, still residual >=9: hitting
   is far from sufficient, the Koszul drop binds.
+  Koszul drop across structured families (claim-039,
+  VERIFIED_COMPUTATIONAL): 15 families x (X,X,X)/(generic,X,X)/
+  (generic,generic,X), all 3 Koszul directions. One special
+  factor never drops below bound 9; two reach 8 only for
+  strict-upper and fixed-image-line; commutative subalgebras
+  (diag/circulant/poly-nilpotent) still bound 9 with two factors
+  (one direction stays 90), 6 with three; skew XXX still 9.
+  Coordinate triples always bound <=8 (flattening 6 mostly
+  Koszul 7). Residual <=8 needs two very special aligned factors.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

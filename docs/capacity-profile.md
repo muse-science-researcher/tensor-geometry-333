@@ -1170,3 +1170,37 @@ VERIFIED_COMPUTATIONAL, openness argument by hand); not
 Lean-formalised.  Does not exclude `r = 22`.  Next: which
 vanishing patterns force a Koszul drop of the required size, or
 a direct description of the residual-`<= 8` locus.
+
+### Koszul drop across structured families (claim-039)
+
+Which structured families of 3-planes force the Koszul drop
+(p=2 rank from 90 to <= 80 in every Koszul direction) that
+residual rank <= 8 requires?  Seeded representatives X of 15
+families, patterns (X,X,X) / (generic,X,X) / (generic,generic,X),
+Koszul bound max over directions and p of ceil(rank/C(5,p)),
+mod 1000003 (`verify_koszul_families.py` PASS; maximality at a
+point is open on each family's parameter space):
+
+- One special factor never suffices in this list: every
+  (generic,generic,X) still has bound 9.
+- Two special factors suffice only for strict-upper-triangular
+  and fixed-image-line (bound 8).  The 3-dimensional commutative
+  subalgebras (diagonal, circulant, polynomials in a nilpotent;
+  identical tables) still give bound 9 for (generic,X,X): one
+  Koszul direction stays at 90 while another drops to 78, so all
+  three directions must be checked.
+- Three special factors: bound 6 for the commutative
+  subalgebras and fixed-image-line, 3 for strict-upper, but still
+  9 for skew-symmetric (p=2 rank 84), upper-triangular-generic /
+  two-rows / fixed-kernel (87), two-cols (84), and maximal 90
+  for symmetric-generic, traceless-generic, det-tangent-generic,
+  contains-E00-generic, zero-diagonal-generic.
+- Coordinate triples (300 seeded samples): Koszul bound always
+  <= 8; flattening bound 6 comes with Koszul bound 7 in 158/226
+  samples, 8 in 27/226, 6 in 41/226.
+
+Among structured families, residual rank <= 8 needs at least two
+very special, aligned factors.  Status: VERIFIED_COMPUTATIONAL
+(seeded representatives; openness remark by hand); not
+Lean-formalised.  Does not exclude r = 22.  Next: a classification
+of the residual-<=8 locus, or two-factor global components.

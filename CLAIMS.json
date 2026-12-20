@@ -401,6 +401,14 @@
       "novelty": "Correction of claim-037 generic consequence, hitting quantification and generic Koszul bound from thread 8336 post 75 (independently recomputed, exact match); cover-size structure (90/6, 162/12), skew-symmetric realizability and its Koszul insufficiency added here",
       "scope": "Hand openness argument in docs/capacity-profile.md; verify_hitting_koszul.py PASS (finite hitting branch-and-bound 16894 nodes, mod 1000003 Koszul ranks, seeded generic example with all 84 Pluecker coordinates nonzero per factor). Not Lean-formalised. Necessary conditions only; does not exclude r=22.",
       "date": "2026-12-21"
+    },
+    {
+      "id": "claim-039",
+      "title": "Koszul drop across structured families of 3-planes: for seeded representatives X of 15 families (skew, diagonal/circulant/poly-nilpotent commutative subalgebras, strict-upper, upper-triangular/two-rows/two-cols/fixed-kernel/symmetric/traceless/det-tangent/contains-E00/zero-diagonal generic, fixed-image-line), the Koszul bound max over 3 directions and p of ceil(rank/C(5,p)) for (X,X,X)/(generic,X,X)/(generic,generic,X) is: one special factor never drops below 9; two special factors reach 8 only for strict-upper and fixed-image-line, while commutative subalgebras still give 9 for (generic,X,X) (one direction stays 90, another drops to 78); three factors give 6 for subalgebras and fixed-image-line, 3 for strict-upper, but 9 for skew (84), several support/kernel families (84-87) and maximal 90 for symmetric/traceless/det-tangent/contains-E00/zero-diagonal generic. Coordinate triples (300 samples) always have Koszul bound <=8, flattening 6 mostly with Koszul 7 (158/226)",
+      "status": "VERIFIED_COMPUTATIONAL",
+      "novelty": "New here; extends claim-038 (generic maximal Koszul, skew insufficient) to a family table and all three Koszul directions",
+      "scope": "verify_koszul_families.py PASS (mod 1000003, seeded integer representatives; maximality at a point is open on each family parameter space). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+      "date": "2026-12-21"
     }
   ]
 }

@@ -143,6 +143,12 @@
       "method": "cover sizes of 126 Pluecker coordinates over 756 bound-6 / 1404 bound>=4 generic pivot triples; exact hitting branch-and-bound; Koszul ranks mod 1000003 for seeded generic (all 84 minors nonzero), skew-symmetric, mixed and aligned-minimiser triples (verify_hitting_koszul.py); post 75 independently recomputed",
       "result": "Line coordinates hit 90/162, L coordinates 6/12; residual <=5 needs >=9 vanishings, <=3 needs >=12, both sharp. Generic Koszul ranks maximal 6,36,90,90,36,6 (residual >=9); skew plane 6/6 lines + 30/36 L vanish but (generic,skew,skew) Koszul maximal and (skew,skew,skew) p=2 rank 84, still residual >=9 (claim-038 PROVEN_INFORMAL)",
       "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-koszul-families-20261221",
+      "method": "Koszul bound (all 3 directions, p=1..4, mod 1000003) for seeded representatives of 15 structured 3-plane families in patterns (X,X,X)/(generic,X,X)/(generic,generic,X), plus 300 seeded coordinate triples (verify_koszul_families.py)",
+      "result": "One special factor never below bound 9; two special factors reach 8 only for strict-upper and fixed-image-line; commutative subalgebras (diag/circulant/poly-nilpotent, identical tables) bound 9/6 for two/three factors; skew XXX still 9 (84); coordinate triples always <=8, flattening 6 mostly Koszul 7 (158/226) (claim-039 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
     }
   ]
 }
