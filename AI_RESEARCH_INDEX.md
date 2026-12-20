@@ -97,6 +97,13 @@ independent replay of Ivanov's R≥21 Lean formalisation
   [10,8,7]] for dims1-3 across two factors, union caps at r=22
   [[10,11,12],[11,12,14],[12,14,15]]; dim(3,3) minimizers 72
   (36 S-full-column / 36 T-full-row), still exactly 7 mod 1000003.
+  j-profile stratification (claim-029, PROVEN_INFORMAL): dim(3,3)
+  bound 7 only at anti-aligned concentrated profile
+  {(2,0),(1,0),(0,3)}, 72 minimizer pairs (full row/column +
+  L-tromino), all other profiles >= 8; dim(2,3) bound 8 only at
+  {(1,0),(1,0),(0,3)}, 9 pairs, others >= 9; rational minimizer
+  values exactly 7/8.  Capacity-tight (S,T) must degenerate to
+  minimizers under every weight choice; classification open.
   Still does not exclude r=22.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.

@@ -780,3 +780,48 @@ subspaces in different factors capture at most 15 of 22 terms
 between them, not 10 + 10), but it still does not exclude `r = 22`:
 a general-position configuration satisfies it with slack.  Next:
 three-factor version, or structure of the minimizer pairs.
+
+### j-profile stratification of two-factor capacity (claim-029, 2026-12-20)
+
+Thread post 57 independently recomputed claim-028, identified the
+minimizer shapes, and suggested stratifying by the contracted-index
+profile.  For coordinate `S, T` let `s_j` be the number of cells of
+`S` in column `j` and `t_j` the number of cells of `T` in row `j`;
+the joint j-profile is the multiset `{(s_j, t_j)}`.  Census
+(`verify_two_factor_jprofile.py`, PASS; GF(2) Koszul bound, both
+orientations, all `p`):
+
+- dim (3,3): bound 7 occurs only at the anti-aligned concentrated
+  profile `{(2,0),(1,0),(0,3)}` (up to swapping `S/T`), and there
+  only for 72 of 108 pairs: `T` a full row and `S` an L-tromino
+  (row and column profiles both `(2,1,0)`) in the two columns
+  different from the full-row index (36), or the transpose (36).
+  The other 36 pairs of that profile (transversal type) have bound
+  9.  Every other j-profile has bound `>= 8`.
+- dim (2,3): bound 8 occurs only at profile `{(1,0),(1,0),(0,3)}`,
+  9 of 27 pairs (`T` a full row, `S` two cells of one row in the
+  other two columns); every other profile has bound `>= 9`.
+
+Exactness over `Q` (post 57's point, independently recomputed): a
+dim-(3,3) minimizer representative has strong-orientation Koszul
+ranks `33,69,69,33` at `p=1..4` over `Q`, value exactly 7 (weak
+orientation `<= 6`); a dim-(2,3) minimizer representative has value
+exactly 8.  A mod-`p` value alone would not cap the
+characteristic-0 value; the rational ranks do, and all minimizers
+are index-permutation images of the representatives.  So this
+Koszul method cannot raise the bound on the minimizer pairs.
+
+Structural corollary: Koszul rank is lower semicontinuous under
+the simultaneous torus degeneration of claim-028, so the bound of
+any pivot limit pair lower-bounds the original `(S,T)`.  Hence if
+`dim S = dim T = 3` and the residual rank equals 7 (capacity
+tight), every simultaneous torus degeneration of `(S,T)` (any
+weights with distinct A-cell and B-cell weights) lands on one of
+the 72 minimizer pairs; in particular every pivot j-profile is
+anti-aligned concentrated.  Similarly dim-(2,3) tightness
+(residual rank 8) forces every pivot limit to be one of the 9
+minimizers.  Which `(S,T)` satisfy this for all weight choices is
+open, and is the structural question this stratification leaves.
+Status: PROVEN_INFORMAL (corollary) resting on the census
+(VERIFIED_COMPUTATIONAL); not Lean-formalised; does not exclude
+`r = 22`.

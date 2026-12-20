@@ -321,6 +321,14 @@
       "novelty": "Simultaneous (two-factor) extension of claim-023..027 one-factor capacity table, after claim-027 showed dimension-only one-factor bounds are method-exhausted",
       "scope": "Hand proof in docs/capacity-profile.md resting on GF(2) coordinate census (GF(2) rank lower-bounds characteristic-0 rank for {0,+-1} matrices), VERIFIED_COMPUTATIONAL; not Lean-formalised. Does not exclude r=22 (general-position configuration satisfies with slack). Script: verify_two_factor_capacity.py PASS.",
       "date": "2026-12-20"
+    },
+    {
+      "id": "claim-029",
+      "title": "j-profile stratification of two-factor capacity: for coordinate S,T with s_j=#S in column j, t_j=#T in row j, dim(3,3) Koszul bound 7 occurs only at anti-aligned concentrated profile {(2,0),(1,0),(0,3)} (up to S/T swap), 72/108 pairs (36 T-full-row + S L-tromino in other two columns, 36 transpose; other 36 transversal pairs bound 9), all other profiles >=8; dim(2,3) bound 8 only at {(1,0),(1,0),(0,3)}, 9/27 pairs, others >=9; minimizer representatives have exact rational Koszul value 7 (strong ranks 33,69,69,33) resp. 8, so method cannot raise minimizer pairs; corollary: capacity-tight (dim3,3 residual rank 7 / dim2,3 rank 8) forces every simultaneous torus degeneration pivot limit to be a minimizer pair",
+      "status": "PROVEN_INFORMAL",
+      "novelty": "Stratification suggested in thread 8336 post 57 (minimizer shapes and rational ranks independently recomputed here, matching); structural refinement of claim-028 toward near-optimal decomposition shape",
+      "scope": "Census GF(2) Koszul bound both orientations all p + exact rational representative ranks, VERIFIED_COMPUTATIONAL; tightness corollary hand proof in docs/capacity-profile.md via lower semicontinuity under claim-028 degeneration; not Lean-formalised. Which (S,T) are tight for all weight choices is open. Does not exclude r=22. Script: verify_two_factor_jprofile.py PASS.",
+      "date": "2026-12-20"
     }
   ]
 }
