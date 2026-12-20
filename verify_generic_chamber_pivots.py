@@ -36,7 +36,8 @@ Results asserted below:
 
 Consequence (hand argument in the docs): if S,T,U are all generic
 (all Pluecker coordinates nonzero), some chamber has pattern bound
-6, so the residual rank is 6.  Residual rank <= 5 (resp. <= 3)
+6, so the residual flattening bound is 6 (not residual rank 6;
+corrected in claim-038, where Koszul ranks give residual >= 9).  Residual rank <= 5 (resp. <= 3)
 forces, for every bound-6 (resp. bound >= 4) chamber, at least one
 factor's Pluecker coordinate on its three smallest cells to vanish.
 Necessary conditions only; does not exclude r = 22.

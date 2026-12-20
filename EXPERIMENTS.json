@@ -135,7 +135,13 @@
     {
       "id": "exp-generic-chamber-pivots-20261221",
       "method": "gap-pattern feasibility by explicit integer gap examples (gaps 1..6); pivot-triple flattening bound for 25 patterns x 216 orderings of (p,q,r); full 84^3 census bound-4 shape multisets; 20,000 random weights (verify_generic_chamber_pivots.py); post 73 independently recomputed",
-      "result": "25/27 patterns feasible (all-row/all-col infeasible); bound depends only on pattern: 10 patterns 3, 6 patterns 4, 9 patterns 6, never 5; distinct generic pivot triples 3024 {3:1620,4:648,6:756}, bound-3 = all minimisers; generic (S,T,U) residual rank 6 (claim-037 PROVEN_INFORMAL)",
+      "result": "25/27 patterns feasible (all-row/all-col infeasible); bound depends only on pattern: 10 patterns 3, 6 patterns 4, 9 patterns 6, never 5; distinct generic pivot triples 3024 {3:1620,4:648,6:756}, bound-3 = all minimisers; generic (S,T,U) residual flattening bound 6 (corrected, claim-038) (claim-037 PROVEN_INFORMAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-hitting-koszul-20261221",
+      "method": "cover sizes of 126 Pluecker coordinates over 756 bound-6 / 1404 bound>=4 generic pivot triples; exact hitting branch-and-bound; Koszul ranks mod 1000003 for seeded generic (all 84 minors nonzero), skew-symmetric, mixed and aligned-minimiser triples (verify_hitting_koszul.py); post 75 independently recomputed",
+      "result": "Line coordinates hit 90/162, L coordinates 6/12; residual <=5 needs >=9 vanishings, <=3 needs >=12, both sharp. Generic Koszul ranks maximal 6,36,90,90,36,6 (residual >=9); skew plane 6/6 lines + 30/36 L vanish but (generic,skew,skew) Koszul maximal and (skew,skew,skew) p=2 rank 84, still residual >=9 (claim-038 PROVEN_INFORMAL)",
       "status": "VERIFIED_COMPUTATIONAL"
     }
   ]

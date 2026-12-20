@@ -154,8 +154,20 @@ independent replay of Ivanov's R≥21 Lean formalisation
   bound depends only on pattern (10x3, 6x4, 9x6, never 5) over all
   216 orderings; 3,024 generic pivot triples {3:1620,4:648,6:756}
   with bound-3 = all minimisers. All-generic (S,T,U) has residual
-  rank 6; residual <=5/<=3 forces Pluecker vanishings hitting
-  every bound-6 / bound>=4 chamber.
+  flattening bound 6 (corrected from "rank 6" in claim-038);
+  residual <=5/<=3 forces Pluecker vanishings hitting every
+  bound-6 / bound>=4 chamber.
+  Hitting numbers and Koszul ranks (claim-038, PROVEN_INFORMAL):
+  line coordinates hit 90/162 of the bound-6 / bound>=4 pivot
+  triples, L coordinates only 6/12, so residual <=5 needs >=9
+  vanishings and residual <=3 needs >=12 (both sharp; exact
+  branch-and-bound). Generic residual Koszul ranks are maximal
+  6,36,90,90,36,6, so generic residual rank >=9 and residual <=8
+  forces p=2 Koszul rank 90 -> <=80. The sharp hitting pattern is
+  Grassmannian-realizable (skew-symmetric plane: 6/6 lines, 30/36
+  L vanish) yet (generic,skew,skew) keeps maximal Koszul ranks
+  and (skew,skew,skew) has 84 at p=2, still residual >=9: hitting
+  is far from sufficient, the Koszul drop binds.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

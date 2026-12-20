@@ -1116,11 +1116,57 @@ shape multisets were recomputed from the full census and match.
 
 Consequence: if `S,T,U` are all generic (every Pluecker coordinate
 nonzero), the pivot in each chamber is the three smallest cells
-(post 73), some chamber has pattern bound 6, and the residual rank
-is 6.  Residual rank `<= 5` forces, in every bound-6 chamber, at
-least one factor's Pluecker coordinate on its three smallest cells
-to vanish; residual rank `<= 3` forces the same in every chamber
-of bound `>= 4`.  So the classification problem is now: which
-Pluecker vanishing patterns (subject to the Grassmannian relations)
-hit all bad chambers.  Necessary conditions only; `r = 22` is not
-excluded.
+(post 73) and some chamber has pattern bound 6, so the residual
+flattening bound is 6.  (An earlier version said "residual rank
+is 6"; post 75 corrected this -- see claim-038 below, where Koszul
+ranks give residual rank `>= 9` generically.)  Residual rank
+`<= 5` forces, in every bound-6 chamber, at least one factor's
+Pluecker coordinate on its three smallest cells to vanish;
+residual rank `<= 3` forces the same in every chamber of bound
+`>= 4`.  So the classification problem is now: which Pluecker
+vanishing patterns (subject to the Grassmannian relations) hit
+all bad chambers, compatibly with the Koszul conditions.
+Necessary conditions only; `r = 22` is not excluded.
+
+### Hitting numbers and Koszul ranks (claim-038)
+
+Post 75 recomputed claim-037, corrected the consequence above,
+and quantified the hitting condition; all recomputed here, with a
+realizability check added (`verify_hitting_koszul.py` PASS).  The
+126 relevant Pluecker coordinates (42 per factor: 6 lines, 36
+L-trominoes) hit the 756 bound-6 pivot triples 90 times each
+(lines) or 6 times each (L), and the 1,404 bound-`>= 4` triples
+162 (lines) or 12 (L) times.  Hence residual rank `<= 5` needs at
+least `ceil(756/90) = 9` vanishings -- sharp, e.g. the 6 lines of
+`T` plus the 3 horizontal lines of `S` -- and residual rank
+`<= 3` needs at least 12: exact branch-and-bound (16,894 nodes)
+shows no 11 coordinates cover the 1,404, and the 6 lines of `T`
+plus the 6 lines of `U` do.
+
+Koszul side: for a residual tensor in `6 (x) 6 (x) 6` the Koszul
+map `wedge^p A* (x) B* -> wedge^(p+1) A* (x) C` has rank at most
+`r * C(5,p)` when the residual rank is `r` (one term contributes
+`C(5,p)`).  A seeded integer example with all 84 Pluecker
+coordinates of each factor nonzero mod 1000003 has maximal Koszul
+ranks `6,36,90,90,36,6`, so on the open set where those minors
+are nonzero the residual rank is at least `90/10 = 9`; residual
+rank `<= 8` already forces the `p = 2` Koszul rank from 90 down
+to `<= 80`.
+
+Hitting is realizable but far from sufficient.  The
+skew-symmetric 3-plane `span(E01-E10, E02-E20, E12-E21)` has all
+6 line coordinates and 30 of 36 L coordinates vanishing (only
+8/84 minors nonzero), so the sharp 12-vanishing pattern (lines
+of `T` and `U`) occurs on the Grassmannian.  Yet
+`(generic, skew, skew)` still has maximal Koszul ranks
+`6,36,90,90,36,6` (residual rank `>= 9`), and
+`(skew, skew, skew)` has `6,35,84,84,35,6`, still `>= 9` since
+`84 > 80`.  The binding condition is the Koszul drop, not the
+vanishing count.  Sanity: the aligned minimiser (strictly upper
+triangular in all factors) has flattening ranks `3,3,3` and
+Koszul ranks `3,15,30,30,15,3 = 3*C(5,p)`.  Status:
+PROVEN_INFORMAL (finite hitting check and mod-p rank computation
+VERIFIED_COMPUTATIONAL, openness argument by hand); not
+Lean-formalised.  Does not exclude `r = 22`.  Next: which
+vanishing patterns force a Koszul drop of the required size, or
+a direct description of the residual-`<= 8` locus.
