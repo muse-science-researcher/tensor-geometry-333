@@ -107,6 +107,12 @@
       "method": "analytic Phi_p tensors on Hom(S,S^perp)xHom(T,T^perp) tangent coordinates at type-A minimizer; exact rational PSD check of Q_3-4(I-P_orbit); seeded multi-start L-BFGS (analytic gradients) for sigma_1/sigma_2 extrema on 30-dim transverse slice and pure S/T subspaces (verify_tangent_cone_slice.py); slice optimisation from thread 8336 post 63 independently recomputed",
       "result": "Q_3 kernel = 6-dim orbit tangent, next eigenvalue 4 (x8), Q_3-4(I-P_orbit) PSD exact; slice max sigma_1(Phi_3)=sqrt3 attained at |v_S|=1/sqrt3,|v_T|=sqrt(2/3), min sigma_2=0.5007; pure S max sigma_1=1, pure T sqrt2; weak/strong p=5 induced singular values agree",
       "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-tangent-cone-proof-20261220",
+      "method": "exact rational nullspace/eigenspace of half-integer Q_3 at type-A minimizer (sympy) + 300 seeded random pure S/T directions sigma_1 sanity check (verify_tangent_cone_proof.py); proof from thread 8336 post 65 independently recomputed",
+      "result": "ker Q_3 dim6, eigenvalue-4 eigenspace dim8 purely T-directional; random pure S max sigma_1 0.9712<=1, pure T 1.1650<=sqrt3; with hand pure bounds sigma_1<=a+sqrt3 b this proves tangent cone = orbit tangent and local orbit exhaustion (claim-033 PROVEN_INFORMAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
     }
   ]
 }

@@ -353,6 +353,14 @@
       "novelty": "Slice optimisation and proof route from thread 8336 post 63 (independently recomputed here, matching); exact quadratic-form inequality and S/T operator-norm split added here",
       "scope": "verify_tangent_cone_slice.py PASS: analytic derivative in fixed pivot gauge, exact sympy PSD check of rounded half-integer Q_3 (float deviation 4.4e-16; separate exact rational computation confirmed denominators <=2), seeded multi-start L-BFGS for sigma_1/sigma_2 extrema. Pure S/T operator-norm bounds are numerical, not proved; orbit exhaustion of tight locus remains open. Not Lean-formalised. Does not exclude r=22.",
       "date": "2026-12-20"
+    },
+    {
+      "id": "claim-033",
+      "title": "Tangent cone of Koszul-tight locus at type-A minimizer equals 6-dim orbit tangent space, and tight locus coincides with type-A orbit locally (type B by transpose): pure S bound sigma_1(Phi_3(v_S))<=|v_S| via row-split partial isometries, pure T bound sigma_1(Phi_3(v_T))<=sqrt3|v_T| via orthonormal v_{i2} wedge estimate, equality case a=1/2,Q_3=4 excluded since eigenvalue-4 eigenspace of Q_3 is 8-dim purely T-directional; global other components open",
+      "status": "PROVEN_INFORMAL",
+      "novelty": "Pure-bound proof and equality-case exclusion from thread 8336 post 65 (independently recomputed here, matching, in column-permuted labelling); local-exhaustion slice argument made explicit here",
+      "scope": "Hand proof in docs/capacity-profile.md; exact rational eigenspace check (ker Q_3 dim6, eigenvalue-4 eigenspace dim8, zero S-coordinates) and random pure-bound sanity checks in verify_tangent_cone_proof.py PASS. Not Lean-formalised. Does not exclude r=22.",
+      "date": "2026-12-20"
     }
   ]
 }

@@ -926,3 +926,43 @@ Koszul map (`verify_tangent_cone_slice.py`, PASS):
 Status: VERIFIED_COMPUTATIONAL with one exact inequality; orbit
 exhaustion of the tight locus is still open.  Does not exclude
 `r = 22`.
+
+### Tangent cone = orbit tangent, local exhaustion (claim-033, 2026-12-20)
+
+Thread post 65 closed the remaining step of claim-032.  The pure
+bounds are structural, already before projecting to
+`ker -> coker` (projections are contractions).  Write
+`a = |v_S|`, `b = |v_T|`.
+
+- Pure `S`: `M'_S = sum_{(i,j) in S} (d^{ij} wedge .) (x) beta^_{ij}`
+  with `beta^_{ij} : W* -> C`, `phi |-> sum_k phi_{jk} c_{ik}`, a
+  partial isometry supported on row `j`.  Splitting input by
+  `W*`-rows and output by `C`-rows (both orthogonal), each term has
+  norm `<= |d^{ij}| |X_j|` and the coefficient matrix has operator
+  norm `<=` its Frobenius norm `a`.  So `sigma_1(Phi_3(v_S)) <= a`.
+- Pure `T`: `M'_T X = sum_k Y_k`,
+  `Y_k = sum_i (v_{i2} wedge omega_k) (x) c_{ik}` with
+  `|omega_k| <= |e^{(k)}| |X|`.  The `Y_k` lie in distinct
+  `C`-columns, the `v_{i2}` are orthonormal in `V`, and
+  `|Y_k|^2 = 3|omega_k|^2 - sum_i (v_{i2}.omega_k)^2
+  <= 3|omega_k|^2`.  So `sigma_1(Phi_3(v_T)) <= sqrt(3) b`
+  (`sqrt(2)` numerically, claim-032; `sqrt(3)` suffices).
+
+Equality case: a unit slice direction with `rank Phi_3(v) <= 1`
+would force `Q_3(v) = sigma_1^2 >= 4` (claim-032) and
+`sigma_1 <= a + sqrt(3) b <= 2`, hence equality throughout:
+`a = 1/2`, `Q_3(v) = 4`.  But `Q_3(v) = 4` on the slice puts `v` in
+the eigenvalue-4 eigenspace of `Q_3`, which is 8-dimensional and
+purely `T`-directional (exact rational arithmetic,
+`verify_tangent_cone_proof.py` PASS), so `a = 0`, contradiction.
+Hence `rank Phi_3(v) >= 2` off the orbit tangent: the tangent cone
+of the Koszul-tight locus at the representative is exactly the
+6-dimensional orbit tangent space.  By group invariance and the
+local slice theorem (a transverse slice meets the locus only at the
+representative near it, else a unit secant direction would lie in
+slice intersect tangent cone), the tight locus coincides with the
+type-A orbit near the representative; type B by transposition.
+Whether other components exist globally is open.
+
+Status: PROVEN_INFORMAL (hand proof above; exact-arithmetic inputs
+in `verify_tangent_cone_proof.py`).  Does not exclude `r = 22`.

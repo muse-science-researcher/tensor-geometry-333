@@ -118,9 +118,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   ||Phi_3(v)||_F^2 >= 4 dist(v,orbit tangent)^2 (half-integer Q_3,
   rational PSD check); numerically max sigma_1(Phi_3)=sqrt3 on the
   unit 30-dim slice, min sigma_2 about 0.5007, operator norm splits
-  as pure S <=1 / pure T <=sqrt2, so proving the pure bounds (or
-  sigma_1<2) would give tangent cone = orbit tangent locally.
-  Still does not exclude r=22.
+  as pure S <=1 / pure T <=sqrt2.
+  Tangent cone closed locally (claim-033, PROVEN_INFORMAL): pure
+  bounds sigma_1(Phi_3(v_S))<=|v_S| and sigma_1(Phi_3(v_T))<=
+  sqrt3|v_T| proved structurally, equality case excluded by exact
+  Q_3 eigenvalue-4 eigenspace (8-dim, purely T-directional), so
+  tangent cone = orbit tangent and tight locus = type-A orbit
+  near the representative (type B by transpose); global other
+  components open. Still does not exclude r=22.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
