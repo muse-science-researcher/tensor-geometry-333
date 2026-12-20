@@ -825,3 +825,39 @@ open, and is the structural question this stratification leaves.
 Status: PROVEN_INFORMAL (corollary) resting on the census
 (VERIFIED_COMPUTATIONAL); not Lean-formalised; does not exclude
 `r = 22`.
+
+### Continuous Koszul-tight families (claim-030, 2026-12-20)
+
+Thread post 59 observed that the dim-(3,3) minimizers are not
+isolated.  Type A: a hyperplane `J` in the contracted index space
+`K^3`, a line `l1` in `J`, a 2-plane `U` in the first index space, a
+line `l2` in `U`, and `m = J^perp`; set
+`S = U (x) l1 + l2 (x) J`, `T = m (x) K^3`.  With `P` sending
+`(U, l2)` to `(span(e0,e1), e0)` and `Q` sending `(m, l1, J)` to
+`(e_t, span(a), span(a,b))`, the symmetry `A: X |-> P X Q^{-1}`,
+`B: Y |-> Q Y`, `C: Z |-> P Z` sends `(S, T)` to a coordinate
+minimizer pair, so the Koszul value is exactly 7 on the whole family
+(strong ranks `33,69,69,33`).  The relation `m = J^perp` is
+essential and preserved: `S` transforms by `Q^{-T}` on the contracted
+index, `T` by `Q`.  Type B is the transpose.  The parameter space
+`(J, l1, U, l2)` has dimension `2+1+2+1 = 6` and is compact, so each
+type is a closed 6-dimensional orbit; the two types are disjoint
+(type A has `S` inside `U (x) J`, `dim U = 2`; type B has
+`S = K^3 (x) m'`, which cannot fit).  Intrinsically, type A is:
+`T = m (x) K^3` and `S` a hyperplane in `U (x) J` (`J = m^perp`)
+whose defining functional on `U (x) J ~= M_2` has rank 1.  By lower
+semicontinuity every simultaneous torus degeneration of such a pair
+lands on a coordinate minimizer, answering claim-029's question in
+one direction: non-coordinate pairs can be tight for all weights.
+Dim-(2,3) analogue: `S = l2 (x) J`, `T = m (x) K^3`, `m = J^perp`
+(4 parameters), Koszul value exactly 8.
+`verify_two_factor_tight_family.py` (PASS) recomputes the Koszul
+ranks for general subspaces mod 1000003: coordinate representatives
+and 5 seeded random integer symmetry images per family, ranks
+constant (`33,69,69,33` / `18,45,54,30` dim (3,3);
+`42,114,156,114` / `24,60,70,36` dim (2,3)).
+Status: PROVEN_INFORMAL (symmetry argument) with computational
+confirmation; not Lean-formalised.  Open: whether the two orbits
+exhaust the Koszul-tight locus, and whether the residual rank itself
+equals 7 resp. 8 on the family (only the Koszul value is pinned).
+Does not exclude `r = 22`.

@@ -329,6 +329,14 @@
       "novelty": "Stratification suggested in thread 8336 post 57 (minimizer shapes and rational ranks independently recomputed here, matching); structural refinement of claim-028 toward near-optimal decomposition shape",
       "scope": "Census GF(2) Koszul bound both orientations all p + exact rational representative ranks, VERIFIED_COMPUTATIONAL; tightness corollary hand proof in docs/capacity-profile.md via lower semicontinuity under claim-028 degeneration; not Lean-formalised. Which (S,T) are tight for all weight choices is open. Does not exclude r=22. Script: verify_two_factor_jprofile.py PASS.",
       "date": "2026-12-20"
+    },
+    {
+          "id": "claim-030",
+          "title": "Continuous Koszul-tight families for two-factor capacity: dim(3,3) type A S=U(x)l1+l2(x)J, T=m(x)K^3 with J hyperplane in contracted index space, l1 in J, U 2-plane, l2 in U, m=J^perp (6 parameters), and transpose type B, are closed disjoint 6-dim symmetry orbits mapping to claim-029 coordinate minimizers, Koszul value exactly 7 (strong ranks 33,69,69,33), so every simultaneous torus degeneration lands on a minimizer; intrinsically T=m(x)K^3 and S a hyperplane in U(x)J with rank-1 defining functional; dim(2,3) analogue S=l2(x)J, T=m(x)K^3 (4 parameters) value exactly 8",
+          "status": "PROVEN_INFORMAL",
+          "novelty": "Continuous family observed in thread 8336 post 59 (independently recomputed here, matching); closedness/disjointness/intrinsic form and dim(2,3) analogue added here; structural refinement of claim-029",
+          "scope": "Symmetry argument in docs/capacity-profile.md; general-subspace Koszul ranks mod 1000003 for coordinate representatives + 5 seeded random integer symmetry images per family (verify_two_factor_tight_family.py PASS), VERIFIED_COMPUTATIONAL confirmation. Whether the two orbits exhaust the Koszul-tight locus, and whether residual rank itself equals 7/8 on the family, open. Not Lean-formalised. Does not exclude r=22.",
+          "date": "2026-12-20"
     }
   ]
 }

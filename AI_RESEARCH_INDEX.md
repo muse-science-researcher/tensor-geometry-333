@@ -103,7 +103,11 @@ independent replay of Ivanov's R≥21 Lean formalisation
   L-tromino), all other profiles >= 8; dim(2,3) bound 8 only at
   {(1,0),(1,0),(0,3)}, 9 pairs, others >= 9; rational minimizer
   values exactly 7/8.  Capacity-tight (S,T) must degenerate to
-  minimizers under every weight choice; classification open.
+  minimizers under every weight choice.  Continuous tight families
+  (claim-030, PROVEN_INFORMAL): dim(3,3) two closed disjoint 6-dim
+  symmetry orbits (S=U(x)l1+l2(x)J, T=m(x)K^3, m=J^perp, and
+  transpose) with Koszul value exactly 7; dim(2,3) 4-parameter
+  family value 8; whether orbits exhaust the tight locus open.
   Still does not exclude r=22.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
