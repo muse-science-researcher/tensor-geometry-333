@@ -113,6 +113,12 @@
       "method": "exact rational nullspace/eigenspace of half-integer Q_3 at type-A minimizer (sympy) + 300 seeded random pure S/T directions sigma_1 sanity check (verify_tangent_cone_proof.py); proof from thread 8336 post 65 independently recomputed",
       "result": "ker Q_3 dim6, eigenvalue-4 eigenspace dim8 purely T-directional; random pure S max sigma_1 0.9712<=1, pure T 1.1650<=sqrt3; with hand pure bounds sigma_1<=a+sqrt3 b this proves tangent cone = orbit tangent and local orbit exhaustion (claim-033 PROVEN_INFORMAL)",
       "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-three-factor-capacity-20261220",
+      "method": "Koszul bound (all orientations/p, mod 1000003) for coordinate U at fixed type-A (S,T) and 60 seeded random general dim-3 U; flattening-bound census over coordinate triples (6 S-types x 84 T x 84 U); torus weight distinctness check (verify_three_factor_capacity.py); aligned triple from thread 8336 post 67 independently recomputed",
+      "result": "Coordinate-U distributions match post 67 exactly (dim3 {3:1,4:15,5:39,6:19,7:10}, unique minimizer aligned U); random U bound 7 always; coordinate flattening bound >=3 always, so L3(3,3,3)=3 exactly (claim-034 PROVEN_INFORMAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
     }
   ]
 }

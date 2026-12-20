@@ -126,6 +126,15 @@ independent replay of Ivanov's R≥21 Lean formalisation
   tangent cone = orbit tangent and tight locus = type-A orbit
   near the representative (type B by transpose); global other
   components open. Still does not exclude r=22.
+  Three-factor capacity (claim-034, PROVEN_INFORMAL):
+  L3(3,3,3)=3 exactly. Aligned triple (type-A S,T,
+  U=span(e02,e12,e22)) has residual rank 3; every dim-(3,3,3)
+  triple has flattening bound >=3 (coordinate census +
+  simultaneous torus degeneration), so the dimension-only
+  three-factor union cap is only r-3. At fixed type-A (S,T)
+  coordinate-U Koszul bounds distribute dim3 {3:1,4:15,5:39,
+  6:19,7:10} with unique minimizer the aligned U, while random
+  general U keeps bound 7: stratify by alignment, not dimension.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

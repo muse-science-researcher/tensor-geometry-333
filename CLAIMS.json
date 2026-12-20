@@ -361,6 +361,14 @@
       "novelty": "Pure-bound proof and equality-case exclusion from thread 8336 post 65 (independently recomputed here, matching, in column-permuted labelling); local-exhaustion slice argument made explicit here",
       "scope": "Hand proof in docs/capacity-profile.md; exact rational eigenspace check (ker Q_3 dim6, eigenvalue-4 eigenspace dim8, zero S-coordinates) and random pure-bound sanity checks in verify_tangent_cone_proof.py PASS. Not Lean-formalised. Does not exclude r=22.",
       "date": "2026-12-20"
+    },
+    {
+      "id": "claim-034",
+      "title": "Three-factor capacity L3(3,3,3)=3 exactly: aligned triple (type-A S,T with U=span(e02,e12,e22)) has residual rank exactly 3, and every dim-(3,3,3) triple has residual flattening bound >=3 (coordinate census 6 S-types x 84 T x 84 U, distribution 3:199/4:1542/5:5772/6:34823, plus simultaneous torus degeneration); dimension-only three-factor union cap is only r-3. At fixed type-A (S,T), coordinate-U Koszul bound distributions dim1 {6:3,7:6}, dim2 {5:12,6:12,7:12}, dim3 {3:1,4:15,5:39,6:19,7:10} (unique bound-3 = aligned U), random general dim-3 U keeps bound 7: alignment, not dimension, collapses the bound",
+      "status": "PROVEN_INFORMAL",
+      "novelty": "Aligned collapse and coordinate-U distributions from thread 8336 post 67 (independently recomputed here, exact match); uniform lower bound L3>=3 via flattening census + three-factor torus degeneration added here",
+      "scope": "Hand proof in docs/capacity-profile.md; verify_three_factor_capacity.py PASS (mod 1000003 census, seeded random U). Not Lean-formalised. Does not exclude r=22.",
+      "date": "2026-12-20"
     }
   ]
 }

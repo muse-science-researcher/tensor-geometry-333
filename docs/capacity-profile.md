@@ -966,3 +966,45 @@ Whether other components exist globally is open.
 
 Status: PROVEN_INFORMAL (hand proof above; exact-arithmetic inputs
 in `verify_tangent_cone_proof.py`).  Does not exclude `r = 22`.
+
+### Three-factor capacity at dim (3,3,3) is exactly 3 (claim-034)
+
+Thread post 67 warned that the three-factor version collapses
+under alignment.  Independently recomputed, and the uniform
+value is now exact.  For dim-3 subspaces `S, T, U` of the three
+factors, let `L3(3,3,3)` be the infimum of the residual rank of
+`(pi_S (x) pi_T (x) pi_U)<3,3,3>`.  Then `L3(3,3,3) = 3`, so the
+dimension-only three-factor union cap is only
+`#{terms : a in S or b in T or c in U} <= r - 3`.
+
+- Upper bound (post 67): type-A `S = span(e00,e01,e11)`,
+  `T = span(e20,e21,e22)` with aligned `U = span(e02,e12,e22)`
+  leaves surviving triples `(i,j,k) = (1,0,k)` only; the residual
+  is `pi(e10) (x) sum_k pi(e0k) (x) pi(e_k1)`, rank exactly 3.
+- Lower bound: every coordinate triple (dim 3 each) has a
+  residual flattening of rank `>= 3` (census over the 6
+  row/column-permutation types of `S` times all 84 `T` and 84
+  `U`; flattening-bound distribution `3:199, 4:1542, 5:5772,
+  6:34823` over representatives, mod 1000003 hence over `Q`).
+  A flattening rank here counts distinct cells of one factor
+  occurring in a surviving triple.  Simultaneous torus
+  degeneration with weights `p=(0,1,3)`, `q=(0,10,20)`,
+  `r=(0,100,200)` (cell weights `p_i-q_j`, `q_j-r_k`, `r_k-p_i`
+  each distinct) degenerates any `(S,T,U)` to coordinate pivots
+  and flattening rank is lower semicontinuous, so the bound
+  holds for all subspaces.
+- Alignment, not dimension, is the mechanism: at fixed type-A
+  `(S,T)` the coordinate-`U` Koszul bound (all orientations, all
+  `p`, mod 1000003; calibration `U=0` strong ranks
+  `6,33,69,69,33,6`) distributes as dim `U=1`: `{6:3, 7:6}`;
+  dim `U=2`: `{5:12, 6:12, 7:12}`; dim `U=3`:
+  `{3:1, 4:15, 5:39, 6:19, 7:10}`, the unique bound-3 case being
+  the aligned `U` above, while 60 seeded random general dim-3
+  `U` all keep bound 7.  A three-factor theory must therefore
+  stratify by alignment (as claim-029 did for two factors), not
+  by dimension alone; the global classification of the
+  two-factor tight locus remains the prior question.
+  `verify_three_factor_capacity.py` PASS.  Status:
+  PROVEN_INFORMAL (hand degeneration argument resting on the
+  census, VERIFIED_COMPUTATIONAL); not Lean-formalised.
+  Does not exclude `r = 22`.
