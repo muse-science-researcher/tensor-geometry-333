@@ -91,7 +91,13 @@ independent replay of Ivanov's R≥21 Lean formalisation
   VERIFIED_COMPUTATIONAL): no Koszul degree p raises this table via
   canonical Koszul + torus degeneration (best method bounds
   13/13/11/10/8/6/6/3 for dim1..8); next needs structure beyond
-  dimension.
+  dimension.  Two-factor simultaneous capacity (claim-028,
+  PROVEN_INFORMAL; GF(2) coordinate census VERIFIED_COMPUTATIONAL):
+  residual (pi_S x pi_T x id) rank >= L2=[[12,11,10],[11,10,8],
+  [10,8,7]] for dims1-3 across two factors, union caps at r=22
+  [[10,11,12],[11,12,14],[12,14,15]]; dim(3,3) minimizers 72
+  (36 S-full-column / 36 T-full-row), still exactly 7 mod 1000003.
+  Still does not exclude r=22.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

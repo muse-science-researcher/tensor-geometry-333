@@ -731,3 +731,52 @@ residual `<2,2,3>`); dim6 p=2 minimum 6 exactly when the complement
 is an L-tromino in such a subgrid (36 sets); dim4 p=1 minimum 36
 exactly for subgrid `S` (9 sets).  Status: VERIFIED_COMPUTATIONAL
 (census); the uniform bounds themselves remain claim-022..026.
+
+### Two-factor simultaneous capacity (claim-028, 2026-12-20)
+
+Claim-027 closed the dimension-only table for one factor, so the
+next step is simultaneous capacity across two factors.  For
+subspaces `S` of the first factor `A` and `T` of the second factor
+`B`, let `L2(dim S, dim T)` be a lower bound on the rank of the
+residual tensor `(pi_S (x) pi_T (x) id)<3,3,3>`.  A rank-one term
+survives both projections iff `a notin S` and `b notin T`, so in any
+length-`r` decomposition
+
+    #{terms : a in S or b in T} <= r - L2(dim S, dim T).
+
+The Koszul flattenings of the residual tensor in both orientations
+(`W* (x) Lambda^p V -> Lambda^{p+1} V (x) C` and the `V/W` swap,
+`V = A/S`, `W = B/T`; a surviving rank-one term contributes at most
+`C(dim V - 1, p)` resp. `C(dim W - 1, p)`), together with
+simultaneous torus degeneration of the pair `(S, T)` to pivot
+coordinate subspaces, give for dims 1..3
+
+    L2 = [[12, 11, 10],
+          [11, 10,  8],
+          [10,  8,  7]]
+
+i.e. at `r = 22` the union caps `[[10,11,12],[11,12,14],[12,14,15]]`,
+to be compared with the one-factor caps `m(S) <= 8/8/10`
+(dim 1/2/3).  The degeneration uses diagonal weights
+`p = (0,1,3)`, `q = (0,10,20)`, `r = (0,100,200)`: A-cell weights
+`p_i - q_j` and B-cell weights `q_j - r_k` are each distinct, the
+action preserves the tensor, Koszul rank is invariant for `t != 0`
+and lower semicontinuous on the product of Grassmannians, and the
+pivot argument of claim-024/025 applies to `S` and `T` at once.
+The coordinate census is over GF(2) (`verify_two_factor_capacity.py`,
+PASS): GF(2) rank of a `{0,+-1}`-matrix lower-bounds its
+characteristic-0 rank, so the bounds are valid over `Q`.
+Distributions of the per-pair bound: (1,1) `12x81`; (1,2)
+`11x81/12x243`; (1,3) `10x153/11x495/12x108`; (2,2) `10x189/11x1107`;
+(2,3) `8x9/9x612/10x1746/11x657`; (3,3)
+`7x72/8x1575/9x3912/10x1386/11x111`.  The 72 dim-(3,3) minimizers
+split 36/36 between `S` a full column (fixed contracted index `j`)
+and `T` a full row, and rechecking them mod 1000003 still gives
+exactly 7, so this Koszul method cannot raise `L2(3,3)` above 7.
+Status: PROVEN_INFORMAL (hand proof above resting on the GF(2)
+coordinate census, VERIFIED_COMPUTATIONAL); not Lean-formalised.
+This is a genuine simultaneous constraint (e.g. two dim-3
+subspaces in different factors capture at most 15 of 22 terms
+between them, not 10 + 10), but it still does not exclude `r = 22`:
+a general-position configuration satisfies it with slack.  Next:
+three-factor version, or structure of the minimizer pairs.

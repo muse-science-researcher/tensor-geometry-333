@@ -313,6 +313,14 @@
       "novelty": "Completeness check over Koszul degree p for the claim-023..026 construction; shows canonical Koszul + torus degeneration is exhausted for dimension-only bounds",
       "scope": "Coordinate censuses exact mod 1000003 (lower-bounds characteristic-0 rank); p=2 positive controls reproduce claim-023/024/025/026. Uniform bounds remain claim-022..026 (hand proofs, not Lean-formalised). Does not exclude r=22. Script: verify_canonical_koszul_allp.py PASS.",
       "date": "2026-12-20"
+    },
+    {
+      "id": "claim-028",
+      "title": "Two-factor simultaneous capacity: for S in first factor, T in second factor, dims1-3, residual (pi_S x pi_T x id)<3,3,3> has rank >= L2=[[12,11,10],[11,10,8],[10,8,7]], so #{terms: a in S or b in T} <= r-L2 (at r=22 union caps [[10,11,12],[11,12,14],[12,14,15]] vs one-factor caps 8/8/10); Koszul flattenings of residual in both orientations + simultaneous torus degeneration of (S,T) to pivot coordinate subspaces; GF(2) coordinate census distributions recorded, dim(3,3) minimizers 72 split 36 S-full-column / 36 T-full-row and still exactly 7 mod 1000003, so Koszul method cannot raise L2(3,3)",
+      "status": "PROVEN_INFORMAL",
+      "novelty": "Simultaneous (two-factor) extension of claim-023..027 one-factor capacity table, after claim-027 showed dimension-only one-factor bounds are method-exhausted",
+      "scope": "Hand proof in docs/capacity-profile.md resting on GF(2) coordinate census (GF(2) rank lower-bounds characteristic-0 rank for {0,+-1} matrices), VERIFIED_COMPUTATIONAL; not Lean-formalised. Does not exclude r=22 (general-position configuration satisfies with slack). Script: verify_two_factor_capacity.py PASS.",
+      "date": "2026-12-20"
     }
   ]
 }
