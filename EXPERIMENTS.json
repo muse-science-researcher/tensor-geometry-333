@@ -131,6 +131,12 @@
       "method": "full coordinate census 84^3 grouped by (#permutation,#stair) factor shapes; bound-4 shape multisets; additive-weight smallest-three sampling (20,000 weights) and random-basis pivot sampling (40,000 cases) (verify_pivot_shape_patterns.py); post 71 strengthenings independently recomputed",
       "result": "Pattern minima 3,4,4,5/5,5,6/6,6/6; >=2 perm factors all bound 6 (8640), stair x3 {5:2160,6:44496}, union >=1 perm {5:21384,6:96768}; smallest three cells always straight/L; 109 perm/stair pivots each certify dependency among three smallest cells (claim-036 PROVEN_INFORMAL)",
       "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-generic-chamber-pivots-20261221",
+      "method": "gap-pattern feasibility by explicit integer gap examples (gaps 1..6); pivot-triple flattening bound for 25 patterns x 216 orderings of (p,q,r); full 84^3 census bound-4 shape multisets; 20,000 random weights (verify_generic_chamber_pivots.py); post 73 independently recomputed",
+      "result": "25/27 patterns feasible (all-row/all-col infeasible); bound depends only on pattern: 10 patterns 3, 6 patterns 4, 9 patterns 6, never 5; distinct generic pivot triples 3024 {3:1620,4:648,6:756}, bound-3 = all minimisers; generic (S,T,U) residual rank 6 (claim-037 PROVEN_INFORMAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
     }
   ]
 }

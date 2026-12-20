@@ -385,6 +385,14 @@
       "novelty": "Two strengthened cases, union counting and limit-identification detail from thread 8336 post 71 (independently recomputed here, exact match); full pattern table, bound-4 shape multisets and additive-order lemma added here",
       "scope": "Hand argument in docs/capacity-profile.md; verify_pivot_shape_patterns.py PASS (full census pattern table, 20,000-weight and 40,000-case pivot sampling). Not Lean-formalised. Necessary conditions only; does not exclude r=22.",
       "date": "2026-12-21"
+    },
+    {
+      "id": "claim-037",
+      "title": "Generic chamber pivots: with shared weights (p,q,r) and gaps x1,x2/y1,y2/z1,z2, each factor's three smallest cells form a row/col/L pattern; 25 of 27 pattern triples are feasible (all-row and all-col excluded by cyclic sums), and the pivot triple's flattening bound depends only on the pattern over all 216 orderings: 10 patterns give 3, 6 give 4, 9 give 6, never 5. Distinct generic pivot triples 3,024 with bound distribution {3:1620,4:648,6:756}; the bound-3 triples are all 1,620 minimisers. Hence if S,T,U all have every Pluecker coordinate nonzero, some chamber gives pivot bound 6 and residual rank is 6; residual rank <=5 (resp. <=3) forces a Pluecker vanishing on the three smallest cells of at least one factor in every bound-6 (resp. bound>=4) chamber",
+      "status": "PROVEN_INFORMAL",
+      "novelty": "Shared-weight chamber structure and Pluecker formulation from thread 8336 post 73 (bound-4 shape multisets independently recomputed, exact match); pattern feasibility table, pattern-only bound, generic residual rank 6 and minimiser realisation added here",
+      "scope": "Hand argument in docs/capacity-profile.md; verify_generic_chamber_pivots.py PASS (explicit integer gap examples, 25 patterns x 216 orderings, full census, 20,000 random weights). Not Lean-formalised. Necessary conditions only; does not exclude r=22.",
+      "date": "2026-12-21"
     }
   ]
 }

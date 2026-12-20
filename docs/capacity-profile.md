@@ -1092,3 +1092,35 @@ not imply residual rank 3 (post 71).  Status: PROVEN_INFORMAL
 claim-035); not Lean-formalised.  Does not exclude `r = 22`.
 Next: classify `(S,T,U)` meeting the all-pivot necessary
 condition, or combine with the Koszul conditions.
+
+Chamber refinement (post 73, claim-037).  The three factors share
+the weights: A cells `p_i-q_j`, B cells `q_j-r_k`, C cells
+`r_k-p_i`.  Sort `p,q,r` and write adjacent gaps `x1,x2`, `y1,y2`,
+`z1,z2 > 0`.  Each factor's three smallest cells contain the corner
+and form one of three patterns: `row` (vary the first index along
+the extremal column), `col` (vary the second along the extremal
+row), or `L` (corner plus both neighbours) -- e.g. for A, row iff
+`x1+x2 < y2`, col iff `y1+y2 < x1`, L iff both inequalities reverse;
+cyclically for B, C.  Of the 27 pattern triples, 25 are feasible
+(explicit integer gap examples in
+`verify_generic_chamber_pivots.py`); `(row,row,row)` would give
+`x1+x2 < y2 <= y1+y2 < z2 <= z1+z2 < x2 <= x1+x2`, impossible, and
+`(col,col,col)` is the same cycle reversed.  For each feasible
+pattern the pivot triple's flattening bound is the same over all
+216 orderings of `(p,q,r)`: 10 patterns give 3, 6 give 4, 9 give
+6 -- never 5.  Distinct generic pivot triples number 3,024 with
+bound distribution `{3:1620, 4:648, 6:756}`, and the bound-3
+triples are exactly all 1,620 minimisers: every minimiser occurs
+as a generic pivot triple in some chamber.  Post 73's bound-4
+shape multisets were recomputed from the full census and match.
+
+Consequence: if `S,T,U` are all generic (every Pluecker coordinate
+nonzero), the pivot in each chamber is the three smallest cells
+(post 73), some chamber has pattern bound 6, and the residual rank
+is 6.  Residual rank `<= 5` forces, in every bound-6 chamber, at
+least one factor's Pluecker coordinate on its three smallest cells
+to vanish; residual rank `<= 3` forces the same in every chamber
+of bound `>= 4`.  So the classification problem is now: which
+Pluecker vanishing patterns (subject to the Grassmannian relations)
+hit all bad chambers.  Necessary conditions only; `r = 22` is not
+excluded.

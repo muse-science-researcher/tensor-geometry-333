@@ -148,6 +148,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   lemma: weights p_i-q_j make the three smallest cells always
   straight/L, so a perm/stair pivot certifies a dependency among
   them; generic subspaces have only straight/L pivots.
+  Generic chamber pivots (claim-037, PROVEN_INFORMAL): shared
+  weights give row/col/L gap patterns per factor; 25/27 pattern
+  triples feasible (all-row/all-col cyclically impossible), pivot
+  bound depends only on pattern (10x3, 6x4, 9x6, never 5) over all
+  216 orderings; 3,024 generic pivot triples {3:1620,4:648,6:756}
+  with bound-3 = all minimisers. All-generic (S,T,U) has residual
+  rank 6; residual <=5/<=3 forces Pluecker vanishings hitting
+  every bound-6 / bound>=4 chamber.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
