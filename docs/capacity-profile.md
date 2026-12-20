@@ -1008,3 +1008,43 @@ dimension-only three-factor union cap is only
   PROVEN_INFORMAL (hand degeneration argument resting on the
   census, VERIFIED_COMPUTATIONAL); not Lean-formalised.
   Does not exclude `r = 22`.
+
+### Pivot-shape stratification of the three-factor bound (claim-035)
+
+Post 69 gave the full coordinate census; independently
+recomputed and lifted to general subspaces.  Over all
+`84^3 = 592,704` coordinate triples the flattening bound
+distributes as `{3:1620, 4:17658, 5:107784, 6:465642}`.  The
+1,620 minimizers have surviving triples 3 (324) or 4 (1,296),
+distinct-cell counts `(3,3,3)` (1,512) or a cyclic `(1,3,3)`
+(108), and every factor is a straight line (full row/column) or
+an L-tromino (row and column counts both `(2,1,0)`), with shape
+multisets `L+L+L` x216, `straight+L+L` x1,296,
+`straight+straight+L` x108 (cyclically aligned).  Conditioning
+on one factor's shape: a permutation (diagonal) factor forces
+bound `>= 5` (`{5:7128, 6:35208}`), a stair factor (counts
+`(2,1,0)/(1,1,1)` or transpose) forces `>= 4`, while straight/L
+alone does not suffice (74,088 all-straight/L triples, only
+1,620 attain 3).
+
+Lift: for generic weights `(p, q, r)` the simultaneous torus
+degeneration of claim-034 sends any `(S, T, U)` to its
+coordinate pivot triple (minimum-weight independent columns of
+each basis matrix), preserves `<3,3,3>`, and flattening rank can
+only drop in the limit.  So every generic pivot triple's bound
+lower-bounds the residual rank: a permutation pivot in any
+factor at any generic weight forces residual rank `>= 5`, a
+stair pivot forces `>= 4`, and residual rank 3 forces every
+generic pivot triple to be one of the 1,620 aligned coordinate
+minimizers.  This is the checkable form of post 69's "all pivot
+shapes concentrated" candidate for alignment.  Numerics: the
+aligned triple of claim-034 has pivot bound 3 at 500/500 seeded
+random weights; 60 seeded random integer triples each reach
+pivot bound 6 within 200 weights (generic residual flattening
+rank 6, the quotient dimension).  `verify_three_factor_pivot_shapes.py`
+PASS.  Status: PROVEN_INFORMAL (hand degeneration argument
+resting on the census, VERIFIED_COMPUTATIONAL); not
+Lean-formalised.  Does not exclude `r = 22`.  Next: whether
+"all pivots minimizers" plus the two-factor tight classification
+(claim-033, global components open) pins the residual-3 locus,
+or a direct apolarity/second-substitution input.

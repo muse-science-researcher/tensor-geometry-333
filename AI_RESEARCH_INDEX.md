@@ -135,6 +135,13 @@ independent replay of Ivanov's R≥21 Lean formalisation
   coordinate-U Koszul bounds distribute dim3 {3:1,4:15,5:39,
   6:19,7:10} with unique minimizer the aligned U, while random
   general U keeps bound 7: stratify by alignment, not dimension.
+  Pivot-shape stratification (claim-035, PROVEN_INFORMAL): full
+  census 84^3 bound distribution {3:1620,4:17658,5:107784,
+  6:465642}; minimizers have all factors straight/L-tromino
+  (216/1296/108), a permutation factor forces bound>=5, a stair
+  factor >=4. Every generic torus pivot triple's bound
+  lower-bounds residual rank, so residual 3 forces all pivots to
+  be aligned minimizers; random triples reach pivot bound 6.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

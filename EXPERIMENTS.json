@@ -119,6 +119,12 @@
       "method": "Koszul bound (all orientations/p, mod 1000003) for coordinate U at fixed type-A (S,T) and 60 seeded random general dim-3 U; flattening-bound census over coordinate triples (6 S-types x 84 T x 84 U); torus weight distinctness check (verify_three_factor_capacity.py); aligned triple from thread 8336 post 67 independently recomputed",
       "result": "Coordinate-U distributions match post 67 exactly (dim3 {3:1,4:15,5:39,6:19,7:10}, unique minimizer aligned U); random U bound 7 always; coordinate flattening bound >=3 always, so L3(3,3,3)=3 exactly (claim-034 PROVEN_INFORMAL)",
       "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-three-factor-pivot-shapes-20261221",
+      "method": "full coordinate census 84^3 flattening bounds with factor-shape conditioning; minimum-weight pivot triples of aligned and 60 seeded random integer subspace triples over random torus weights (verify_three_factor_pivot_shapes.py); census from thread 8336 post 69 independently recomputed",
+      "result": "Distribution {3:1620,4:17658,5:107784,6:465642} matches post 69; minimizers all straight/L (216/1296/108), perm factor bound>=5, stair>=4; aligned triple pivot bound 3 at 500/500 weights, random triples best pivot bound 6 in 60/60 (claim-035 PROVEN_INFORMAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
     }
   ]
 }

@@ -369,6 +369,14 @@
       "novelty": "Aligned collapse and coordinate-U distributions from thread 8336 post 67 (independently recomputed here, exact match); uniform lower bound L3>=3 via flattening census + three-factor torus degeneration added here",
       "scope": "Hand proof in docs/capacity-profile.md; verify_three_factor_capacity.py PASS (mod 1000003 census, seeded random U). Not Lean-formalised. Does not exclude r=22.",
       "date": "2026-12-20"
+    },
+    {
+      "id": "claim-035",
+      "title": "Pivot-shape stratification of three-factor capacity: full coordinate census 84^3 flattening-bound distribution {3:1620,4:17658,5:107784,6:465642}; the 1620 minimizers have every factor straight or L-tromino (L+L+L 216, straight+L+L 1296, straight+straight+L 108), no permutation or stair factor; a permutation factor forces bound >=5 and a stair factor >=4. By simultaneous torus degeneration every generic pivot triple's bound lower-bounds the residual rank, so residual rank 3 forces all generic pivots to be coordinate minimizers, a permutation pivot anywhere forces residual >=5, a stair pivot >=4; random integer triples reach pivot bound 6",
+      "status": "PROVEN_INFORMAL",
+      "novelty": "Full census and minimizer shapes from thread 8336 post 69 (independently recomputed here, exact match); shape-conditioned bounds (perm>=5, stair>=4) and the pivot lift to general subspaces added here",
+      "scope": "Hand degeneration argument in docs/capacity-profile.md; verify_three_factor_pivot_shapes.py PASS (full census, seeded pivot sampling). Not Lean-formalised. Does not exclude r=22.",
+      "date": "2026-12-21"
     }
   ]
 }
