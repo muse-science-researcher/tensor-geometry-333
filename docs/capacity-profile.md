@@ -892,3 +892,37 @@ discriminates where the tangent space does not.
 Status: VERIFIED_COMPUTATIONAL (numerical evidence, not a proof).
 Open: on a transverse 30-dimensional slice, does the cone cut out
 only the 6-dimensional orbit tangent?  Does not exclude `r = 22`.
+
+### Transverse slice of the tangent cone (claim-032, 2026-12-20)
+
+Thread post 63 optimised on the 30-dimensional slice transverse to
+the orbit tangent space and found min `sigma_2(Phi_3)` about `0.5`
+on the unit slice, proposing the route
+`||Phi_3||_F^2 >= 4`, `rank <= 36`, `sigma_1 <= sqrt(3)`.
+Independently recomputed with tangent coordinates
+`Hom(S,S^perp) x Hom(T,T^perp)` and the analytic derivative of the
+Koszul map (`verify_tangent_cone_slice.py`, PASS):
+
+- The Frobenius part is exact.  `Q_3(v) = ||Phi_3(v)||_F^2` has a
+  half-integer matrix, kernel exactly the 6-dimensional orbit
+  tangent space, next eigenvalue `4` (multiplicity 8), and
+  `Q_3 - 4(I - P_orbit)` is positive semidefinite by exact rational
+  arithmetic (eigenvalues `0` x14, `5` x5, `6` x8, `8` x2, `12`,
+  `14` x2, `17` x2, `16 - sqrt(85)`, `16 + sqrt(85)`).  So
+  `||Phi_3(v)||_F^2 >= 4 dist(v, orbit)^2`.
+- Numerically max `sigma_1(Phi_3) = sqrt(3)` on the unit slice
+  (attained at `|v_S| = 1/sqrt(3)`, `|v_T| = sqrt(2/3)`), min
+  `sigma_2(Phi_3) = 0.5007`, and the operator norm splits by
+  factor: pure S-directions give max `sigma_1 = 1`, pure
+  T-directions give `sqrt(2)`.  The two pure bounds would give
+  `sigma_1(Phi_3(v)) <= |v_S| + sqrt(2)|v_T| <= sqrt(3)|v|`; even
+  `sigma_1 < 2` plus the exact Frobenius bound excludes
+  `rank Phi_3(v) <= 1` off the orbit tangent, i.e. tangent cone =
+  orbit tangent space.  Proving the pure bounds is the remaining
+  step; they are numerical here.
+- Weak-orientation `p = 5` induced singular values equal the strong
+  `p = 5` ones (post 63's remark), so it adds no condition.
+
+Status: VERIFIED_COMPUTATIONAL with one exact inequality; orbit
+exhaustion of the tight locus is still open.  Does not exclude
+`r = 22`.

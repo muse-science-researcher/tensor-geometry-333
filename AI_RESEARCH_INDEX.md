@@ -114,6 +114,12 @@ independent replay of Ivanov's R≥21 Lean formalisation
   conditions (induced ker->coker rank <= margin 1 at strong
   p=2,3,5) discriminate: orbit directions induce zero, 200/200
   random directions violate.
+  Tangent-cone slice (claim-032, VERIFIED_COMPUTATIONAL): exact
+  ||Phi_3(v)||_F^2 >= 4 dist(v,orbit tangent)^2 (half-integer Q_3,
+  rational PSD check); numerically max sigma_1(Phi_3)=sqrt3 on the
+  unit 30-dim slice, min sigma_2 about 0.5007, operator norm splits
+  as pure S <=1 / pure T <=sqrt2, so proving the pure bounds (or
+  sigma_1<2) would give tangent cone = orbit tangent locally.
   Still does not exclude r=22.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.

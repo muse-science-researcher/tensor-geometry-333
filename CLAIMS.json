@@ -345,6 +345,14 @@
       "novelty": "Tangent-space obstruction observed in thread 8336 post 61 (ranks independently recomputed here, matching); second-order tangent-cone test added here",
       "scope": "Numerical float SVD, seeded (verify_tight_tangent_cone.py PASS): exact rank table at representative, 20 random orbit directions max induced singular value 1.1e-5, 200 random directions all violate. Numerical evidence, not a proof; whether the two 6-dim orbits exhaust the tight locus remains open. Not Lean-formalised. Does not exclude r=22.",
       "date": "2026-12-20"
+    },
+    {
+      "id": "claim-032",
+      "title": "Transverse slice of Koszul-tight tangent cone: for strong p=3 induced map Phi_3(v):ker->coker at type-A minimizer, ||Phi_3(v)||_F^2 >= 4*dist(v,orbit tangent)^2 exactly (Q_3 half-integer matrix, kernel = 6-dim orbit tangent, Q_3-4(I-P_orbit) PSD by exact rational arithmetic, eigenvalues 0x14,5x5,6x8,8x2,12,14x2,17x2,16+-sqrt85); numerically max sigma_1(Phi_3)=sqrt3 on unit 30-dim slice, min sigma_2 about 0.5007, and operator norm splits by factor (pure S-directions max sigma_1=1, pure T-directions sqrt2), so sigma_1<=|v_S|+sqrt2|v_T|<=sqrt3 would follow from the pure bounds and even sigma_1<2 plus the exact Frobenius bound excludes rank Phi_3<=1 on the slice, i.e. tangent cone = orbit tangent; weak p=5 induced singular values equal strong p=5",
+      "status": "VERIFIED_COMPUTATIONAL",
+      "novelty": "Slice optimisation and proof route from thread 8336 post 63 (independently recomputed here, matching); exact quadratic-form inequality and S/T operator-norm split added here",
+      "scope": "verify_tangent_cone_slice.py PASS: analytic derivative in fixed pivot gauge, exact sympy PSD check of rounded half-integer Q_3 (float deviation 4.4e-16; separate exact rational computation confirmed denominators <=2), seeded multi-start L-BFGS for sigma_1/sigma_2 extrema. Pure S/T operator-norm bounds are numerical, not proved; orbit exhaustion of tight locus remains open. Not Lean-formalised. Does not exclude r=22.",
+      "date": "2026-12-20"
     }
   ]
 }
