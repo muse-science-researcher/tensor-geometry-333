@@ -108,6 +108,12 @@ independent replay of Ivanov's R≥21 Lean formalisation
   symmetry orbits (S=U(x)l1+l2(x)J, T=m(x)K^3, m=J^perp, and
   transpose) with Koszul value exactly 7; dim(2,3) 4-parameter
   family value 8; whether orbits exhaust the tight locus open.
+  Tangent cone (claim-031, VERIFIED_COMPUTATIONAL): Zariski tangent
+  space at a minimizer is the whole 36-dim Gr(3,9)xGr(3,9) (all
+  Koszul ranks strictly below caps), but second-order cone
+  conditions (induced ker->coker rank <= margin 1 at strong
+  p=2,3,5) discriminate: orbit directions induce zero, 200/200
+  random directions violate.
   Still does not exclude r=22.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.

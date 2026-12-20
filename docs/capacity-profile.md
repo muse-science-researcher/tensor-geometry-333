@@ -861,3 +861,34 @@ confirmation; not Lean-formalised.  Open: whether the two orbits
 exhaust the Koszul-tight locus, and whether the residual rank itself
 equals 7 resp. 8 on the family (only the Koszul value is pinned).
 Does not exclude `r = 22`.
+
+### Tangent cone of the tight locus (claim-031, 2026-12-20)
+
+Thread post 61 pointed out that the Zariski tangent space cannot
+decide whether the claim-030 orbits exhaust the Koszul-tight locus
+locally.  Independently recomputed: at the type-A representative the
+Koszul ranks for `p = 0..5` are strong `6,33,69,69,33,6` and weak
+`3,18,45,54,30,6`, against caps `7,35,70,70,35,7`.  Every rank is
+strictly below its cap, so the defining minors (size cap+1) all have
+vanishing differential and the tangent space is the whole
+36-dimensional `Gr(3,9) x Gr(3,9)`.  The intrinsic-form equivalence
+of post 61 (defining functional `alpha (x) beta`, kernel
+`U (x) ker beta + ker alpha (x) J`, parameters recoverable, type A/B
+disjoint) also checks out.
+
+The tangent cone is nontrivial, though.  Its second-order conditions
+are: for each Koszul map `M` and deformation direction `D`, the
+induced map `ker M -> coker M` has rank at most the margin
+(cap - rank).  The binding conditions are the strong orientation at
+`p = 2,3,5` (margin 1; `p = 0` also has margin 1 but `ker = 0`, so
+it is vacuous).  `verify_tight_tangent_cone.py` (PASS, float SVD,
+seeded, fixed pivot gauge) checks: 20 random orbit directions induce
+the zero map (max singular value `1.1e-5`, as they must since the
+family stays tight), while 200/200 random deformation directions
+violate the margin-1 condition (smallest second singular values
+2.78 / 3.11 / 2.30 at `p = 2,3,5`).  So the cone is a proper
+determinantal subset of the tangent space and the second-order test
+discriminates where the tangent space does not.
+Status: VERIFIED_COMPUTATIONAL (numerical evidence, not a proof).
+Open: on a transverse 30-dimensional slice, does the cone cut out
+only the 6-dimensional orbit tangent?  Does not exclude `r = 22`.

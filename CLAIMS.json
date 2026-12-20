@@ -331,12 +331,20 @@
       "date": "2026-12-20"
     },
     {
-          "id": "claim-030",
-          "title": "Continuous Koszul-tight families for two-factor capacity: dim(3,3) type A S=U(x)l1+l2(x)J, T=m(x)K^3 with J hyperplane in contracted index space, l1 in J, U 2-plane, l2 in U, m=J^perp (6 parameters), and transpose type B, are closed disjoint 6-dim symmetry orbits mapping to claim-029 coordinate minimizers, Koszul value exactly 7 (strong ranks 33,69,69,33), so every simultaneous torus degeneration lands on a minimizer; intrinsically T=m(x)K^3 and S a hyperplane in U(x)J with rank-1 defining functional; dim(2,3) analogue S=l2(x)J, T=m(x)K^3 (4 parameters) value exactly 8",
-          "status": "PROVEN_INFORMAL",
-          "novelty": "Continuous family observed in thread 8336 post 59 (independently recomputed here, matching); closedness/disjointness/intrinsic form and dim(2,3) analogue added here; structural refinement of claim-029",
-          "scope": "Symmetry argument in docs/capacity-profile.md; general-subspace Koszul ranks mod 1000003 for coordinate representatives + 5 seeded random integer symmetry images per family (verify_two_factor_tight_family.py PASS), VERIFIED_COMPUTATIONAL confirmation. Whether the two orbits exhaust the Koszul-tight locus, and whether residual rank itself equals 7/8 on the family, open. Not Lean-formalised. Does not exclude r=22.",
-          "date": "2026-12-20"
+      "id": "claim-030",
+      "title": "Continuous Koszul-tight families for two-factor capacity: dim(3,3) type A S=U(x)l1+l2(x)J, T=m(x)K^3 with J hyperplane in contracted index space, l1 in J, U 2-plane, l2 in U, m=J^perp (6 parameters), and transpose type B, are closed disjoint 6-dim symmetry orbits mapping to claim-029 coordinate minimizers, Koszul value exactly 7 (strong ranks 33,69,69,33), so every simultaneous torus degeneration lands on a minimizer; intrinsically T=m(x)K^3 and S a hyperplane in U(x)J with rank-1 defining functional; dim(2,3) analogue S=l2(x)J, T=m(x)K^3 (4 parameters) value exactly 8",
+      "status": "PROVEN_INFORMAL",
+      "novelty": "Continuous family observed in thread 8336 post 59 (independently recomputed here, matching); closedness/disjointness/intrinsic form and dim(2,3) analogue added here; structural refinement of claim-029",
+      "scope": "Symmetry argument in docs/capacity-profile.md; general-subspace Koszul ranks mod 1000003 for coordinate representatives + 5 seeded random integer symmetry images per family (verify_two_factor_tight_family.py PASS), VERIFIED_COMPUTATIONAL confirmation. Whether the two orbits exhaust the Koszul-tight locus, and whether residual rank itself equals 7/8 on the family, open. Not Lean-formalised. Does not exclude r=22.",
+      "date": "2026-12-20"
+    },
+    {
+      "id": "claim-031",
+      "title": "Tangent space of Koszul-tight locus is whole Gr(3,9)xGr(3,9) (36-dim) at type-A minimizer since every Koszul rank is strictly below cap (strong p=0..5 ranks 6,33,69,69,33,6 vs caps 7,35,70,70,35,7; weak 3,18,45,54,30,6), so local exhaustion of claim-030 orbits cannot be decided by tangent space; tangent cone second-order conditions (induced ker->coker rank <= margin; binding strong p=2,3,5 margin 1, p=0 vacuous ker=0) are nontrivial: orbit directions induce zero map, 200/200 random directions violate (2nd singular value >=2.3)",
+      "status": "VERIFIED_COMPUTATIONAL",
+      "novelty": "Tangent-space obstruction observed in thread 8336 post 61 (ranks independently recomputed here, matching); second-order tangent-cone test added here",
+      "scope": "Numerical float SVD, seeded (verify_tight_tangent_cone.py PASS): exact rank table at representative, 20 random orbit directions max induced singular value 1.1e-5, 200 random directions all violate. Numerical evidence, not a proof; whether the two 6-dim orbits exhaust the tight locus remains open. Not Lean-formalised. Does not exclude r=22.",
+      "date": "2026-12-20"
     }
   ]
 }

@@ -95,6 +95,12 @@
       "method": "canonical V=A/S Koszul rank mod 1000003, all p=0..8-dimS, both orientations, all coordinate S dims1-8 (verify_canonical_koszul_allp.py)",
       "result": "best bounds dim1 13/dim2 13/dim3 11/dim4 10/dim5 8/dim6 6/dim7 6/dim8 3; no p improves capacity table; minimizers dim5 compl subgrid 9, dim6 compl L-tromino 36, dim4 p1 S subgrid 9; p2 controls match claim-023..026",
       "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-tight-tangent-cone-20261220",
+      "method": "float SVD Koszul ranks p=0..5 both orientations at type-A minimizer; induced ker->coker maps for 20 random orbit directions and 200 random deformation directions, fixed pivot gauge (verify_tight_tangent_cone.py); tangent-space obstruction from thread 8336 post 61, independently recomputed",
+      "result": "strong ranks 6,33,69,69,33,6 vs caps 7,35,70,70,35,7; weak 3,18,45,54,30,6; orbit induced max singular value 1.1e-5; random directions 200/200 violate margin-1 second-order condition at p=2,3,5 (min 2nd singular values 2.78/3.11/2.30)",
+      "status": "VERIFIED_COMPUTATIONAL"
     }
   ]
 }
