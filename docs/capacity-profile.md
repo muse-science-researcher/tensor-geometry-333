@@ -1204,3 +1204,37 @@ very special, aligned factors.  Status: VERIFIED_COMPUTATIONAL
 (seeded representatives; openness remark by hand); not
 Lean-formalised.  Does not exclude r = 22.  Next: a classification
 of the residual-<=8 locus, or two-factor global components.
+
+### Mixed pairs and alignment for the Koszul drop (claim-040)
+
+Claim-039 tested equal special factors.  The mixed pattern
+(generic, X, Y) over all 225 ordered pairs X, Y from the same 15
+families (`verify_koszul_mixed_pairs.py` PASS, mod 1000003; the
+whole table recomputed on a second draw of representatives gives
+the identical hit set and identical p=2 ranks):
+
+- Exactly 9 of 225 ordered pairs reach Koszul bound 8; the other
+  216 give bound 9.  The hits: (strict-upper, strict-upper)
+  p2 [60,71,71]; (strict-upper, fixed-image-line) [75,76,72];
+  (fixed-image-line, Y) for Y in {skew, strict-upper,
+  two-cols-generic, fixed-kernel-generic, zero-diag-generic},
+  all p2 [80,72,78]; and (fixed-image-line, diag) and
+  (fixed-image-line, fixed-image-line), p2 [70,60,78].  A
+  fixed-image-line factor in the middle slot (cyclically after
+  the generic factor) does most of the work: it needs only a
+  mildly special third factor, while the reverse order reaches
+  8 only for strict-upper.
+- Orientation is chiral: cyclic rotations of
+  (generic, fixed-image-line, skew) all give bound 8, the three
+  reversals give bound 9 (one direction stays at 90).
+- Alignment matters where families have moduli: a generic image
+  line still pairs with skew to bound 8 but no longer with the
+  coordinate diagonal (bound 9); strict-upper at a generic flag
+  pairs with itself to 8, but against a differently flagged
+  strict-upper gives 9.  Two special factors help only when
+  aligned.
+
+Status: VERIFIED_COMPUTATIONAL (seeded representatives, two
+draws); not Lean-formalised.  Does not exclude r = 22.  Next: a
+classification of the residual-<=8 locus with alignment data, or
+two-factor global components.

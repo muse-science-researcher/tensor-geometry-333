@@ -409,6 +409,14 @@
       "novelty": "New here; extends claim-038 (generic maximal Koszul, skew insufficient) to a family table and all three Koszul directions",
       "scope": "verify_koszul_families.py PASS (mod 1000003, seeded integer representatives; maximality at a point is open on each family parameter space). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
       "date": "2026-12-21"
+    },
+    {
+      "id": "claim-040",
+      "title": "Mixed pairs and alignment for the Koszul drop: (generic,X,Y) over all 225 ordered pairs of the 15 structured 3-plane families reaches Koszul bound 8 in exactly 9 cases (216 give bound 9), with identical hit set and p=2 ranks on a second draw of representatives; hits are (strict-upper,strict-upper) p2 [60,71,71], (strict-upper,fixed-image-line) [75,76,72], (fixed-image-line,Y) for Y in {skew,strict-upper,two-cols-generic,fixed-kernel-generic,zero-diag-generic} all [80,72,78], and (fixed-image-line,diag)/(fixed-image-line,fixed-image-line) [70,60,78]. A fixed-image-line factor in the middle slot needs only a mildly special third factor, the reverse order reaches 8 only for strict-upper; cyclic rotations of (generic,fixed-image-line,skew) give bound 8 while reversals give 9 (chirality); misaligned strict-upper pairs and generic-image-line with coordinate diagonal give 9, so two special factors help only when aligned",
+      "status": "VERIFIED_COMPUTATIONAL",
+      "novelty": "New here; extends claim-039 (equal-factor family table) to mixed ordered pairs, cyclic orientation, and alignment probes",
+      "scope": "verify_koszul_mixed_pairs.py PASS (mod 1000003, seeded representatives, two full tables on independent draws; maximality at a point is open on each family parameter space). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+      "date": "2026-12-21"
     }
   ]
 }

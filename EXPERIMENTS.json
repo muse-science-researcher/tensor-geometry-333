@@ -149,6 +149,12 @@
       "method": "Koszul bound (all 3 directions, p=1..4, mod 1000003) for seeded representatives of 15 structured 3-plane families in patterns (X,X,X)/(generic,X,X)/(generic,generic,X), plus 300 seeded coordinate triples (verify_koszul_families.py)",
       "result": "One special factor never below bound 9; two special factors reach 8 only for strict-upper and fixed-image-line; commutative subalgebras (diag/circulant/poly-nilpotent, identical tables) bound 9/6 for two/three factors; skew XXX still 9 (84); coordinate triples always <=8, flattening 6 mostly Koszul 7 (158/226) (claim-039 VERIFIED_COMPUTATIONAL)",
       "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-koszul-mixed-pairs-20261221",
+      "method": "Koszul bound for (generic,X,Y) over all 225 ordered pairs of the 15 structured 3-plane families of claim-039, recomputed on a second draw of representatives, plus cyclic-orientation and alignment probes (verify_koszul_mixed_pairs.py, mod 1000003)",
+      "result": "Bound 8 in exactly 9/225 pairs, 216 give bound 9, identical on second draw; fixed-image-line in middle slot does most of the work; cyclic rotations of (generic,fixed-image-line,skew) give 8, reversals 9; misaligned strict-upper pairs give 9 (claim-040 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
     }
   ]
 }

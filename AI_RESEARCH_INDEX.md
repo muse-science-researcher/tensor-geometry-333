@@ -177,6 +177,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   (one direction stays 90), 6 with three; skew XXX still 9.
   Coordinate triples always bound <=8 (flattening 6 mostly
   Koszul 7). Residual <=8 needs two very special aligned factors.
+  Mixed pairs and alignment (claim-040, VERIFIED_COMPUTATIONAL):
+  (generic,X,Y) over all 225 ordered pairs of the 15 families
+  reaches bound 8 in exactly 9 cases (216 give 9), identical on
+  a second draw. Fixed-image-line in the middle slot needs only
+  a mildly special third factor; the reverse order reaches 8
+  only for strict-upper. Cyclic rotations of
+  (generic,fixed-image-line,skew) give 8, reversals 9
+  (chirality); misaligned strict-upper pairs give 9.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
