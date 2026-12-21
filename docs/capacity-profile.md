@@ -1238,3 +1238,41 @@ Status: VERIFIED_COMPUTATIONAL (seeded representatives, two
 draws); not Lean-formalised.  Does not exclude r = 22.  Next: a
 classification of the residual-<=8 locus with alignment data, or
 two-factor global components.
+
+### Why fixed-image-line in the middle works (claim-041)
+
+Direction-by-direction p=2 Koszul ranks (wedge factor 0, 1, 2;
+generic [90,90,90], bound 8 needs all <= 80;
+`verify_koszul_direction_profile.py` PASS, mod 1000003, identical
+on a second draw):
+
+- One special factor in the middle, (generic, X, generic): almost
+  every family drops nothing.  strict-upper drops all directions
+  to 87; two-rows / two-cols / fixed-kernel drop one to 87.
+  fixed-image-line is the outlier at [90,78,78]: it alone
+  pre-drops two directions below 80, leaving only the
+  wedge-over-predecessor direction at 90.  A generic image line
+  {u v^T} in any slot behaves the same: bottleneck = wedge over
+  the cyclically preceding factor, other two directions exactly
+  78 with generic partners.
+- So (generic, fixed-image-line, Y) has direction 2 = 78 for all
+  16 families Y, direction 1 in {60,72,78}, and only direction 0
+  in {70,80,90}: bound 8 is exactly "Y drops direction 0".
+  Reverse order (generic, Y, fixed-image-line) instead bottlenecks
+  on direction 1 (wedge over Y), stuck in [84,90] except
+  strict-upper (76) and fixed-image-line (60) -- the chirality of
+  claim-040 at direction level.
+- The pre-drop is partner-independent computationally: fixed in
+  the middle, directions 1 and 2 are <= 78 over all 16x16 family
+  pairs and all 84x84 coordinate pairs (S, U) (maxima [90,78,78]
+  and [84,78,78]).
+- Structural input: the quotient by {u v^T} is
+  K^3 (j-index) tensor K^3/span(v); contraction with a
+  decomposable dual functional beta (x) phi, phi(v) = 0, is a sum
+  of 3 rank-1 terms over the shared index i, so has rank <= 3
+  (basis slices exactly 3).  Proving <= 78 from this
+  tensor-product structure is open.
+
+Status: VERIFIED_COMPUTATIONAL; not Lean-formalised.  Does not
+exclude r = 22.  Next: prove the 78 bound from the quotient
+structure, or classify the residual-<=8 locus.

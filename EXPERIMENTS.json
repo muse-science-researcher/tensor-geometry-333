@@ -155,6 +155,13 @@
       "method": "Koszul bound for (generic,X,Y) over all 225 ordered pairs of the 15 structured 3-plane families of claim-039, recomputed on a second draw of representatives, plus cyclic-orientation and alignment probes (verify_koszul_mixed_pairs.py, mod 1000003)",
       "result": "Bound 8 in exactly 9/225 pairs, 216 give bound 9, identical on second draw; fixed-image-line in middle slot does most of the work; cyclic rotations of (generic,fixed-image-line,skew) give 8, reversals 9; misaligned strict-upper pairs give 9 (claim-040 VERIFIED_COMPUTATIONAL)",
       "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-koszul-direction-profile-20261221",
+      "method": "Direction-by-direction p=2 Koszul ranks for single special factor in each slot, (generic,fixed-image-line,Y) and reverse over 16 families, maxima over 16x16 family pairs and 84x84 coordinate pairs (S,U) with fixed middle, decomposable-contraction slice ranks (verify_koszul_direction_profile.py, mod 1000003, two draws)",
+      "result": "Fixed-image-line alone pre-drops two Koszul directions to 78, bottleneck is wedge over cyclically preceding factor; middle slot leaves only direction 0 for Y to drop, reverse bottlenecks on wedge over Y; pre-drop <=78 partner-independent in censuses; decomposable slices rank <=3 (claim-041 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
     }
+
   ]
 }

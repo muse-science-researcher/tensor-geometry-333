@@ -185,6 +185,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   only for strict-upper. Cyclic rotations of
   (generic,fixed-image-line,skew) give 8, reversals 9
   (chirality); misaligned strict-upper pairs give 9.
+  Direction profile (claim-041, VERIFIED_COMPUTATIONAL): a
+  single fixed-image-line factor pre-drops two p=2 Koszul
+  directions to 78, bottleneck = wedge over the cyclically
+  preceding factor; in the middle slot only direction 0 is
+  left for the third factor, reverse order bottlenecks on
+  wedge over Y.  Pre-drop <=78 over family/coordinate pair
+  censuses; decomposable slices rank <=3; proving 78 from
+  the quotient structure K^3 tensor K^3/span(v) is open.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

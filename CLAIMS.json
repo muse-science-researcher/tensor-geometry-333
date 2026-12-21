@@ -417,6 +417,15 @@
       "novelty": "New here; extends claim-039 (equal-factor family table) to mixed ordered pairs, cyclic orientation, and alignment probes",
       "scope": "verify_koszul_mixed_pairs.py PASS (mod 1000003, seeded representatives, two full tables on independent draws; maximality at a point is open on each family parameter space). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
       "date": "2026-12-21"
+    },
+    {
+      "id": "claim-041",
+      "title": "Why fixed-image-line in the middle works: direction-by-direction p=2 Koszul ranks (wedge factor 0,1,2; generic [90,90,90], bound 8 needs all <=80) show a single fixed-image-line factor pre-drops two directions to exactly 78 with generic partners, leaving only the wedge-over-cyclically-preceding-factor direction at 90, in any slot and for generic image line {u v^T}; other single special factors drop nothing or one/all directions only to 87. Hence (generic,fixed-image-line,Y) has direction 2 = 78 for all 16 families Y, direction 1 in {60,72,78}, only direction 0 in {70,80,90}, while reverse order bottlenecks on wedge over Y in [84,90] except strict-upper/fixed-image-line, explaining claim-040 chirality. Pre-dropped directions are <=78 over all 16x16 family pairs and 84x84 coordinate pairs (S,U) with fixed middle; decomposable contractions along the fixed factor (quotient K^3 tensor K^3/span(v)) have rank <=3, but proving <=78 from that structure is open",
+      "status": "VERIFIED_COMPUTATIONAL",
+      "novelty": "New here; mechanism behind claim-040 mixed-pair hits and chirality",
+      "scope": "verify_koszul_direction_profile.py PASS (mod 1000003, seeded representatives, two draws, family and coordinate censuses). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+      "date": "2026-12-21"
     }
+
   ]
 }
