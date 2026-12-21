@@ -215,6 +215,12 @@
    "method": "Pfaffian-minor radical vectors Omega_a from Gram matrices G_D/G_E, identity check on random skew G, generic+degenerate Phi, degree<=1 polynomial ansatz exact rank (verify_koszul_slice_radical_pfaffian.py, mod 1000003)",
    "result": "G c^(a)=(-1)^a Pf(G) e_a identically; generically Pf=0, rank 8, span{Omega_a}=2-dim radical W cap W^T both sides agree; Pf=0 for degenerate Phi too; no degree<=1 polynomial formula (claim-050 PROVEN_INFORMAL, formula from thread 8336 >>90)",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-koszul-slice-radical-degree6-20261222",
+   "method": "SL(V)-invariant degree-6 bracket ansatz for radical coefficients c_J (840 unknowns, sampled G c=0 mod 1000003, numpy modular rank), explicit +-1 formula extraction and fresh/degenerate verification (verify_koszul_slice_radical_degree6.py)",
+   "result": "ansatz rank 839 (nullity 1); c_J = (-1)^|J| sum over row-assignments of J of bracket(complement transversal) gives G c=0, Omega nonzero in radical, Omega_D=-Omega_E; no natural formula degree<=5 (FFT + constant exclusion); second radical direction not degree-6 natural (claim-051 VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

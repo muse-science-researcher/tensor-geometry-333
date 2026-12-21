@@ -266,10 +266,19 @@ independent replay of Ivanov's R≥21 Lean formalisation
   any skew G; generically Pf(G) = 0, so
   Omega_a = sum_J c^(a)_J D_J spans the 2-dim radical
   W cap W^T (same from the E side).  Degree 24 in Phi:
-  explicit, not structural.  Why rank G <= 8 a priori,
-  and a lower-degree formula, remain open; no
-  degree <= 1 polynomial formula exists (formula from
-  thread 8336 >>90, checked here).
+  explicit, not structural.  Why rank G <= 8 a priori
+  remains open; no degree <= 1 polynomial formula
+  exists (formula from thread 8336 >>90, checked here).
+  Degree-6 radical line (claim-051,
+  VERIFIED_COMPUTATIONAL): one canonical radical
+  direction has SL(V)-invariant degree-6 coefficients
+  c_J = (-1)^{|J|} sum over assignments of J to the
+  rows of bracket(complement of the transversal
+  {(0,a_0),(1,a_1),(2,a_2)}); Omega_D = -Omega_E.
+  Unique natural formula of degree <= 6 (FFT excludes
+  degree <= 5; degree-6 bracket ansatz nullity 1).
+  Second radical direction: degree 12/18 invariant
+  formula or Pfaffian; structural proof open.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
