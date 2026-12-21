@@ -257,9 +257,19 @@ independent replay of Ivanov's R≥21 Lean formalisation
   E_I in W^T; rank 10 is open, so generically
   W = span{D_J}, W^T = span{E_I} (10 = dim Sym^3 K^3),
   generating curve v1(t)^v2(t)^v3(t) =
-  sum_J t^J D_J/m_J.  Gram_D rank 8; explicit radical
-  basis (W cap W^T, dim 2) still open (construction
+  sum_J t^J D_J/m_J.  Gram_D rank 8 (construction
   from thread 8336 >>88, checked here).
+  Radical formula (claim-050, PROVEN_INFORMAL): with G
+  the Gram matrix of the D_J basis, the Pfaffian-minor
+  vectors c^(a) (c^(a)_J = (-1)^{pos_a(J)} Pf of G minus
+  rows/cols a,J) satisfy G c^(a) = (-1)^a Pf(G) e_a for
+  any skew G; generically Pf(G) = 0, so
+  Omega_a = sum_J c^(a)_J D_J spans the 2-dim radical
+  W cap W^T (same from the E side).  Degree 24 in Phi:
+  explicit, not structural.  Why rank G <= 8 a priori,
+  and a lower-degree formula, remain open; no
+  degree <= 1 polynomial formula exists (formula from
+  thread 8336 >>90, checked here).
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

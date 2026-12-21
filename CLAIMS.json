@@ -489,6 +489,14 @@
    "novelty": "New here; closes explicit-construction point of claims 045-048 (construction from thread participant, verified here)",
    "scope": "verify_koszul_slice_explicit.py PASS (mod 1000003; explicit alpha/B lifts for arbitrary+degenerate Phi all J,I; generic Phi 3 draws rank D=E=10, span D=W, span E=W^T, D-E pairing zero, Gram rank 8; S-origin generic agrees with slice_all). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
    "date": "2026-12-22"
+  },
+  {
+   "id": "claim-050",
+   "statement": "Pfaffian formula for the radical of W (from thread 8336 >>90, checked here): with G the 10x10 skew Gram matrix of the D_J basis of W (claim-049), c^(a)_a=0, c^(a)_J=(-1)^{pos_a(J)} Pf(G minus rows/cols a,J) for J!=a satisfies G c^(a)=(-1)^a Pf(G) e_a for any skew G; generically Pf(G)=0 (rank 8), so Omega_a=sum_J c^(a)_J D_J lies in ker G = radical W cap W^T, span{Omega_a} is the full 2-dim radical (a=(0,0,0),(0,1,2) already span it), and the E-side formula gives the same radical. Coefficients have degree 24 in Phi (8x8 Pfaffian minors of G, degree 6 in Phi): explicit but not structural. Pf(G_D)=Pf(G_E)=0 also for degenerate Phi tested, consistent with a polynomial identity; a structural reason for rank G<=8 and a lower-degree radical formula remain open. No degree<=1 polynomial c(Phi) with G c=0 identically except c=0 (exact mod-p rank, 540 unknowns full rank); degree>=2 not excluded.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; explicit radical formula closing the basis point left open in claim-049 (formula from thread participant, verified here)",
+   "scope": "verify_koszul_slice_radical_pfaffian.py PASS (mod 1000003; identity on 20 random skew G; generic Phi 5 draws Pf=0 rank 8 both sides, Omega_a in opposite span, span=radical dim 2, D/E agree; degenerate Phi Pf=0; degree<=1 ansatz full rank). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+   "date": "2026-12-22"
   }
  ]
 }

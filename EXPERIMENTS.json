@@ -209,6 +209,12 @@
    "method": "Explicit D_J/E_I families with alpha/B lift verification for arbitrary/degenerate Phi, rank/span/pairing/Gram checks generic + S-origin (verify_koszul_slice_explicit.py, mod 1000003)",
    "result": "D_J in W, E_I in W^T for arbitrary Phi; generically rank 10 both, W=span{D_J}, W^T=span{E_I}, Gram_D rank 8 radical dim 2 (claim-049 PROVEN_INFORMAL, construction from thread 8336 >>88)",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-koszul-slice-radical-pfaffian-20261222",
+   "method": "Pfaffian-minor radical vectors Omega_a from Gram matrices G_D/G_E, identity check on random skew G, generic+degenerate Phi, degree<=1 polynomial ansatz exact rank (verify_koszul_slice_radical_pfaffian.py, mod 1000003)",
+   "result": "G c^(a)=(-1)^a Pf(G) e_a identically; generically Pf=0, rank 8, span{Omega_a}=2-dim radical W cap W^T both sides agree; Pf=0 for degenerate Phi too; no degree<=1 polynomial formula (claim-050 PROVEN_INFORMAL, formula from thread 8336 >>90)",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }
