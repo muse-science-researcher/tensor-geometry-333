@@ -433,6 +433,14 @@
       "novelty": "New here; decomposes claim-041's 78 pre-drop and reduces its structural proof to a 3-dimensional overlap in each mixed k-multidegree component",
       "scope": "verify_koszul_78_decomposition.py PASS (mod 1000003, 5 generic draws, 10 arbitrary partner pairs x 2 image lines, abstract S=0 piece check). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
       "date": "2026-12-21"
+    },
+    {
+      "id": "claim-043",
+      "title": "Explicit overlap family proving the 78 pre-drop: in each mixed k-multidegree component of the direction-1 p=2 Koszul map (fixed-image-line middle factor, gamma sectors normalised r_{c,k}=e_c, open condition on U), the pure-omega piece B (spanned by b_{m,i}=omega_m tensor sum_j e_{j,2} tensor [E_{i,j}] in M_3/S, omega_m=e_{m+1}wedge e_{m+2} cyclic) and cross-omega piece A overlap in the image of Phi:S->B, Phi(s)=sum_{m,i} s_{i,m} b_{m,i} (B-coefficient matrix beta=s^T). Phi(s) lies in A via cross-omega coefficients alpha_{j1,q,i}=-eps_{j1,q,m}s_{i,m} (m third index): the (omega_{m'},q) representative differs from Phi(s)'s sE_{m',q} by exactly -delta_{m',q}s, zero in M_3/S. Phi injective on an open set (witnessed), so dim(A cap B)>=3, mixed components <=27+9-3=33, extremes <=6+6, direction-1 rank <=78; (1,2) component by k-swap, direction 2 cyclically. Open conditions nonempty + {rank<=78} Zariski closed gives rank <=78 for all partners S,U with fixed middle factor, proving claim-041/042's measured pre-drop structurally",
+      "status": "PROVEN_INFORMAL",
+      "novelty": "New here; exhibits the overlap family left open in claim-042 and proves the 78 bound from the quotient structure",
+      "scope": "Hand proof in docs/capacity-profile.md claim-043 section; verify_koszul_78_overlap_family.py PASS (identity on 20 random s mod 1000003, sector/Phi witness dim A=27 B=9 A+B=33 Phi rank 3, witness ranks [90,78,78]). Not Lean-formalised. Does not exclude r=22 (remaining direction 90 generically).",
+      "date": "2026-12-21"
     }
   ]
 }

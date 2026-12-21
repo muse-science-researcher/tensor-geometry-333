@@ -167,6 +167,12 @@
       "method": "k-multidegree decomposition of direction-1 p=2 Koszul map with fixed-image-line middle factor, mixed-component piece dimensions and overlaps, extreme-sector kernels, arbitrary-partner ranks, abstract S=0 piece intersection (verify_koszul_78_decomposition.py, mod 1000003)",
       "result": "Image dims 6+33+33+6=78, kernel 12; extreme sectors kernel 3+3 structurally; mixed pieces 27 and 9 overlap exactly 3 each side (naive count 84); abstract S=0 pieces disjoint, overlap created by M_3/S; arbitrary partners ranks [90,78,78] (claim-042 VERIFIED_COMPUTATIONAL)",
       "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-koszul-78-overlap-family-20261221",
+      "method": "Explicit overlap family Phi(s) (s in S, beta=s^T) in mixed k-multidegree components; representative identity A(alpha(s))-Phi(s)=-delta_{m,q}s checked on random s; sector normalisation and Phi-injectivity witness; abstract piece dimensions (verify_koszul_78_overlap_family.py, mod 1000003)",
+      "result": "Identity exact; witness dim A=27, B=9, A+B=33, Phi rank 3, Koszul ranks [90,78,78]; hand proof gives rank <=78 in two directions for all partners (claim-043 PROVEN_INFORMAL)",
+      "status": "PROVEN_INFORMAL"
     }
   ]
 }

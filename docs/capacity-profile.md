@@ -1308,3 +1308,53 @@ draws identical, arbitrary random partners also exactly
 Status: VERIFIED_COMPUTATIONAL; not Lean-formalised.  Does not
 exclude r = 22.  Next: exhibit the overlap family, or classify
 the residual-<=8 locus.
+
+### Explicit overlap family: the 78 bound proved (claim-043)
+
+The overlap family left open in claim-042 exists and is
+parametrised by S itself.  Work in the (2,1) mixed component
+V = (Lambda^2 J (x) J) (x) M_3/S (J = K^3, j-index;
+omega_m = e_{m+1} wedge e_{m+2} cyclic), after normalising
+the gamma sectors of U^perp so that sector k=1 has
+r_{c,1} = e_c and sector k=2 has r_{c,2} = e_c.  Sector
+dimensions 3+3 and these row maps being isomorphisms are
+open conditions on U, witnessed computationally below.
+
+- B (pure-omega piece) is spanned by
+  b_{m,i} = omega_m (x) sum_j e_{j,2} (x) [E_{i,j}].
+- For s in S, Phi(s) = sum_{m,i} s_{i,m} b_{m,i} lies in B
+  by construction (B-coefficient matrix beta = s^T), and
+  Phi(s) also lies in A (cross-omega piece): take
+  cross-omega domain coefficients
+  alpha_{j1,q,i} = -eps_{j1,q,m} s_{i,m}, m the third index
+  (alpha = 0 if j1 = q; omega = e_{j1,1} wedge e_{q,2},
+  gamma sector k=1 index i).  Its (omega_{m'}, q) component
+  representative differs from Phi(s)'s representative
+  s E_{m',q} by exactly -delta_{m',q} s -- a short case
+  check in the entries of s -- which vanishes in M_3/S
+  precisely because s in S.  This is why the quotient
+  creates the overlap and S = 0 pieces are disjoint.
+- Phi is injective on the open set where s |-> Phi(s) has
+  rank 3 (it can fail only if S contains the rank-1 column
+  matrices s E_{m,q}; witnessed injective below).  Hence
+  dim(A cap B) >= 3, each mixed component has dimension
+  <= 27 + 9 - 3 = 33, extremes <= 6 + 6, and the
+  direction-1 p=2 Koszul rank is <= 78.  The (1,2)
+  component is the same with k = 1, 2 swapped; direction 2
+  is the cyclic permutation.
+- The open conditions on (S, U) are nonempty (witness:
+  `verify_koszul_78_overlap_family.py` PASS, identity on 20
+  random s mod 1000003, dim A = 27, dim B = 9,
+  dim(A+B) = 33, Phi rank 3, witness ranks [90, 78, 78]),
+  and {rank <= 78} is Zariski closed in the Grassmannian
+  product, so rank <= 78 in directions 1 and 2 for ALL
+  partners S, U with the middle factor fixed-image-line.
+  This proves claim-041/042's measured pre-drop from the
+  quotient structure.
+
+Status: PROVEN_INFORMAL (hand proof above, computational
+verification of identity and witness); not Lean-formalised.
+Does not exclude r = 22: direction 0 remains 90 for generic
+partners.  Next: use the s-parametrisation on the remaining
+direction (what structure on Y drops direction 0 to <= 80),
+classify the residual-<=8 locus, or Lean-formalise.

@@ -201,6 +201,15 @@ independent replay of Ivanov's R≥21 Lean formalisation
   created by the quotient M_3/S (abstract S=0 pieces are
   disjoint).  Proving overlap >= 3 per mixed component
   would prove rank <= 78; explicit overlap family open.
+  Overlap family proved (claim-043, PROVEN_INFORMAL):
+  Phi(s) for s in S (B-coefficients beta = s^T) lies in both
+  mixed pieces, via cross-omega coefficients
+  alpha_{j1,q,i} = -eps_{j1,q,m} s_{i,m} (representative
+  difference -delta_{m,q} s, zero in M_3/S); Phi injective
+  on an open set, so mixed components <= 33 and rank <= 78
+  in directions 1,2 for all partners by openness +
+  Zariski closedness.  Remaining direction 90 generically;
+  r = 22 not excluded.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
