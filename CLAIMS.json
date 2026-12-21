@@ -441,6 +441,14 @@
       "novelty": "New here; exhibits the overlap family left open in claim-042 and proves the 78 bound from the quotient structure",
       "scope": "Hand proof in docs/capacity-profile.md claim-043 section; verify_koszul_78_overlap_family.py PASS (identity on 20 random s mod 1000003, sector/Phi witness dim A=27 B=9 A+B=33 Phi rank 3, witness ranks [90,78,78]). Not Lean-formalised. Does not exclude r=22 (remaining direction 90 generically).",
       "date": "2026-12-21"
+    },
+    {
+      "id": "claim-044",
+      "title": "Direction-0 criterion for fixed-image-line middle factor: with T supported in column 0, R = {matrices supported in rows 1,2}, m(Y)=dim(Y cap R), generic S gives direction-0 p=2 Koszul rank 90 (m=0), 80 (m=1), 70 (m=2 with dim(Y cap row_k)<=1), so rank<=80 iff Y cap R != 0, one Schubert condition explaining claim-040's mildly-special list (skew/two-cols/fixed-kernel/zero-diag m=1, diag/fixed-image-line m=2 split 1+1, strict-upper m=1 via E12, all bound-9 families m=0); full Koszul bound of (generic,T,Y) is 8 iff m>=1 over the 16 families. Concentrated cases differ: m=2 in one row 64, m=3 generic in R 57, split 2+1 54, full row 45 (84 coordinate Y). Mechanism: direction 0 = (Psi,Psi) then id(x)rho, rho=(rho_1,rho_2):K^6->M_3/Y with dim ker rho = m by duality, kernel = Im(Psi(+)Psi) cap (Lambda^3 A (x) ker rho), measured dimension 10m for m<=2 non-concentrated; proving that intersection dimension is open and genericity of S is essential (S=diag,Y=generic rank 84, m=0)",
+      "status": "VERIFIED_COMPUTATIONAL",
+      "novelty": "New here; identifies the condition behind claim-040/041 direction-0 drop",
+      "scope": "verify_koszul_direction0_criterion.py PASS (mod 1000003, 16 families with full bound, 84 coordinate Y census, random S/Y with imposed intersection types m=0,1,2 mixed/split/concentrated, m=3 in R, special-S counterexample). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+      "date": "2026-12-21"
     }
   ]
 }

@@ -210,6 +210,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   in directions 1,2 for all partners by openness +
   Zariski closedness.  Remaining direction 90 generically;
   r = 22 not excluded.
+  Direction-0 criterion (claim-044, VERIFIED_COMPUTATIONAL):
+  fixed-image-line middle (column 0), R = rows-1,2-supported
+  matrices, m(Y) = dim(Y cap R): direction-0 rank 90/80/70
+  for m = 0/1/2 non-concentrated (generic S), so bound 8 iff
+  Y cap R != 0, explaining claim-040's list; concentrated
+  m = 2 in one row gives 64, m = 3 in R gives 57.  Kernel is
+  Im(Psi (+) Psi) cap (Lambda^3 A (x) ker rho) with
+  dim ker rho = m; proving its dimension 10m is open.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

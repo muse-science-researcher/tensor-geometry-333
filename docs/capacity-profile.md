@@ -1358,3 +1358,39 @@ Does not exclude r = 22: direction 0 remains 90 for generic
 partners.  Next: use the s-parametrisation on the remaining
 direction (what structure on Y drops direction 0 to <= 80),
 classify the residual-<=8 locus, or Lean-formalise.
+
+### Direction-0 criterion: Y cap R != 0 (claim-044)
+
+With the middle factor T fixed-image-line (matrices supported
+in column 0), directions 1 and 2 are <= 78 for all partners
+(claim-043), so bound 8 for (generic S, T, Y) is decided by
+direction 0.  Let R = {matrices supported in rows 1 and 2}
+and m(Y) = dim(Y cap R).  Measured
+(`verify_koszul_direction0_criterion.py` PASS, mod 1000003):
+
+- Direction-0 p=2 rank is 90 if m = 0, 80 if m = 1, 70 if
+  m = 2 with dim(Y cap row_k) <= 1 for k = 1, 2.  Hence
+  rank <= 80 iff Y cap R != 0, one Schubert condition.  This
+  explains claim-040's list exactly: skew, two-cols,
+  fixed-kernel and zero-diag-generic have m = 1; diag and
+  fixed-image-line have m = 2 split 1+1; strict-upper has
+  m = 1 (E12); every bound-9 family has m = 0.  For the 16
+  families the full Koszul bound is 8 iff m >= 1.
+- Concentrated intersections differ: m = 2 in one row gives
+  64, m = 3 generic in R gives 57, split 2+1 gives 54, a
+  full row gives 45 (84 coordinate Y census).
+- Mechanism: direction 0 is (Psi, Psi) followed by
+  id (x) rho, where Psi(alpha_j) = (sum_j [E_ij] wedge
+  alpha_j)_i and rho = (rho_1, rho_2): K^6 -> M_3/Y,
+  rho_k(e_i) = [E_ki].  Duality gives dim ker rho = m, so
+  the direction-0 kernel is
+  Im(Psi (+) Psi) cap (Lambda^3 A (x) ker rho); measured
+  dimension 10m for m <= 2 non-concentrated, generic S.
+  Proving that intersection dimension is open, and
+  genericity of S is essential (S = diag, Y = generic:
+  rank 84 with m = 0).
+
+Status: VERIFIED_COMPUTATIONAL; not Lean-formalised.  Does
+not exclude r = 22.  Next: prove the 10m intersection
+dimension from Psi, or classify residual-<=8 triples
+beyond the fixed-middle slice.

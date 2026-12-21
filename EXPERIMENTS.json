@@ -173,6 +173,12 @@
       "method": "Explicit overlap family Phi(s) (s in S, beta=s^T) in mixed k-multidegree components; representative identity A(alpha(s))-Phi(s)=-delta_{m,q}s checked on random s; sector normalisation and Phi-injectivity witness; abstract piece dimensions (verify_koszul_78_overlap_family.py, mod 1000003)",
       "result": "Identity exact; witness dim A=27, B=9, A+B=33, Phi rank 3, Koszul ranks [90,78,78]; hand proof gives rank <=78 in two directions for all partners (claim-043 PROVEN_INFORMAL)",
       "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-koszul-direction0-criterion-20261221",
+      "method": "Direction-0 p=2 rank vs m(Y)=dim(Y cap R), R=rows1,2-supported matrices, fixed-image-line middle factor: 16 families + full Koszul bound, 84 coordinate Y, random S/Y with imposed m (verify_koszul_direction0_criterion.py, mod 1000003)",
+      "result": "Rank 90/80/70 for m=0/1/2 non-concentrated, bound 8 iff m>=1 for families; concentrated m=2 one row 64, m=3 in R 57; S genericity essential (claim-044 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
     }
   ]
 }
