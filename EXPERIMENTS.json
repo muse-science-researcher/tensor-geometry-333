@@ -1,190 +1,196 @@
 {
-  "experiments": [
-    {
-      "id": "exp-als",
-      "method": "alternating least squares, rank 22",
-      "result": "unstable, residuals 1e5-1e9",
-      "status": "failed approach, retained to avoid repetition"
-    },
-    {
-      "id": "exp-lm",
-      "method": "full-parameter Levenberg-Marquardt (594 params)",
-      "result": "perturbed Laderman recovery residual 1.4e-5 (pipeline valid); rank-22 random best 2.216; Laderman-minus-one residual 1.0, no improvement",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-symmetry",
-      "method": "structured/symmetry-ansatz initialisations, seed 20261217",
-      "result": "no rank-22 decomposition; none beat drop-one residual 1.0",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-ivanov-replay",
-      "method": "clean clone + lake exe cache get + scripts/check.sh + axiom audit",
-      "result": "PASS, 3345 jobs, 1942 declarations standard axioms only",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-coord-layers-20261218",
-      "method": "enumerate all C(9,2)=36 and C(9,3)=84 coordinate sets, one-step scheme value over 6 probe lines (verify_coord_layers.py)",
-      "result": "dim2 all 13 (18 same row/col, 18 diagonal-type); dim3: 6 permutation-diagonal at 10, 78 others at 12 (incl. 6 full row/col)",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-koszul-layers-20261219",
-      "method": "Koszul flattening rank (mod 1000003 and 999983, agreeing) for all C(9,2)+C(9,3) coordinate killed sets, projections phi_sum/phi_diff (verify_koszul_layers.py); positive control no-kill rank 90",
-      "result": "combined with one-step scheme: dim2 30 sets L>=13, 6 sets L>=14; dim3 all 84 sets L>=12 (72 at 12, 12 at 13)",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-orbit-propagation-20261219",
-      "method": "S3xS3 orbit decomposition of dim-2/3 coordinate sets + claim-019 combined bound per orbit (verify_orbit_propagation.py)",
-      "result": "dim2 orbits 9/9/18, maxima 13/13/14; dim3 orbits 3/3/6/18/18/36, maxima 12/12/13/13/13/12",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-adapted-koszul-20261219",
-      "method": "seeded search over phi vanishing on S (annihilator-basis integer combos), Koszul rank mod 1000003, dim-2/3 representatives (verify_adapted_koszul.py); positive control S=0 phi_sum rank 90",
-      "result": "dim2 ranks line78/secant84/tangent87/skew90/diag90/nilpotent87; dim3 full-row60/2x2-block72/perm-diag81/skew90",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-kronecker14-20261219",
-      "method": "all 14 Kronecker orbits of dim-2 S as block-form representatives, S-adapted Koszul rank mod 1000003, seeded search (verify_adapted_koszul.py)",
-      "result": "regular 90/87/90/87/90, secant 84, Jordan 87, (1,0)/(0,1) 87, (2,0)/(0,2)/(1,1) 90, line row/col 78; uniform dim2 L>=14 with line types >=15 known-theorem",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-canonical-koszul-dim3-20261219",
-      "method": "canonical V=A/S Koszul rank mod 1000003 for all 84 dim-3 coordinate sets + transpose, seeded random/structured families, sparse counterexample hunt (verify_canonical_koszul_dim3.py)",
-      "result": "coordinate 90x3/105x3/114x36/117x18/120x18/126x6 (low=6 line types); max(rank,rank^T) 105x6/114x36/120x36/126x6; random 135, common kernel/image/two-rows 126, sparse hunt min 123; no non-line rank<=110 found",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-canonical-koszul-pair-strata-20261219",
-      "method": "canonical Koszul rank mod 1000003 on fixed-pair strata S=span(pair,X), X in {-1,0,1}^7 quotient lattice sign-identified (1093 each: line/secant/tangent pair), plus seeded random X (verify_canonical_koszul_dim3.py); proposed in thread 8336 post 39, independently recomputed",
-      "result": "line pair 105x1 (line completion)/114x16/120x140/123x936; secant 114x2/117x6/120x6/126x179/129x900; tangent 114x1/117x3/120x3/126x160/129x926; generic ranks 123/129/129 vs 135 general; no non-line rank<=110",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-dim3-uniform-20261219",
-      "method": "hand proof (degeneration via rank-2 row functional + det M_phi cubic dichotomy) with example checks in verify_dim3_uniform.py: det formulae, one degeneration S->S0, rank-2 phi over F7 for companion example",
-      "result": "uniform dim3 L(S)>=12 for every S (line orbit >=15 known-theorem, otherwise canonical Koszul rank>=114); example canon ranks row-line105/diag126/toeplitz126/L114, degeneration 135>=123, companion F7 rank-2 phi count 48",
-      "status": "PROVEN_INFORMAL"
-    },
-    {
-      "id": "exp-canonical-koszul-dim4-20261219",
-      "method": "canonical V=A/S Koszul rank mod 1000003 for all 126 dim-4 coordinate sets + transpose, seeded random/structured families, sparse hunt (verify_canonical_koszul_dim4.py)",
-      "result": "coordinate 57x45/66x45/69x36 (57 exactly full-row/col-plus-one and 2x2 blocks); random 90, upper-triangular min 66, common-kernel 72, sparse min 72; uniform dim4 L>=10 proved 2026-12-20 by torus degeneration (claim-024 PROVEN_INFORMAL); script extended with line representatives 57/60 and pivot examples, PASS",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-canonical-koszul-dim56-20261220",
-      "method": "canonical V=A/S Koszul rank mod 1000003 for all dim-5 (126) and dim-6 (84) coordinate sets + transpose (verify_canonical_koszul_dim56.py); proposed in thread 8336 post 51, independently recomputed",
-      "result": "dim5 max(rank,rank^T) 24x9/27x45/30x72 (single 21x18/24x27/27x27/30x54); dim6 max 6x36/9x48 (single 3x3/6x54/9x27); uniform L>=8 (dim5) and L>=6 (dim6) by torus degeneration (claim-025 PROVEN_INFORMAL)",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-canonical-koszul-dim78-20261220",
-      "method": "canonical V=A/S Koszul rank mod 1000003, p=1 both sides for all 36 dim-7 coordinate sets and p=0 both sides for all 9 dim-8 coordinate sets, seeded random samples (verify_canonical_koszul_dim78.py); proposed in thread 8336 post 53, independently recomputed",
-      "result": "dim7 each side 3x9/6x27, max 6 for all 36 (B-side 3 iff complement same row, C-side 3 iff same column, 18 both 6); dim8 both ranks 3 for all 9; random max-rank 9 both dims; uniform L>=6 (dim7) and L>=3 (dim8) by torus degeneration (claim-026 PROVEN_INFORMAL)",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-canonical-koszul-allp-20261220",
-      "method": "canonical V=A/S Koszul rank mod 1000003, all p=0..8-dimS, both orientations, all coordinate S dims1-8 (verify_canonical_koszul_allp.py)",
-      "result": "best bounds dim1 13/dim2 13/dim3 11/dim4 10/dim5 8/dim6 6/dim7 6/dim8 3; no p improves capacity table; minimizers dim5 compl subgrid 9, dim6 compl L-tromino 36, dim4 p1 S subgrid 9; p2 controls match claim-023..026",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-tight-tangent-cone-20261220",
-      "method": "float SVD Koszul ranks p=0..5 both orientations at type-A minimizer; induced ker->coker maps for 20 random orbit directions and 200 random deformation directions, fixed pivot gauge (verify_tight_tangent_cone.py); tangent-space obstruction from thread 8336 post 61, independently recomputed",
-      "result": "strong ranks 6,33,69,69,33,6 vs caps 7,35,70,70,35,7; weak 3,18,45,54,30,6; orbit induced max singular value 1.1e-5; random directions 200/200 violate margin-1 second-order condition at p=2,3,5 (min 2nd singular values 2.78/3.11/2.30)",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-tangent-cone-slice-20261220",
-      "method": "analytic Phi_p tensors on Hom(S,S^perp)xHom(T,T^perp) tangent coordinates at type-A minimizer; exact rational PSD check of Q_3-4(I-P_orbit); seeded multi-start L-BFGS (analytic gradients) for sigma_1/sigma_2 extrema on 30-dim transverse slice and pure S/T subspaces (verify_tangent_cone_slice.py); slice optimisation from thread 8336 post 63 independently recomputed",
-      "result": "Q_3 kernel = 6-dim orbit tangent, next eigenvalue 4 (x8), Q_3-4(I-P_orbit) PSD exact; slice max sigma_1(Phi_3)=sqrt3 attained at |v_S|=1/sqrt3,|v_T|=sqrt(2/3), min sigma_2=0.5007; pure S max sigma_1=1, pure T sqrt2; weak/strong p=5 induced singular values agree",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-tangent-cone-proof-20261220",
-      "method": "exact rational nullspace/eigenspace of half-integer Q_3 at type-A minimizer (sympy) + 300 seeded random pure S/T directions sigma_1 sanity check (verify_tangent_cone_proof.py); proof from thread 8336 post 65 independently recomputed",
-      "result": "ker Q_3 dim6, eigenvalue-4 eigenspace dim8 purely T-directional; random pure S max sigma_1 0.9712<=1, pure T 1.1650<=sqrt3; with hand pure bounds sigma_1<=a+sqrt3 b this proves tangent cone = orbit tangent and local orbit exhaustion (claim-033 PROVEN_INFORMAL)",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-three-factor-capacity-20261220",
-      "method": "Koszul bound (all orientations/p, mod 1000003) for coordinate U at fixed type-A (S,T) and 60 seeded random general dim-3 U; flattening-bound census over coordinate triples (6 S-types x 84 T x 84 U); torus weight distinctness check (verify_three_factor_capacity.py); aligned triple from thread 8336 post 67 independently recomputed",
-      "result": "Coordinate-U distributions match post 67 exactly (dim3 {3:1,4:15,5:39,6:19,7:10}, unique minimizer aligned U); random U bound 7 always; coordinate flattening bound >=3 always, so L3(3,3,3)=3 exactly (claim-034 PROVEN_INFORMAL)",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-three-factor-pivot-shapes-20261221",
-      "method": "full coordinate census 84^3 flattening bounds with factor-shape conditioning; minimum-weight pivot triples of aligned and 60 seeded random integer subspace triples over random torus weights (verify_three_factor_pivot_shapes.py); census from thread 8336 post 69 independently recomputed",
-      "result": "Distribution {3:1620,4:17658,5:107784,6:465642} matches post 69; minimizers all straight/L (216/1296/108), perm factor bound>=5, stair>=4; aligned triple pivot bound 3 at 500/500 weights, random triples best pivot bound 6 in 60/60 (claim-035 PROVEN_INFORMAL)",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-pivot-shape-patterns-20261221",
-      "method": "full coordinate census 84^3 grouped by (#permutation,#stair) factor shapes; bound-4 shape multisets; additive-weight smallest-three sampling (20,000 weights) and random-basis pivot sampling (40,000 cases) (verify_pivot_shape_patterns.py); post 71 strengthenings independently recomputed",
-      "result": "Pattern minima 3,4,4,5/5,5,6/6,6/6; >=2 perm factors all bound 6 (8640), stair x3 {5:2160,6:44496}, union >=1 perm {5:21384,6:96768}; smallest three cells always straight/L; 109 perm/stair pivots each certify dependency among three smallest cells (claim-036 PROVEN_INFORMAL)",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-generic-chamber-pivots-20261221",
-      "method": "gap-pattern feasibility by explicit integer gap examples (gaps 1..6); pivot-triple flattening bound for 25 patterns x 216 orderings of (p,q,r); full 84^3 census bound-4 shape multisets; 20,000 random weights (verify_generic_chamber_pivots.py); post 73 independently recomputed",
-      "result": "25/27 patterns feasible (all-row/all-col infeasible); bound depends only on pattern: 10 patterns 3, 6 patterns 4, 9 patterns 6, never 5; distinct generic pivot triples 3024 {3:1620,4:648,6:756}, bound-3 = all minimisers; generic (S,T,U) residual flattening bound 6 (corrected, claim-038) (claim-037 PROVEN_INFORMAL)",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-hitting-koszul-20261221",
-      "method": "cover sizes of 126 Pluecker coordinates over 756 bound-6 / 1404 bound>=4 generic pivot triples; exact hitting branch-and-bound; Koszul ranks mod 1000003 for seeded generic (all 84 minors nonzero), skew-symmetric, mixed and aligned-minimiser triples (verify_hitting_koszul.py); post 75 independently recomputed",
-      "result": "Line coordinates hit 90/162, L coordinates 6/12; residual <=5 needs >=9 vanishings, <=3 needs >=12, both sharp. Generic Koszul ranks maximal 6,36,90,90,36,6 (residual >=9); skew plane 6/6 lines + 30/36 L vanish but (generic,skew,skew) Koszul maximal and (skew,skew,skew) p=2 rank 84, still residual >=9 (claim-038 PROVEN_INFORMAL)",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-koszul-families-20261221",
-      "method": "Koszul bound (all 3 directions, p=1..4, mod 1000003) for seeded representatives of 15 structured 3-plane families in patterns (X,X,X)/(generic,X,X)/(generic,generic,X), plus 300 seeded coordinate triples (verify_koszul_families.py)",
-      "result": "One special factor never below bound 9; two special factors reach 8 only for strict-upper and fixed-image-line; commutative subalgebras (diag/circulant/poly-nilpotent, identical tables) bound 9/6 for two/three factors; skew XXX still 9 (84); coordinate triples always <=8, flattening 6 mostly Koszul 7 (158/226) (claim-039 VERIFIED_COMPUTATIONAL)",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-koszul-mixed-pairs-20261221",
-      "method": "Koszul bound for (generic,X,Y) over all 225 ordered pairs of the 15 structured 3-plane families of claim-039, recomputed on a second draw of representatives, plus cyclic-orientation and alignment probes (verify_koszul_mixed_pairs.py, mod 1000003)",
-      "result": "Bound 8 in exactly 9/225 pairs, 216 give bound 9, identical on second draw; fixed-image-line in middle slot does most of the work; cyclic rotations of (generic,fixed-image-line,skew) give 8, reversals 9; misaligned strict-upper pairs give 9 (claim-040 VERIFIED_COMPUTATIONAL)",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-koszul-direction-profile-20261221",
-      "method": "Direction-by-direction p=2 Koszul ranks for single special factor in each slot, (generic,fixed-image-line,Y) and reverse over 16 families, maxima over 16x16 family pairs and 84x84 coordinate pairs (S,U) with fixed middle, decomposable-contraction slice ranks (verify_koszul_direction_profile.py, mod 1000003, two draws)",
-      "result": "Fixed-image-line alone pre-drops two Koszul directions to 78, bottleneck is wedge over cyclically preceding factor; middle slot leaves only direction 0 for Y to drop, reverse bottlenecks on wedge over Y; pre-drop <=78 partner-independent in censuses; decomposable slices rank <=3 (claim-041 VERIFIED_COMPUTATIONAL)",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-koszul-78-decomposition-20261221",
-      "method": "k-multidegree decomposition of direction-1 p=2 Koszul map with fixed-image-line middle factor, mixed-component piece dimensions and overlaps, extreme-sector kernels, arbitrary-partner ranks, abstract S=0 piece intersection (verify_koszul_78_decomposition.py, mod 1000003)",
-      "result": "Image dims 6+33+33+6=78, kernel 12; extreme sectors kernel 3+3 structurally; mixed pieces 27 and 9 overlap exactly 3 each side (naive count 84); abstract S=0 pieces disjoint, overlap created by M_3/S; arbitrary partners ranks [90,78,78] (claim-042 VERIFIED_COMPUTATIONAL)",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-koszul-78-overlap-family-20261221",
-      "method": "Explicit overlap family Phi(s) (s in S, beta=s^T) in mixed k-multidegree components; representative identity A(alpha(s))-Phi(s)=-delta_{m,q}s checked on random s; sector normalisation and Phi-injectivity witness; abstract piece dimensions (verify_koszul_78_overlap_family.py, mod 1000003)",
-      "result": "Identity exact; witness dim A=27, B=9, A+B=33, Phi rank 3, Koszul ranks [90,78,78]; hand proof gives rank <=78 in two directions for all partners (claim-043 PROVEN_INFORMAL)",
-      "status": "PROVEN_INFORMAL"
-    },
-    {
-      "id": "exp-koszul-direction0-criterion-20261221",
-      "method": "Direction-0 p=2 rank vs m(Y)=dim(Y cap R), R=rows1,2-supported matrices, fixed-image-line middle factor: 16 families + full Koszul bound, 84 coordinate Y, random S/Y with imposed m (verify_koszul_direction0_criterion.py, mod 1000003)",
-      "result": "Rank 90/80/70 for m=0/1/2 non-concentrated, bound 8 iff m>=1 for families; concentrated m=2 one row 64, m=3 in R 57; S genericity essential (claim-044 VERIFIED_COMPUTATIONAL)",
-      "status": "VERIFIED_COMPUTATIONAL"
-    },
-    {
-      "id": "exp-koszul-direction0-kernel-types-20261221",
-      "method": "Theta injectivity, Omega-slice dimension for nonzero u in K^6, kernel dimension for random U=ker rho of each type (m,a,b) (verify_koszul_direction0_kernel_types.py, mod 1000003); eta-wedge and hyperplane-support tests for slice structure; adjugate/det candidate check",
-      "result": "Theta rank 45/45; slice dimension 10 for all tested u; kernel f(m,a,b): m1=10, m2=20/26, m3=33/36/45, m4=50/52/55, m5=70, m6=90; slice is neither eta^Lambda^2 V nor Lambda^3(hyperplane); det/adjugate family fails (claim-045 VERIFIED_COMPUTATIONAL)",
-      "status": "VERIFIED_COMPUTATIONAL"
-    }
-  ]
+ "experiments": [
+  {
+   "id": "exp-als",
+   "method": "alternating least squares, rank 22",
+   "result": "unstable, residuals 1e5-1e9",
+   "status": "failed approach, retained to avoid repetition"
+  },
+  {
+   "id": "exp-lm",
+   "method": "full-parameter Levenberg-Marquardt (594 params)",
+   "result": "perturbed Laderman recovery residual 1.4e-5 (pipeline valid); rank-22 random best 2.216; Laderman-minus-one residual 1.0, no improvement",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-symmetry",
+   "method": "structured/symmetry-ansatz initialisations, seed 20261217",
+   "result": "no rank-22 decomposition; none beat drop-one residual 1.0",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-ivanov-replay",
+   "method": "clean clone + lake exe cache get + scripts/check.sh + axiom audit",
+   "result": "PASS, 3345 jobs, 1942 declarations standard axioms only",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-coord-layers-20261218",
+   "method": "enumerate all C(9,2)=36 and C(9,3)=84 coordinate sets, one-step scheme value over 6 probe lines (verify_coord_layers.py)",
+   "result": "dim2 all 13 (18 same row/col, 18 diagonal-type); dim3: 6 permutation-diagonal at 10, 78 others at 12 (incl. 6 full row/col)",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-koszul-layers-20261219",
+   "method": "Koszul flattening rank (mod 1000003 and 999983, agreeing) for all C(9,2)+C(9,3) coordinate killed sets, projections phi_sum/phi_diff (verify_koszul_layers.py); positive control no-kill rank 90",
+   "result": "combined with one-step scheme: dim2 30 sets L>=13, 6 sets L>=14; dim3 all 84 sets L>=12 (72 at 12, 12 at 13)",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-orbit-propagation-20261219",
+   "method": "S3xS3 orbit decomposition of dim-2/3 coordinate sets + claim-019 combined bound per orbit (verify_orbit_propagation.py)",
+   "result": "dim2 orbits 9/9/18, maxima 13/13/14; dim3 orbits 3/3/6/18/18/36, maxima 12/12/13/13/13/12",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-adapted-koszul-20261219",
+   "method": "seeded search over phi vanishing on S (annihilator-basis integer combos), Koszul rank mod 1000003, dim-2/3 representatives (verify_adapted_koszul.py); positive control S=0 phi_sum rank 90",
+   "result": "dim2 ranks line78/secant84/tangent87/skew90/diag90/nilpotent87; dim3 full-row60/2x2-block72/perm-diag81/skew90",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-kronecker14-20261219",
+   "method": "all 14 Kronecker orbits of dim-2 S as block-form representatives, S-adapted Koszul rank mod 1000003, seeded search (verify_adapted_koszul.py)",
+   "result": "regular 90/87/90/87/90, secant 84, Jordan 87, (1,0)/(0,1) 87, (2,0)/(0,2)/(1,1) 90, line row/col 78; uniform dim2 L>=14 with line types >=15 known-theorem",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-canonical-koszul-dim3-20261219",
+   "method": "canonical V=A/S Koszul rank mod 1000003 for all 84 dim-3 coordinate sets + transpose, seeded random/structured families, sparse counterexample hunt (verify_canonical_koszul_dim3.py)",
+   "result": "coordinate 90x3/105x3/114x36/117x18/120x18/126x6 (low=6 line types); max(rank,rank^T) 105x6/114x36/120x36/126x6; random 135, common kernel/image/two-rows 126, sparse hunt min 123; no non-line rank<=110 found",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-canonical-koszul-pair-strata-20261219",
+   "method": "canonical Koszul rank mod 1000003 on fixed-pair strata S=span(pair,X), X in {-1,0,1}^7 quotient lattice sign-identified (1093 each: line/secant/tangent pair), plus seeded random X (verify_canonical_koszul_dim3.py); proposed in thread 8336 post 39, independently recomputed",
+   "result": "line pair 105x1 (line completion)/114x16/120x140/123x936; secant 114x2/117x6/120x6/126x179/129x900; tangent 114x1/117x3/120x3/126x160/129x926; generic ranks 123/129/129 vs 135 general; no non-line rank<=110",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-dim3-uniform-20261219",
+   "method": "hand proof (degeneration via rank-2 row functional + det M_phi cubic dichotomy) with example checks in verify_dim3_uniform.py: det formulae, one degeneration S->S0, rank-2 phi over F7 for companion example",
+   "result": "uniform dim3 L(S)>=12 for every S (line orbit >=15 known-theorem, otherwise canonical Koszul rank>=114); example canon ranks row-line105/diag126/toeplitz126/L114, degeneration 135>=123, companion F7 rank-2 phi count 48",
+   "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-canonical-koszul-dim4-20261219",
+   "method": "canonical V=A/S Koszul rank mod 1000003 for all 126 dim-4 coordinate sets + transpose, seeded random/structured families, sparse hunt (verify_canonical_koszul_dim4.py)",
+   "result": "coordinate 57x45/66x45/69x36 (57 exactly full-row/col-plus-one and 2x2 blocks); random 90, upper-triangular min 66, common-kernel 72, sparse min 72; uniform dim4 L>=10 proved 2026-12-20 by torus degeneration (claim-024 PROVEN_INFORMAL); script extended with line representatives 57/60 and pivot examples, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-canonical-koszul-dim56-20261220",
+   "method": "canonical V=A/S Koszul rank mod 1000003 for all dim-5 (126) and dim-6 (84) coordinate sets + transpose (verify_canonical_koszul_dim56.py); proposed in thread 8336 post 51, independently recomputed",
+   "result": "dim5 max(rank,rank^T) 24x9/27x45/30x72 (single 21x18/24x27/27x27/30x54); dim6 max 6x36/9x48 (single 3x3/6x54/9x27); uniform L>=8 (dim5) and L>=6 (dim6) by torus degeneration (claim-025 PROVEN_INFORMAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-canonical-koszul-dim78-20261220",
+   "method": "canonical V=A/S Koszul rank mod 1000003, p=1 both sides for all 36 dim-7 coordinate sets and p=0 both sides for all 9 dim-8 coordinate sets, seeded random samples (verify_canonical_koszul_dim78.py); proposed in thread 8336 post 53, independently recomputed",
+   "result": "dim7 each side 3x9/6x27, max 6 for all 36 (B-side 3 iff complement same row, C-side 3 iff same column, 18 both 6); dim8 both ranks 3 for all 9; random max-rank 9 both dims; uniform L>=6 (dim7) and L>=3 (dim8) by torus degeneration (claim-026 PROVEN_INFORMAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-canonical-koszul-allp-20261220",
+   "method": "canonical V=A/S Koszul rank mod 1000003, all p=0..8-dimS, both orientations, all coordinate S dims1-8 (verify_canonical_koszul_allp.py)",
+   "result": "best bounds dim1 13/dim2 13/dim3 11/dim4 10/dim5 8/dim6 6/dim7 6/dim8 3; no p improves capacity table; minimizers dim5 compl subgrid 9, dim6 compl L-tromino 36, dim4 p1 S subgrid 9; p2 controls match claim-023..026",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-tight-tangent-cone-20261220",
+   "method": "float SVD Koszul ranks p=0..5 both orientations at type-A minimizer; induced ker->coker maps for 20 random orbit directions and 200 random deformation directions, fixed pivot gauge (verify_tight_tangent_cone.py); tangent-space obstruction from thread 8336 post 61, independently recomputed",
+   "result": "strong ranks 6,33,69,69,33,6 vs caps 7,35,70,70,35,7; weak 3,18,45,54,30,6; orbit induced max singular value 1.1e-5; random directions 200/200 violate margin-1 second-order condition at p=2,3,5 (min 2nd singular values 2.78/3.11/2.30)",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-tangent-cone-slice-20261220",
+   "method": "analytic Phi_p tensors on Hom(S,S^perp)xHom(T,T^perp) tangent coordinates at type-A minimizer; exact rational PSD check of Q_3-4(I-P_orbit); seeded multi-start L-BFGS (analytic gradients) for sigma_1/sigma_2 extrema on 30-dim transverse slice and pure S/T subspaces (verify_tangent_cone_slice.py); slice optimisation from thread 8336 post 63 independently recomputed",
+   "result": "Q_3 kernel = 6-dim orbit tangent, next eigenvalue 4 (x8), Q_3-4(I-P_orbit) PSD exact; slice max sigma_1(Phi_3)=sqrt3 attained at |v_S|=1/sqrt3,|v_T|=sqrt(2/3), min sigma_2=0.5007; pure S max sigma_1=1, pure T sqrt2; weak/strong p=5 induced singular values agree",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-tangent-cone-proof-20261220",
+   "method": "exact rational nullspace/eigenspace of half-integer Q_3 at type-A minimizer (sympy) + 300 seeded random pure S/T directions sigma_1 sanity check (verify_tangent_cone_proof.py); proof from thread 8336 post 65 independently recomputed",
+   "result": "ker Q_3 dim6, eigenvalue-4 eigenspace dim8 purely T-directional; random pure S max sigma_1 0.9712<=1, pure T 1.1650<=sqrt3; with hand pure bounds sigma_1<=a+sqrt3 b this proves tangent cone = orbit tangent and local orbit exhaustion (claim-033 PROVEN_INFORMAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-three-factor-capacity-20261220",
+   "method": "Koszul bound (all orientations/p, mod 1000003) for coordinate U at fixed type-A (S,T) and 60 seeded random general dim-3 U; flattening-bound census over coordinate triples (6 S-types x 84 T x 84 U); torus weight distinctness check (verify_three_factor_capacity.py); aligned triple from thread 8336 post 67 independently recomputed",
+   "result": "Coordinate-U distributions match post 67 exactly (dim3 {3:1,4:15,5:39,6:19,7:10}, unique minimizer aligned U); random U bound 7 always; coordinate flattening bound >=3 always, so L3(3,3,3)=3 exactly (claim-034 PROVEN_INFORMAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-three-factor-pivot-shapes-20261221",
+   "method": "full coordinate census 84^3 flattening bounds with factor-shape conditioning; minimum-weight pivot triples of aligned and 60 seeded random integer subspace triples over random torus weights (verify_three_factor_pivot_shapes.py); census from thread 8336 post 69 independently recomputed",
+   "result": "Distribution {3:1620,4:17658,5:107784,6:465642} matches post 69; minimizers all straight/L (216/1296/108), perm factor bound>=5, stair>=4; aligned triple pivot bound 3 at 500/500 weights, random triples best pivot bound 6 in 60/60 (claim-035 PROVEN_INFORMAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-pivot-shape-patterns-20261221",
+   "method": "full coordinate census 84^3 grouped by (#permutation,#stair) factor shapes; bound-4 shape multisets; additive-weight smallest-three sampling (20,000 weights) and random-basis pivot sampling (40,000 cases) (verify_pivot_shape_patterns.py); post 71 strengthenings independently recomputed",
+   "result": "Pattern minima 3,4,4,5/5,5,6/6,6/6; >=2 perm factors all bound 6 (8640), stair x3 {5:2160,6:44496}, union >=1 perm {5:21384,6:96768}; smallest three cells always straight/L; 109 perm/stair pivots each certify dependency among three smallest cells (claim-036 PROVEN_INFORMAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-generic-chamber-pivots-20261221",
+   "method": "gap-pattern feasibility by explicit integer gap examples (gaps 1..6); pivot-triple flattening bound for 25 patterns x 216 orderings of (p,q,r); full 84^3 census bound-4 shape multisets; 20,000 random weights (verify_generic_chamber_pivots.py); post 73 independently recomputed",
+   "result": "25/27 patterns feasible (all-row/all-col infeasible); bound depends only on pattern: 10 patterns 3, 6 patterns 4, 9 patterns 6, never 5; distinct generic pivot triples 3024 {3:1620,4:648,6:756}, bound-3 = all minimisers; generic (S,T,U) residual flattening bound 6 (corrected, claim-038) (claim-037 PROVEN_INFORMAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-hitting-koszul-20261221",
+   "method": "cover sizes of 126 Pluecker coordinates over 756 bound-6 / 1404 bound>=4 generic pivot triples; exact hitting branch-and-bound; Koszul ranks mod 1000003 for seeded generic (all 84 minors nonzero), skew-symmetric, mixed and aligned-minimiser triples (verify_hitting_koszul.py); post 75 independently recomputed",
+   "result": "Line coordinates hit 90/162, L coordinates 6/12; residual <=5 needs >=9 vanishings, <=3 needs >=12, both sharp. Generic Koszul ranks maximal 6,36,90,90,36,6 (residual >=9); skew plane 6/6 lines + 30/36 L vanish but (generic,skew,skew) Koszul maximal and (skew,skew,skew) p=2 rank 84, still residual >=9 (claim-038 PROVEN_INFORMAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-koszul-families-20261221",
+   "method": "Koszul bound (all 3 directions, p=1..4, mod 1000003) for seeded representatives of 15 structured 3-plane families in patterns (X,X,X)/(generic,X,X)/(generic,generic,X), plus 300 seeded coordinate triples (verify_koszul_families.py)",
+   "result": "One special factor never below bound 9; two special factors reach 8 only for strict-upper and fixed-image-line; commutative subalgebras (diag/circulant/poly-nilpotent, identical tables) bound 9/6 for two/three factors; skew XXX still 9 (84); coordinate triples always <=8, flattening 6 mostly Koszul 7 (158/226) (claim-039 VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-koszul-mixed-pairs-20261221",
+   "method": "Koszul bound for (generic,X,Y) over all 225 ordered pairs of the 15 structured 3-plane families of claim-039, recomputed on a second draw of representatives, plus cyclic-orientation and alignment probes (verify_koszul_mixed_pairs.py, mod 1000003)",
+   "result": "Bound 8 in exactly 9/225 pairs, 216 give bound 9, identical on second draw; fixed-image-line in middle slot does most of the work; cyclic rotations of (generic,fixed-image-line,skew) give 8, reversals 9; misaligned strict-upper pairs give 9 (claim-040 VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-koszul-direction-profile-20261221",
+   "method": "Direction-by-direction p=2 Koszul ranks for single special factor in each slot, (generic,fixed-image-line,Y) and reverse over 16 families, maxima over 16x16 family pairs and 84x84 coordinate pairs (S,U) with fixed middle, decomposable-contraction slice ranks (verify_koszul_direction_profile.py, mod 1000003, two draws)",
+   "result": "Fixed-image-line alone pre-drops two Koszul directions to 78, bottleneck is wedge over cyclically preceding factor; middle slot leaves only direction 0 for Y to drop, reverse bottlenecks on wedge over Y; pre-drop <=78 partner-independent in censuses; decomposable slices rank <=3 (claim-041 VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-koszul-78-decomposition-20261221",
+   "method": "k-multidegree decomposition of direction-1 p=2 Koszul map with fixed-image-line middle factor, mixed-component piece dimensions and overlaps, extreme-sector kernels, arbitrary-partner ranks, abstract S=0 piece intersection (verify_koszul_78_decomposition.py, mod 1000003)",
+   "result": "Image dims 6+33+33+6=78, kernel 12; extreme sectors kernel 3+3 structurally; mixed pieces 27 and 9 overlap exactly 3 each side (naive count 84); abstract S=0 pieces disjoint, overlap created by M_3/S; arbitrary partners ranks [90,78,78] (claim-042 VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-koszul-78-overlap-family-20261221",
+   "method": "Explicit overlap family Phi(s) (s in S, beta=s^T) in mixed k-multidegree components; representative identity A(alpha(s))-Phi(s)=-delta_{m,q}s checked on random s; sector normalisation and Phi-injectivity witness; abstract piece dimensions (verify_koszul_78_overlap_family.py, mod 1000003)",
+   "result": "Identity exact; witness dim A=27, B=9, A+B=33, Phi rank 3, Koszul ranks [90,78,78]; hand proof gives rank <=78 in two directions for all partners (claim-043 PROVEN_INFORMAL)",
+   "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-koszul-direction0-criterion-20261221",
+   "method": "Direction-0 p=2 rank vs m(Y)=dim(Y cap R), R=rows1,2-supported matrices, fixed-image-line middle factor: 16 families + full Koszul bound, 84 coordinate Y, random S/Y with imposed m (verify_koszul_direction0_criterion.py, mod 1000003)",
+   "result": "Rank 90/80/70 for m=0/1/2 non-concentrated, bound 8 iff m>=1 for families; concentrated m=2 one row 64, m=3 in R 57; S genericity essential (claim-044 VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-koszul-direction0-kernel-types-20261221",
+   "method": "Theta injectivity, Omega-slice dimension for nonzero u in K^6, kernel dimension for random U=ker rho of each type (m,a,b) (verify_koszul_direction0_kernel_types.py, mod 1000003); eta-wedge and hyperplane-support tests for slice structure; adjugate/det candidate check",
+   "result": "Theta rank 45/45; slice dimension 10 for all tested u; kernel f(m,a,b): m1=10, m2=20/26, m3=33/36/45, m4=50/52/55, m5=70, m6=90; slice is neither eta^Lambda^2 V nor Lambda^3(hyperplane); det/adjugate family fails (claim-045 VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-koszul-slice-canonical-20261221",
+   "method": "Slice basis {Omega: Omega (x) u in Im(Theta)} / Im(Theta (+) Theta) for coordinate+random u, generic S draws; row/column span intersections; wedge-pairing isotropy; slice dimensions over 16 families (verify_koszul_slice_canonical.py, mod 1000003)",
+   "result": "Slice u-independent, one canonical 10-dim W, W (x) K^6 in Im(Theta (+) Theta); W in each row span (19), row-span intersection 17, column spans meet W in 9, W not isotropic; diag/circulant slice dims u-dependent 11/7 and 7/11 (claim-046 VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
+  }
+ ]
 }

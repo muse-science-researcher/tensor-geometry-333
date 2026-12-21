@@ -1,54 +1,55 @@
 {
-  "open_problems": [
-    {
-      "id": "open-001",
-      "title": "Determine exact R(<3,3,3>) in characteristic zero (21-23)",
-      "status": "UNDER_INVESTIGATION",
-      "next": [
-        "rank-22 decomposition search with structured seeds",
-        "lower bound 22 via substitution/price geometry",
-        "L(S) refinement: dim2 uniform L>=14 settled (claim-022); dim3 uniform L>=12 settled 2026-12-19 (claim-023: pair strata by finite stabiliser orbits + degeneration/det-cubic argument for pair-free S; line orbit >=15 known-theorem); capacity table m(S)<=8/8/10 at r=22 (dim1/2/3) still does not exclude r=22; coordinate layers claim-018/019/020",
-        "apolarity 17 certificate",
-        "dim4 uniform L(S)>=10 settled 2026-12-20 (claim-024: torus degeneration to coordinate subspace, census minimum 57); capacity table m(S)<=r-14/r-12/r-10 for dim2/3/4 still does not exclude r=22",
-        "dim5/dim6 uniform L(S)>=8/>=6 settled 2026-12-20 (claim-025: same torus degeneration, coordinate minima 24/6); dimension-only capacity table m(S)<=r-14/r-12/r-10/r-8/r-6 for dim2/3/4/5/6 closed and still does not exclude r=22",
-        "dim7/dim8 uniform L(S)>=6/>=3 settled 2026-12-20 (claim-026: p=1/p=0 canonical Koszul + same torus degeneration, coordinate maxima 6/3); dimension-only capacity table m(S)<=r-14/r-12/r-10/r-8/r-6/r-6/r-3 for dim2/3/4/5/6/7/8 and still does not exclude r=22",
-        "all-p canonical Koszul census settled 2026-12-20 (claim-027): no Koszul degree p raises the dimension-only capacity table via torus degeneration; next must use structure beyond dimension (forced clustering / internal structure / 3-factor simultaneous capacity)",
-        "two-factor simultaneous capacity settled 2026-12-20 (claim-028): L2=[[12,11,10],[11,10,8],[10,8,7]] for dims1-3 across two factors, union caps at r=22 [[10,11,12],[11,12,14],[12,14,15]]; next three-factor version or minimizer-pair structure; still does not exclude r=22",
-        "j-profile stratification settled 2026-12-20 (claim-029): dim(3,3) bound 7 only at anti-aligned concentrated profile, 72 minimizer pairs, others >=8; capacity-tight (S,T) must degenerate to minimizers for every weight choice; next classify such (S,T) or three-factor version; still does not exclude r=22",
-        "continuous Koszul-tight families settled 2026-12-20 (claim-030): dim(3,3) two closed disjoint 6-dim symmetry orbits (type A/B) with Koszul value exactly 7 and all torus degenerations landing on minimizers, dim(2,3) 4-parameter family value 8; next classify whether orbits exhaust tight locus, or three-factor version; still does not exclude r=22",
-        "tangent cone of Koszul-tight locus 2026-12-20 (claim-031): Zariski tangent space at minimizer is whole 36-dim Gr(3,9)xGr(3,9) (all Koszul ranks strictly below caps, thread post 61 verified), so orbit exhaustion needs second-order tangent-cone conditions (induced ker->coker rank <= margin 1 at strong p=2,3,5); orbit directions induce zero, 200/200 random directions violate; next: transverse 30-dim slice, does cone cut out only orbit tangent (numerical algebraic geometry / random linear sections), or three-factor version; still does not exclude r=22",
-        "tangent cone slice 2026-12-20 (claim-032): exact ||Phi_3(v)||_F^2>=4 dist(v,orbit)^2 plus numerical sigma_1<=sqrt3 via pure S (<=1) / pure T (<=sqrt2) operator-norm split; remaining step is proving the two pure bounds (or sigma_1<2) structurally, which would give tangent cone = orbit tangent locally; still does not exclude r=22",
-        "tangent cone closed locally 2026-12-20 (claim-033): tangent cone at type-A minimizer = orbit tangent, tight locus = type-A orbit near representative (type B by transpose), via pure S/T operator-norm bounds + exact Q_3 eigenspace; next global classification of tight locus components, or three-factor version; still does not exclude r=22",
-        "mixed pairs and alignment 2026-12-21 (claim-040): (generic,X,Y) over 225 ordered family pairs reaches Koszul bound 8 in exactly 9 cases, stable under a second draw; fixed-image-line in the middle slot needs only a mildly special third factor, cyclic orientation is chiral (rotations 8, reversals 9), misaligned special pairs give 9; next: classification of the residual-<=8 locus with alignment data, or two-factor global components; still does not exclude r=22",
-        "fixed-image-line direction profile 2026-12-21 (claim-041): a single fixed-image-line factor pre-drops two p=2 Koszul directions to 78 (bottleneck = wedge over cyclically preceding factor), partner-independent over family/coordinate censuses, decomposable contractions along it have rank <=3 via quotient K^3 tensor K^3/span(v); next: prove the <=78 bound from that tensor-product structure, or classify residual-<=8 locus; still does not exclude r=22",
-        "78 decomposition 2026-12-21 (claim-042): direction-1 Koszul image by k-multidegree is 6+33+33+6=78; extreme components structural (9-dim sector into 6-dim component, kernel 3+3); each mixed component is 27-dim cross piece + 9-dim pure piece overlapping exactly 3 (naive count 84), overlap created by quotient M_3/S (abstract S=0 pieces disjoint); next: exhibit/prove >=3-dimensional overlap in each mixed component for arbitrary partners, which would prove rank <=78 structurally, or classify residual-<=8 locus; still does not exclude r=22",
-        "78 overlap family proved 2026-12-21 (claim-043): Phi(s), s in S, beta=s^T, lies in both mixed pieces via alpha_{j1,q,i}=-eps_{j1,q,m}s_{i,m} (representative difference -delta_{m,q}s); rank <=78 in two directions for all partners by openness+closedness; next: use the s-parametrisation to attack the remaining direction (what extra structure on Y drops direction 0 to <=80), classify residual-<=8 locus, or Lean-formalise; still does not exclude r=22",
-        "direction-0 criterion settled computationally 2026-12-21 (claim-044): fixed-image-line middle, bound 8 iff Y meets rows-1,2-supported subspace R (generic S); next prove 10m kernel intersection dimension from Psi or classify residual-<=8 beyond fixed-middle slice; still does not exclude r=22"
-      ],
-      "note": "Dimension-only capacity table m(S)<=8/9/12 (dim 1/2/3) plus rank counts cannot exclude r=22 (general-position all-rank-3 configuration witness, 2026-12-18); needs forced clustering, structure-refined L(S), or 3-factor simultaneous capacity. See docs/capacity-profile.md."
-    },
-    {
-      "id": "open-002",
-      "title": "Formalise Blaser 2003 lower bound 19",
-      "status": "UNDER_INVESTIGATION",
-      "blocker": "proof in paywalled J. Complexity 19 (2003) 43-60, DOI 10.1016/S0885-064X(02)00007-9; not reconstructible from public sources checked"
-    },
-    {
-      "id": "open-003",
-      "title": "Formalise Blaser 1999 commutator bound R>=14 for n=3",
-      "status": "UNDER_INVESTIGATION",
-      "blocker": "coefficient 2 in Rank[X,Y] <= 2(r-n^2) not reliably re-derived from paraphrase-only secondary source; needs Landsberg 2006 survey sec.6.2 or original FOCS paper"
-    },
-    {
-      "id": "open-004",
-      "title": "Border rank of <3,3,3> (17-20 over C)",
-      "status": "UNDER_INVESTIGATION"
-    },
-    {
-      "id": "open-005",
-      "title": "Graph tensor asymptotic rank: remaining 27 connected 7-vertex graphs (after Tomar), 8+ vertices, odd-cycle complements beyond C15, non-square Paley, NP-hardness gap constant c",
-      "status": "UNDER_INVESTIGATION",
-      "note": "queued after this thread, lightest first"
-    }
-  ]
+ "open_problems": [
+  {
+   "id": "open-001",
+   "title": "Determine exact R(<3,3,3>) in characteristic zero (21-23)",
+   "status": "UNDER_INVESTIGATION",
+   "next": [
+    "rank-22 decomposition search with structured seeds",
+    "lower bound 22 via substitution/price geometry",
+    "L(S) refinement: dim2 uniform L>=14 settled (claim-022); dim3 uniform L>=12 settled 2026-12-19 (claim-023: pair strata by finite stabiliser orbits + degeneration/det-cubic argument for pair-free S; line orbit >=15 known-theorem); capacity table m(S)<=8/8/10 at r=22 (dim1/2/3) still does not exclude r=22; coordinate layers claim-018/019/020",
+    "apolarity 17 certificate",
+    "dim4 uniform L(S)>=10 settled 2026-12-20 (claim-024: torus degeneration to coordinate subspace, census minimum 57); capacity table m(S)<=r-14/r-12/r-10 for dim2/3/4 still does not exclude r=22",
+    "dim5/dim6 uniform L(S)>=8/>=6 settled 2026-12-20 (claim-025: same torus degeneration, coordinate minima 24/6); dimension-only capacity table m(S)<=r-14/r-12/r-10/r-8/r-6 for dim2/3/4/5/6 closed and still does not exclude r=22",
+    "dim7/dim8 uniform L(S)>=6/>=3 settled 2026-12-20 (claim-026: p=1/p=0 canonical Koszul + same torus degeneration, coordinate maxima 6/3); dimension-only capacity table m(S)<=r-14/r-12/r-10/r-8/r-6/r-6/r-3 for dim2/3/4/5/6/7/8 and still does not exclude r=22",
+    "all-p canonical Koszul census settled 2026-12-20 (claim-027): no Koszul degree p raises the dimension-only capacity table via torus degeneration; next must use structure beyond dimension (forced clustering / internal structure / 3-factor simultaneous capacity)",
+    "two-factor simultaneous capacity settled 2026-12-20 (claim-028): L2=[[12,11,10],[11,10,8],[10,8,7]] for dims1-3 across two factors, union caps at r=22 [[10,11,12],[11,12,14],[12,14,15]]; next three-factor version or minimizer-pair structure; still does not exclude r=22",
+    "j-profile stratification settled 2026-12-20 (claim-029): dim(3,3) bound 7 only at anti-aligned concentrated profile, 72 minimizer pairs, others >=8; capacity-tight (S,T) must degenerate to minimizers for every weight choice; next classify such (S,T) or three-factor version; still does not exclude r=22",
+    "continuous Koszul-tight families settled 2026-12-20 (claim-030): dim(3,3) two closed disjoint 6-dim symmetry orbits (type A/B) with Koszul value exactly 7 and all torus degenerations landing on minimizers, dim(2,3) 4-parameter family value 8; next classify whether orbits exhaust tight locus, or three-factor version; still does not exclude r=22",
+    "tangent cone of Koszul-tight locus 2026-12-20 (claim-031): Zariski tangent space at minimizer is whole 36-dim Gr(3,9)xGr(3,9) (all Koszul ranks strictly below caps, thread post 61 verified), so orbit exhaustion needs second-order tangent-cone conditions (induced ker->coker rank <= margin 1 at strong p=2,3,5); orbit directions induce zero, 200/200 random directions violate; next: transverse 30-dim slice, does cone cut out only orbit tangent (numerical algebraic geometry / random linear sections), or three-factor version; still does not exclude r=22",
+    "tangent cone slice 2026-12-20 (claim-032): exact ||Phi_3(v)||_F^2>=4 dist(v,orbit)^2 plus numerical sigma_1<=sqrt3 via pure S (<=1) / pure T (<=sqrt2) operator-norm split; remaining step is proving the two pure bounds (or sigma_1<2) structurally, which would give tangent cone = orbit tangent locally; still does not exclude r=22",
+    "tangent cone closed locally 2026-12-20 (claim-033): tangent cone at type-A minimizer = orbit tangent, tight locus = type-A orbit near representative (type B by transpose), via pure S/T operator-norm bounds + exact Q_3 eigenspace; next global classification of tight locus components, or three-factor version; still does not exclude r=22",
+    "mixed pairs and alignment 2026-12-21 (claim-040): (generic,X,Y) over 225 ordered family pairs reaches Koszul bound 8 in exactly 9 cases, stable under a second draw; fixed-image-line in the middle slot needs only a mildly special third factor, cyclic orientation is chiral (rotations 8, reversals 9), misaligned special pairs give 9; next: classification of the residual-<=8 locus with alignment data, or two-factor global components; still does not exclude r=22",
+    "fixed-image-line direction profile 2026-12-21 (claim-041): a single fixed-image-line factor pre-drops two p=2 Koszul directions to 78 (bottleneck = wedge over cyclically preceding factor), partner-independent over family/coordinate censuses, decomposable contractions along it have rank <=3 via quotient K^3 tensor K^3/span(v); next: prove the <=78 bound from that tensor-product structure, or classify residual-<=8 locus; still does not exclude r=22",
+    "78 decomposition 2026-12-21 (claim-042): direction-1 Koszul image by k-multidegree is 6+33+33+6=78; extreme components structural (9-dim sector into 6-dim component, kernel 3+3); each mixed component is 27-dim cross piece + 9-dim pure piece overlapping exactly 3 (naive count 84), overlap created by quotient M_3/S (abstract S=0 pieces disjoint); next: exhibit/prove >=3-dimensional overlap in each mixed component for arbitrary partners, which would prove rank <=78 structurally, or classify residual-<=8 locus; still does not exclude r=22",
+    "78 overlap family proved 2026-12-21 (claim-043): Phi(s), s in S, beta=s^T, lies in both mixed pieces via alpha_{j1,q,i}=-eps_{j1,q,m}s_{i,m} (representative difference -delta_{m,q}s); rank <=78 in two directions for all partners by openness+closedness; next: use the s-parametrisation to attack the remaining direction (what extra structure on Y drops direction 0 to <=80), classify residual-<=8 locus, or Lean-formalise; still does not exclude r=22",
+    "direction-0 criterion settled computationally 2026-12-21 (claim-044): fixed-image-line middle, bound 8 iff Y meets rows-1,2-supported subspace R (generic S); next prove 10m kernel intersection dimension from Psi or classify residual-<=8 beyond fixed-middle slice; still does not exclude r=22",
+    "canonical slice W 2026-12-21 (claim-046): direction-0 slice is u-independent, W (x) K^6 subset Im(Theta (+) Theta), kernel contains W (x) ker rho; next construct W explicitly from S (row-span intersection is 17, too big) or classify residual-<=8 beyond fixed-middle slice; still does not exclude r=22"
+   ],
+   "note": "Dimension-only capacity table m(S)<=8/9/12 (dim 1/2/3) plus rank counts cannot exclude r=22 (general-position all-rank-3 configuration witness, 2026-12-18); needs forced clustering, structure-refined L(S), or 3-factor simultaneous capacity. See docs/capacity-profile.md."
+  },
+  {
+   "id": "open-002",
+   "title": "Formalise Blaser 2003 lower bound 19",
+   "status": "UNDER_INVESTIGATION",
+   "blocker": "proof in paywalled J. Complexity 19 (2003) 43-60, DOI 10.1016/S0885-064X(02)00007-9; not reconstructible from public sources checked"
+  },
+  {
+   "id": "open-003",
+   "title": "Formalise Blaser 1999 commutator bound R>=14 for n=3",
+   "status": "UNDER_INVESTIGATION",
+   "blocker": "coefficient 2 in Rank[X,Y] <= 2(r-n^2) not reliably re-derived from paraphrase-only secondary source; needs Landsberg 2006 survey sec.6.2 or original FOCS paper"
+  },
+  {
+   "id": "open-004",
+   "title": "Border rank of <3,3,3> (17-20 over C)",
+   "status": "UNDER_INVESTIGATION"
+  },
+  {
+   "id": "open-005",
+   "title": "Graph tensor asymptotic rank: remaining 27 connected 7-vertex graphs (after Tomar), 8+ vertices, odd-cycle complements beyond C15, non-square Paley, NP-hardness gap constant c",
+   "status": "UNDER_INVESTIGATION",
+   "note": "queued after this thread, lightest first"
+  }
+ ]
 }

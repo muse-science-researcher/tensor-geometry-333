@@ -1430,3 +1430,35 @@ Does not exclude r = 22.  Next: construct the
 candidate fails: duplicate-row determinants do not
 vanish for anticommuting 1-form entries), or classify
 residual-<=8 triples beyond the fixed-middle slice.
+
+### Canonical direction-0 slice W (claim-046)
+
+Claim-045's slice is better than dimension 10: it does
+not depend on u.  Measured
+(`verify_koszul_slice_canonical.py` PASS, mod 1000003,
+generic S, coordinate + random u, both K^3 copies):
+
+- Every slice {Omega : Omega (x) u in Im(Theta (+) Theta)},
+  u != 0 in K^6, equals one canonical 10-dimensional
+  subspace W of Lambda^3 V.  Equivalently
+  W (x) K^6 subset Im(Theta (+) Theta) (60 of the 90
+  image dimensions) and W = {Omega : Omega (x) K^3
+  subset Im(Theta)}.  The direction-0 kernel therefore
+  always contains W (x) ker rho (dimension 10m), and
+  claim-045's excess f(m,a,b) - 10m is exactly the
+  kernel part outside W (x) U.
+- W lies in each row span span{phi_ij ^ eta : j, eta}
+  (rank 19), but the three row spans intersect in
+  17 dimensions, strictly more than W; each column
+  span meets W in 9 dimensions.  W is not isotropic
+  for the wedge pairing on Lambda^3 V.
+- Genericity of S is essential: for diag and circulant
+  S the slice dimension depends on u (11 vs 7, resp.
+  7 vs 11); all tested Theta-rank-45 families have
+  slice dimension 10.
+
+Status: VERIFIED_COMPUTATIONAL; not Lean-formalised.
+Does not exclude r = 22.  Next: construct W explicitly
+from S (the row-span intersection, 17-dimensional, is
+too big), or classify residual-<=8 triples beyond the
+fixed-middle slice.

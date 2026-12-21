@@ -227,6 +227,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   m=4:50/52/55, m=5:70, m=6:90.  Explicit slice
   construction open (not eta ^ Lambda^2, not
   Lambda^3(hyperplane); adjugate/det fails).
+  Canonical slice (claim-046, VERIFIED_COMPUTATIONAL):
+  the slice is u-independent -- one canonical
+  10-dimensional W in Lambda^3 V with W (x) K^6 subset
+  Im(Theta (+) Theta), so the kernel always contains
+  W (x) ker rho; W lies in each row span (rank 19,
+  intersection 17), column spans meet it in 9, W not
+  wedge-isotropic; diag/circulant S slice dimension
+  depends on u.  Explicit construction of W open.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

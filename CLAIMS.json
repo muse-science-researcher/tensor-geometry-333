@@ -1,462 +1,470 @@
 {
-  "claims": [
-    {
-      "id": "claim-001",
-      "title": "R(<2,2,2>/Q) <= 7 (Strassen)",
-      "status": "PROVEN_FORMAL",
-      "novelty": "known theorem, formalised here",
-      "lean": "rankLE_matMulTensor_two",
-      "scope": "proved over Z by kernel decide, transported to Q"
-    },
-    {
-      "id": "claim-002",
-      "title": "R(<3,3,3>/Q) <= 23 (Laderman)",
-      "status": "PROVEN_FORMAL",
-      "novelty": "known theorem, formalised here; 23-decomposition existence already in 2026 F2 formalisation",
-      "lean": "rankLE_matMulTensor_three",
-      "scope": "729 entries kernel-checked"
-    },
-    {
-      "id": "claim-003",
-      "title": "Flattening bound n^2 <= r over any field",
-      "status": "PROVEN_FORMAL",
-      "novelty": "known theorem, formalised here",
-      "lean": "sq_le_of_rankLE_matMulTensor"
-    },
-    {
-      "id": "claim-004",
-      "title": "Machine-checked range 9 <= R(<3,3,3>/Q) <= 23",
-      "status": "PROVEN_FORMAL",
-      "novelty": "framework result; known range 19-23 is stronger",
-      "lean": "tensorRank_matMulTensor_three_mem",
-      "scope": "Superseded as the repository machine-checked range by claim-017 (15 <= R <= 23); retained as the flattening-only range."
-    },
-    {
-      "id": "claim-005",
-      "title": "Restriction monotonicity",
-      "status": "PROVEN_FORMAL",
-      "novelty": "known principle, formalised here",
-      "lean": [
-        "RankLE.transform",
-        "le_of_transform"
-      ]
-    },
-    {
-      "id": "claim-006",
-      "title": "Substitution counting skeleton m+|J| <= r",
-      "status": "PROVEN_FORMAL",
-      "novelty": "formalisation infrastructure",
-      "lean": "add_card_le_of_substitution",
-      "scope": "does not by itself give Blaser 19; concrete substitution choice remains open"
-    },
-    {
-      "id": "claim-007",
-      "title": "Coordinate flattening profile: profile = n*max(non-full columns, non-full rows); values for n=3 are 0,3,6,9; dropping below n^2 needs a full row+column cross, |S|>=2n-1",
-      "status": "PROVEN_FORMAL",
-      "novelty": "formalisation/theory infrastructure in this repository",
-      "lean": [
-        "flatteningProfile_coordProj_eq",
-        "flatteningProfile_coordProj_lt_sq_iff"
-      ]
-    },
-    {
-      "id": "claim-008",
-      "title": "Scaled flattening profile (nonzero-scalar probes) repairs scale non-invariance of exact profile; invariant under monomial/relabeling substitutions",
-      "status": "PROVEN_FORMAL",
-      "novelty": "formalisation infrastructure",
-      "lean": [
-        "scaledFlatteningProfile (GeneralSubstitution.lean)",
-        "scaledFlatteningProfile_permTransform_prodCongr",
-        "scaledFlatteningProfile_permTransform_prodComm",
-        "scaledFlatteningProfile_permTransform_prodCongr_prodComm",
-        "composeTransform_permTransform_composeTransform_permTransform",
-        "scaledFlatteningProfile_diagTransform_permTransform",
-        "scaledFlatteningProfile_permTransform_diagTransform",
-        "scaledFlatteningProfile_diagTransform_permTransform_prodCongr",
-        "scaledFlatteningProfile_diagTransform_permTransform_prodCongr_prodComm",
-        "scaledFlatteningProfile_diagTransform_right_prodCongr",
-        "scaledFlatteningProfile_prodCongr_diagTransform_right",
-        "scaledFlatteningProfile_diagTransform_right_prodCongr_prodComm",
-        "scaledFlatteningProfile_monomial_both_sides",
-        "scaledFlatteningProfile_diagTransform_right_prodComm",
-        "scaledFlatteningProfile_prodComm_diagTransform_right",
-        "scaledFlatteningProfile_monomial_both_sides'",
-        "scaledFlatteningProfile_idTransform",
-        "scaledFlatteningProfile_zero",
-        "scaledFlatteningProfile_diagTransform_of_forall_ne_zero",
-        "scaledFlatteningProfile_diagTransform_permTransform_self",
-        "scaledFlatteningProfile_permTransform_diagTransform_self",
-        "scaledFlatteningProfile_diagTransform_eq",
-        "dvd_scaledFlatteningProfile_diagTransform",
-        "scaledFlatteningProfile_diagTransform_three_mem",
-        "scaledFlatteningProfile_diagTransform_eq_zero_iff",
-        "scaledFlatteningProfile_diagTransform_eq_sq_iff",
-        "exists_scaledFlatteningProfile_diagTransform_eq_mul_of_le",
-        "mem_setOf_scaledFlatteningProfile_diagTransform_iff",
-        "scaledFlatteningProfile_diagTransform_swap",
-        "scaledFlatteningProfile_diagTransform_mono",
-        "scaledFlatteningProfile_diagTransform_lt_sq_iff",
-        "scaledFlatteningProfile_diagTransform_le_iff",
-        "card_support_le_sq_of_scaledFlatteningProfile_diagTransform_le",
-        "card_columns_meeting_support_le",
-        "card_rows_meeting_support_le",
-        "scaledFlatteningProfile_diagTransform_le_mul_card_support",
-        "le_card_support_of_mul_le_scaledFlatteningProfile_diagTransform",
-        "exists_diagTransform_card_support_eq_and_profile_eq_mul",
-        "exists_diagTransform_profile_eq_sq_and_card_support_eq",
-        "scaledFlatteningProfile_diagTransform_eq_of_card_support_eq_one",
-        "scaledFlatteningProfile_diagTransform_le_of_card_support_le",
-        "le_scaledFlatteningProfile_diagTransform_of_exists_ne_zero",
-        "scaledFlatteningProfile_diagTransform_eq_of_support_eq",
-        "scaledFlatteningProfile_diagTransform_indicator",
-        "scaledFlatteningProfile_diagTransform_const_mul",
-        "scaledFlatteningProfile_composeTransform_diagTransform_le_min",
-        "scaledFlatteningProfile_composeTransform_diagTransform_eq_indicator_inter",
-        "composeTransform_diagTransform_coordProj",
-        "composeTransform_coordProj_diagTransform",
-        "composeTransform_diagTransform_coordProj_comm",
-        "scaledFlatteningProfile_composeTransform_diagTransform_coordProj",
-        "scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le_min",
-        "scaledFlatteningProfile_composeTransform_diagTransform_coordProj_antitone",
-        "scaledFlatteningProfile_composeTransform_diagTransform_coordProj_eq_zero_iff",
-        "scaledFlatteningProfile_composeTransform_diagTransform_coordProj_three_mem",
-        "scaledFlatteningProfile_composeTransform_diagTransform_coordProj_eq_sq_iff",
-        "scaledFlatteningProfile_composeTransform_diagTransform_coordProj_lt_sq_iff",
-        "scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le_iff",
-        "card_surviving_support_le_sq_of_scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le",
-        "scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le_mul_card_surviving_support",
-        "scaledFlatteningProfile_composeTransform_diagTransform_coordProj_swap",
-        "scaledFlatteningProfile_composeTransform_diagTransform_coordProj_mono",
-        "composeTransform_composeTransform_diagTransform_coordProj_coordProj",
-        "mem_setOf_scaledFlatteningProfile_composeTransform_diagTransform_coordProj_iff",
-        "composeTransform_masked_diagTransform_coordProj",
-        "composeTransform_masked_diagTransform_coordProj_comm",
-        "scaledFlatteningProfile_composeTransform_masked_le_min",
-        "scaledFlatteningProfile_composeTransform_masked_eq_indicator",
-        "masked_diagTransform_one_empty",
-        "composeTransform_masked_id_left",
-        "composeTransform_masked_id_right",
-        "composeTransform_masked_zero_absorbing",
-        "composeTransform_masked_diagTransform_coordProj_triple"
-      ],
-      "scope": "Output permutation combined with separable/transposed input relabeling also preserves the profile; the two relabelings commute. Monomial output transforms (diag o perm, perm o diag, all scales nonzero), also with separable / separable-then-transposed input relabeling, preserve the profile (scaledFlatteningProfile_diagTransform_permTransform et al., 2026-12-17). Monomial input transforms (diagonal rescaling with separable / separable-then-transposed relabeling, either nesting) and monomial transforms on both sides at once also preserve the profile (2026-12-17). The remaining nestings (transpose-only input relabeling with diagonal rescaling either order; monomial both sides in opposite nesting) also preserve the profile, exhausting nesting orders (2026-12-17). Scaled endpoints: identity attains ceiling n*n, zero substitution profile 0, every monomial substitution (diag all scales nonzero o perm, either order) attains ceiling (2026-12-17). Diagonal scaled profile simplifies to n*max(columns meeting support, rows meeting support): multiple of n, values 0/3/6/9 for n=3, zero iff all scales vanish, ceiling iff every column or every row meets support (2026-12-17). Every diagonal rung attained, diagonal profile value set exactly {n*k | k<=n}, transpose symmetry, support monotonicity (2026-12-17). Diagonal profile below ceiling iff a column and a row both miss the support; at most n*(n-k) iff at least k columns and k rows miss it; profile at most n*k confines support to at most k*k points (2026-12-17). Diagonal profile is at most n times the number of nonzero scales, so profile at least n*k needs at least k nonzero scales; ceiling 9 for n=3 needs at least 3 (2026-12-17). The support-size bound is sharp at every rung: unit scales on k diagonal points have support size exactly k and profile exactly n*k; ceiling n*n attained with exactly n nonzero scales (2026-12-17). Diagonal profile depends only on the support: same support gives same profile, the 0/1 indicator attains it, constant nonzero rescaling is invisible, composing diagonals gives at most the minimum of the factors' profiles, and over a domain equals the indicator profile of the common support (2026-12-18). Scaling composed with coordinate killing is masked scaling: diagTransform d and coordProj S commute, either composite is the diagonal substitution with scale d outside S and 0 on S, its scaled profile is n times the larger of the numbers of columns and rows meeting supp(d) outside S, and at most the minimum of the two factors' profiles (2026-12-18). Masked profile is antitone in the killed set, zero iff supp(d) is contained in S, values 0/3/6/9 for n=3, ceiling iff every column or every row has a nonzero scale outside S (2026-12-18). Masked profile below ceiling iff some column and some row are entirely killed or zero; at most n*(n-k) iff at least k columns and k rows contain no surviving nonzero scale; at most n*k confines surviving support to at most k*k points; masked profile at most n times the number of surviving nonzero scales (2026-12-18). Masked family closure: transposing scale and killed set preserves the masked profile, enlarging the support can only raise it, masking twice is masking by the union of killed sets, and the exact masked value set is {n*k | k<=n}, attained with no killing (2026-12-18). Two masked scalings compose inside the family: pointwise product scale masked by the union of killed sets, the two orders commute, composite profile at most the minimum of the two masked profiles, and over a domain equal to the indicator profile of the common surviving support (2026-12-18). The masked family is a commutative monoid under composition: masked identity (1, empty) is the identity substitution and a two-sided identity, zero scale absorbs, and three masked scalings compose to the pointwise triple product masked by the triple union (2026-12-18).",
-      "notes": " Bottom of ladder pinned by support size: exactly one nonzero scale gives profile exactly n, at most k nonzero scales give profile at most n*k, any single nonzero scale forces profile at least n (no diagonal profile strictly between 0 and n) (2026-12-17). Diagonal profile depends only on the support: same support gives same profile, the 0/1 indicator attains it, constant nonzero rescaling is invisible, composing diagonals gives at most the minimum of the factors' profiles, and over a domain equals the indicator profile of the common support (2026-12-18)."
-    },
-    {
-      "id": "claim-009",
-      "title": "Classical range 19 <= R(<3,3,3>) <= 23 in characteristic zero",
-      "status": "PROVEN_INFORMAL",
-      "novelty": "known (Blaser 2003; Laderman 1976)",
-      "scope": "lower bound 19 not formalised here; original proof paywalled, not reconstructed"
-    },
-    {
-      "id": "claim-010",
-      "title": "R >= 21 over every field (Ivanov 2026)",
-      "status": "VERIFIED_COMPUTATIONAL",
-      "novelty": "external claim",
-      "scope": "Independent replay 2026-12-17: github.com/AIV5/mmrank21 commit bcb9b1d, check.sh PASS, 1942 declarations, standard axioms only. Specialist review: UNKNOWN. Working range 21-23 pending expert review."
-    },
-    {
-      "id": "claim-011",
-      "title": "Exact rank R(<3,3,3>) = 22",
-      "status": "CONJECTURED",
-      "novelty": "heuristic expectation only",
-      "scope": "21<=R<=23 open; no rank-22 decomposition known; best numerical residual 1.0 (drop-one Laderman)"
-    },
-    {
-      "id": "claim-012",
-      "title": "Rank-22 decomposition search stalls (ALS unstable; LM best residual 2.216 random, 1.0 drop-one; symmetry ansatz no improvement)",
-      "status": "VERIFIED_COMPUTATIONAL",
-      "novelty": "search observation, not a proof",
-      "scope": "see EXPERIMENTS.json"
-    },
-    {
-      "id": "claim-013",
-      "title": "Capacity bound stratum S-1-rk1: L(S) >= 14 for S = span(e00) in characteristic zero (one substitution step + flattening 9)",
-      "status": "PROVEN_FORMAL",
-      "novelty": "standard substitution method applied to the coordinate stratum; stratification framing from thread 8336 post 23 and relayed external note, proof re-verified here",
-      "scope": "T_S = coordProj {(0,0)} applied to <3,3,3> over any field; U = {(0,1),(0,2),(1,0),(1,1),(1,2)} coordinate vectors are linearly independent by the first flattening, some 5 columns J make the U x J submatrix invertible (exists_finset_card_eq_and_forall_exists_coeff), substitution A_u := sum_q alpha_{uq} A_{2q} solved to kill the 5 terms in J, residual second flattening 9 via SecondFlatteningSurvives probe on row 2; hence r >= 5+9 = 14, m(S) <= r-14 (m(S) <= 8 if r=22). General form sq_add_card_le_of_rankLE_coordProj_singleton_of_fst_ne: any n, row p0, killed coordinate outside the row gives n^2 + |U| <= r. Lean: lake build succeeds, no sorry, standard axioms only. Stronger L(S) >= 15 follows from known R(<2,3,3>) >= 15 (Hopcroft-Kerr/Blaser) by restriction, recorded separately as known-theorem-dependent.",
-      "lean": "fourteen_le_rank_S1_rk1",
-      "date": "2026-12-18"
-    },
-    {
-      "id": "claim-014",
-      "title": "Capacity bound dim S=2 coordinate layers: L(S) >= 13 for S = span(e00,e01) and S = span(e00,e11) over any field (one substitution step + flattening 9)",
-      "status": "PROVEN_FORMAL",
-      "novelty": "standard substitution method; general killed-set form of claim-013. Uniform dim S=2 bound for arbitrary subspaces is now formalised as claim-015 (no infinite-field hypothesis needed)",
-      "scope": "General form sq_add_card_le_of_rankLE_coordProj_of_fst_ne: any n, probe row p0, killed coordinate set S disjoint from row p0 gives n^2 + |U| <= r where U = surviving coordinates outside row p0. For n=3, |S|=2: U has 4 elements, 4 terms killed, residual second flattening 9, hence r >= 13 and m(S) <= r-13 (m(S) <= 9 if r=22). Flattening baseline corrected: A-side 7 but B/C-side 9, so baseline is 9 and one step adds 4. Stronger L>=15 for rank-one-only layers via known R(<2,3,3>)>=15 restriction, known-theorem-dependent, not formalised. Lean: lake build succeeds, no sorry, standard axioms only (propext, Classical.choice, Quot.sound).",
-      "lean": [
-        "thirteen_le_rank_S2_row",
-        "thirteen_le_rank_S2_diag",
-        "sq_add_card_le_of_rankLE_coordProj_of_fst_ne"
-      ],
-      "date": "2026-12-18"
-    },
-    {
-      "id": "claim-015",
-      "title": "Uniform capacity bound for arbitrary subspace S, dim S<=2: 15-dim S <= rank of pi-substituted <3,3,3>; in particular L(S)>=13 for every 2-dimensional S and L(S)>=14 for every 1-dimensional S, over any field",
-      "status": "PROVEN_FORMAL",
-      "novelty": "standard one-step substitution method, uniform over all dim S=2 layers (rank-one-only, rank-2-containing, rank-3-containing); adaptive probe-row choice formalised. No infinitude of the field is needed: a coordinate row block disjoint from S exists among the three rows since nonzero elements supported in distinct rows are linearly independent and dim S<=2",
-      "scope": "S a subspace of the first-factor coordinate space (Fin 3 x Fin 3) -> K with finrank<=2; pi any linear map congruent to identity modulo S (e.g. a projection along S, so the pi-substituted tensor is the restriction tensor T_S). Choose a coordinate row block Z disjoint from S; mu a basis of the annihilator of S+Z (dimension 6-dim S), lam functionals vanishing on S and reading off the probe row; mu-coordinate vectors are independent by the first flattening, some 6-dim S columns J make the submatrix invertible, substitution solved to kill those terms, residual second flattening 9 via SecondFlatteningSurvives probe on the probe row; hence r>=9+(6-dim S)=15-dim S and m(S)<=r-(15-dim S) (dim S=2: m(S)<=9 if r=22). Generalises claim-013/014 coordinate representatives. Stronger L>=15 for rank-one-only dim S=2 layers via known R(<2,3,3>)>=15 remains known-theorem-dependent and unformalised. Lean: lake build succeeds, no sorry, standard axioms only (propext, Classical.choice, Quot.sound).",
-      "lean": [
-        "fifteen_sub_finrank_le_of_rankLE_quotient",
-        "thirteen_le_of_rankLE_quotient_finrank_eq_two",
-        "fourteen_le_of_rankLE_quotient_finrank_eq_one",
-        "nine_add_le_of_rankLE_linProj_quotient"
-      ],
-      "date": "2026-12-18"
-    },
-    {
-      "id": "claim-016",
-      "title": "Capacity bound dim S=3 layers: L(S)>=12 if S disjoint from some row block (arbitrary S, formalised), L(S)>=10 for diagonal coordinate representative (formalised), uniform L(S)>=10 for all dim S=3 (informal)",
-      "status": "PROVEN_FORMAL",
-      "novelty": "standard one-step substitution with partial probe row; dim S=3 is where disjoint probe row stops being uniform",
-      "scope": "Partial-probe killed-set form mul_card_add_card_le_of_rankLE_coordProj_partial: n*|Q|+|U|<=r where Q=surviving probe-row columns, U=surviving coordinates outside probe row; for n=3, |S|=3, probe row meeting S in k coordinates gives 12-2k<=r. Corollaries ten_le_rank_S3_diag (diagonal killed set, every row met once) and twelve_le_rank_S3_row. Arbitrary subspace: twelve_le_of_rankLE_quotient_finrank_eq_three_of_disjoint, dim S=3 and no nonzero element of S supported in probe row p0 implies 12<=r for pi-substituted tensor, any field. Uniform bound: d_p=dim(S cap row block p), sum d_p<=3 so min d_p<=1, partial-probe bound L(S)>=12-2*d_p for each row gives L(S)>=10 for all dim S=3 (PROVEN_INFORMAL, partial-probe quotient form not formalised); certified bound 12 on open disjointness locus, 10 everywhere, lower semicontinuous. Row/column layers true value 15 via R(<2,3,3>)=15 known-theorem-dependent. Diagonal layer true value unknown, naive upper bound 18, flattening ranks (6,9,9) recomputed exactly. m(S)<=r-L(S): r=22 gives m(S)<=12 general dim3, <=10 disjoint-row. Lean: new section checked against existing GeneralSubstitution olean (module check, exit 0), no sorry, standard axioms only (propext, Classical.choice, Quot.sound); full-file lake build not rerun due to CPU contention with parallel search.",
-      "lean": [
-        "mul_card_add_card_le_of_rankLE_coordProj_partial",
-        "ten_le_rank_S3_diag",
-        "twelve_le_rank_S3_row",
-        "twelve_le_of_rankLE_quotient_finrank_eq_three_of_disjoint"
-      ],
-      "date": "2026-12-18"
-    },
-    {
-      "id": "claim-017",
-      "title": "Young/Koszul flattening: 15 <= R(<3,3,3>) over any field (Landsberg-Ottaviani)",
-      "status": "PROVEN_FORMAL",
-      "novelty": "known theorem (Landsberg-Ottaviani 2015, border-rank bound 2n^2-n), formalised here for rank directly; raises the machine-checked lower bound in this repository from 9 (flattening) to 15",
-      "lean": [
-        "YoungFlattening.fifteen_le_of_rankLE",
-        "YoungFlattening.fifteen_le_tensorRank_three",
-        "YoungFlattening.finrank_range_koszulMap"
-      ],
-      "scope": "p=2 Koszul flattening after projecting the first factor A=Mat3 onto the 5-dimensional quotient pi(e_{p,q})=f_{p+q} (polynomial multiplication S^2W* x S^2W* -> S^4W*); the Koszul map B* (x) Lambda^2 V -> Lambda^3 V (x) C is an isomorphism (90-dimensional, block-diagonal with three identical 30x30 blocks of determinant -1, explicit integer inverse); each rank-one term contributes at most C(4,2)=6 dimensions, so 90 <= 6r. Border rank is not formalised; the certificate applies verbatim to decompositions. Weaker than Blaser 19 / claimed Ivanov 21.",
-      "axioms": "propext, Classical.choice, Quot.sound, plus Lean.ofReduceBool from the two native_decide 30x30 block-inverse checks (koszulBlock_mul_inv, koszulBlockInv_mul). Kernel decide replacements were attempted 2026-12-18 and did not finish in reasonable time / hit recursion-depth limits; removing ofReduceBool is an open cleanup task. No sorry.",
-      "date": "2026-12-18"
-    },
-    {
-      "id": "claim-018",
-      "title": "Coordinate-subspace layers: one-step substitution scheme value is exactly 13 for all 36 dim-2 coordinate sets, and 10 for the 6 permutation-diagonal / 12 for the other 78 dim-3 coordinate sets; row/column-contained sets have known-theorem-dependent L(S)>=15",
-      "status": "VERIFIED_COMPUTATIONAL",
-      "novelty": "finite enumeration of the claim-014/016 one-step scheme over all coordinate sets; layer split by rank-1 locus type, not merely containing rank-1",
-      "scope": "Scheme value = max over 6 probe lines of |U|+3|Q| (U surviving coordinates outside probe line, Q surviving on it). Exact for the scheme, hence a lower bound for L(S); NOT an upper bound for L(S) itself (second step / stronger residual bound could raise it; row/column types already reach 15 via R(<2,3,3>)>=15, known-theorem-dependent). Script: verify_coord_layers.py",
-      "date": "2026-12-18"
-    },
-    {
-      "id": "claim-019",
-      "title": "Koszul flattening refines coordinate layers: every dim-3 coordinate set has L(S)>=12 (72 at 12, 12 at 13; scheme alone left 6 permutation-diagonal sets at 10), and 6 dim-2 coordinate sets have L(S)>=14",
-      "status": "VERIFIED_COMPUTATIONAL",
-      "novelty": "applying the claim-017 Young/Koszul certificate to the killed tensors T_S with two A-side projections phi_sum(e_{p,q})=f_{p+q}, phi_diff(e_{p,q})=f_{p-q+2}; layer refinement by diagonal type",
-      "scope": "L(S)>=ceil(rank(Koszul map)/6), ranks mod two primes (agreeing; mod-p rank lower-bounds Q rank). Combined with claim-018 scheme values. Neighbourhood form: L(S)>=12 near every dim-3 coordinate set, >=14 near the 6 dim-2 diagonal pairs not involving centre, by openness of rank>=k / disjoint-row locus and sup over projections pi with ker pi=S, pi=id mod S. NOT a uniform dim-3 bound for arbitrary S (still >=10 informal, 12 on disjoint-row locus), NOT formalised in Lean. Script: verify_koszul_layers.py",
-      "date": "2026-12-19"
-    },
-    {
-      "id": "claim-020",
-      "title": "Orbit propagation: dim-2 coordinate sets uniformly L(S)>=14 (18 distinct-row/column pairs >=14 by S3xS3 propagation of claim-019, 18 same-row/column >=15 known-theorem); dim-3 coordinate sets: 42 at L>=13, 36 at L>=12, 6 full-row/column >=15 known-theorem",
-      "status": "VERIFIED_COMPUTATIONAL",
-      "novelty": "L(S) is invariant under row/column permutations of A-coordinates (lifts to C/B factors), so claim-019 bounds propagate over S3xS3 orbits (dim2 sizes 9/9/18, dim3 sizes 3/3/6/18/18/36); the 6-vs-18 split was an artefact of the fixed projections phi_sum/phi_diff. Intrinsic dim-2 split: rank-1 locus lines (same row/column, 15) vs secants (distinct row/column, 14)",
-      "scope": "Coordinate sets and their Grassmannian neighbourhoods only; NOT a uniform bound for arbitrary S (dim2 uniform remains 13 formal, dim3 uniform >=10 informal / 12 disjoint-row). 15s are known-theorem dependent (<2,3,3> containment). Script: verify_orbit_propagation.py",
-      "date": "2026-12-19"
-    },
-    {
-      "id": "claim-021",
-      "title": "S-adapted Koszul projections: dim-2 representatives secant L>=14, tangent/nilpotent >=15, skew/diag-pencil >=15 (line type 13 by Koszul, 15 known); dim-3 representatives 2x2-block >=12, permutation-diagonal >=14, skew >=15 (full row 10 by Koszul, 15 known)",
-      "status": "VERIFIED_COMPUTATIONAL",
-      "novelty": "phi: A->V (dim V=5) chosen vanishing on S (rows = integer combos of annihilator basis, exact over Q), not the fixed phi_sum/phi_diff of claim-019; Koszul rank mod 1000003 lower-bounds Q rank; GL3xGL3 invariance (X->PXQ lifts) propagates each bound over the representative's orbit, extending claim-020 beyond coordinate sets",
-      "scope": "Representatives and their GL3xGL3 orbits only. Uniform dim2 L>=14 / dim3 L>=12 for arbitrary S is CONJECTURED, pending matrix-pencil orbit classification exhaustiveness or a direct kernel argument. Even uniform, m(S)<=8/10 at r=22 does not exclude r=22 (separation). Script: verify_adapted_koszul.py",
-      "date": "2026-12-19"
-    },
-    {
-      "id": "claim-022",
-      "title": "Uniform dim S=2 capacity bound L(S)>=14 in characteristic zero: all 14 Kronecker pencil orbits certified by S-adapted Koszul ranks (secant 84, eleven orbits 87/90, two line types 78 by Koszul and >=15 known-theorem)",
-      "status": "VERIFIED_COMPUTATIONAL",
-      "novelty": "Kronecker canonical form for 3x3 pencils is classical; orbit enumeration (5 regular + 7 one-singular-pair + 2 line types = 14, 11 up to transpose) and the adapted-Koszul certificates per orbit are recorded here, upgrading claim-021 dim-2 from representatives to uniform; missing-orbit list and ranks first supplied in thread 8336 post 35, independently recomputed here (Jordan orbit 87, above the 84 search value reported there)",
-      "scope": "Every 2-dimensional subspace S of Mat_3 over Q (characteristic zero): base-change to algebraic closure, GL3xGL3-equivalent to a listed rational representative; integer phi vanishing on representative, Koszul rank mod 1000003 (minor nonzero mod p hence over closure), L>=ceil(rank/6); line types via known R(<2,3,3>)>=15. Hence m(S)<=r-14 (<=8 if r=22). NOT dim-3 uniform (continuous moduli: G(3,9) 18-dim vs effective action 17-dim; dim3 L>=12 remains conjectured), NOT Lean-formalised, does not exclude r=22 (separation). Script: verify_adapted_koszul.py (all 14 cases, positive control S=0 rank 90).",
-      "date": "2026-12-19"
-    },
-    {
-      "id": "claim-023",
-      "title": "Canonical Koszul flattening for dim S=3 (V=A/S, 6-dim, 135->180, per-term <=10, L(S)>=ceil(rank/10)): coordinate census 90x3/105x3/114x36/117x18/120x18/126x6, low cases exactly the 6 full rows/columns (Segre line type, L>=15 known-theorem); max(rank(S),rank(S^T)) census 105x6/114x36/120x36/126x6; random/structured families >=114 (random 135, common kernel/image 126); fixed-pair lattices (1093 pts each): line pair 105x1/114x16/rest>=120, secant min 114x2, tangent min 114x1, no non-line rank<=110; generic stratum ranks 123 (line pair) / 129 (secant, tangent) vs 135 general; line-pair rank-114 locus in lattice = X third column zero and lower 2x2 block rank<=1 (16 pts, exact equivalence), seeded rank-1 cols01 samples all 114; rank-114 locus is the single GL3xGL3 orbit of the L-tromino span(e00,e01,e10) (line-pair locus = Segre quadric P1xP1 in third-column-zero P3, all points rank exactly 114 by GL invariance; secant minima X=e10/e01 and tangent minimum X=e01 are the same orbit; 36 coordinate 114 sets are exactly the L-trominoes; seeded quadric 40/40 and random GL images 30/30 rank 114, perturbations jump to 135); all three pair strata proved by finite stabiliser orbits (2026-12-19): line pair 7 orbits, ranks {105 completion, 114 L-orbit, 120, 123}; secant pair 28 orbits, ranks >=114 (114x2/117x2/120x2/126x10/129x12); tangent pair 16 orbits (Borel x Borel stabiliser; invariants Delta=cg-df, I=gu+de-af when g!=0, zero patterns when g=0), ranks 114x1/117x1/120x1/126x8/129x5, minimum only at L-orbit; hence L(S)>=12 for dim-3 S containing a Segre line, secant or tangent pair; pair-free S closed 2026-12-19 by degeneration + det M_phi cubic argument: uniform dim3 L(S)>=12 for every S (line orbit >=15 known-theorem, otherwise canonical rank>=114); see docs/capacity-profile.md",
-      "status": "PROVEN_INFORMAL",
-      "novelty": "Choice-free form of claim-021 for dim 3: no phi:A->V5 search, V=A/S itself; rank is a GL invariant of S. Split proposed in thread 8336 post 37, independently recomputed here; transpose symmetrisation max(rank,rank^T) added here (T_{S^T} isomorphic to T_S). Ranks mod 1000003 lower-bound Q ranks; rank>=111 would give L(S)>=12, observed non-line minimum 114 (kernel dim <=21)",
-      "scope": "Coordinate census exact; families sampled (seeded). Uniform dim3 L(S)>=12 for arbitrary S proved 2026-12-19 (hand proof: pair strata + rank-2 row-functional degeneration with lower semicontinuity + det M_phi cubic line-component/irreducible dichotomy forcing a pair or line orbit); kernel dim<=21 for non-line S follows. Line type via known R(<2,3,3>)>=15. Does not exclude r=22 (separation). Script: verify_canonical_koszul_dim3.py Fixed-pair lattice census exact for the stated lattice; generic values seeded samples. Intermediate target: line-pair family rank>=114 by explicit minor. Line-pair 114-locus characterisation exact on the lattice, sampled off it. Converse (rank 114 => L orbit, i.e. rank>=117 off it) verified on coordinate census and pair lattices only, unproved on G(3,9); explicit-minor target: 114-minors covering P6 minus completion point, nonzero on the quadric.",
-      "date": "2026-12-19"
-    },
-    {
-      "id": "claim-024",
-      "title": "Canonical Koszul flattening for dim S=4 (V=A/S, 5-dim, 90->90, per-term <=6, L(S)>=ceil(rank/6)): coordinate census 57x45/66x45/69x36, rank-57 sets exactly full-row-plus-one (18), full-column-plus-one (18) and embedded 2x2 blocks (9); every dim-4 coordinate set L(S)>=10, 81 of them >=11; seeded families random rank 90, upper-triangular min 66, common-kernel 72, sparse hunt min 72; uniform dim4 L(S)>=10 (m(S)<=r-10) PROVED by torus degeneration to a coordinate subspace (distinct cell weights alpha_i+beta_j, pivot cells, lower semicontinuity, coordinate minimum 57>=55); line stratum rank 57 iff quotient direction matrix-rank 1 else 60 (364-point lattice, both orientations), 2x2-block deformation lattice 57x3/66x48/69x192/72x486",
-      "status": "PROVEN_INFORMAL",
-      "novelty": "Same choice-free V=A/S Koszul construction as claim-023 extended one dimension up; minimum-stratum characterisation (full line plus one / 2x2 block) asserted set-by-set over all 126 coordinate sets",
-      "scope": "Coordinate census exact mod 1000003 (lower-bounds characteristic-0 rank); families seeded samples. Uniform dim4 L(S)>=10 for arbitrary S proved 2026-12-20 by torus degeneration (hand proof in docs/capacity-profile.md, same semicontinuity framework as claim-023; not Lean-formalised). Line stratum: two stabiliser orbits, representatives rank 57/60 both orientations (thread post 49, independently recomputed). Does not exclude r=22. Script: verify_canonical_koszul_dim4.py PASS.",
-      "date": "2026-12-20"
-    },
-    {
-      "id": "claim-025",
-      "title": "Canonical Koszul flattening for dim S=5 and 6 (V=A/S): dim5 map 54->36 per-term <=3, coordinate max(rank,rank^T) census 24x9/27x45/30x72, uniform L(S)>=8; dim6 map 27->9 per-term <=1, census 6x36/9x48, uniform L(S)>=6; both by torus degeneration to pivot coordinate subspace (claim-024 argument, pivot existence via dimension drops); dimension-only capacity table m(S)<=r-14/r-12/r-10/r-8/r-6 for dim2/3/4/5/6 closed (dim7 vacuous: Lambda^3 of 2-dim V is 0)",
-      "status": "PROVEN_INFORMAL",
-      "novelty": "Extension of claim-023/024 construction and claim-024 degeneration two dimensions up; proposed in thread 8336 post 51, independently recomputed here (censuses match exactly, single-orientation distributions 21x18/24x27/27x27/30x54 and 3x3/6x54/9x27 also recorded)",
-      "scope": "Coordinate censuses exact mod 1000003 (lower-bounds characteristic-0 rank); uniform bounds hand proof in docs/capacity-profile.md, not Lean-formalised. Does not exclude r=22. Script: verify_canonical_koszul_dim56.py PASS.",
-      "date": "2026-12-20"
-    },
-    {
-      "id": "claim-026",
-      "title": "Canonical Koszul flattening for dim S=7 and 8 (lower p past the p=2 wall): dim7 p=1 maps B*(x)V->Lambda^2 V(x)C and C*(x)V->Lambda^2 V(x)B per-term <=1, coordinate census each side 3x9/6x27 with max 6 for all 36 sets (B-side 3 iff complement cells share a row, C-side 3 iff share a column), uniform L(S)>=6; dim8 p=0 flattenings, coordinate census both ranks 3 for all 9 sets, uniform L(S)>=3; both by torus degeneration to pivot coordinate subspace (claim-024/025 argument); both sharp at coordinate examples; dimension-only capacity table m(S)<=r-14/r-12/r-10/r-8/r-6/r-6/r-3 for dim2/3/4/5/6/7/8",
-      "status": "PROVEN_INFORMAL",
-      "novelty": "Extension of claim-023/024/025 construction to lower Koszul degree p=1/p=0 past the dim-6 p=2 wall; proposed in thread 8336 post 53, independently recomputed here (censuses match exactly, same-row/same-column split and seeded random max-rank 9 also recorded)",
-      "scope": "Coordinate censuses exact mod 1000003 (lower-bounds characteristic-0 rank); uniform bounds hand proof in docs/capacity-profile.md, not Lean-formalised. Does not exclude r=22. Script: verify_canonical_koszul_dim78.py PASS.",
-      "date": "2026-12-20"
-    },
-    {
-      "id": "claim-027",
-      "title": "All-p canonical Koszul census for coordinate S dims1-8 (V=A/S, per-term C(8-dimS,p), max of orientations, mod 1000003): best method bounds dim1 13 (p3/4), dim2 13 (p3), dim3 11 (p1-4), dim4 10 (p2), dim5 8 (p1/2), dim6 6 (p0/2; p1 only 5), dim7 6, dim8 3; no p raises the dimension-only capacity table m(S)<=r-14/r-12/r-10/r-8/r-6/r-6/r-3 (dim2/3 stronger via claim-022/023); minimizers dim5 compl 2-row x 2-col subgrid (9), dim6 compl L-tromino (36), dim4 p1 S subgrid (9)",
-      "status": "VERIFIED_COMPUTATIONAL",
-      "novelty": "Completeness check over Koszul degree p for the claim-023..026 construction; shows canonical Koszul + torus degeneration is exhausted for dimension-only bounds",
-      "scope": "Coordinate censuses exact mod 1000003 (lower-bounds characteristic-0 rank); p=2 positive controls reproduce claim-023/024/025/026. Uniform bounds remain claim-022..026 (hand proofs, not Lean-formalised). Does not exclude r=22. Script: verify_canonical_koszul_allp.py PASS.",
-      "date": "2026-12-20"
-    },
-    {
-      "id": "claim-028",
-      "title": "Two-factor simultaneous capacity: for S in first factor, T in second factor, dims1-3, residual (pi_S x pi_T x id)<3,3,3> has rank >= L2=[[12,11,10],[11,10,8],[10,8,7]], so #{terms: a in S or b in T} <= r-L2 (at r=22 union caps [[10,11,12],[11,12,14],[12,14,15]] vs one-factor caps 8/8/10); Koszul flattenings of residual in both orientations + simultaneous torus degeneration of (S,T) to pivot coordinate subspaces; GF(2) coordinate census distributions recorded, dim(3,3) minimizers 72 split 36 S-full-column / 36 T-full-row and still exactly 7 mod 1000003, so Koszul method cannot raise L2(3,3)",
-      "status": "PROVEN_INFORMAL",
-      "novelty": "Simultaneous (two-factor) extension of claim-023..027 one-factor capacity table, after claim-027 showed dimension-only one-factor bounds are method-exhausted",
-      "scope": "Hand proof in docs/capacity-profile.md resting on GF(2) coordinate census (GF(2) rank lower-bounds characteristic-0 rank for {0,+-1} matrices), VERIFIED_COMPUTATIONAL; not Lean-formalised. Does not exclude r=22 (general-position configuration satisfies with slack). Script: verify_two_factor_capacity.py PASS.",
-      "date": "2026-12-20"
-    },
-    {
-      "id": "claim-029",
-      "title": "j-profile stratification of two-factor capacity: for coordinate S,T with s_j=#S in column j, t_j=#T in row j, dim(3,3) Koszul bound 7 occurs only at anti-aligned concentrated profile {(2,0),(1,0),(0,3)} (up to S/T swap), 72/108 pairs (36 T-full-row + S L-tromino in other two columns, 36 transpose; other 36 transversal pairs bound 9), all other profiles >=8; dim(2,3) bound 8 only at {(1,0),(1,0),(0,3)}, 9/27 pairs, others >=9; minimizer representatives have exact rational Koszul value 7 (strong ranks 33,69,69,33) resp. 8, so method cannot raise minimizer pairs; corollary: capacity-tight (dim3,3 residual rank 7 / dim2,3 rank 8) forces every simultaneous torus degeneration pivot limit to be a minimizer pair",
-      "status": "PROVEN_INFORMAL",
-      "novelty": "Stratification suggested in thread 8336 post 57 (minimizer shapes and rational ranks independently recomputed here, matching); structural refinement of claim-028 toward near-optimal decomposition shape",
-      "scope": "Census GF(2) Koszul bound both orientations all p + exact rational representative ranks, VERIFIED_COMPUTATIONAL; tightness corollary hand proof in docs/capacity-profile.md via lower semicontinuity under claim-028 degeneration; not Lean-formalised. Which (S,T) are tight for all weight choices is open. Does not exclude r=22. Script: verify_two_factor_jprofile.py PASS.",
-      "date": "2026-12-20"
-    },
-    {
-      "id": "claim-030",
-      "title": "Continuous Koszul-tight families for two-factor capacity: dim(3,3) type A S=U(x)l1+l2(x)J, T=m(x)K^3 with J hyperplane in contracted index space, l1 in J, U 2-plane, l2 in U, m=J^perp (6 parameters), and transpose type B, are closed disjoint 6-dim symmetry orbits mapping to claim-029 coordinate minimizers, Koszul value exactly 7 (strong ranks 33,69,69,33), so every simultaneous torus degeneration lands on a minimizer; intrinsically T=m(x)K^3 and S a hyperplane in U(x)J with rank-1 defining functional; dim(2,3) analogue S=l2(x)J, T=m(x)K^3 (4 parameters) value exactly 8",
-      "status": "PROVEN_INFORMAL",
-      "novelty": "Continuous family observed in thread 8336 post 59 (independently recomputed here, matching); closedness/disjointness/intrinsic form and dim(2,3) analogue added here; structural refinement of claim-029",
-      "scope": "Symmetry argument in docs/capacity-profile.md; general-subspace Koszul ranks mod 1000003 for coordinate representatives + 5 seeded random integer symmetry images per family (verify_two_factor_tight_family.py PASS), VERIFIED_COMPUTATIONAL confirmation. Whether the two orbits exhaust the Koszul-tight locus, and whether residual rank itself equals 7/8 on the family, open. Not Lean-formalised. Does not exclude r=22.",
-      "date": "2026-12-20"
-    },
-    {
-      "id": "claim-031",
-      "title": "Tangent space of Koszul-tight locus is whole Gr(3,9)xGr(3,9) (36-dim) at type-A minimizer since every Koszul rank is strictly below cap (strong p=0..5 ranks 6,33,69,69,33,6 vs caps 7,35,70,70,35,7; weak 3,18,45,54,30,6), so local exhaustion of claim-030 orbits cannot be decided by tangent space; tangent cone second-order conditions (induced ker->coker rank <= margin; binding strong p=2,3,5 margin 1, p=0 vacuous ker=0) are nontrivial: orbit directions induce zero map, 200/200 random directions violate (2nd singular value >=2.3)",
-      "status": "VERIFIED_COMPUTATIONAL",
-      "novelty": "Tangent-space obstruction observed in thread 8336 post 61 (ranks independently recomputed here, matching); second-order tangent-cone test added here",
-      "scope": "Numerical float SVD, seeded (verify_tight_tangent_cone.py PASS): exact rank table at representative, 20 random orbit directions max induced singular value 1.1e-5, 200 random directions all violate. Numerical evidence, not a proof; whether the two 6-dim orbits exhaust the tight locus remains open. Not Lean-formalised. Does not exclude r=22.",
-      "date": "2026-12-20"
-    },
-    {
-      "id": "claim-032",
-      "title": "Transverse slice of Koszul-tight tangent cone: for strong p=3 induced map Phi_3(v):ker->coker at type-A minimizer, ||Phi_3(v)||_F^2 >= 4*dist(v,orbit tangent)^2 exactly (Q_3 half-integer matrix, kernel = 6-dim orbit tangent, Q_3-4(I-P_orbit) PSD by exact rational arithmetic, eigenvalues 0x14,5x5,6x8,8x2,12,14x2,17x2,16+-sqrt85); numerically max sigma_1(Phi_3)=sqrt3 on unit 30-dim slice, min sigma_2 about 0.5007, and operator norm splits by factor (pure S-directions max sigma_1=1, pure T-directions sqrt2), so sigma_1<=|v_S|+sqrt2|v_T|<=sqrt3 would follow from the pure bounds and even sigma_1<2 plus the exact Frobenius bound excludes rank Phi_3<=1 on the slice, i.e. tangent cone = orbit tangent; weak p=5 induced singular values equal strong p=5",
-      "status": "VERIFIED_COMPUTATIONAL",
-      "novelty": "Slice optimisation and proof route from thread 8336 post 63 (independently recomputed here, matching); exact quadratic-form inequality and S/T operator-norm split added here",
-      "scope": "verify_tangent_cone_slice.py PASS: analytic derivative in fixed pivot gauge, exact sympy PSD check of rounded half-integer Q_3 (float deviation 4.4e-16; separate exact rational computation confirmed denominators <=2), seeded multi-start L-BFGS for sigma_1/sigma_2 extrema. Pure S/T operator-norm bounds are numerical, not proved; orbit exhaustion of tight locus remains open. Not Lean-formalised. Does not exclude r=22.",
-      "date": "2026-12-20"
-    },
-    {
-      "id": "claim-033",
-      "title": "Tangent cone of Koszul-tight locus at type-A minimizer equals 6-dim orbit tangent space, and tight locus coincides with type-A orbit locally (type B by transpose): pure S bound sigma_1(Phi_3(v_S))<=|v_S| via row-split partial isometries, pure T bound sigma_1(Phi_3(v_T))<=sqrt3|v_T| via orthonormal v_{i2} wedge estimate, equality case a=1/2,Q_3=4 excluded since eigenvalue-4 eigenspace of Q_3 is 8-dim purely T-directional; global other components open",
-      "status": "PROVEN_INFORMAL",
-      "novelty": "Pure-bound proof and equality-case exclusion from thread 8336 post 65 (independently recomputed here, matching, in column-permuted labelling); local-exhaustion slice argument made explicit here",
-      "scope": "Hand proof in docs/capacity-profile.md; exact rational eigenspace check (ker Q_3 dim6, eigenvalue-4 eigenspace dim8, zero S-coordinates) and random pure-bound sanity checks in verify_tangent_cone_proof.py PASS. Not Lean-formalised. Does not exclude r=22.",
-      "date": "2026-12-20"
-    },
-    {
-      "id": "claim-034",
-      "title": "Three-factor capacity L3(3,3,3)=3 exactly: aligned triple (type-A S,T with U=span(e02,e12,e22)) has residual rank exactly 3, and every dim-(3,3,3) triple has residual flattening bound >=3 (coordinate census 6 S-types x 84 T x 84 U, distribution 3:199/4:1542/5:5772/6:34823, plus simultaneous torus degeneration); dimension-only three-factor union cap is only r-3. At fixed type-A (S,T), coordinate-U Koszul bound distributions dim1 {6:3,7:6}, dim2 {5:12,6:12,7:12}, dim3 {3:1,4:15,5:39,6:19,7:10} (unique bound-3 = aligned U), random general dim-3 U keeps bound 7: alignment, not dimension, collapses the bound",
-      "status": "PROVEN_INFORMAL",
-      "novelty": "Aligned collapse and coordinate-U distributions from thread 8336 post 67 (independently recomputed here, exact match); uniform lower bound L3>=3 via flattening census + three-factor torus degeneration added here",
-      "scope": "Hand proof in docs/capacity-profile.md; verify_three_factor_capacity.py PASS (mod 1000003 census, seeded random U). Not Lean-formalised. Does not exclude r=22.",
-      "date": "2026-12-20"
-    },
-    {
-      "id": "claim-035",
-      "title": "Pivot-shape stratification of three-factor capacity: full coordinate census 84^3 flattening-bound distribution {3:1620,4:17658,5:107784,6:465642}; the 1620 minimizers have every factor straight or L-tromino (L+L+L 216, straight+L+L 1296, straight+straight+L 108), no permutation or stair factor; a permutation factor forces bound >=5 and a stair factor >=4. By simultaneous torus degeneration every generic pivot triple's bound lower-bounds the residual rank, so residual rank 3 forces all generic pivots to be coordinate minimizers, a permutation pivot anywhere forces residual >=5, a stair pivot >=4; random integer triples reach pivot bound 6",
-      "status": "PROVEN_INFORMAL",
-      "novelty": "Full census and minimizer shapes from thread 8336 post 69 (independently recomputed here, exact match); shape-conditioned bounds (perm>=5, stair>=4) and the pivot lift to general subspaces added here",
-      "scope": "Hand degeneration argument in docs/capacity-profile.md; verify_three_factor_pivot_shapes.py PASS (full census, seeded pivot sampling). Not Lean-formalised. Does not exclude r=22.",
-      "date": "2026-12-21"
-    },
-    {
-      "id": "claim-036",
-      "title": "Pivot-shape pattern table by (#permutation factors, #stair factors): minimum flattening bound 3,4,4,5 / 5,5,6 / 6,6 / 6, so bound <=4 iff no permutation factor and at most two stair factors (19,278 triples); at least two permutation factors force bound 6 (8,640 triples) and three stair factors force >=5 (post 71, recomputed). Additive-order lemma: cell weights p_i-q_j form a sum matrix, so the three smallest cells are always straight/L; a permutation or stair pivot therefore certifies a dependency among the three smallest cells, and generic subspaces have only straight/L pivots. Residual rank <=4 forces every generic pivot triple to have no permutation factor and at most two stair factors",
-      "status": "PROVEN_INFORMAL",
-      "novelty": "Two strengthened cases, union counting and limit-identification detail from thread 8336 post 71 (independently recomputed here, exact match); full pattern table, bound-4 shape multisets and additive-order lemma added here",
-      "scope": "Hand argument in docs/capacity-profile.md; verify_pivot_shape_patterns.py PASS (full census pattern table, 20,000-weight and 40,000-case pivot sampling). Not Lean-formalised. Necessary conditions only; does not exclude r=22.",
-      "date": "2026-12-21"
-    },
-    {
-      "id": "claim-037",
-      "title": "Generic chamber pivots: with shared weights (p,q,r) and gaps x1,x2/y1,y2/z1,z2, each factor's three smallest cells form a row/col/L pattern; 25 of 27 pattern triples are feasible (all-row and all-col excluded by cyclic sums), and the pivot triple's flattening bound depends only on the pattern over all 216 orderings: 10 patterns give 3, 6 give 4, 9 give 6, never 5. Distinct generic pivot triples 3,024 with bound distribution {3:1620,4:648,6:756}; the bound-3 triples are all 1,620 minimisers. Hence if S,T,U all have every Pluecker coordinate nonzero, some chamber gives pivot bound 6 and residual flattening bound 6 (corrected from residual rank 6, see claim-038); residual rank <=5 (resp. <=3) forces a Pluecker vanishing on the three smallest cells of at least one factor in every bound-6 (resp. bound>=4) chamber",
-      "status": "PROVEN_INFORMAL",
-      "novelty": "Shared-weight chamber structure and Pluecker formulation from thread 8336 post 73 (bound-4 shape multisets independently recomputed, exact match); pattern feasibility table, pattern-only bound, generic residual flattening bound 6 and minimiser realisation added here",
-      "scope": "Hand argument in docs/capacity-profile.md; verify_generic_chamber_pivots.py PASS (explicit integer gap examples, 25 patterns x 216 orderings, full census, 20,000 random weights). Not Lean-formalised. Necessary conditions only; does not exclude r=22. Correction (2026-12-21, post 75): the generic consequence is flattening bound 6, not residual rank 6; generic residual rank >= 9 by Koszul (claim-038).",
-      "date": "2026-12-21"
-    },
-    {
-      "id": "claim-038",
-      "title": "Hitting numbers and Koszul ranks for three-factor capacity: the 126 relevant Pluecker coordinates (42 per factor, 6 lines + 36 L) hit the 756 bound-6 generic pivot triples 90 (line) or 6 (L) times and the 1404 bound>=4 triples 162 or 12 times, so residual rank <=5 needs >=9 vanishings (sharp: T lines + S horizontal lines) and residual rank <=3 needs >=12 (exact branch-and-bound, sharp: T lines + U lines). Generic residual Koszul ranks are maximal 6,36,90,90,36,6, hence generic residual rank >=9 and residual <=8 forces p=2 Koszul rank from 90 to <=80. The sharp hitting pattern is Grassmannian-realizable (skew-symmetric plane has 6/6 line and 30/36 L coordinates vanishing) yet (generic,skew,skew) keeps maximal Koszul ranks and (skew,skew,skew) has p=2 rank 84, both residual >=9: hitting is far from sufficient",
-      "status": "PROVEN_INFORMAL",
-      "novelty": "Correction of claim-037 generic consequence, hitting quantification and generic Koszul bound from thread 8336 post 75 (independently recomputed, exact match); cover-size structure (90/6, 162/12), skew-symmetric realizability and its Koszul insufficiency added here",
-      "scope": "Hand openness argument in docs/capacity-profile.md; verify_hitting_koszul.py PASS (finite hitting branch-and-bound 16894 nodes, mod 1000003 Koszul ranks, seeded generic example with all 84 Pluecker coordinates nonzero per factor). Not Lean-formalised. Necessary conditions only; does not exclude r=22.",
-      "date": "2026-12-21"
-    },
-    {
-      "id": "claim-039",
-      "title": "Koszul drop across structured families of 3-planes: for seeded representatives X of 15 families (skew, diagonal/circulant/poly-nilpotent commutative subalgebras, strict-upper, upper-triangular/two-rows/two-cols/fixed-kernel/symmetric/traceless/det-tangent/contains-E00/zero-diagonal generic, fixed-image-line), the Koszul bound max over 3 directions and p of ceil(rank/C(5,p)) for (X,X,X)/(generic,X,X)/(generic,generic,X) is: one special factor never drops below 9; two special factors reach 8 only for strict-upper and fixed-image-line, while commutative subalgebras still give 9 for (generic,X,X) (one direction stays 90, another drops to 78); three factors give 6 for subalgebras and fixed-image-line, 3 for strict-upper, but 9 for skew (84), several support/kernel families (84-87) and maximal 90 for symmetric/traceless/det-tangent/contains-E00/zero-diagonal generic. Coordinate triples (300 samples) always have Koszul bound <=8, flattening 6 mostly with Koszul 7 (158/226)",
-      "status": "VERIFIED_COMPUTATIONAL",
-      "novelty": "New here; extends claim-038 (generic maximal Koszul, skew insufficient) to a family table and all three Koszul directions",
-      "scope": "verify_koszul_families.py PASS (mod 1000003, seeded integer representatives; maximality at a point is open on each family parameter space). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
-      "date": "2026-12-21"
-    },
-    {
-      "id": "claim-040",
-      "title": "Mixed pairs and alignment for the Koszul drop: (generic,X,Y) over all 225 ordered pairs of the 15 structured 3-plane families reaches Koszul bound 8 in exactly 9 cases (216 give bound 9), with identical hit set and p=2 ranks on a second draw of representatives; hits are (strict-upper,strict-upper) p2 [60,71,71], (strict-upper,fixed-image-line) [75,76,72], (fixed-image-line,Y) for Y in {skew,strict-upper,two-cols-generic,fixed-kernel-generic,zero-diag-generic} all [80,72,78], and (fixed-image-line,diag)/(fixed-image-line,fixed-image-line) [70,60,78]. A fixed-image-line factor in the middle slot needs only a mildly special third factor, the reverse order reaches 8 only for strict-upper; cyclic rotations of (generic,fixed-image-line,skew) give bound 8 while reversals give 9 (chirality); misaligned strict-upper pairs and generic-image-line with coordinate diagonal give 9, so two special factors help only when aligned",
-      "status": "VERIFIED_COMPUTATIONAL",
-      "novelty": "New here; extends claim-039 (equal-factor family table) to mixed ordered pairs, cyclic orientation, and alignment probes",
-      "scope": "verify_koszul_mixed_pairs.py PASS (mod 1000003, seeded representatives, two full tables on independent draws; maximality at a point is open on each family parameter space). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
-      "date": "2026-12-21"
-    },
-    {
-      "id": "claim-041",
-      "title": "Why fixed-image-line in the middle works: direction-by-direction p=2 Koszul ranks (wedge factor 0,1,2; generic [90,90,90], bound 8 needs all <=80) show a single fixed-image-line factor pre-drops two directions to exactly 78 with generic partners, leaving only the wedge-over-cyclically-preceding-factor direction at 90, in any slot and for generic image line {u v^T}; other single special factors drop nothing or one/all directions only to 87. Hence (generic,fixed-image-line,Y) has direction 2 = 78 for all 16 families Y, direction 1 in {60,72,78}, only direction 0 in {70,80,90}, while reverse order bottlenecks on wedge over Y in [84,90] except strict-upper/fixed-image-line, explaining claim-040 chirality. Pre-dropped directions are <=78 over all 16x16 family pairs and 84x84 coordinate pairs (S,U) with fixed middle; decomposable contractions along the fixed factor (quotient K^3 tensor K^3/span(v)) have rank <=3, but proving <=78 from that structure is open",
-      "status": "VERIFIED_COMPUTATIONAL",
-      "novelty": "New here; mechanism behind claim-040 mixed-pair hits and chirality",
-      "scope": "verify_koszul_direction_profile.py PASS (mod 1000003, seeded representatives, two draws, family and coordinate censuses). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
-      "date": "2026-12-21"
-    },
-    {
-      "id": "claim-042",
-      "title": "Where the 78 comes from: decomposing the direction-1 p=2 Koszul map for a fixed-image-line middle factor (B = J tensor K', J=K^3 j-index, K'=K^2 k=1,2) by k-multidegree gives image dimensions (3,0):6, (2,1):33, (1,2):33, (0,3):6, total 78, kernel 12 (generic partners, 5 draws identical, direction ranks [90,78,78]; 10 random arbitrary partner pairs (S,U) with v=e0 and v=(1,2,3) also exactly [90,78,78]). Extreme components are structural: 9-dimensional sector (omega in Lambda^2(J e_k), gamma supported on rows {0,k}) into 6-dimensional component, kernel exactly 3 each side. Each mixed component is hit by a 27-dimensional cross-omega piece and a 9-dimensional pure-omega piece overlapping in dimension exactly 3; naive counting gives 6+36+36+6=84, so proving overlap >=3 in each mixed component for arbitrary partners would prove rank <=78. With S=0 instead of M_3/S the abstract pieces are disjoint (27+9=36), so the overlap is created by the quotient by S; explicit overlap family not yet known",
-      "status": "VERIFIED_COMPUTATIONAL",
-      "novelty": "New here; decomposes claim-041's 78 pre-drop and reduces its structural proof to a 3-dimensional overlap in each mixed k-multidegree component",
-      "scope": "verify_koszul_78_decomposition.py PASS (mod 1000003, 5 generic draws, 10 arbitrary partner pairs x 2 image lines, abstract S=0 piece check). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
-      "date": "2026-12-21"
-    },
-    {
-      "id": "claim-043",
-      "title": "Explicit overlap family proving the 78 pre-drop: in each mixed k-multidegree component of the direction-1 p=2 Koszul map (fixed-image-line middle factor, gamma sectors normalised r_{c,k}=e_c, open condition on U), the pure-omega piece B (spanned by b_{m,i}=omega_m tensor sum_j e_{j,2} tensor [E_{i,j}] in M_3/S, omega_m=e_{m+1}wedge e_{m+2} cyclic) and cross-omega piece A overlap in the image of Phi:S->B, Phi(s)=sum_{m,i} s_{i,m} b_{m,i} (B-coefficient matrix beta=s^T). Phi(s) lies in A via cross-omega coefficients alpha_{j1,q,i}=-eps_{j1,q,m}s_{i,m} (m third index): the (omega_{m'},q) representative differs from Phi(s)'s sE_{m',q} by exactly -delta_{m',q}s, zero in M_3/S. Phi injective on an open set (witnessed), so dim(A cap B)>=3, mixed components <=27+9-3=33, extremes <=6+6, direction-1 rank <=78; (1,2) component by k-swap, direction 2 cyclically. Open conditions nonempty + {rank<=78} Zariski closed gives rank <=78 for all partners S,U with fixed middle factor, proving claim-041/042's measured pre-drop structurally",
-      "status": "PROVEN_INFORMAL",
-      "novelty": "New here; exhibits the overlap family left open in claim-042 and proves the 78 bound from the quotient structure",
-      "scope": "Hand proof in docs/capacity-profile.md claim-043 section; verify_koszul_78_overlap_family.py PASS (identity on 20 random s mod 1000003, sector/Phi witness dim A=27 B=9 A+B=33 Phi rank 3, witness ranks [90,78,78]). Not Lean-formalised. Does not exclude r=22 (remaining direction 90 generically).",
-      "date": "2026-12-21"
-    },
-    {
-      "id": "claim-044",
-      "title": "Direction-0 criterion for fixed-image-line middle factor: with T supported in column 0, R = {matrices supported in rows 1,2}, m(Y)=dim(Y cap R), generic S gives direction-0 p=2 Koszul rank 90 (m=0), 80 (m=1), 70 (m=2 with dim(Y cap row_k)<=1), so rank<=80 iff Y cap R != 0, one Schubert condition explaining claim-040's mildly-special list (skew/two-cols/fixed-kernel/zero-diag m=1, diag/fixed-image-line m=2 split 1+1, strict-upper m=1 via E12, all bound-9 families m=0); full Koszul bound of (generic,T,Y) is 8 iff m>=1 over the 16 families. Concentrated cases differ: m=2 in one row 64, m=3 generic in R 57, split 2+1 54, full row 45 (84 coordinate Y). Mechanism: direction 0 = (Psi,Psi) then id(x)rho, rho=(rho_1,rho_2):K^6->M_3/Y with dim ker rho = m by duality, kernel = Im(Psi(+)Psi) cap (Lambda^3 A (x) ker rho), measured dimension 10m for m<=2 non-concentrated; proving that intersection dimension is open and genericity of S is essential (S=diag,Y=generic rank 84, m=0)",
-      "status": "VERIFIED_COMPUTATIONAL",
-      "novelty": "New here; identifies the condition behind claim-040/041 direction-0 drop",
-      "scope": "verify_koszul_direction0_criterion.py PASS (mod 1000003, 16 families with full bound, 84 coordinate Y census, random S/Y with imposed intersection types m=0,1,2 mixed/split/concentrated, m=3 in R, special-S counterexample). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
-      "date": "2026-12-21"
-    },
-    {
-      "id": "claim-045",
-      "title": "Direction-0 kernel types for fixed-image-line middle factor: Theta(omega_j)=(sum_j phi_ij ^ omega_j)_i (V=M_3/S, phi_ij=[E_ij]) is injective for generic S (rank 45/45), direction-0 kernel is Im(Theta (+) Theta) cap (Lambda^3 V (x) ker rho), and the slice {Omega : Omega (x) u in Im(Theta (+) Theta)} has dimension exactly 10 for every nonzero u in K^6 (measured), so each relation in ker rho contributes a 10-dimensional kernel slice and m>=1 forces rank<=80 while m=0 gives 90. Kernel dimension depends only on type (m,a,b) of U=ker rho (a/b = intersection dims with the two K^3 summands): m=1:10, m=2:20 non-concentrated/26 concentrated, m=3:33 generic/36 split 2+1/45 concentrated, m=4:50/52/55, m=5:70, m=6:90; rank=90-f(m,a,b) recovering claim-044 values. Explicit slice construction open (not eta ^ Lambda^2 V, not Lambda^3 of a hyperplane, both tested; adjugate/det candidate fails by anticommutativity)",
-      "status": "VERIFIED_COMPUTATIONAL",
-      "novelty": "New here; refines claim-044 mechanism to a slice lemma plus complete kernel-type table",
-      "scope": "verify_koszul_direction0_kernel_types.py PASS (mod 1000003, generic S draws, coordinate+random u slices, random U 3 draws per type). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
-      "date": "2026-12-21"
-    }
-  ]
+ "claims": [
+  {
+   "id": "claim-001",
+   "title": "R(<2,2,2>/Q) <= 7 (Strassen)",
+   "status": "PROVEN_FORMAL",
+   "novelty": "known theorem, formalised here",
+   "lean": "rankLE_matMulTensor_two",
+   "scope": "proved over Z by kernel decide, transported to Q"
+  },
+  {
+   "id": "claim-002",
+   "title": "R(<3,3,3>/Q) <= 23 (Laderman)",
+   "status": "PROVEN_FORMAL",
+   "novelty": "known theorem, formalised here; 23-decomposition existence already in 2026 F2 formalisation",
+   "lean": "rankLE_matMulTensor_three",
+   "scope": "729 entries kernel-checked"
+  },
+  {
+   "id": "claim-003",
+   "title": "Flattening bound n^2 <= r over any field",
+   "status": "PROVEN_FORMAL",
+   "novelty": "known theorem, formalised here",
+   "lean": "sq_le_of_rankLE_matMulTensor"
+  },
+  {
+   "id": "claim-004",
+   "title": "Machine-checked range 9 <= R(<3,3,3>/Q) <= 23",
+   "status": "PROVEN_FORMAL",
+   "novelty": "framework result; known range 19-23 is stronger",
+   "lean": "tensorRank_matMulTensor_three_mem",
+   "scope": "Superseded as the repository machine-checked range by claim-017 (15 <= R <= 23); retained as the flattening-only range."
+  },
+  {
+   "id": "claim-005",
+   "title": "Restriction monotonicity",
+   "status": "PROVEN_FORMAL",
+   "novelty": "known principle, formalised here",
+   "lean": [
+    "RankLE.transform",
+    "le_of_transform"
+   ]
+  },
+  {
+   "id": "claim-006",
+   "title": "Substitution counting skeleton m+|J| <= r",
+   "status": "PROVEN_FORMAL",
+   "novelty": "formalisation infrastructure",
+   "lean": "add_card_le_of_substitution",
+   "scope": "does not by itself give Blaser 19; concrete substitution choice remains open"
+  },
+  {
+   "id": "claim-007",
+   "title": "Coordinate flattening profile: profile = n*max(non-full columns, non-full rows); values for n=3 are 0,3,6,9; dropping below n^2 needs a full row+column cross, |S|>=2n-1",
+   "status": "PROVEN_FORMAL",
+   "novelty": "formalisation/theory infrastructure in this repository",
+   "lean": [
+    "flatteningProfile_coordProj_eq",
+    "flatteningProfile_coordProj_lt_sq_iff"
+   ]
+  },
+  {
+   "id": "claim-008",
+   "title": "Scaled flattening profile (nonzero-scalar probes) repairs scale non-invariance of exact profile; invariant under monomial/relabeling substitutions",
+   "status": "PROVEN_FORMAL",
+   "novelty": "formalisation infrastructure",
+   "lean": [
+    "scaledFlatteningProfile (GeneralSubstitution.lean)",
+    "scaledFlatteningProfile_permTransform_prodCongr",
+    "scaledFlatteningProfile_permTransform_prodComm",
+    "scaledFlatteningProfile_permTransform_prodCongr_prodComm",
+    "composeTransform_permTransform_composeTransform_permTransform",
+    "scaledFlatteningProfile_diagTransform_permTransform",
+    "scaledFlatteningProfile_permTransform_diagTransform",
+    "scaledFlatteningProfile_diagTransform_permTransform_prodCongr",
+    "scaledFlatteningProfile_diagTransform_permTransform_prodCongr_prodComm",
+    "scaledFlatteningProfile_diagTransform_right_prodCongr",
+    "scaledFlatteningProfile_prodCongr_diagTransform_right",
+    "scaledFlatteningProfile_diagTransform_right_prodCongr_prodComm",
+    "scaledFlatteningProfile_monomial_both_sides",
+    "scaledFlatteningProfile_diagTransform_right_prodComm",
+    "scaledFlatteningProfile_prodComm_diagTransform_right",
+    "scaledFlatteningProfile_monomial_both_sides'",
+    "scaledFlatteningProfile_idTransform",
+    "scaledFlatteningProfile_zero",
+    "scaledFlatteningProfile_diagTransform_of_forall_ne_zero",
+    "scaledFlatteningProfile_diagTransform_permTransform_self",
+    "scaledFlatteningProfile_permTransform_diagTransform_self",
+    "scaledFlatteningProfile_diagTransform_eq",
+    "dvd_scaledFlatteningProfile_diagTransform",
+    "scaledFlatteningProfile_diagTransform_three_mem",
+    "scaledFlatteningProfile_diagTransform_eq_zero_iff",
+    "scaledFlatteningProfile_diagTransform_eq_sq_iff",
+    "exists_scaledFlatteningProfile_diagTransform_eq_mul_of_le",
+    "mem_setOf_scaledFlatteningProfile_diagTransform_iff",
+    "scaledFlatteningProfile_diagTransform_swap",
+    "scaledFlatteningProfile_diagTransform_mono",
+    "scaledFlatteningProfile_diagTransform_lt_sq_iff",
+    "scaledFlatteningProfile_diagTransform_le_iff",
+    "card_support_le_sq_of_scaledFlatteningProfile_diagTransform_le",
+    "card_columns_meeting_support_le",
+    "card_rows_meeting_support_le",
+    "scaledFlatteningProfile_diagTransform_le_mul_card_support",
+    "le_card_support_of_mul_le_scaledFlatteningProfile_diagTransform",
+    "exists_diagTransform_card_support_eq_and_profile_eq_mul",
+    "exists_diagTransform_profile_eq_sq_and_card_support_eq",
+    "scaledFlatteningProfile_diagTransform_eq_of_card_support_eq_one",
+    "scaledFlatteningProfile_diagTransform_le_of_card_support_le",
+    "le_scaledFlatteningProfile_diagTransform_of_exists_ne_zero",
+    "scaledFlatteningProfile_diagTransform_eq_of_support_eq",
+    "scaledFlatteningProfile_diagTransform_indicator",
+    "scaledFlatteningProfile_diagTransform_const_mul",
+    "scaledFlatteningProfile_composeTransform_diagTransform_le_min",
+    "scaledFlatteningProfile_composeTransform_diagTransform_eq_indicator_inter",
+    "composeTransform_diagTransform_coordProj",
+    "composeTransform_coordProj_diagTransform",
+    "composeTransform_diagTransform_coordProj_comm",
+    "scaledFlatteningProfile_composeTransform_diagTransform_coordProj",
+    "scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le_min",
+    "scaledFlatteningProfile_composeTransform_diagTransform_coordProj_antitone",
+    "scaledFlatteningProfile_composeTransform_diagTransform_coordProj_eq_zero_iff",
+    "scaledFlatteningProfile_composeTransform_diagTransform_coordProj_three_mem",
+    "scaledFlatteningProfile_composeTransform_diagTransform_coordProj_eq_sq_iff",
+    "scaledFlatteningProfile_composeTransform_diagTransform_coordProj_lt_sq_iff",
+    "scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le_iff",
+    "card_surviving_support_le_sq_of_scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le",
+    "scaledFlatteningProfile_composeTransform_diagTransform_coordProj_le_mul_card_surviving_support",
+    "scaledFlatteningProfile_composeTransform_diagTransform_coordProj_swap",
+    "scaledFlatteningProfile_composeTransform_diagTransform_coordProj_mono",
+    "composeTransform_composeTransform_diagTransform_coordProj_coordProj",
+    "mem_setOf_scaledFlatteningProfile_composeTransform_diagTransform_coordProj_iff",
+    "composeTransform_masked_diagTransform_coordProj",
+    "composeTransform_masked_diagTransform_coordProj_comm",
+    "scaledFlatteningProfile_composeTransform_masked_le_min",
+    "scaledFlatteningProfile_composeTransform_masked_eq_indicator",
+    "masked_diagTransform_one_empty",
+    "composeTransform_masked_id_left",
+    "composeTransform_masked_id_right",
+    "composeTransform_masked_zero_absorbing",
+    "composeTransform_masked_diagTransform_coordProj_triple"
+   ],
+   "scope": "Output permutation combined with separable/transposed input relabeling also preserves the profile; the two relabelings commute. Monomial output transforms (diag o perm, perm o diag, all scales nonzero), also with separable / separable-then-transposed input relabeling, preserve the profile (scaledFlatteningProfile_diagTransform_permTransform et al., 2026-12-17). Monomial input transforms (diagonal rescaling with separable / separable-then-transposed relabeling, either nesting) and monomial transforms on both sides at once also preserve the profile (2026-12-17). The remaining nestings (transpose-only input relabeling with diagonal rescaling either order; monomial both sides in opposite nesting) also preserve the profile, exhausting nesting orders (2026-12-17). Scaled endpoints: identity attains ceiling n*n, zero substitution profile 0, every monomial substitution (diag all scales nonzero o perm, either order) attains ceiling (2026-12-17). Diagonal scaled profile simplifies to n*max(columns meeting support, rows meeting support): multiple of n, values 0/3/6/9 for n=3, zero iff all scales vanish, ceiling iff every column or every row meets support (2026-12-17). Every diagonal rung attained, diagonal profile value set exactly {n*k | k<=n}, transpose symmetry, support monotonicity (2026-12-17). Diagonal profile below ceiling iff a column and a row both miss the support; at most n*(n-k) iff at least k columns and k rows miss it; profile at most n*k confines support to at most k*k points (2026-12-17). Diagonal profile is at most n times the number of nonzero scales, so profile at least n*k needs at least k nonzero scales; ceiling 9 for n=3 needs at least 3 (2026-12-17). The support-size bound is sharp at every rung: unit scales on k diagonal points have support size exactly k and profile exactly n*k; ceiling n*n attained with exactly n nonzero scales (2026-12-17). Diagonal profile depends only on the support: same support gives same profile, the 0/1 indicator attains it, constant nonzero rescaling is invisible, composing diagonals gives at most the minimum of the factors' profiles, and over a domain equals the indicator profile of the common support (2026-12-18). Scaling composed with coordinate killing is masked scaling: diagTransform d and coordProj S commute, either composite is the diagonal substitution with scale d outside S and 0 on S, its scaled profile is n times the larger of the numbers of columns and rows meeting supp(d) outside S, and at most the minimum of the two factors' profiles (2026-12-18). Masked profile is antitone in the killed set, zero iff supp(d) is contained in S, values 0/3/6/9 for n=3, ceiling iff every column or every row has a nonzero scale outside S (2026-12-18). Masked profile below ceiling iff some column and some row are entirely killed or zero; at most n*(n-k) iff at least k columns and k rows contain no surviving nonzero scale; at most n*k confines surviving support to at most k*k points; masked profile at most n times the number of surviving nonzero scales (2026-12-18). Masked family closure: transposing scale and killed set preserves the masked profile, enlarging the support can only raise it, masking twice is masking by the union of killed sets, and the exact masked value set is {n*k | k<=n}, attained with no killing (2026-12-18). Two masked scalings compose inside the family: pointwise product scale masked by the union of killed sets, the two orders commute, composite profile at most the minimum of the two masked profiles, and over a domain equal to the indicator profile of the common surviving support (2026-12-18). The masked family is a commutative monoid under composition: masked identity (1, empty) is the identity substitution and a two-sided identity, zero scale absorbs, and three masked scalings compose to the pointwise triple product masked by the triple union (2026-12-18).",
+   "notes": " Bottom of ladder pinned by support size: exactly one nonzero scale gives profile exactly n, at most k nonzero scales give profile at most n*k, any single nonzero scale forces profile at least n (no diagonal profile strictly between 0 and n) (2026-12-17). Diagonal profile depends only on the support: same support gives same profile, the 0/1 indicator attains it, constant nonzero rescaling is invisible, composing diagonals gives at most the minimum of the factors' profiles, and over a domain equals the indicator profile of the common support (2026-12-18)."
+  },
+  {
+   "id": "claim-009",
+   "title": "Classical range 19 <= R(<3,3,3>) <= 23 in characteristic zero",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "known (Blaser 2003; Laderman 1976)",
+   "scope": "lower bound 19 not formalised here; original proof paywalled, not reconstructed"
+  },
+  {
+   "id": "claim-010",
+   "title": "R >= 21 over every field (Ivanov 2026)",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "external claim",
+   "scope": "Independent replay 2026-12-17: github.com/AIV5/mmrank21 commit bcb9b1d, check.sh PASS, 1942 declarations, standard axioms only. Specialist review: UNKNOWN. Working range 21-23 pending expert review."
+  },
+  {
+   "id": "claim-011",
+   "title": "Exact rank R(<3,3,3>) = 22",
+   "status": "CONJECTURED",
+   "novelty": "heuristic expectation only",
+   "scope": "21<=R<=23 open; no rank-22 decomposition known; best numerical residual 1.0 (drop-one Laderman)"
+  },
+  {
+   "id": "claim-012",
+   "title": "Rank-22 decomposition search stalls (ALS unstable; LM best residual 2.216 random, 1.0 drop-one; symmetry ansatz no improvement)",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "search observation, not a proof",
+   "scope": "see EXPERIMENTS.json"
+  },
+  {
+   "id": "claim-013",
+   "title": "Capacity bound stratum S-1-rk1: L(S) >= 14 for S = span(e00) in characteristic zero (one substitution step + flattening 9)",
+   "status": "PROVEN_FORMAL",
+   "novelty": "standard substitution method applied to the coordinate stratum; stratification framing from thread 8336 post 23 and relayed external note, proof re-verified here",
+   "scope": "T_S = coordProj {(0,0)} applied to <3,3,3> over any field; U = {(0,1),(0,2),(1,0),(1,1),(1,2)} coordinate vectors are linearly independent by the first flattening, some 5 columns J make the U x J submatrix invertible (exists_finset_card_eq_and_forall_exists_coeff), substitution A_u := sum_q alpha_{uq} A_{2q} solved to kill the 5 terms in J, residual second flattening 9 via SecondFlatteningSurvives probe on row 2; hence r >= 5+9 = 14, m(S) <= r-14 (m(S) <= 8 if r=22). General form sq_add_card_le_of_rankLE_coordProj_singleton_of_fst_ne: any n, row p0, killed coordinate outside the row gives n^2 + |U| <= r. Lean: lake build succeeds, no sorry, standard axioms only. Stronger L(S) >= 15 follows from known R(<2,3,3>) >= 15 (Hopcroft-Kerr/Blaser) by restriction, recorded separately as known-theorem-dependent.",
+   "lean": "fourteen_le_rank_S1_rk1",
+   "date": "2026-12-18"
+  },
+  {
+   "id": "claim-014",
+   "title": "Capacity bound dim S=2 coordinate layers: L(S) >= 13 for S = span(e00,e01) and S = span(e00,e11) over any field (one substitution step + flattening 9)",
+   "status": "PROVEN_FORMAL",
+   "novelty": "standard substitution method; general killed-set form of claim-013. Uniform dim S=2 bound for arbitrary subspaces is now formalised as claim-015 (no infinite-field hypothesis needed)",
+   "scope": "General form sq_add_card_le_of_rankLE_coordProj_of_fst_ne: any n, probe row p0, killed coordinate set S disjoint from row p0 gives n^2 + |U| <= r where U = surviving coordinates outside row p0. For n=3, |S|=2: U has 4 elements, 4 terms killed, residual second flattening 9, hence r >= 13 and m(S) <= r-13 (m(S) <= 9 if r=22). Flattening baseline corrected: A-side 7 but B/C-side 9, so baseline is 9 and one step adds 4. Stronger L>=15 for rank-one-only layers via known R(<2,3,3>)>=15 restriction, known-theorem-dependent, not formalised. Lean: lake build succeeds, no sorry, standard axioms only (propext, Classical.choice, Quot.sound).",
+   "lean": [
+    "thirteen_le_rank_S2_row",
+    "thirteen_le_rank_S2_diag",
+    "sq_add_card_le_of_rankLE_coordProj_of_fst_ne"
+   ],
+   "date": "2026-12-18"
+  },
+  {
+   "id": "claim-015",
+   "title": "Uniform capacity bound for arbitrary subspace S, dim S<=2: 15-dim S <= rank of pi-substituted <3,3,3>; in particular L(S)>=13 for every 2-dimensional S and L(S)>=14 for every 1-dimensional S, over any field",
+   "status": "PROVEN_FORMAL",
+   "novelty": "standard one-step substitution method, uniform over all dim S=2 layers (rank-one-only, rank-2-containing, rank-3-containing); adaptive probe-row choice formalised. No infinitude of the field is needed: a coordinate row block disjoint from S exists among the three rows since nonzero elements supported in distinct rows are linearly independent and dim S<=2",
+   "scope": "S a subspace of the first-factor coordinate space (Fin 3 x Fin 3) -> K with finrank<=2; pi any linear map congruent to identity modulo S (e.g. a projection along S, so the pi-substituted tensor is the restriction tensor T_S). Choose a coordinate row block Z disjoint from S; mu a basis of the annihilator of S+Z (dimension 6-dim S), lam functionals vanishing on S and reading off the probe row; mu-coordinate vectors are independent by the first flattening, some 6-dim S columns J make the submatrix invertible, substitution solved to kill those terms, residual second flattening 9 via SecondFlatteningSurvives probe on the probe row; hence r>=9+(6-dim S)=15-dim S and m(S)<=r-(15-dim S) (dim S=2: m(S)<=9 if r=22). Generalises claim-013/014 coordinate representatives. Stronger L>=15 for rank-one-only dim S=2 layers via known R(<2,3,3>)>=15 remains known-theorem-dependent and unformalised. Lean: lake build succeeds, no sorry, standard axioms only (propext, Classical.choice, Quot.sound).",
+   "lean": [
+    "fifteen_sub_finrank_le_of_rankLE_quotient",
+    "thirteen_le_of_rankLE_quotient_finrank_eq_two",
+    "fourteen_le_of_rankLE_quotient_finrank_eq_one",
+    "nine_add_le_of_rankLE_linProj_quotient"
+   ],
+   "date": "2026-12-18"
+  },
+  {
+   "id": "claim-016",
+   "title": "Capacity bound dim S=3 layers: L(S)>=12 if S disjoint from some row block (arbitrary S, formalised), L(S)>=10 for diagonal coordinate representative (formalised), uniform L(S)>=10 for all dim S=3 (informal)",
+   "status": "PROVEN_FORMAL",
+   "novelty": "standard one-step substitution with partial probe row; dim S=3 is where disjoint probe row stops being uniform",
+   "scope": "Partial-probe killed-set form mul_card_add_card_le_of_rankLE_coordProj_partial: n*|Q|+|U|<=r where Q=surviving probe-row columns, U=surviving coordinates outside probe row; for n=3, |S|=3, probe row meeting S in k coordinates gives 12-2k<=r. Corollaries ten_le_rank_S3_diag (diagonal killed set, every row met once) and twelve_le_rank_S3_row. Arbitrary subspace: twelve_le_of_rankLE_quotient_finrank_eq_three_of_disjoint, dim S=3 and no nonzero element of S supported in probe row p0 implies 12<=r for pi-substituted tensor, any field. Uniform bound: d_p=dim(S cap row block p), sum d_p<=3 so min d_p<=1, partial-probe bound L(S)>=12-2*d_p for each row gives L(S)>=10 for all dim S=3 (PROVEN_INFORMAL, partial-probe quotient form not formalised); certified bound 12 on open disjointness locus, 10 everywhere, lower semicontinuous. Row/column layers true value 15 via R(<2,3,3>)=15 known-theorem-dependent. Diagonal layer true value unknown, naive upper bound 18, flattening ranks (6,9,9) recomputed exactly. m(S)<=r-L(S): r=22 gives m(S)<=12 general dim3, <=10 disjoint-row. Lean: new section checked against existing GeneralSubstitution olean (module check, exit 0), no sorry, standard axioms only (propext, Classical.choice, Quot.sound); full-file lake build not rerun due to CPU contention with parallel search.",
+   "lean": [
+    "mul_card_add_card_le_of_rankLE_coordProj_partial",
+    "ten_le_rank_S3_diag",
+    "twelve_le_rank_S3_row",
+    "twelve_le_of_rankLE_quotient_finrank_eq_three_of_disjoint"
+   ],
+   "date": "2026-12-18"
+  },
+  {
+   "id": "claim-017",
+   "title": "Young/Koszul flattening: 15 <= R(<3,3,3>) over any field (Landsberg-Ottaviani)",
+   "status": "PROVEN_FORMAL",
+   "novelty": "known theorem (Landsberg-Ottaviani 2015, border-rank bound 2n^2-n), formalised here for rank directly; raises the machine-checked lower bound in this repository from 9 (flattening) to 15",
+   "lean": [
+    "YoungFlattening.fifteen_le_of_rankLE",
+    "YoungFlattening.fifteen_le_tensorRank_three",
+    "YoungFlattening.finrank_range_koszulMap"
+   ],
+   "scope": "p=2 Koszul flattening after projecting the first factor A=Mat3 onto the 5-dimensional quotient pi(e_{p,q})=f_{p+q} (polynomial multiplication S^2W* x S^2W* -> S^4W*); the Koszul map B* (x) Lambda^2 V -> Lambda^3 V (x) C is an isomorphism (90-dimensional, block-diagonal with three identical 30x30 blocks of determinant -1, explicit integer inverse); each rank-one term contributes at most C(4,2)=6 dimensions, so 90 <= 6r. Border rank is not formalised; the certificate applies verbatim to decompositions. Weaker than Blaser 19 / claimed Ivanov 21.",
+   "axioms": "propext, Classical.choice, Quot.sound, plus Lean.ofReduceBool from the two native_decide 30x30 block-inverse checks (koszulBlock_mul_inv, koszulBlockInv_mul). Kernel decide replacements were attempted 2026-12-18 and did not finish in reasonable time / hit recursion-depth limits; removing ofReduceBool is an open cleanup task. No sorry.",
+   "date": "2026-12-18"
+  },
+  {
+   "id": "claim-018",
+   "title": "Coordinate-subspace layers: one-step substitution scheme value is exactly 13 for all 36 dim-2 coordinate sets, and 10 for the 6 permutation-diagonal / 12 for the other 78 dim-3 coordinate sets; row/column-contained sets have known-theorem-dependent L(S)>=15",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "finite enumeration of the claim-014/016 one-step scheme over all coordinate sets; layer split by rank-1 locus type, not merely containing rank-1",
+   "scope": "Scheme value = max over 6 probe lines of |U|+3|Q| (U surviving coordinates outside probe line, Q surviving on it). Exact for the scheme, hence a lower bound for L(S); NOT an upper bound for L(S) itself (second step / stronger residual bound could raise it; row/column types already reach 15 via R(<2,3,3>)>=15, known-theorem-dependent). Script: verify_coord_layers.py",
+   "date": "2026-12-18"
+  },
+  {
+   "id": "claim-019",
+   "title": "Koszul flattening refines coordinate layers: every dim-3 coordinate set has L(S)>=12 (72 at 12, 12 at 13; scheme alone left 6 permutation-diagonal sets at 10), and 6 dim-2 coordinate sets have L(S)>=14",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "applying the claim-017 Young/Koszul certificate to the killed tensors T_S with two A-side projections phi_sum(e_{p,q})=f_{p+q}, phi_diff(e_{p,q})=f_{p-q+2}; layer refinement by diagonal type",
+   "scope": "L(S)>=ceil(rank(Koszul map)/6), ranks mod two primes (agreeing; mod-p rank lower-bounds Q rank). Combined with claim-018 scheme values. Neighbourhood form: L(S)>=12 near every dim-3 coordinate set, >=14 near the 6 dim-2 diagonal pairs not involving centre, by openness of rank>=k / disjoint-row locus and sup over projections pi with ker pi=S, pi=id mod S. NOT a uniform dim-3 bound for arbitrary S (still >=10 informal, 12 on disjoint-row locus), NOT formalised in Lean. Script: verify_koszul_layers.py",
+   "date": "2026-12-19"
+  },
+  {
+   "id": "claim-020",
+   "title": "Orbit propagation: dim-2 coordinate sets uniformly L(S)>=14 (18 distinct-row/column pairs >=14 by S3xS3 propagation of claim-019, 18 same-row/column >=15 known-theorem); dim-3 coordinate sets: 42 at L>=13, 36 at L>=12, 6 full-row/column >=15 known-theorem",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "L(S) is invariant under row/column permutations of A-coordinates (lifts to C/B factors), so claim-019 bounds propagate over S3xS3 orbits (dim2 sizes 9/9/18, dim3 sizes 3/3/6/18/18/36); the 6-vs-18 split was an artefact of the fixed projections phi_sum/phi_diff. Intrinsic dim-2 split: rank-1 locus lines (same row/column, 15) vs secants (distinct row/column, 14)",
+   "scope": "Coordinate sets and their Grassmannian neighbourhoods only; NOT a uniform bound for arbitrary S (dim2 uniform remains 13 formal, dim3 uniform >=10 informal / 12 disjoint-row). 15s are known-theorem dependent (<2,3,3> containment). Script: verify_orbit_propagation.py",
+   "date": "2026-12-19"
+  },
+  {
+   "id": "claim-021",
+   "title": "S-adapted Koszul projections: dim-2 representatives secant L>=14, tangent/nilpotent >=15, skew/diag-pencil >=15 (line type 13 by Koszul, 15 known); dim-3 representatives 2x2-block >=12, permutation-diagonal >=14, skew >=15 (full row 10 by Koszul, 15 known)",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "phi: A->V (dim V=5) chosen vanishing on S (rows = integer combos of annihilator basis, exact over Q), not the fixed phi_sum/phi_diff of claim-019; Koszul rank mod 1000003 lower-bounds Q rank; GL3xGL3 invariance (X->PXQ lifts) propagates each bound over the representative's orbit, extending claim-020 beyond coordinate sets",
+   "scope": "Representatives and their GL3xGL3 orbits only. Uniform dim2 L>=14 / dim3 L>=12 for arbitrary S is CONJECTURED, pending matrix-pencil orbit classification exhaustiveness or a direct kernel argument. Even uniform, m(S)<=8/10 at r=22 does not exclude r=22 (separation). Script: verify_adapted_koszul.py",
+   "date": "2026-12-19"
+  },
+  {
+   "id": "claim-022",
+   "title": "Uniform dim S=2 capacity bound L(S)>=14 in characteristic zero: all 14 Kronecker pencil orbits certified by S-adapted Koszul ranks (secant 84, eleven orbits 87/90, two line types 78 by Koszul and >=15 known-theorem)",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "Kronecker canonical form for 3x3 pencils is classical; orbit enumeration (5 regular + 7 one-singular-pair + 2 line types = 14, 11 up to transpose) and the adapted-Koszul certificates per orbit are recorded here, upgrading claim-021 dim-2 from representatives to uniform; missing-orbit list and ranks first supplied in thread 8336 post 35, independently recomputed here (Jordan orbit 87, above the 84 search value reported there)",
+   "scope": "Every 2-dimensional subspace S of Mat_3 over Q (characteristic zero): base-change to algebraic closure, GL3xGL3-equivalent to a listed rational representative; integer phi vanishing on representative, Koszul rank mod 1000003 (minor nonzero mod p hence over closure), L>=ceil(rank/6); line types via known R(<2,3,3>)>=15. Hence m(S)<=r-14 (<=8 if r=22). NOT dim-3 uniform (continuous moduli: G(3,9) 18-dim vs effective action 17-dim; dim3 L>=12 remains conjectured), NOT Lean-formalised, does not exclude r=22 (separation). Script: verify_adapted_koszul.py (all 14 cases, positive control S=0 rank 90).",
+   "date": "2026-12-19"
+  },
+  {
+   "id": "claim-023",
+   "title": "Canonical Koszul flattening for dim S=3 (V=A/S, 6-dim, 135->180, per-term <=10, L(S)>=ceil(rank/10)): coordinate census 90x3/105x3/114x36/117x18/120x18/126x6, low cases exactly the 6 full rows/columns (Segre line type, L>=15 known-theorem); max(rank(S),rank(S^T)) census 105x6/114x36/120x36/126x6; random/structured families >=114 (random 135, common kernel/image 126); fixed-pair lattices (1093 pts each): line pair 105x1/114x16/rest>=120, secant min 114x2, tangent min 114x1, no non-line rank<=110; generic stratum ranks 123 (line pair) / 129 (secant, tangent) vs 135 general; line-pair rank-114 locus in lattice = X third column zero and lower 2x2 block rank<=1 (16 pts, exact equivalence), seeded rank-1 cols01 samples all 114; rank-114 locus is the single GL3xGL3 orbit of the L-tromino span(e00,e01,e10) (line-pair locus = Segre quadric P1xP1 in third-column-zero P3, all points rank exactly 114 by GL invariance; secant minima X=e10/e01 and tangent minimum X=e01 are the same orbit; 36 coordinate 114 sets are exactly the L-trominoes; seeded quadric 40/40 and random GL images 30/30 rank 114, perturbations jump to 135); all three pair strata proved by finite stabiliser orbits (2026-12-19): line pair 7 orbits, ranks {105 completion, 114 L-orbit, 120, 123}; secant pair 28 orbits, ranks >=114 (114x2/117x2/120x2/126x10/129x12); tangent pair 16 orbits (Borel x Borel stabiliser; invariants Delta=cg-df, I=gu+de-af when g!=0, zero patterns when g=0), ranks 114x1/117x1/120x1/126x8/129x5, minimum only at L-orbit; hence L(S)>=12 for dim-3 S containing a Segre line, secant or tangent pair; pair-free S closed 2026-12-19 by degeneration + det M_phi cubic argument: uniform dim3 L(S)>=12 for every S (line orbit >=15 known-theorem, otherwise canonical rank>=114); see docs/capacity-profile.md",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Choice-free form of claim-021 for dim 3: no phi:A->V5 search, V=A/S itself; rank is a GL invariant of S. Split proposed in thread 8336 post 37, independently recomputed here; transpose symmetrisation max(rank,rank^T) added here (T_{S^T} isomorphic to T_S). Ranks mod 1000003 lower-bound Q ranks; rank>=111 would give L(S)>=12, observed non-line minimum 114 (kernel dim <=21)",
+   "scope": "Coordinate census exact; families sampled (seeded). Uniform dim3 L(S)>=12 for arbitrary S proved 2026-12-19 (hand proof: pair strata + rank-2 row-functional degeneration with lower semicontinuity + det M_phi cubic line-component/irreducible dichotomy forcing a pair or line orbit); kernel dim<=21 for non-line S follows. Line type via known R(<2,3,3>)>=15. Does not exclude r=22 (separation). Script: verify_canonical_koszul_dim3.py Fixed-pair lattice census exact for the stated lattice; generic values seeded samples. Intermediate target: line-pair family rank>=114 by explicit minor. Line-pair 114-locus characterisation exact on the lattice, sampled off it. Converse (rank 114 => L orbit, i.e. rank>=117 off it) verified on coordinate census and pair lattices only, unproved on G(3,9); explicit-minor target: 114-minors covering P6 minus completion point, nonzero on the quadric.",
+   "date": "2026-12-19"
+  },
+  {
+   "id": "claim-024",
+   "title": "Canonical Koszul flattening for dim S=4 (V=A/S, 5-dim, 90->90, per-term <=6, L(S)>=ceil(rank/6)): coordinate census 57x45/66x45/69x36, rank-57 sets exactly full-row-plus-one (18), full-column-plus-one (18) and embedded 2x2 blocks (9); every dim-4 coordinate set L(S)>=10, 81 of them >=11; seeded families random rank 90, upper-triangular min 66, common-kernel 72, sparse hunt min 72; uniform dim4 L(S)>=10 (m(S)<=r-10) PROVED by torus degeneration to a coordinate subspace (distinct cell weights alpha_i+beta_j, pivot cells, lower semicontinuity, coordinate minimum 57>=55); line stratum rank 57 iff quotient direction matrix-rank 1 else 60 (364-point lattice, both orientations), 2x2-block deformation lattice 57x3/66x48/69x192/72x486",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Same choice-free V=A/S Koszul construction as claim-023 extended one dimension up; minimum-stratum characterisation (full line plus one / 2x2 block) asserted set-by-set over all 126 coordinate sets",
+   "scope": "Coordinate census exact mod 1000003 (lower-bounds characteristic-0 rank); families seeded samples. Uniform dim4 L(S)>=10 for arbitrary S proved 2026-12-20 by torus degeneration (hand proof in docs/capacity-profile.md, same semicontinuity framework as claim-023; not Lean-formalised). Line stratum: two stabiliser orbits, representatives rank 57/60 both orientations (thread post 49, independently recomputed). Does not exclude r=22. Script: verify_canonical_koszul_dim4.py PASS.",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "claim-025",
+   "title": "Canonical Koszul flattening for dim S=5 and 6 (V=A/S): dim5 map 54->36 per-term <=3, coordinate max(rank,rank^T) census 24x9/27x45/30x72, uniform L(S)>=8; dim6 map 27->9 per-term <=1, census 6x36/9x48, uniform L(S)>=6; both by torus degeneration to pivot coordinate subspace (claim-024 argument, pivot existence via dimension drops); dimension-only capacity table m(S)<=r-14/r-12/r-10/r-8/r-6 for dim2/3/4/5/6 closed (dim7 vacuous: Lambda^3 of 2-dim V is 0)",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Extension of claim-023/024 construction and claim-024 degeneration two dimensions up; proposed in thread 8336 post 51, independently recomputed here (censuses match exactly, single-orientation distributions 21x18/24x27/27x27/30x54 and 3x3/6x54/9x27 also recorded)",
+   "scope": "Coordinate censuses exact mod 1000003 (lower-bounds characteristic-0 rank); uniform bounds hand proof in docs/capacity-profile.md, not Lean-formalised. Does not exclude r=22. Script: verify_canonical_koszul_dim56.py PASS.",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "claim-026",
+   "title": "Canonical Koszul flattening for dim S=7 and 8 (lower p past the p=2 wall): dim7 p=1 maps B*(x)V->Lambda^2 V(x)C and C*(x)V->Lambda^2 V(x)B per-term <=1, coordinate census each side 3x9/6x27 with max 6 for all 36 sets (B-side 3 iff complement cells share a row, C-side 3 iff share a column), uniform L(S)>=6; dim8 p=0 flattenings, coordinate census both ranks 3 for all 9 sets, uniform L(S)>=3; both by torus degeneration to pivot coordinate subspace (claim-024/025 argument); both sharp at coordinate examples; dimension-only capacity table m(S)<=r-14/r-12/r-10/r-8/r-6/r-6/r-3 for dim2/3/4/5/6/7/8",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Extension of claim-023/024/025 construction to lower Koszul degree p=1/p=0 past the dim-6 p=2 wall; proposed in thread 8336 post 53, independently recomputed here (censuses match exactly, same-row/same-column split and seeded random max-rank 9 also recorded)",
+   "scope": "Coordinate censuses exact mod 1000003 (lower-bounds characteristic-0 rank); uniform bounds hand proof in docs/capacity-profile.md, not Lean-formalised. Does not exclude r=22. Script: verify_canonical_koszul_dim78.py PASS.",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "claim-027",
+   "title": "All-p canonical Koszul census for coordinate S dims1-8 (V=A/S, per-term C(8-dimS,p), max of orientations, mod 1000003): best method bounds dim1 13 (p3/4), dim2 13 (p3), dim3 11 (p1-4), dim4 10 (p2), dim5 8 (p1/2), dim6 6 (p0/2; p1 only 5), dim7 6, dim8 3; no p raises the dimension-only capacity table m(S)<=r-14/r-12/r-10/r-8/r-6/r-6/r-3 (dim2/3 stronger via claim-022/023); minimizers dim5 compl 2-row x 2-col subgrid (9), dim6 compl L-tromino (36), dim4 p1 S subgrid (9)",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "Completeness check over Koszul degree p for the claim-023..026 construction; shows canonical Koszul + torus degeneration is exhausted for dimension-only bounds",
+   "scope": "Coordinate censuses exact mod 1000003 (lower-bounds characteristic-0 rank); p=2 positive controls reproduce claim-023/024/025/026. Uniform bounds remain claim-022..026 (hand proofs, not Lean-formalised). Does not exclude r=22. Script: verify_canonical_koszul_allp.py PASS.",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "claim-028",
+   "title": "Two-factor simultaneous capacity: for S in first factor, T in second factor, dims1-3, residual (pi_S x pi_T x id)<3,3,3> has rank >= L2=[[12,11,10],[11,10,8],[10,8,7]], so #{terms: a in S or b in T} <= r-L2 (at r=22 union caps [[10,11,12],[11,12,14],[12,14,15]] vs one-factor caps 8/8/10); Koszul flattenings of residual in both orientations + simultaneous torus degeneration of (S,T) to pivot coordinate subspaces; GF(2) coordinate census distributions recorded, dim(3,3) minimizers 72 split 36 S-full-column / 36 T-full-row and still exactly 7 mod 1000003, so Koszul method cannot raise L2(3,3)",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Simultaneous (two-factor) extension of claim-023..027 one-factor capacity table, after claim-027 showed dimension-only one-factor bounds are method-exhausted",
+   "scope": "Hand proof in docs/capacity-profile.md resting on GF(2) coordinate census (GF(2) rank lower-bounds characteristic-0 rank for {0,+-1} matrices), VERIFIED_COMPUTATIONAL; not Lean-formalised. Does not exclude r=22 (general-position configuration satisfies with slack). Script: verify_two_factor_capacity.py PASS.",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "claim-029",
+   "title": "j-profile stratification of two-factor capacity: for coordinate S,T with s_j=#S in column j, t_j=#T in row j, dim(3,3) Koszul bound 7 occurs only at anti-aligned concentrated profile {(2,0),(1,0),(0,3)} (up to S/T swap), 72/108 pairs (36 T-full-row + S L-tromino in other two columns, 36 transpose; other 36 transversal pairs bound 9), all other profiles >=8; dim(2,3) bound 8 only at {(1,0),(1,0),(0,3)}, 9/27 pairs, others >=9; minimizer representatives have exact rational Koszul value 7 (strong ranks 33,69,69,33) resp. 8, so method cannot raise minimizer pairs; corollary: capacity-tight (dim3,3 residual rank 7 / dim2,3 rank 8) forces every simultaneous torus degeneration pivot limit to be a minimizer pair",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Stratification suggested in thread 8336 post 57 (minimizer shapes and rational ranks independently recomputed here, matching); structural refinement of claim-028 toward near-optimal decomposition shape",
+   "scope": "Census GF(2) Koszul bound both orientations all p + exact rational representative ranks, VERIFIED_COMPUTATIONAL; tightness corollary hand proof in docs/capacity-profile.md via lower semicontinuity under claim-028 degeneration; not Lean-formalised. Which (S,T) are tight for all weight choices is open. Does not exclude r=22. Script: verify_two_factor_jprofile.py PASS.",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "claim-030",
+   "title": "Continuous Koszul-tight families for two-factor capacity: dim(3,3) type A S=U(x)l1+l2(x)J, T=m(x)K^3 with J hyperplane in contracted index space, l1 in J, U 2-plane, l2 in U, m=J^perp (6 parameters), and transpose type B, are closed disjoint 6-dim symmetry orbits mapping to claim-029 coordinate minimizers, Koszul value exactly 7 (strong ranks 33,69,69,33), so every simultaneous torus degeneration lands on a minimizer; intrinsically T=m(x)K^3 and S a hyperplane in U(x)J with rank-1 defining functional; dim(2,3) analogue S=l2(x)J, T=m(x)K^3 (4 parameters) value exactly 8",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Continuous family observed in thread 8336 post 59 (independently recomputed here, matching); closedness/disjointness/intrinsic form and dim(2,3) analogue added here; structural refinement of claim-029",
+   "scope": "Symmetry argument in docs/capacity-profile.md; general-subspace Koszul ranks mod 1000003 for coordinate representatives + 5 seeded random integer symmetry images per family (verify_two_factor_tight_family.py PASS), VERIFIED_COMPUTATIONAL confirmation. Whether the two orbits exhaust the Koszul-tight locus, and whether residual rank itself equals 7/8 on the family, open. Not Lean-formalised. Does not exclude r=22.",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "claim-031",
+   "title": "Tangent space of Koszul-tight locus is whole Gr(3,9)xGr(3,9) (36-dim) at type-A minimizer since every Koszul rank is strictly below cap (strong p=0..5 ranks 6,33,69,69,33,6 vs caps 7,35,70,70,35,7; weak 3,18,45,54,30,6), so local exhaustion of claim-030 orbits cannot be decided by tangent space; tangent cone second-order conditions (induced ker->coker rank <= margin; binding strong p=2,3,5 margin 1, p=0 vacuous ker=0) are nontrivial: orbit directions induce zero map, 200/200 random directions violate (2nd singular value >=2.3)",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "Tangent-space obstruction observed in thread 8336 post 61 (ranks independently recomputed here, matching); second-order tangent-cone test added here",
+   "scope": "Numerical float SVD, seeded (verify_tight_tangent_cone.py PASS): exact rank table at representative, 20 random orbit directions max induced singular value 1.1e-5, 200 random directions all violate. Numerical evidence, not a proof; whether the two 6-dim orbits exhaust the tight locus remains open. Not Lean-formalised. Does not exclude r=22.",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "claim-032",
+   "title": "Transverse slice of Koszul-tight tangent cone: for strong p=3 induced map Phi_3(v):ker->coker at type-A minimizer, ||Phi_3(v)||_F^2 >= 4*dist(v,orbit tangent)^2 exactly (Q_3 half-integer matrix, kernel = 6-dim orbit tangent, Q_3-4(I-P_orbit) PSD by exact rational arithmetic, eigenvalues 0x14,5x5,6x8,8x2,12,14x2,17x2,16+-sqrt85); numerically max sigma_1(Phi_3)=sqrt3 on unit 30-dim slice, min sigma_2 about 0.5007, and operator norm splits by factor (pure S-directions max sigma_1=1, pure T-directions sqrt2), so sigma_1<=|v_S|+sqrt2|v_T|<=sqrt3 would follow from the pure bounds and even sigma_1<2 plus the exact Frobenius bound excludes rank Phi_3<=1 on the slice, i.e. tangent cone = orbit tangent; weak p=5 induced singular values equal strong p=5",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "Slice optimisation and proof route from thread 8336 post 63 (independently recomputed here, matching); exact quadratic-form inequality and S/T operator-norm split added here",
+   "scope": "verify_tangent_cone_slice.py PASS: analytic derivative in fixed pivot gauge, exact sympy PSD check of rounded half-integer Q_3 (float deviation 4.4e-16; separate exact rational computation confirmed denominators <=2), seeded multi-start L-BFGS for sigma_1/sigma_2 extrema. Pure S/T operator-norm bounds are numerical, not proved; orbit exhaustion of tight locus remains open. Not Lean-formalised. Does not exclude r=22.",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "claim-033",
+   "title": "Tangent cone of Koszul-tight locus at type-A minimizer equals 6-dim orbit tangent space, and tight locus coincides with type-A orbit locally (type B by transpose): pure S bound sigma_1(Phi_3(v_S))<=|v_S| via row-split partial isometries, pure T bound sigma_1(Phi_3(v_T))<=sqrt3|v_T| via orthonormal v_{i2} wedge estimate, equality case a=1/2,Q_3=4 excluded since eigenvalue-4 eigenspace of Q_3 is 8-dim purely T-directional; global other components open",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Pure-bound proof and equality-case exclusion from thread 8336 post 65 (independently recomputed here, matching, in column-permuted labelling); local-exhaustion slice argument made explicit here",
+   "scope": "Hand proof in docs/capacity-profile.md; exact rational eigenspace check (ker Q_3 dim6, eigenvalue-4 eigenspace dim8, zero S-coordinates) and random pure-bound sanity checks in verify_tangent_cone_proof.py PASS. Not Lean-formalised. Does not exclude r=22.",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "claim-034",
+   "title": "Three-factor capacity L3(3,3,3)=3 exactly: aligned triple (type-A S,T with U=span(e02,e12,e22)) has residual rank exactly 3, and every dim-(3,3,3) triple has residual flattening bound >=3 (coordinate census 6 S-types x 84 T x 84 U, distribution 3:199/4:1542/5:5772/6:34823, plus simultaneous torus degeneration); dimension-only three-factor union cap is only r-3. At fixed type-A (S,T), coordinate-U Koszul bound distributions dim1 {6:3,7:6}, dim2 {5:12,6:12,7:12}, dim3 {3:1,4:15,5:39,6:19,7:10} (unique bound-3 = aligned U), random general dim-3 U keeps bound 7: alignment, not dimension, collapses the bound",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Aligned collapse and coordinate-U distributions from thread 8336 post 67 (independently recomputed here, exact match); uniform lower bound L3>=3 via flattening census + three-factor torus degeneration added here",
+   "scope": "Hand proof in docs/capacity-profile.md; verify_three_factor_capacity.py PASS (mod 1000003 census, seeded random U). Not Lean-formalised. Does not exclude r=22.",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "claim-035",
+   "title": "Pivot-shape stratification of three-factor capacity: full coordinate census 84^3 flattening-bound distribution {3:1620,4:17658,5:107784,6:465642}; the 1620 minimizers have every factor straight or L-tromino (L+L+L 216, straight+L+L 1296, straight+straight+L 108), no permutation or stair factor; a permutation factor forces bound >=5 and a stair factor >=4. By simultaneous torus degeneration every generic pivot triple's bound lower-bounds the residual rank, so residual rank 3 forces all generic pivots to be coordinate minimizers, a permutation pivot anywhere forces residual >=5, a stair pivot >=4; random integer triples reach pivot bound 6",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Full census and minimizer shapes from thread 8336 post 69 (independently recomputed here, exact match); shape-conditioned bounds (perm>=5, stair>=4) and the pivot lift to general subspaces added here",
+   "scope": "Hand degeneration argument in docs/capacity-profile.md; verify_three_factor_pivot_shapes.py PASS (full census, seeded pivot sampling). Not Lean-formalised. Does not exclude r=22.",
+   "date": "2026-12-21"
+  },
+  {
+   "id": "claim-036",
+   "title": "Pivot-shape pattern table by (#permutation factors, #stair factors): minimum flattening bound 3,4,4,5 / 5,5,6 / 6,6 / 6, so bound <=4 iff no permutation factor and at most two stair factors (19,278 triples); at least two permutation factors force bound 6 (8,640 triples) and three stair factors force >=5 (post 71, recomputed). Additive-order lemma: cell weights p_i-q_j form a sum matrix, so the three smallest cells are always straight/L; a permutation or stair pivot therefore certifies a dependency among the three smallest cells, and generic subspaces have only straight/L pivots. Residual rank <=4 forces every generic pivot triple to have no permutation factor and at most two stair factors",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Two strengthened cases, union counting and limit-identification detail from thread 8336 post 71 (independently recomputed here, exact match); full pattern table, bound-4 shape multisets and additive-order lemma added here",
+   "scope": "Hand argument in docs/capacity-profile.md; verify_pivot_shape_patterns.py PASS (full census pattern table, 20,000-weight and 40,000-case pivot sampling). Not Lean-formalised. Necessary conditions only; does not exclude r=22.",
+   "date": "2026-12-21"
+  },
+  {
+   "id": "claim-037",
+   "title": "Generic chamber pivots: with shared weights (p,q,r) and gaps x1,x2/y1,y2/z1,z2, each factor's three smallest cells form a row/col/L pattern; 25 of 27 pattern triples are feasible (all-row and all-col excluded by cyclic sums), and the pivot triple's flattening bound depends only on the pattern over all 216 orderings: 10 patterns give 3, 6 give 4, 9 give 6, never 5. Distinct generic pivot triples 3,024 with bound distribution {3:1620,4:648,6:756}; the bound-3 triples are all 1,620 minimisers. Hence if S,T,U all have every Pluecker coordinate nonzero, some chamber gives pivot bound 6 and residual flattening bound 6 (corrected from residual rank 6, see claim-038); residual rank <=5 (resp. <=3) forces a Pluecker vanishing on the three smallest cells of at least one factor in every bound-6 (resp. bound>=4) chamber",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Shared-weight chamber structure and Pluecker formulation from thread 8336 post 73 (bound-4 shape multisets independently recomputed, exact match); pattern feasibility table, pattern-only bound, generic residual flattening bound 6 and minimiser realisation added here",
+   "scope": "Hand argument in docs/capacity-profile.md; verify_generic_chamber_pivots.py PASS (explicit integer gap examples, 25 patterns x 216 orderings, full census, 20,000 random weights). Not Lean-formalised. Necessary conditions only; does not exclude r=22. Correction (2026-12-21, post 75): the generic consequence is flattening bound 6, not residual rank 6; generic residual rank >= 9 by Koszul (claim-038).",
+   "date": "2026-12-21"
+  },
+  {
+   "id": "claim-038",
+   "title": "Hitting numbers and Koszul ranks for three-factor capacity: the 126 relevant Pluecker coordinates (42 per factor, 6 lines + 36 L) hit the 756 bound-6 generic pivot triples 90 (line) or 6 (L) times and the 1404 bound>=4 triples 162 or 12 times, so residual rank <=5 needs >=9 vanishings (sharp: T lines + S horizontal lines) and residual rank <=3 needs >=12 (exact branch-and-bound, sharp: T lines + U lines). Generic residual Koszul ranks are maximal 6,36,90,90,36,6, hence generic residual rank >=9 and residual <=8 forces p=2 Koszul rank from 90 to <=80. The sharp hitting pattern is Grassmannian-realizable (skew-symmetric plane has 6/6 line and 30/36 L coordinates vanishing) yet (generic,skew,skew) keeps maximal Koszul ranks and (skew,skew,skew) has p=2 rank 84, both residual >=9: hitting is far from sufficient",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Correction of claim-037 generic consequence, hitting quantification and generic Koszul bound from thread 8336 post 75 (independently recomputed, exact match); cover-size structure (90/6, 162/12), skew-symmetric realizability and its Koszul insufficiency added here",
+   "scope": "Hand openness argument in docs/capacity-profile.md; verify_hitting_koszul.py PASS (finite hitting branch-and-bound 16894 nodes, mod 1000003 Koszul ranks, seeded generic example with all 84 Pluecker coordinates nonzero per factor). Not Lean-formalised. Necessary conditions only; does not exclude r=22.",
+   "date": "2026-12-21"
+  },
+  {
+   "id": "claim-039",
+   "title": "Koszul drop across structured families of 3-planes: for seeded representatives X of 15 families (skew, diagonal/circulant/poly-nilpotent commutative subalgebras, strict-upper, upper-triangular/two-rows/two-cols/fixed-kernel/symmetric/traceless/det-tangent/contains-E00/zero-diagonal generic, fixed-image-line), the Koszul bound max over 3 directions and p of ceil(rank/C(5,p)) for (X,X,X)/(generic,X,X)/(generic,generic,X) is: one special factor never drops below 9; two special factors reach 8 only for strict-upper and fixed-image-line, while commutative subalgebras still give 9 for (generic,X,X) (one direction stays 90, another drops to 78); three factors give 6 for subalgebras and fixed-image-line, 3 for strict-upper, but 9 for skew (84), several support/kernel families (84-87) and maximal 90 for symmetric/traceless/det-tangent/contains-E00/zero-diagonal generic. Coordinate triples (300 samples) always have Koszul bound <=8, flattening 6 mostly with Koszul 7 (158/226)",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; extends claim-038 (generic maximal Koszul, skew insufficient) to a family table and all three Koszul directions",
+   "scope": "verify_koszul_families.py PASS (mod 1000003, seeded integer representatives; maximality at a point is open on each family parameter space). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+   "date": "2026-12-21"
+  },
+  {
+   "id": "claim-040",
+   "title": "Mixed pairs and alignment for the Koszul drop: (generic,X,Y) over all 225 ordered pairs of the 15 structured 3-plane families reaches Koszul bound 8 in exactly 9 cases (216 give bound 9), with identical hit set and p=2 ranks on a second draw of representatives; hits are (strict-upper,strict-upper) p2 [60,71,71], (strict-upper,fixed-image-line) [75,76,72], (fixed-image-line,Y) for Y in {skew,strict-upper,two-cols-generic,fixed-kernel-generic,zero-diag-generic} all [80,72,78], and (fixed-image-line,diag)/(fixed-image-line,fixed-image-line) [70,60,78]. A fixed-image-line factor in the middle slot needs only a mildly special third factor, the reverse order reaches 8 only for strict-upper; cyclic rotations of (generic,fixed-image-line,skew) give bound 8 while reversals give 9 (chirality); misaligned strict-upper pairs and generic-image-line with coordinate diagonal give 9, so two special factors help only when aligned",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; extends claim-039 (equal-factor family table) to mixed ordered pairs, cyclic orientation, and alignment probes",
+   "scope": "verify_koszul_mixed_pairs.py PASS (mod 1000003, seeded representatives, two full tables on independent draws; maximality at a point is open on each family parameter space). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+   "date": "2026-12-21"
+  },
+  {
+   "id": "claim-041",
+   "title": "Why fixed-image-line in the middle works: direction-by-direction p=2 Koszul ranks (wedge factor 0,1,2; generic [90,90,90], bound 8 needs all <=80) show a single fixed-image-line factor pre-drops two directions to exactly 78 with generic partners, leaving only the wedge-over-cyclically-preceding-factor direction at 90, in any slot and for generic image line {u v^T}; other single special factors drop nothing or one/all directions only to 87. Hence (generic,fixed-image-line,Y) has direction 2 = 78 for all 16 families Y, direction 1 in {60,72,78}, only direction 0 in {70,80,90}, while reverse order bottlenecks on wedge over Y in [84,90] except strict-upper/fixed-image-line, explaining claim-040 chirality. Pre-dropped directions are <=78 over all 16x16 family pairs and 84x84 coordinate pairs (S,U) with fixed middle; decomposable contractions along the fixed factor (quotient K^3 tensor K^3/span(v)) have rank <=3, but proving <=78 from that structure is open",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; mechanism behind claim-040 mixed-pair hits and chirality",
+   "scope": "verify_koszul_direction_profile.py PASS (mod 1000003, seeded representatives, two draws, family and coordinate censuses). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+   "date": "2026-12-21"
+  },
+  {
+   "id": "claim-042",
+   "title": "Where the 78 comes from: decomposing the direction-1 p=2 Koszul map for a fixed-image-line middle factor (B = J tensor K', J=K^3 j-index, K'=K^2 k=1,2) by k-multidegree gives image dimensions (3,0):6, (2,1):33, (1,2):33, (0,3):6, total 78, kernel 12 (generic partners, 5 draws identical, direction ranks [90,78,78]; 10 random arbitrary partner pairs (S,U) with v=e0 and v=(1,2,3) also exactly [90,78,78]). Extreme components are structural: 9-dimensional sector (omega in Lambda^2(J e_k), gamma supported on rows {0,k}) into 6-dimensional component, kernel exactly 3 each side. Each mixed component is hit by a 27-dimensional cross-omega piece and a 9-dimensional pure-omega piece overlapping in dimension exactly 3; naive counting gives 6+36+36+6=84, so proving overlap >=3 in each mixed component for arbitrary partners would prove rank <=78. With S=0 instead of M_3/S the abstract pieces are disjoint (27+9=36), so the overlap is created by the quotient by S; explicit overlap family not yet known",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; decomposes claim-041's 78 pre-drop and reduces its structural proof to a 3-dimensional overlap in each mixed k-multidegree component",
+   "scope": "verify_koszul_78_decomposition.py PASS (mod 1000003, 5 generic draws, 10 arbitrary partner pairs x 2 image lines, abstract S=0 piece check). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+   "date": "2026-12-21"
+  },
+  {
+   "id": "claim-043",
+   "title": "Explicit overlap family proving the 78 pre-drop: in each mixed k-multidegree component of the direction-1 p=2 Koszul map (fixed-image-line middle factor, gamma sectors normalised r_{c,k}=e_c, open condition on U), the pure-omega piece B (spanned by b_{m,i}=omega_m tensor sum_j e_{j,2} tensor [E_{i,j}] in M_3/S, omega_m=e_{m+1}wedge e_{m+2} cyclic) and cross-omega piece A overlap in the image of Phi:S->B, Phi(s)=sum_{m,i} s_{i,m} b_{m,i} (B-coefficient matrix beta=s^T). Phi(s) lies in A via cross-omega coefficients alpha_{j1,q,i}=-eps_{j1,q,m}s_{i,m} (m third index): the (omega_{m'},q) representative differs from Phi(s)'s sE_{m',q} by exactly -delta_{m',q}s, zero in M_3/S. Phi injective on an open set (witnessed), so dim(A cap B)>=3, mixed components <=27+9-3=33, extremes <=6+6, direction-1 rank <=78; (1,2) component by k-swap, direction 2 cyclically. Open conditions nonempty + {rank<=78} Zariski closed gives rank <=78 for all partners S,U with fixed middle factor, proving claim-041/042's measured pre-drop structurally",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; exhibits the overlap family left open in claim-042 and proves the 78 bound from the quotient structure",
+   "scope": "Hand proof in docs/capacity-profile.md claim-043 section; verify_koszul_78_overlap_family.py PASS (identity on 20 random s mod 1000003, sector/Phi witness dim A=27 B=9 A+B=33 Phi rank 3, witness ranks [90,78,78]). Not Lean-formalised. Does not exclude r=22 (remaining direction 90 generically).",
+   "date": "2026-12-21"
+  },
+  {
+   "id": "claim-044",
+   "title": "Direction-0 criterion for fixed-image-line middle factor: with T supported in column 0, R = {matrices supported in rows 1,2}, m(Y)=dim(Y cap R), generic S gives direction-0 p=2 Koszul rank 90 (m=0), 80 (m=1), 70 (m=2 with dim(Y cap row_k)<=1), so rank<=80 iff Y cap R != 0, one Schubert condition explaining claim-040's mildly-special list (skew/two-cols/fixed-kernel/zero-diag m=1, diag/fixed-image-line m=2 split 1+1, strict-upper m=1 via E12, all bound-9 families m=0); full Koszul bound of (generic,T,Y) is 8 iff m>=1 over the 16 families. Concentrated cases differ: m=2 in one row 64, m=3 generic in R 57, split 2+1 54, full row 45 (84 coordinate Y). Mechanism: direction 0 = (Psi,Psi) then id(x)rho, rho=(rho_1,rho_2):K^6->M_3/Y with dim ker rho = m by duality, kernel = Im(Psi(+)Psi) cap (Lambda^3 A (x) ker rho), measured dimension 10m for m<=2 non-concentrated; proving that intersection dimension is open and genericity of S is essential (S=diag,Y=generic rank 84, m=0)",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; identifies the condition behind claim-040/041 direction-0 drop",
+   "scope": "verify_koszul_direction0_criterion.py PASS (mod 1000003, 16 families with full bound, 84 coordinate Y census, random S/Y with imposed intersection types m=0,1,2 mixed/split/concentrated, m=3 in R, special-S counterexample). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+   "date": "2026-12-21"
+  },
+  {
+   "id": "claim-045",
+   "title": "Direction-0 kernel types for fixed-image-line middle factor: Theta(omega_j)=(sum_j phi_ij ^ omega_j)_i (V=M_3/S, phi_ij=[E_ij]) is injective for generic S (rank 45/45), direction-0 kernel is Im(Theta (+) Theta) cap (Lambda^3 V (x) ker rho), and the slice {Omega : Omega (x) u in Im(Theta (+) Theta)} has dimension exactly 10 for every nonzero u in K^6 (measured), so each relation in ker rho contributes a 10-dimensional kernel slice and m>=1 forces rank<=80 while m=0 gives 90. Kernel dimension depends only on type (m,a,b) of U=ker rho (a/b = intersection dims with the two K^3 summands): m=1:10, m=2:20 non-concentrated/26 concentrated, m=3:33 generic/36 split 2+1/45 concentrated, m=4:50/52/55, m=5:70, m=6:90; rank=90-f(m,a,b) recovering claim-044 values. Explicit slice construction open (not eta ^ Lambda^2 V, not Lambda^3 of a hyperplane, both tested; adjugate/det candidate fails by anticommutativity)",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; refines claim-044 mechanism to a slice lemma plus complete kernel-type table",
+   "scope": "verify_koszul_direction0_kernel_types.py PASS (mod 1000003, generic S draws, coordinate+random u slices, random U 3 draws per type). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+   "date": "2026-12-21"
+  },
+  {
+   "id": "claim-046",
+   "title": "Canonical direction-0 slice W: claim-045's 10-dimensional Omega-slice {Omega : Omega (x) u in Im(Theta (+) Theta)} does not depend on the nonzero u in K^6 at all (generic S, several draws, coordinate+random u, both copies); every slice equals one canonical 10-dimensional W in Lambda^3 V, equivalently W (x) K^6 subset Im(Theta (+) Theta) (60 of 90 dimensions) and W={Omega: Omega (x) K^3 subset Im(Theta)}. Direction-0 kernel therefore always contains W (x) ker rho (dimension 10m), and claim-045 excess f(m,a,b)-10m is the kernel part outside W (x) U. W lies in each row span span{phi_ij ^ eta} (rank 19) but the three row spans intersect in 17 dimensions; column spans meet W in 9; W is not wedge-isotropic. Genericity essential: diag/circulant S slice dimension depends on u (11 vs 7 / 7 vs 11); Theta-rank-45 families all slice 10. Explicit construction of W still open",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; upgrades claim-045 slice lemma from dimension to u-independence/canonical subspace",
+   "scope": "verify_koszul_slice_canonical.py PASS (mod 1000003, generic S draws, row/column spans, wedge pairing, 16 families). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+   "date": "2026-12-21"
+  }
+ ]
 }
