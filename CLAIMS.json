@@ -425,7 +425,14 @@
       "novelty": "New here; mechanism behind claim-040 mixed-pair hits and chirality",
       "scope": "verify_koszul_direction_profile.py PASS (mod 1000003, seeded representatives, two draws, family and coordinate censuses). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
       "date": "2026-12-21"
+    },
+    {
+      "id": "claim-042",
+      "title": "Where the 78 comes from: decomposing the direction-1 p=2 Koszul map for a fixed-image-line middle factor (B = J tensor K', J=K^3 j-index, K'=K^2 k=1,2) by k-multidegree gives image dimensions (3,0):6, (2,1):33, (1,2):33, (0,3):6, total 78, kernel 12 (generic partners, 5 draws identical, direction ranks [90,78,78]; 10 random arbitrary partner pairs (S,U) with v=e0 and v=(1,2,3) also exactly [90,78,78]). Extreme components are structural: 9-dimensional sector (omega in Lambda^2(J e_k), gamma supported on rows {0,k}) into 6-dimensional component, kernel exactly 3 each side. Each mixed component is hit by a 27-dimensional cross-omega piece and a 9-dimensional pure-omega piece overlapping in dimension exactly 3; naive counting gives 6+36+36+6=84, so proving overlap >=3 in each mixed component for arbitrary partners would prove rank <=78. With S=0 instead of M_3/S the abstract pieces are disjoint (27+9=36), so the overlap is created by the quotient by S; explicit overlap family not yet known",
+      "status": "VERIFIED_COMPUTATIONAL",
+      "novelty": "New here; decomposes claim-041's 78 pre-drop and reduces its structural proof to a 3-dimensional overlap in each mixed k-multidegree component",
+      "scope": "verify_koszul_78_decomposition.py PASS (mod 1000003, 5 generic draws, 10 arbitrary partner pairs x 2 image lines, abstract S=0 piece check). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+      "date": "2026-12-21"
     }
-
   ]
 }

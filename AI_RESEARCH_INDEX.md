@@ -193,6 +193,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   wedge over Y.  Pre-drop <=78 over family/coordinate pair
   censuses; decomposable slices rank <=3; proving 78 from
   the quotient structure K^3 tensor K^3/span(v) is open.
+  78 decomposition (claim-042, VERIFIED_COMPUTATIONAL):
+  direction-1 image by k-multidegree is 6+33+33+6; extreme
+  components structural (kernel 3+3); each mixed component
+  is a 27-dim cross piece plus a 9-dim pure piece
+  overlapping exactly 3 (naive count 84), the overlap
+  created by the quotient M_3/S (abstract S=0 pieces are
+  disjoint).  Proving overlap >= 3 per mixed component
+  would prove rank <= 78; explicit overlap family open.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

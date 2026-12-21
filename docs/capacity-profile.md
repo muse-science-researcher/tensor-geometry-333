@@ -1276,3 +1276,35 @@ on a second draw):
 Status: VERIFIED_COMPUTATIONAL; not Lean-formalised.  Does not
 exclude r = 22.  Next: prove the 78 bound from the quotient
 structure, or classify the residual-<=8 locus.
+
+### Where the 78 comes from (claim-042)
+
+Decomposing the direction-1 p=2 Koszul map for a
+fixed-image-line middle factor by k-multidegree
+(B = J tensor K', J = K^3 the j-index, K' = K^2 for k = 1, 2;
+`verify_koszul_78_decomposition.py` PASS, mod 1000003, 5 generic
+draws identical, arbitrary random partners also exactly
+[90, 78, 78]):
+
+- Image dimensions: (3,0): 6, (2,1): 33, (1,2): 33, (0,3): 6;
+  total 78, kernel 12.
+- Extreme components are structural: omega in
+  Lambda^2(J e_k) (3-dim) tensor the gamma-sector supported on
+  rows {0, k} (3-dim) is a 9-dimensional domain mapping into
+  the 6-dimensional extreme component, kernel exactly 3 on
+  each side -- 6 of the 12 kernel dimensions for free.
+- Each mixed component is hit by a cross-omega piece
+  (image 27, full) and a pure-omega piece (image 9, full)
+  overlapping in dimension exactly 3.  Naive counting gives
+  6 + 36 + 36 + 6 = 84; the two overlaps of 3 are the whole
+  remaining content of the 78 bound.  Proving
+  dim(A cap B) >= 3 in each mixed component for arbitrary
+  partners would prove rank <= 78 by this counting.
+- The overlap is created by the quotient by S: with S = 0
+  (A* = M_3 instead of M_3/S) the abstract pieces are disjoint
+  (27 + 9 = 36, intersection 0).  An explicit 3-dimensional
+  overlap family is not yet known.
+
+Status: VERIFIED_COMPUTATIONAL; not Lean-formalised.  Does not
+exclude r = 22.  Next: exhibit the overlap family, or classify
+the residual-<=8 locus.

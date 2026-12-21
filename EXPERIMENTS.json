@@ -161,7 +161,12 @@
       "method": "Direction-by-direction p=2 Koszul ranks for single special factor in each slot, (generic,fixed-image-line,Y) and reverse over 16 families, maxima over 16x16 family pairs and 84x84 coordinate pairs (S,U) with fixed middle, decomposable-contraction slice ranks (verify_koszul_direction_profile.py, mod 1000003, two draws)",
       "result": "Fixed-image-line alone pre-drops two Koszul directions to 78, bottleneck is wedge over cyclically preceding factor; middle slot leaves only direction 0 for Y to drop, reverse bottlenecks on wedge over Y; pre-drop <=78 partner-independent in censuses; decomposable slices rank <=3 (claim-041 VERIFIED_COMPUTATIONAL)",
       "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-koszul-78-decomposition-20261221",
+      "method": "k-multidegree decomposition of direction-1 p=2 Koszul map with fixed-image-line middle factor, mixed-component piece dimensions and overlaps, extreme-sector kernels, arbitrary-partner ranks, abstract S=0 piece intersection (verify_koszul_78_decomposition.py, mod 1000003)",
+      "result": "Image dims 6+33+33+6=78, kernel 12; extreme sectors kernel 3+3 structurally; mixed pieces 27 and 9 overlap exactly 3 each side (naive count 84); abstract S=0 pieces disjoint, overlap created by M_3/S; arbitrary partners ranks [90,78,78] (claim-042 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
     }
-
   ]
 }
