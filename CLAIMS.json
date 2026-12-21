@@ -473,6 +473,14 @@
    "novelty": "New here; identifies the dual of claim-046's canonical W as the transposed-index construction",
    "scope": "verify_koszul_slice_dual.py PASS (mod 1000003, generic S draws, 16 families). Structural proof of inclusion W^T subset W^perp still open; explicit construction of W still open. Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
    "date": "2026-12-22"
+  },
+  {
+   "id": "claim-048",
+   "title": "Structural proof of W^T subset W^perp (claim-047 inclusion): for Omega in W, Omega' in W^T with lifts sum_j phi_pj ^ alpha_ij = delta_pi Omega and sum_i phi_iq ^ B_ij = delta_qj Omega', associativity B^T(Phi A^T) = (B^T Phi)A^T gives Omega ^ B_ij = Omega' ^ alpha_ij entrywise; wedging with phi_ij and summing gives -3 Omega ^ Omega' = +3 Omega ^ Omega', hence 6 Omega ^ Omega' = 0 and Omega ^ Omega' = 0 when 6 is invertible. No genericity or rank assumption; works for an arbitrary 3x3 matrix Phi of vectors in a 6-dimensional V, S-origin of phi_ij unused. Proof contributed in thread 8336 post >>86, re-derived and checked here. Equality W^perp = W^T at Theta rank 45 follows by claim-047 dimension count",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; closes claim-047's open structural-proof point (proof from thread participant, verified here)",
+   "scope": "verify_koszul_slice_dual_proof.py PASS (mod 1000003; arbitrary random Phi dims (10,10), degenerate Phi, explicit lifts checking (1)/(2)/(*)/summed identities). Necessary-condition exploration only; does not exclude r=22. Explicit construction of W still open. Not Lean-formalised.",
+   "date": "2026-12-22"
   }
  ]
 }

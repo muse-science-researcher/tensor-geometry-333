@@ -1488,3 +1488,31 @@ Status: VERIFIED_COMPUTATIONAL; not Lean-formalised.
 Does not exclude r = 22.  Next: a structural proof of
 W^T subset W^perp, an explicit construction of W, or
 residual-<=8 classification beyond the fixed middle.
+
+### Structural proof of the dual inclusion (claim-048)
+
+The inclusion W^T subset W^perp of claim-047 now has a
+structural proof (contributed in thread 8336, post >>86;
+re-derived and checked here).  It uses neither
+genericity of S nor any rank assumption, and works for
+an arbitrary 3x3 matrix Phi = (phi_ij) of vectors in a
+6-dimensional V.  Omega in W gives lifts alpha_ij with
+sum_j phi_pj ^ alpha_ij = delta_pi Omega for all p, i;
+Omega' in W^T gives lifts B_ij with
+sum_i phi_iq ^ B_ij = delta_qj Omega' for all q, j.
+Matrix associativity B^T (Phi A^T) = (B^T Phi) A^T at
+entry (j, i) gives Omega ^ B_ij = Omega' ^ alpha_ij.
+Wedging with phi_ij and summing over i, j, the two
+sides are -3 Omega ^ Omega' and +3 Omega ^ Omega'
+(the lifts collapse by the defining equations at
+q = j resp. p = i), so 6 Omega ^ Omega' = 0 and
+Omega ^ Omega' = 0 whenever 6 is invertible.  Equality
+W^perp = W^T at Theta rank 45 follows by the
+claim-047 dimension count.  Checked
+(`verify_koszul_slice_dual_proof.py` PASS, mod 1000003):
+inclusion for arbitrary random Phi (dims (10, 10)) and
+degenerate Phi, and every proof step with explicit
+lifts for generic S.  Status: PROVEN_INFORMAL; not
+Lean-formalised.  Does not exclude r = 22.  Next: an
+explicit construction of W, or residual-<=8
+classification beyond the fixed middle.

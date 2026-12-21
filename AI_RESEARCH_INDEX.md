@@ -241,8 +241,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   equality W^perp = W^T (dim 10) when Theta has full
   rank 45; pairing on W rank 8, radical W cap W^T
   dim 2 (generic; skew W = W^T Lagrangian); strict
-  inclusion when Theta drops rank.  Structural proof
-  of the inclusion and explicit W still open.
+  inclusion when Theta drops rank.
+  Dual inclusion proof (claim-048, PROVEN_INFORMAL):
+  W^T subset W^perp by lift associativity
+  B^T(Phi A^T) = (B^T Phi)A^T giving
+  Omega ^ B_ij = Omega' ^ alpha_ij, summed to
+  6 Omega ^ Omega' = 0; no genericity/rank assumption,
+  arbitrary Phi (proof from thread 8336 >>86, checked
+  here).  Explicit construction of W still open.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
