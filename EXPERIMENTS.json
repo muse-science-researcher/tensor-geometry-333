@@ -203,6 +203,12 @@
    "method": "Proof-step verification with explicit lifts (solve Theta/Theta^T systems mod 1000003) plus inclusion check for arbitrary/degenerate Phi not arising from any S (verify_koszul_slice_dual_proof.py)",
    "result": "(1), (2), (*) Omega ^ B_ij = Omega' ^ alpha_ij entrywise and summed identities 3 Omega'/3 Omega all hold; inclusion W^T subset W^perp for arbitrary Phi (claim-048 PROVEN_INFORMAL, proof from thread 8336 >>86)",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-koszul-slice-explicit-20261222",
+   "method": "Explicit D_J/E_I families with alpha/B lift verification for arbitrary/degenerate Phi, rank/span/pairing/Gram checks generic + S-origin (verify_koszul_slice_explicit.py, mod 1000003)",
+   "result": "D_J in W, E_I in W^T for arbitrary Phi; generically rank 10 both, W=span{D_J}, W^T=span{E_I}, Gram_D rank 8 radical dim 2 (claim-049 PROVEN_INFORMAL, construction from thread 8336 >>88)",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }

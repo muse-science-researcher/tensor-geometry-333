@@ -481,6 +481,14 @@
    "novelty": "New here; closes claim-047's open structural-proof point (proof from thread participant, verified here)",
    "scope": "verify_koszul_slice_dual_proof.py PASS (mod 1000003; arbitrary random Phi dims (10,10), degenerate Phi, explicit lifts checking (1)/(2)/(*)/summed identities). Necessary-condition exploration only; does not exclude r=22. Explicit construction of W still open. Not Lean-formalised.",
    "date": "2026-12-22"
+  },
+  {
+   "id": "claim-049",
+   "title": "Explicit construction of W (closing claims 045-048 open point): for arbitrary Phi=(phi_ij) in V^6, D_J=sum_sigma sgn(sigma) phi_{sigma(1),j1}^phi_{sigma(2),j2}^phi_{sigma(3),j3} over column multisets J (10 of them, Sym^3 of column indices; D_{(j,j,j)}=6 phi_1j^phi_2j^phi_3j, D_{(1,2,3)} permanent-type) lies in W via explicit lifts alpha_{i,j} with sum_j phi_{p,j}^alpha_{i,j}=delta_{p,i} D_J (p!=i term is graded determinant with row i replaced by row p, killed by swapping values i,p in sigma); dually E_I in W^T. Rank 10 for both families is open on Phi, so generically 10<=dim W and 10<=dim W^perp=20-dim W (claim-048) force dim W=10, W=span{D_J}, W^T=span{E_I}, explaining claim-046 u-independence. Generating form v1(t)^v2(t)^v3(t)=sum_J t^J D_J/m_J. Gram_D rank 8, radical W cap W^T=ker Gram_D dim 2, explicit radical basis still open; trace candidates sum_j D_{(j,j,j)}, sum_i E_{(i,i,i)} not in radical. Construction from thread 8336 post >>88, re-derived and checked here",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; closes explicit-construction point of claims 045-048 (construction from thread participant, verified here)",
+   "scope": "verify_koszul_slice_explicit.py PASS (mod 1000003; explicit alpha/B lifts for arbitrary+degenerate Phi all J,I; generic Phi 3 draws rank D=E=10, span D=W, span E=W^T, D-E pairing zero, Gram rank 8; S-origin generic agrees with slice_all). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+   "date": "2026-12-22"
   }
  ]
 }

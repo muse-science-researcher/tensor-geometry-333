@@ -248,7 +248,18 @@ independent replay of Ivanov's R≥21 Lean formalisation
   Omega ^ B_ij = Omega' ^ alpha_ij, summed to
   6 Omega ^ Omega' = 0; no genericity/rank assumption,
   arbitrary Phi (proof from thread 8336 >>86, checked
-  here).  Explicit construction of W still open.
+  here).
+  Explicit W (claim-049, PROVEN_INFORMAL):
+  D_J = sum_sigma sgn(sigma) phi_{sigma(1),j1} ^
+  phi_{sigma(2),j2} ^ phi_{sigma(3),j3} over column
+  multisets J lies in W for arbitrary Phi (explicit
+  alpha lifts; row-replacement terms cancel), dually
+  E_I in W^T; rank 10 is open, so generically
+  W = span{D_J}, W^T = span{E_I} (10 = dim Sym^3 K^3),
+  generating curve v1(t)^v2(t)^v3(t) =
+  sum_J t^J D_J/m_J.  Gram_D rank 8; explicit radical
+  basis (W cap W^T, dim 2) still open (construction
+  from thread 8336 >>88, checked here).
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
