@@ -235,6 +235,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   intersection 17), column spans meet it in 9, W not
   wedge-isotropic; diag/circulant S slice dimension
   depends on u.  Explicit construction of W open.
+  Dual slice (claim-047, VERIFIED_COMPUTATIONAL):
+  the transposed-index slice W^T (same S, same V)
+  always lies in the wedge-annihilator W^perp, with
+  equality W^perp = W^T (dim 10) when Theta has full
+  rank 45; pairing on W rank 8, radical W cap W^T
+  dim 2 (generic; skew W = W^T Lagrangian); strict
+  inclusion when Theta drops rank.  Structural proof
+  of the inclusion and explicit W still open.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

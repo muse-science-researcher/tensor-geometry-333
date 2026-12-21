@@ -1462,3 +1462,29 @@ Does not exclude r = 22.  Next: construct W explicitly
 from S (the row-span intersection, 17-dimensional, is
 too big), or classify residual-<=8 triples beyond the
 fixed-middle slice.
+
+### Dual of the canonical slice (claim-047)
+
+W has a dual description.  Let Theta^T be the
+transposed-index map (eta_i) |-> (sum_i phi_ij ^ eta_i)_j
+(same S, same V) and W^T its slice.  Measured
+(`verify_koszul_slice_dual.py` PASS, mod 1000003):
+
+- W^T is always contained in the wedge-annihilator
+  W^perp in Lambda^3 V: Omega ^ Omega' = 0 for all
+  Omega in W, Omega' in W^T.  This holds for all 16
+  named families (W, W^T by the all-components
+  condition) and random generic S.
+- When Theta has full rank 45, dim W = dim W^T = 10
+  and W^perp = W^T exactly.  The pairing on W has
+  rank 8 with radical W cap W^T of dimension 2
+  (generic S; the skew family is exceptional, with
+  W = W^T Lagrangian).
+- When Theta drops rank, dim W + dim W^T < 20 and
+  the inclusion is strict by dimension count.
+
+Dually to claim-046, W^T lies in every column span.
+Status: VERIFIED_COMPUTATIONAL; not Lean-formalised.
+Does not exclude r = 22.  Next: a structural proof of
+W^T subset W^perp, an explicit construction of W, or
+residual-<=8 classification beyond the fixed middle.

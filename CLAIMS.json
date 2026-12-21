@@ -465,6 +465,14 @@
    "novelty": "New here; upgrades claim-045 slice lemma from dimension to u-independence/canonical subspace",
    "scope": "verify_koszul_slice_canonical.py PASS (mod 1000003, generic S draws, row/column spans, wedge pairing, 16 families). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
    "date": "2026-12-21"
+  },
+  {
+   "id": "claim-047",
+   "title": "Dual of canonical slice W: with Theta^T the transposed-index map (eta_i) |-> (sum_i phi_ij ^ eta_i)_j (same S, same V) and W^T its slice {Omega': Omega' (x) K^3 subset Im(Theta^T)}, W^T is always contained in the wedge-annihilator W^perp in Lambda^3 V (all 16 named families, W/W^T by the all-components condition, plus random generic S); when Theta has full rank 45, dim W = dim W^T = 10 and W^perp = W^T exactly, pairing on W rank 8 with radical W cap W^T of dimension 2 (generic S; skew family exceptional with W = W^T Lagrangian); when Theta drops rank the inclusion is strict by dimension count. Explains claim-046 row/column asymmetry dually (W^T lies in every column span)",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; identifies the dual of claim-046's canonical W as the transposed-index construction",
+   "scope": "verify_koszul_slice_dual.py PASS (mod 1000003, generic S draws, 16 families). Structural proof of inclusion W^T subset W^perp still open; explicit construction of W still open. Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+   "date": "2026-12-22"
   }
  ]
 }

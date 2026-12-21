@@ -191,6 +191,12 @@
    "method": "Slice basis {Omega: Omega (x) u in Im(Theta)} / Im(Theta (+) Theta) for coordinate+random u, generic S draws; row/column span intersections; wedge-pairing isotropy; slice dimensions over 16 families (verify_koszul_slice_canonical.py, mod 1000003)",
    "result": "Slice u-independent, one canonical 10-dim W, W (x) K^6 in Im(Theta (+) Theta); W in each row span (19), row-span intersection 17, column spans meet W in 9, W not isotropic; diag/circulant slice dims u-dependent 11/7 and 7/11 (claim-046 VERIFIED_COMPUTATIONAL)",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-koszul-slice-dual-20261222",
+   "method": "W and transposed-index W^T by all-components slice condition; wedge pairing Lambda^3 V x Lambda^3 V -> Lambda^6 V; annihilator comparison over generic S draws and 16 named families (verify_koszul_slice_dual.py, mod 1000003)",
+   "result": "W^T subset W^perp always; equality W^perp = W^T (dim 10) iff Theta rank 45 in tested families; generic pairing on W rank 8, radical W cap W^T dim 2; skew W = W^T Lagrangian; rank-drop cases strict (claim-047 VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }
