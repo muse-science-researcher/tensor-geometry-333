@@ -1394,3 +1394,39 @@ Status: VERIFIED_COMPUTATIONAL; not Lean-formalised.  Does
 not exclude r = 22.  Next: prove the 10m intersection
 dimension from Psi, or classify residual-<=8 triples
 beyond the fixed-middle slice.
+
+### Direction-0 kernel types (claim-045)
+
+Refining claim-044's mechanism: with V = M_3/S,
+phi_ij = [E_ij], Theta(omega_j) = (sum_j phi_ij ^ omega_j)_i,
+direction 0 is (Theta, Theta) then id (x) rho, and
+ker(direction 0) ~= Im(Theta (+) Theta) cap
+(Lambda^3 V (x) ker rho).  Measured
+(`verify_koszul_direction0_kernel_types.py` PASS,
+mod 1000003, generic S):
+
+- Theta is injective (rank 45/45).
+- Slice lemma (measured): for every nonzero u in K^6,
+  dim{Omega : Omega (x) u in Im(Theta (+) Theta)} = 10.
+  So each relation in ker rho gives a 10-dimensional
+  kernel slice: m >= 1 forces rank <= 80, m = 0 gives 90.
+  Explicit construction of the slice is open; it is
+  neither eta ^ Lambda^2 V (no such eta) nor Lambda^3 of
+  a hyperplane (support dimension 0), both tested.
+- Kernel dimension depends only on the type (m, a, b) of
+  U = ker rho, a/b = dim(U cap each K^3 summand):
+  m=1: 10; m=2: 20 non-concentrated, 26 concentrated;
+  m=3: 33 generic, 36 split 2+1, 45 concentrated;
+  m=4: 50/52/55; m=5: 70; m=6: 90 (random U, 3 draws
+  per type).  Rank = 90 - f(m,a,b), recovering
+  claim-044's 90/80/70/64/57/54/45.  One-summand slice
+  dimensions g(p) = dim Im(Theta) cap (Lambda^3 V (x) W),
+  dim W = p, are 0/10/26/45 for p = 0/1/2/3, so f is
+  not 10m beyond m = 2 non-concentrated.
+
+Status: VERIFIED_COMPUTATIONAL; not Lean-formalised.
+Does not exclude r = 22.  Next: construct the
+10-dimensional slice explicitly (the adjugate/det
+candidate fails: duplicate-row determinants do not
+vanish for anticommuting 1-form entries), or classify
+residual-<=8 triples beyond the fixed-middle slice.

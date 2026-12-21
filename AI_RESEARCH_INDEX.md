@@ -218,6 +218,15 @@ independent replay of Ivanov's R≥21 Lean formalisation
   m = 2 in one row gives 64, m = 3 in R gives 57.  Kernel is
   Im(Psi (+) Psi) cap (Lambda^3 A (x) ker rho) with
   dim ker rho = m; proving its dimension 10m is open.
+  Kernel types (claim-045, VERIFIED_COMPUTATIONAL):
+  Theta (= Psi) injective for generic S; the Omega-slice
+  over every nonzero u in K^6 has dimension exactly 10
+  (measured), so m >= 1 forces rank <= 80; kernel
+  dimension depends only on type (m,a,b) of ker rho:
+  m=1:10, m=2:20/26 concentrated, m=3:33/36/45,
+  m=4:50/52/55, m=5:70, m=6:90.  Explicit slice
+  construction open (not eta ^ Lambda^2, not
+  Lambda^3(hyperplane); adjugate/det fails).
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

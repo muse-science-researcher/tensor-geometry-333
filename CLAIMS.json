@@ -449,6 +449,14 @@
       "novelty": "New here; identifies the condition behind claim-040/041 direction-0 drop",
       "scope": "verify_koszul_direction0_criterion.py PASS (mod 1000003, 16 families with full bound, 84 coordinate Y census, random S/Y with imposed intersection types m=0,1,2 mixed/split/concentrated, m=3 in R, special-S counterexample). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
       "date": "2026-12-21"
+    },
+    {
+      "id": "claim-045",
+      "title": "Direction-0 kernel types for fixed-image-line middle factor: Theta(omega_j)=(sum_j phi_ij ^ omega_j)_i (V=M_3/S, phi_ij=[E_ij]) is injective for generic S (rank 45/45), direction-0 kernel is Im(Theta (+) Theta) cap (Lambda^3 V (x) ker rho), and the slice {Omega : Omega (x) u in Im(Theta (+) Theta)} has dimension exactly 10 for every nonzero u in K^6 (measured), so each relation in ker rho contributes a 10-dimensional kernel slice and m>=1 forces rank<=80 while m=0 gives 90. Kernel dimension depends only on type (m,a,b) of U=ker rho (a/b = intersection dims with the two K^3 summands): m=1:10, m=2:20 non-concentrated/26 concentrated, m=3:33 generic/36 split 2+1/45 concentrated, m=4:50/52/55, m=5:70, m=6:90; rank=90-f(m,a,b) recovering claim-044 values. Explicit slice construction open (not eta ^ Lambda^2 V, not Lambda^3 of a hyperplane, both tested; adjugate/det candidate fails by anticommutativity)",
+      "status": "VERIFIED_COMPUTATIONAL",
+      "novelty": "New here; refines claim-044 mechanism to a slice lemma plus complete kernel-type table",
+      "scope": "verify_koszul_direction0_kernel_types.py PASS (mod 1000003, generic S draws, coordinate+random u slices, random U 3 draws per type). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+      "date": "2026-12-21"
     }
   ]
 }

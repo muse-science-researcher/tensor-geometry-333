@@ -179,6 +179,12 @@
       "method": "Direction-0 p=2 rank vs m(Y)=dim(Y cap R), R=rows1,2-supported matrices, fixed-image-line middle factor: 16 families + full Koszul bound, 84 coordinate Y, random S/Y with imposed m (verify_koszul_direction0_criterion.py, mod 1000003)",
       "result": "Rank 90/80/70 for m=0/1/2 non-concentrated, bound 8 iff m>=1 for families; concentrated m=2 one row 64, m=3 in R 57; S genericity essential (claim-044 VERIFIED_COMPUTATIONAL)",
       "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-koszul-direction0-kernel-types-20261221",
+      "method": "Theta injectivity, Omega-slice dimension for nonzero u in K^6, kernel dimension for random U=ker rho of each type (m,a,b) (verify_koszul_direction0_kernel_types.py, mod 1000003); eta-wedge and hyperplane-support tests for slice structure; adjugate/det candidate check",
+      "result": "Theta rank 45/45; slice dimension 10 for all tested u; kernel f(m,a,b): m1=10, m2=20/26, m3=33/36/45, m4=50/52/55, m5=70, m6=90; slice is neither eta^Lambda^2 V nor Lambda^3(hyperplane); det/adjugate family fails (claim-045 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
     }
   ]
 }
