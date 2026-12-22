@@ -387,6 +387,20 @@ independent replay of Ivanov's R≥21 Lean formalisation
   three finite identities over any commutative ring,
   Lean-ready. Script:
   verify_koszul_slice_radical_pairing_lemmas.py PASS.
+  Residual<=8 coordinate classification (claim-064,
+  PROVEN_INFORMAL, computer-assisted): T,Y spanned by
+  matrix units in a common basis (shared k), S
+  arbitrary. 76 permutation types of (T,Y): 57 types
+  (4983/7056 pairs) have Koszul bound <=8 for every S,
+  19 types (2073 pairs) bound 9 for generic S. Proof:
+  p=2 ranks vs threshold 80/81 (mod-1009 witnesses for
+  >=81, fraction-free elimination over ZZ[x1..x18] for
+  <=80, closedness extends to special S), p=3 by
+  reversal duality. Flag corollary: strictly-upper
+  T,Y from flags (L in P),(L' in P') give bound <=8
+  (generic S) iff L in P' or L' in P. Table:
+  residual8_classification.csv; docs/
+  residual8-classification.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

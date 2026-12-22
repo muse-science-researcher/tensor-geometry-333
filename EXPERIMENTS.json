@@ -293,6 +293,12 @@
    "method": "Exact checks: m_J*[t^J]wedge=D_J on 6 integer Phi all J; S(M)^T diag(m_J) S(adj(M)^T)=(det M)^3 diag(m_J) on 24 integer M incl. singular, plus S(B^{-1})^T diag(m_J) S(B^T)=diag(m_J) on 6 invertible B; H_{P(MX)}=(det M)^2 H_P(MX) on 18 random (P,M) incl. singular M (verify_koszul_slice_radical_pairing_lemmas.py)",
    "result": "All PASS; claim-062 covariance decomposes into three division-free finite identities, Lean-ready (claim-063 PROVEN_INFORMAL)",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-residual8-classification-20261223",
+   "method": "Reran relayed verify_koszul_residual8_classification.py: 76 permutation types of coordinate (T,Y), mod-1009 witness ranks, fraction-free symbolic elimination over ZZ[x1..x18] for rank<=80 blocks, reversal involution and 6 flag positions asserted; compared all 76 output rows with residual8_classification.csv",
+   "result": "PASS in seconds; 57 LE8 types (4983 pairs, all S), 19 GE9_generic types (2073 pairs); table matches script output exactly (claim-064 PROVEN_INFORMAL, computer-assisted)",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }

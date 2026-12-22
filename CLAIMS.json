@@ -601,6 +601,14 @@
    "novelty": "New here; proof in verify_koszul_slice_radical_pairing_lemmas.py docstring, exact checks PASS",
    "scope": "Identities stated over any commutative ring; exact integer/rational checks characteristic 0: (1) 6 Phi all J, (2) 24 integer M incl. singular plus 6 invertible-B corollaries, (3) 18 random (P,M) incl. singular M. Lean-ready finite identities; not Lean-formalised. Does not exclude r=22.",
    "date": "2026-12-23"
+  },
+  {
+   "id": "claim-064",
+   "statement": "Partial classification of residual Koszul bound <=8 for coordinate killed planes (characteristic 0): quotient <3,3,3> by 3-dimensional subspaces S,T,Y where T,Y are spanned by matrix units in a common basis choice (shared index k), S arbitrary. Up to independent permutations of j,k,i (k shared between T columns and Y rows) there are 76 coordinate pairs (T,Y) (7056 pairs total). For 57 types (4983 pairs) the Koszul lower bound is <=8 for every S; for 19 types (2073 pairs) it is 9 for generic S (special S undecided). Computer-assisted proof: p=2 Koszul ranks in the three directions (bound = ceil(rank/10), threshold rank 80 vs 81), p=0,5 give <=6, p=1,4 <=8, p=3 by reversal duality (S,T,Y)->(S^t,Y^t,T^t), checked involution-invariant on all 76 rows; generic-S rank >=81 certified by a mod-1009 witness (nonzero integer minor), rank <=80 for all S by block decomposition plus fraction-free exact elimination over ZZ[x1..x18] stopping at total <=80 (81-minors vanish, closed condition). Corollary: for strictly-upper-triangular T,Y from two complete flags F=(L in P), G=(L' in P'), generic-S bound <=8 iff L in P' or L' in P; the opposite-flag position gives 9. Full table residual8_classification.csv; proof and script docs/residual8-classification.md, verify_koszul_residual8_classification.py (PASS, independently rerun).",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; relayed computer-assisted classification, independently rerun and table checked against script output (76/76 rows match)",
+   "scope": "Characteristic 0; T,Y coordinate in a common basis, S arbitrary (LE8) resp. generic (GE9); permutation orbits, not GL orbits; special S in GE9 types undecided; necessary-condition exploration only, does not exclude r=22; not Lean-formalised.",
+   "date": "2026-12-23"
   }
  ]
 }
