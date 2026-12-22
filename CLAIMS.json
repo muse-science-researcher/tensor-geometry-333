@@ -569,6 +569,14 @@
    "novelty": "New here; exact rational check (verify_koszul_slice_radical_beta.py)",
    "scope": "Characteristic 0. Exact rational arithmetic on 15 integer Phi samples: orbit structure, syzygy O0+O1=3*O5, beta formula, and c18-h/24=beta*c componentwise. Sampled verification, not a structural proof. Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
    "date": "2026-12-22"
+  },
+  {
+   "id": "claim-060",
+   "statement": "Covariance and vanishing locus of beta(Phi) (claim-059): beta(Phi') = (det A det B)^4 beta(Phi) for Phi'_{ij}=sum A_ik B_jl Phi_kl, and beta(Phi^T)=beta(Phi), so beta is a genuine GL_3xGL_3 relative invariant of weight det^4, not merely S3xS3-invariant. Sampled vanishing: beta=0 on zero-row and additive Phi_ij=u_i+w_j (the families where both radical Omegas vanish, claim-056), but beta is generally nonzero on symmetric Phi where c6=0, so beta's vanishing locus differs from Omega_6's and the bridge identity is vacuous there.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; exact rational check (verify_koszul_slice_radical_beta_covariance.py)",
+   "scope": "Characteristic 0. Exact rational arithmetic: covariance + transpose invariance on 6 integer (Phi,A,B) with nonzero determinants; vanishing/nonvanishing on 4 samples each of zero-row/additive/symmetric Phi. Sampled verification, not a structural proof. Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+   "date": "2026-12-23"
   }
  ]
 }

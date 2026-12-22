@@ -269,6 +269,12 @@
    "method": "Enumerate 93 balanced (row/col weight (4,4,4)) bracket pairs, orbits under S3xS3+transpose with bracket signs; exact rational checks on 15 integer Phi of syzygy O0+O1=3*O5, beta=O0/3+O2/6-O3/12-O5/6, and c18-h/24=beta*c (verify_koszul_slice_radical_beta.py)",
    "result": "All PASS; beta(Phi) identified as explicit degree-12 balanced bracket invariant (claim-059 VERIFIED_COMPUTATIONAL)",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-radical-beta-covariance-20261223",
+   "method": "Exact rational checks of beta(act(A,B,Phi))=(det A det B)^4 beta(Phi) and transpose invariance on 6 integer (Phi,A,B); beta on zero-row/additive/symmetric Phi, 4 samples each (verify_koszul_slice_radical_beta_covariance.py)",
+   "result": "All PASS; beta is a GL relative invariant of weight det^4, vanishes on zero-row/additive Phi, generally nonzero on symmetric Phi where c6=0 (claim-060 VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

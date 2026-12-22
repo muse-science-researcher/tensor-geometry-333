@@ -356,6 +356,13 @@ independent replay of Ivanov's R≥21 Lean formalisation
   O0+O1=3*O5, and beta = O0/3 + O2/6 - O3/12 - O5/6,
   checked exactly on 15 integer Phi. Script:
   verify_koszul_slice_radical_beta.py PASS.
+  Beta covariance (claim-060, VERIFIED_COMPUTATIONAL):
+  beta(Phi') = (det A det B)^4 beta(Phi) and transpose
+  invariance checked exactly on 6 integer (Phi,A,B), so
+  beta is a genuine GL_3 x GL_3 relative invariant;
+  beta = 0 on zero-row / additive Phi but generally
+  nonzero on symmetric Phi where c6 = 0. Script:
+  verify_koszul_slice_radical_beta_covariance.py PASS.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

@@ -1650,3 +1650,26 @@ arithmetic on 15 integer `Phi`); sampled verification, not a
 structural proof; not Lean-formalised.  Does not exclude
 r = 22.  Next: residual-<=8 classification, or Lean
 formalisation of the Hessian/radical formulas.
+
+### Beta covariance and vanishing locus (claim-060)
+
+The ansatz behind claim-059 imposed only weight `(4,4,4)`,
+`S3 x S3` invariance and transpose symmetry.  Exact rational
+checks confirm the full law `beta(Phi') = (det A det B)^4
+beta(Phi)` for `Phi'_{ij} = sum A_ik B_jl Phi_kl`, and
+`beta(Phi^T) = beta(Phi)`: `beta` is a genuine `GL_3 x GL_3`
+relative invariant of weight `det^4`.  Sampled vanishing:
+`beta = 0` on zero-row and additive `Phi_ij = u_i + w_j`
+(the families where both radical Omegas vanish, claim-056),
+but `beta` is generally nonzero on symmetric `Phi`, where
+`c6 = 0`; there the bridge identity is vacuous and `beta`
+carries no radical information.  So `beta`'s vanishing locus
+differs from that of `Omega_6`.
+
+Status: VERIFIED_COMPUTATIONAL
+(`verify_koszul_slice_radical_beta_covariance.py` PASS, exact
+rational arithmetic, 6 `(Phi,A,B)` and 4 samples per family);
+sampled verification, not a structural proof; not
+Lean-formalised.  Does not exclude r = 22.  Next:
+residual-<=8 classification, or Lean formalisation of the
+Hessian/radical formulas.
