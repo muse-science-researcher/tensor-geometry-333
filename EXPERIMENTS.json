@@ -221,6 +221,12 @@
    "method": "SL(V)-invariant degree-6 bracket ansatz for radical coefficients c_J (840 unknowns, sampled G c=0 mod 1000003, numpy modular rank), explicit +-1 formula extraction and fresh/degenerate verification (verify_koszul_slice_radical_degree6.py)",
    "result": "ansatz rank 839 (nullity 1); c_J = (-1)^|J| sum over row-assignments of J of bracket(complement transversal) gives G c=0, Omega nonzero in radical, Omega_D=-Omega_E; no natural formula degree<=5 (FFT + constant exclusion); second radical direction not degree-6 natural (claim-051 VERIFIED_COMPUTATIONAL)",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-koszul-slice-radical-degree12-20261222",
+   "method": "Degree-12 bracket-pair ansatz for radical coefficients c_J with transpose parity eps=+-1 and S3xS3 character equivariance (signed-orbit reduction 35700 -> 922-1096 unknowns), equations Omega_D=eps Omega_E sampled at 80 generic Phi mod 1000003, nullspace evaluation at 3 fresh Phi (verify_koszul_slice_radical_degree12.py)",
+   "result": "All 4 character sectors x both parities: ranks 643-791, nullities 278-305, fresh Omega values lie in claim-051 canonical degree-6 line only (rank<=1, adjoining degree-6 Omega no increase); nonzero only in (0,0,-1),(1,1,-1),(1,1,+1). No character-sector degree-12 formula for second radical direction (claim-052 VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

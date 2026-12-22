@@ -277,8 +277,13 @@ independent replay of Ivanov's R≥21 Lean formalisation
   {(0,a_0),(1,a_1),(2,a_2)}); Omega_D = -Omega_E.
   Unique natural formula of degree <= 6 (FFT excludes
   degree <= 5; degree-6 bracket ansatz nullity 1).
-  Second radical direction: degree 12/18 invariant
-  formula or Pfaffian; structural proof open.
+  Second radical direction: no character-sector
+  degree-12 invariant formula (claim-052,
+  VERIFIED_COMPUTATIONAL: all 4 S3xS3 character
+  sectors x both transpose parities evaluate into
+  the canonical line only); degree 18, a
+  higher-irrep degree-12 sector, or the Pfaffian
+  formula remain; structural proof open.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

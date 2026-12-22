@@ -505,6 +505,14 @@
    "novelty": "New here; lowers claim-050's degree-24 Pfaffian coefficients to degree 6 for one canonical radical direction and proves optimality among natural formulas of degree <=6",
    "scope": "verify_koszul_slice_radical_degree6.py PASS (mod 1000003; degree-6 ansatz rank 839/840 at 110 sampled generic Phi; explicit formula G c=0, Omega nonzero in span{E_I}, Omega_D=-Omega_E on 10 fresh generic Phi; G c=0 for degenerate Phi). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
    "date": "2026-12-22"
+  },
+  {
+   "id": "claim-052",
+   "statement": "No character-sector degree-12 formula for the second radical direction of W: for SL(V)-invariant degree-12 coefficients c_J (products of two 6-brackets, 35700 unknowns) satisfying Omega_D = eps Omega_E (eps=+-1, E-side formula at phi^T as in claim-051) and equivariance Omega(g phi)=sgn(pi)^a sgn(tau)^b Omega(phi) under row/column permutations g=(pi,tau), in all four character sectors (a,b) in {0,1}^2 and both parities, the solution space (signed-orbit reduction to 922-1096 unknowns, equations sampled at 80 generic Phi mod 1000003, ranks 643-791, nullities 278-305, mostly trivial Omega=0 solutions) evaluates at fresh generic Phi into the claim-051 canonical degree-6 radical line only. Nonzero values occur only in sectors (0,0,-1), (1,1,-1), (1,1,+1), i.e. the canonical line times a degree-6 invariant multiplier. A degree-12 formula for the second direction (quotient radical/canonical line) would therefore have to live in a higher-dimensional irrep sector of S3 x S3; degree 18 or the degree-24 Pfaffian formula (claim-050) remain the routes.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; excludes the character sectors at invariant degree 12 for the second radical direction, narrowing claim-051's degree 12/18 alternative",
+   "scope": "verify_koszul_slice_radical_degree12.py PASS (mod 1000003; 80 sampled generic Phi per sector, ranks saturated vs 160 samples in exploration; basis verified A x=0; fresh evaluation at 3 generic Phi, Omega rank <=1 and adjoining degree-6 Omega does not raise rank). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+   "date": "2026-12-22"
   }
  ]
 }
