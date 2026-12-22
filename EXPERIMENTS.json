@@ -233,6 +233,12 @@
    "method": "Line-by-line check of relayed hand proof of Omega_D=-Omega_E and G c=0 (cofactor identity + permutation decomposition; D_J wedge E_L=0 via generating-curve relation), plus exact rational checks (verify_koszul_slice_radical_proof.py)",
    "result": "Proof valid in characteristic 0; script PASS on 15 exact examples including degenerate inputs; witness 8x8 principal minor 5308416; rank G<=8 for all Phi, =8 generically (claim-053 PROVEN_INFORMAL)",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-radical-degree18-20261222",
+   "method": "Balanced-weight degree-18 bracket ansatz (7741 unknowns, 193-248 signed orbits per character/parity sector), equations sampled at 60 generic Phi mod 1000003, fresh-Phi evaluation with Omega_D=eps*Omega_E asserted (verify_koszul_slice_radical_degree18.py)",
+   "result": "Sector (1,1,-1): rank 78, nullity 170, fresh Omega rank 2 = full radical; other sectors rank <=1. Degree 18 minimal GL-natural for second direction (claims 051/052). PASS (claim-054 VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

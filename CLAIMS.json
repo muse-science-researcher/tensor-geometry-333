@@ -521,6 +521,14 @@
    "novelty": "New here; hand proof relayed from an external collaborator, independently checked line by line and by exact computation (verify_koszul_slice_radical_proof.py)",
    "scope": "Characteristic 0 (division by 6 and by multiplicity factorials). Full proof in docs/radical-degree6-proof.md (Japanese, beginner-facing) with exact-arithmetic checks on 15 examples including degenerate inputs. Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
    "date": "2026-12-22"
+  },
+  {
+   "id": "claim-054",
+   "statement": "Degree-18 GL-natural formula reaches the second radical direction of W cap W^T. Balanced-weight ansatz: coefficients c_J cubic in the 84 6-brackets with row weight (6,6,6) and column weight 7-mult(J) (7741 unknowns before symmetry; m=1 balanced support is exactly the 27 claim-051 terms, m=2 gives 480). Imposing S3xS3 character equivariance (a,b) in {0,1}^2 and transpose parity Omega_D=eps*Omega_E reduces to 193-248 signed orbits; equations sampled at 60 generic Phi mod 1000003. Sector (a,b,eps)=(1,1,-1) (same character as the degree-6 canonical line): 248 orbits, sampled rank 78, nullity 170, and on fresh generic Phi the solution values span rank 2 with Omega_D=-Omega_E asserted for the whole basis, i.e. the full 2-dimensional radical. All other sectors give fresh rank <=1 (canonical line times invariants, or zero). With claim-051 (degree 6: canonical line only) and claim-052 (degree-12 character sectors: canonical line only), degree 18 is the minimal GL-natural degree for the second direction.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; balanced-weight reduction suggested by thread 8336 >>94, ansatz and computation here (verify_koszul_slice_radical_degree18.py PASS)",
+   "scope": "Sampled equations mod 1000003 with fresh-Phi equality asserted; explicit coefficient vector not extracted (basis regenerated deterministically from seed). Standard-representation degree-12 sector (breaks GL-naturality) remains open per claim-052. Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+   "date": "2026-12-22"
   }
  ]
 }

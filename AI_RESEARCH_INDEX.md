@@ -298,6 +298,17 @@ independent replay of Ivanov's R≥21 Lean formalisation
   (witness minor 5308416). Full proof:
   docs/radical-degree6-proof.md; exact checks:
   verify_koszul_slice_radical_proof.py.
+  Degree-18 second direction (claim-054,
+  VERIFIED_COMPUTATIONAL): balanced-weight ansatz
+  (row (6,6,6), column 7-mult(J); 7741 unknowns,
+  193-248 signed orbits/sector), sampled mod 1000003.
+  Sector (1,1,-1) gives fresh Omega rank 2 with
+  Omega_D=-Omega_E asserted on fresh Phi: the full
+  radical. Other sectors rank <=1. With claims
+  051/052, degree 18 is the minimal GL-natural degree
+  for the second direction; standard-rep degree-12
+  sector remains open. Script:
+  verify_koszul_slice_radical_degree18.py PASS.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
