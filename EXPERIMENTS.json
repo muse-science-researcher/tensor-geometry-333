@@ -245,6 +245,12 @@
    "method": "Greedy sparsification of claim-054 sampled solution basis (syzygy vectors + sideways moves), rational lift of coefficients, exact rational verification on 8 integer Phi (verify_koszul_slice_radical_degree18_explicit.py, radical_degree18_coefficients.json)",
    "result": "19 nonzero orbits of 248, coefficients in {+-1/3,2/3,+-1,-2}, 570/7741 expanded vars; Omega_D=-Omega_E exactly and independent of degree-6 line on all 8 samples. PASS (claim-055 VERIFIED_COMPUTATIONAL)",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-radical-naturality-20261222",
+   "method": "Exact rational evaluation of claim-051/055 formulas under random integer GL_3xGL_3 actions and on symmetric/zero-row/additive Phi (verify_koszul_slice_radical_naturality.py)",
+   "result": "Omega_6 scales by (det A det B)^3 and Omega_18 by (det A det B)^7 exactly on 4 samples; both vanish on the three degenerate families (3 samples each). PASS (claim-056 VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

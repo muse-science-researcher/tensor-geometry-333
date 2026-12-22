@@ -321,6 +321,13 @@ independent replay of Ivanov's R≥21 Lean formalisation
   Structural proof of the degree-18 identity remains
   open. Script:
   verify_koszul_slice_radical_degree18_explicit.py PASS.
+  GL-naturality (claim-056, VERIFIED_COMPUTATIONAL):
+  exact rational checks that Omega_6 / Omega_18 are
+  full GL_3 x GL_3 covariants, scaling by
+  (det A det B)^3 resp. (det A det B)^7, although the
+  ansatz imposed only weights + S3 x S3 characters;
+  both vanish on symmetric / zero-row / additive Phi.
+  Script: verify_koszul_slice_radical_naturality.py PASS.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

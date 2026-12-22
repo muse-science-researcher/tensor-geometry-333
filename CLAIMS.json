@@ -537,6 +537,14 @@
    "novelty": "New here; extraction and exact checks here (verify_koszul_slice_radical_degree18_explicit.py PASS)",
    "scope": "Exact-arithmetic sampled checks (8 integer Phi), not a structural proof of Omega_D=-Omega_E for this coefficient vector; support 19 is greedy, not proved minimal. Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
    "date": "2026-12-22"
+  },
+  {
+   "id": "claim-056",
+   "statement": "GL-naturality of the degree-6 (claim-051) and explicit degree-18 (claim-055) radical formulas. The ansatz imposed only balanced weights and S3xS3 character equivariance, but in exact rational arithmetic both Omegas are full GL_3xGL_3 covariants: for Phi'_{ij}=sum A_{ik}B_{jl}Phi_{kl}, Omega_6(Phi')=(det A det B)^3 Omega_6(Phi) and Omega_18(Phi')=(det A det B)^7 Omega_18(Phi) (4 random integer Phi,A,B). Exponents forced by scaling; content is absence of any other GL action, so the radical basis is canonical up to det^3/det^7. Both Omegas also vanish on symmetric Phi (forced by Omega_D=-Omega_E), zero-row Phi and additive Phi_ij=u_i+w_j (3 exact samples each; last two sampled only).",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; exact checks here (verify_koszul_slice_radical_naturality.py PASS)",
+   "scope": "Exact-arithmetic sampled checks, not a structural proof of naturality or of the degree-18 identity. Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+   "date": "2026-12-22"
   }
  ]
 }
