@@ -1673,3 +1673,31 @@ sampled verification, not a structural proof; not
 Lean-formalised.  Does not exclude r = 22.  Next:
 residual-<=8 classification, or Lean formalisation of the
 Hessian/radical formulas.
+
+### Determinant form of F (claim-061)
+
+With `phi_i(s) = sum_j s_j phi_ij`, the degree-6 cubic has
+the closed form `F(s x t) = det[phi_0(s), phi_0(t),
+phi_1(s), phi_1(t), phi_2(s), phi_2(t)]`: expanding
+multilinearly, the choices `(j,k)` and `(k,j)` in row `i`
+pair to `(s_j t_k - s_k t_j) = (-1)^l (s x t)_l` for the
+remaining column `l`, recovering `c_J` of claim-051.
+Relayed from a board collaborator, independently
+re-derived and checked.  Structural consequences:
+symmetric `Phi` (relation `sum_i (s_i phi_i(t) -
+t_i phi_i(s)) = 0`), additive `Phi_ij = u_i + w_j` (six
+vectors in `span{u_0,u_1,u_2,w(s),w(t)}`), and zero-row
+`Phi` all have `F = c = h = 0` -- stronger than the
+sampled Omega vanishing of claim-056, and consistent with
+`beta != 0` on symmetric `Phi` (claim-060) since `beta`
+is not recoverable from `F/c/h` there.  A zero column
+`j0` forces `F = c X_{j0}^3`, `h = 0`, `Omega_6 = 0`,
+with `c` possibly nonzero.  Covariance is structural:
+`F_{Phi'}(X) = (det A)^2 (det B)^3 F_Phi(B^{-1} X)`, and
+the Hessian cubic transforms by `(det A)^6 (det B)^7`.
+
+Status: PROVEN_INFORMAL
+(`verify_koszul_slice_radical_determinant_form.py` PASS,
+exact arithmetic); not Lean-formalised.  Does not exclude
+r = 22.  Next: residual-<=8 classification, or Lean
+formalisation of the determinant/Hessian formulas.

@@ -363,6 +363,13 @@ independent replay of Ivanov's R≥21 Lean formalisation
   beta = 0 on zero-row / additive Phi but generally
   nonzero on symmetric Phi where c6 = 0. Script:
   verify_koszul_slice_radical_beta_covariance.py PASS.
+  Determinant form (claim-061, PROVEN_INFORMAL):
+  F(s x t) = det[phi_0(s),phi_0(t),phi_1(s),phi_1(t),
+  phi_2(s),phi_2(t)] with phi_i(s)=sum_j s_j phi_ij;
+  symmetric/additive/zero-row Phi have c=h=0 structurally,
+  zero column gives F=c X_{j0}^3, h=Omega_6=0, and
+  F/Hessian GL covariance is structural. Script:
+  verify_koszul_slice_radical_determinant_form.py PASS.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

@@ -275,6 +275,12 @@
    "method": "Exact rational checks of beta(act(A,B,Phi))=(det A det B)^4 beta(Phi) and transpose invariance on 6 integer (Phi,A,B); beta on zero-row/additive/symmetric Phi, 4 samples each (verify_koszul_slice_radical_beta_covariance.py)",
    "result": "All PASS; beta is a GL relative invariant of weight det^4, vanishes on zero-row/additive Phi, generally nonzero on symmetric Phi where c6=0 (claim-060 VERIFIED_COMPUTATIONAL)",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-radical-determinant-form-20261223",
+   "method": "Exact checks of F(s x t)=det[phi_0(s),phi_0(t),phi_1(s),phi_1(t),phi_2(s),phi_2(t)] on 8 integer Phi; c=h=Omega=0 on symmetric/additive/zero-row Phi; zero-column support F=c X_{j0}^3 with c!=0 occurring; F/Hessian GL covariance on 6 integer (Phi,A,B,X) (verify_koszul_slice_radical_determinant_form.py)",
+   "result": "All PASS; determinant form proven informally, degenerate vanishing structural, covariance structural (claim-061 PROVEN_INFORMAL)",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }

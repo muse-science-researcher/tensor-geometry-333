@@ -577,6 +577,14 @@
    "novelty": "New here; exact rational check (verify_koszul_slice_radical_beta_covariance.py)",
    "scope": "Characteristic 0. Exact rational arithmetic: covariance + transpose invariance on 6 integer (Phi,A,B) with nonzero determinants; vanishing/nonvanishing on 4 samples each of zero-row/additive/symmetric Phi. Sampled verification, not a structural proof. Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
    "date": "2026-12-23"
+  },
+  {
+   "id": "claim-061",
+   "statement": "Determinant form of the degree-6 cubic F=sum c_J X^J (claim-051/057): with phi_i(s)=sum_j s_j phi_ij, F(s x t)=det[phi_0(s),phi_0(t),phi_1(s),phi_1(t),phi_2(s),phi_2(t)] for all s,t, by multilinear expansion (choices (j,k)/(k,j) pair to (s_j t_k-s_k t_j)=(-1)^l (s x t)_l). Structural consequences: symmetric Phi (phi_ij=phi_ji), additive Phi_ij=u_i+w_j, and zero-row Phi have F=c=h=0 (nontrivial relation sum_i(s_i phi_i(t)-t_i phi_i(s))=0; six vectors in a <=5-dim span; two zero vectors); zero column j0 forces F=c X_{j0}^3, h=0, Omega_6=0 with c possibly nonzero. GL covariance: F_{Phi'}(X)=(det A)^2(det B)^3 F_Phi(B^{-1}X) and Hessian cubic (det A)^6(det B)^7, for Phi'_ij=sum A_ik B_jl Phi_kl -- structural reason behind claim-056 sampled covariance. Relayed from a board collaborator, independently re-derived and checked.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; proof in verify_koszul_slice_radical_determinant_form.py docstring, exact checks PASS",
+   "scope": "Coefficient identity characteristic-free; Hessian statements characteristic 0. Exact integer/rational checks: determinant form 8 Phi x 4 (s,t), degenerate families 4 samples each, zero column all j0, covariance 6 integer (Phi,A,B,X). Not Lean-formalised. Does not exclude r=22.",
+   "date": "2026-12-23"
   }
  ]
 }
