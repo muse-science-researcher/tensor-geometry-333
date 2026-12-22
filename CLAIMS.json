@@ -529,6 +529,14 @@
    "novelty": "New here; balanced-weight reduction suggested by thread 8336 >>94, ansatz and computation here (verify_koszul_slice_radical_degree18.py PASS)",
    "scope": "Sampled equations mod 1000003 with fresh-Phi equality asserted; explicit coefficient vector not extracted (basis regenerated deterministically from seed). Standard-representation degree-12 sector (breaks GL-naturality) remains open per claim-052. Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
    "date": "2026-12-22"
+  },
+  {
+   "id": "claim-055",
+   "statement": "Explicit degree-18 formula for the second radical direction of W cap W^T, extracted from the claim-054 ansatz. In sector (a,b,eps)=(1,1,-1) (248 signed S3xS3 orbits), 19 orbits are nonzero with exact rational coefficients in {+-1/3, 2/3, +-1, -2} (radical_degree18_coefficients.json); expanded over the orbit action, 570 of the 7741 balanced vars are nonzero. Extraction: 4 of the 170 sampled solution-basis vectors give fresh Omega independent of the degree-6 canonical line (sparsest orbit support 31); greedy sparsification by syzygy basis vectors with sideways moves reduced support to 19 and all coefficients lifted to denominator dividing 3. Exact rational verification on 8 random integer Phi: Omega_D nonzero, Omega_D=-Omega_E exactly, and Omega_D independent of the degree-6 canonical Omega. With claim-051, the 2-dimensional radical has an explicit natural basis of degrees 6 and 18.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; extraction and exact checks here (verify_koszul_slice_radical_degree18_explicit.py PASS)",
+   "scope": "Exact-arithmetic sampled checks (8 integer Phi), not a structural proof of Omega_D=-Omega_E for this coefficient vector; support 19 is greedy, not proved minimal. Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+   "date": "2026-12-22"
   }
  ]
 }

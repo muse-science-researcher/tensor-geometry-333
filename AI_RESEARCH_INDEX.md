@@ -309,6 +309,18 @@ independent replay of Ivanov's R≥21 Lean formalisation
   for the second direction; standard-rep degree-12
   sector remains open. Script:
   verify_koszul_slice_radical_degree18.py PASS.
+  Explicit degree-18 coefficients (claim-055,
+  VERIFIED_COMPUTATIONAL): greedy sparsification of the
+  claim-054 solution basis gives 19 nonzero orbits of
+  248, exact rational coefficients in {+-1/3, 2/3, +-1,
+  -2}, 570/7741 expanded vars
+  (radical_degree18_coefficients.json). Exact rational
+  checks on 8 integer Phi: Omega_D=-Omega_E and
+  independence from the degree-6 line, so degrees 6+18
+  give an explicit natural basis of the radical.
+  Structural proof of the degree-18 identity remains
+  open. Script:
+  verify_koszul_slice_radical_degree18_explicit.py PASS.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
