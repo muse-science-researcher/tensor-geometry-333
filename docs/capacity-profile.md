@@ -1621,3 +1621,32 @@ Status: VERIFIED_COMPUTATIONAL
 (`verify_koszul_slice_radical_hessian_bridge.py` PASS, exact
 rational arithmetic); not Lean-formalised. Does not exclude
 r = 22.
+
+### Closed form for beta(Phi) (claim-059)
+
+The degree-12 scalar `beta(Phi)` of claim-058 is a balanced
+quadratic polynomial in the 84 6-brackets: row and column
+weight `(4,4,4)`, invariant under row/column permutations,
+symmetric under transpose.  The 93 balanced bracket pairs
+form 6 orbits under `S3 x S3` plus transpose (sizes
+18, 36, 18, 6, 9, 6; the size-9 orbit is sign-inconsistent,
+so its orbit sum vanishes).  The five remaining orbit sums
+`O0, O1, O2, O3, O5` (representatives in the script) span a
+4-dimensional space with the single syzygy `O0 + O1 = 3*O5`,
+and
+
+    beta = O0/3 + O2/6 - O3/12 - O5/6,
+
+equivalently `-O1/3 + O2/6 - O3/12 + 5*O5/6`.  So `beta` is
+an explicit degree-12 bracket invariant of GL weight
+`(det A det B)^4`, as the quotient of the `(det A det B)^7`
+and `^3` radical formulas requires; it is not a polynomial
+in the cubic `F` alone (claim-058), but it is a short
+bracket formula in `Phi`.
+
+Status: VERIFIED_COMPUTATIONAL
+(`verify_koszul_slice_radical_beta.py` PASS, exact rational
+arithmetic on 15 integer `Phi`); sampled verification, not a
+structural proof; not Lean-formalised.  Does not exclude
+r = 22.  Next: residual-<=8 classification, or Lean
+formalisation of the Hessian/radical formulas.

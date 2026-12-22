@@ -561,6 +561,14 @@
    "novelty": "New here; exact rational check (verify_koszul_slice_radical_hessian_bridge.py)",
    "scope": "Characteristic 0. Exact rational arithmetic on 10 integer Phi samples, componentwise and at Omega level. beta(Phi) not identified in closed form. Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
    "date": "2026-12-22"
+  },
+  {
+   "id": "claim-059",
+   "statement": "Closed form for beta(Phi) in claim-058 (c18 - h/24 = beta*c): beta is a balanced quadratic polynomial in the 84 6-brackets, row/column weight (4,4,4), S3xS3-invariant and transpose-symmetric. The 93 balanced bracket pairs form 6 orbits under S3xS3 plus transpose (sizes 18,36,18,6,9,6; the size-9 orbit is sign-inconsistent, so its orbit sum vanishes), the 5 remaining orbit sums O0,O1,O2,O3,O5 span a 4-dimensional space with syzygy O0+O1=3*O5, and beta = O0/3 + O2/6 - O3/12 - O5/6 (representatives in verify_koszul_slice_radical_beta.py). So beta is an explicit degree-12 bracket invariant of GL weight (det A det B)^4, closing the beta-identification item left open in claim-058.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; exact rational check (verify_koszul_slice_radical_beta.py)",
+   "scope": "Characteristic 0. Exact rational arithmetic on 15 integer Phi samples: orbit structure, syzygy O0+O1=3*O5, beta formula, and c18-h/24=beta*c componentwise. Sampled verification, not a structural proof. Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+   "date": "2026-12-22"
   }
  ]
 }

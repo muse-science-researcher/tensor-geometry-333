@@ -263,6 +263,12 @@
    "method": "Exact rational arithmetic on 10 integer Phi: c18 from radical_degree18_coefficients.json (570 terms), c6 and Hessian coefficients h; check c18 - h/24 = beta*c6 componentwise and Omega_18 = Omega_hessian/24 + beta*Omega_6 (verify_koszul_slice_radical_hessian_bridge.py)",
    "result": "All PASS; universal constant 1/24, beta samples -57192, 30189/4, -160736/3, -31813, 265103/12, -25932, 5880, 449858/3, -624, -547543/4 (claim-058 VERIFIED_COMPUTATIONAL)",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-radical-beta-20261222",
+   "method": "Enumerate 93 balanced (row/col weight (4,4,4)) bracket pairs, orbits under S3xS3+transpose with bracket signs; exact rational checks on 15 integer Phi of syzygy O0+O1=3*O5, beta=O0/3+O2/6-O3/12-O5/6, and c18-h/24=beta*c (verify_koszul_slice_radical_beta.py)",
+   "result": "All PASS; beta(Phi) identified as explicit degree-12 balanced bracket invariant (claim-059 VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

@@ -347,7 +347,15 @@ independent replay of Ivanov's R≥21 Lean formalisation
   degree-6 line the 570-term formula is the Hessian
   formula scaled by the universal constant 1/24.
   Script: verify_koszul_slice_radical_hessian_bridge.py
-  PASS. beta(Phi) (degree 12) not identified.
+  PASS.
+  Beta identified (claim-059, VERIFIED_COMPUTATIONAL):
+  beta(Phi) is a balanced quadratic bracket invariant
+  (row/column weight (4,4,4)); the 93 balanced bracket
+  pairs form 6 S3xS3+transpose orbits (18/36/18/6/9/6,
+  size-9 sign-inconsistent), orbit sums obey the syzygy
+  O0+O1=3*O5, and beta = O0/3 + O2/6 - O3/12 - O5/6,
+  checked exactly on 15 integer Phi. Script:
+  verify_koszul_slice_radical_beta.py PASS.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
