@@ -257,6 +257,12 @@
    "method": "Exact polynomial arithmetic in the 10 generic coefficients of a ternary cubic: G defined by sum G_IJ/(m_I m_J) X^I Y^J=-F(X x Y), h from Hessian determinant; check G c=0, G h=0 identically; generating identity vs actual Gram matrix, transpose identity, witness independence on exact integer examples (verify_koszul_slice_radical_hessian.py)",
    "result": "All PASS; second radical direction is the Hessian of the degree-6 cubic F (claim-057 PROVEN_INFORMAL)",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-radical-hessian-bridge-20261222",
+   "method": "Exact rational arithmetic on 10 integer Phi: c18 from radical_degree18_coefficients.json (570 terms), c6 and Hessian coefficients h; check c18 - h/24 = beta*c6 componentwise and Omega_18 = Omega_hessian/24 + beta*Omega_6 (verify_koszul_slice_radical_hessian_bridge.py)",
+   "result": "All PASS; universal constant 1/24, beta samples -57192, 30189/4, -160736/3, -31813, 265103/12, -25932, 5880, 449858/3, -624, -547543/4 (claim-058 VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

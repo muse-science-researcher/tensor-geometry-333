@@ -553,6 +553,14 @@
    "novelty": "New here; relayed from an external collaborator, independently re-derived and checked (verify_koszul_slice_radical_hessian.py)",
    "scope": "Characteristic 0. Exact polynomial identity in 10 generic cubic coefficients (no sampling) plus generating identity, G h=0, transpose identity on 8 exact integer examples and the witness. Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
    "date": "2026-12-22"
+  },
+  {
+   "id": "claim-058",
+   "statement": "Bridge between the explicit degree-18 formula (claim-055, 19 orbits / 570 expanded bracket monomials) and the Hessian formula (claim-057): componentwise c18 - h/24 = beta(Phi) * c, where c is the degree-6 coefficient vector, h the Hessian coefficients of F(X)=sum_J c_J X^J, and beta a degree-12 scalar depending on Phi (sample values -57192, 30189/4, -160736/3, ...). Equivalently Omega_18(claim-055) = Omega_hessian/24 + beta * Omega_6: modulo the first radical direction the sparse formula is exactly the Hessian formula scaled by the universal constant 1/24. The two formulas are not competing degree-18 formulas; they differ only by a multiple of the degree-6 line, as expected since both lie in the generic 2-dimensional radical. This closes the coefficientwise-match item left open in claim-057.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; exact rational check (verify_koszul_slice_radical_hessian_bridge.py)",
+   "scope": "Characteristic 0. Exact rational arithmetic on 10 integer Phi samples, componentwise and at Omega level. beta(Phi) not identified in closed form. Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+   "date": "2026-12-22"
   }
  ]
 }

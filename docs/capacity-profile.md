@@ -1592,8 +1592,32 @@ from `F -> (det A)^2 (det B)^3 F(B^{-1} X)` and the Hessian
 transformation law.
 
 Status: PROVEN_INFORMAL (relayed construction, independently
-re-derived and checked); not Lean-formalised. Coefficientwise
-equality with the 570-term formula of claim-055 is unchecked;
-both span the same generic 2-dimensional radical, so they
-agree up to the degree-6 line and scale. Does not exclude
+re-derived and checked); not Lean-formalised. Does not
+exclude r = 22.
+
+### Bridge: 570-term formula = Hessian/24 mod degree-6 line (claim-058)
+
+The coefficientwise match left open above is now checked
+exactly. On 10 integer `Phi` samples, with `c18` the
+570-term coefficient vector of claim-055, `c` the degree-6
+vector and `h` the Hessian coefficients,
+
+    c18 - h/24 = beta(Phi) * c        componentwise,
+
+for a degree-12 scalar `beta(Phi)` (samples `-57192`,
+`30189/4`, `-160736/3`, `-31813`, `265103/12`, `-25932`,
+`5880`, `449858/3`, `-624`, `-547543/4`). Equivalently
+`Omega_18(claim-055) = Omega_hessian/24 + beta * Omega_6`:
+modulo the first radical direction the sparse formula is
+exactly the Hessian formula scaled by the universal constant
+`1/24`. The two are not competing degree-18 formulas.
+`beta(Phi)` is not identified in closed form; a polynomial
+in `c` alone would need degree 2 in the cubic coefficients,
+where no nonzero `SL_3` invariant exists (the invariant ring
+is generated in degrees 4 and 6), so `beta` sees more of
+`Phi` than `F` does, at least polynomially.
+
+Status: VERIFIED_COMPUTATIONAL
+(`verify_koszul_slice_radical_hessian_bridge.py` PASS, exact
+rational arithmetic); not Lean-formalised. Does not exclude
 r = 22.

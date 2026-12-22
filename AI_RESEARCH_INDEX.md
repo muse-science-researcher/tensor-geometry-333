@@ -340,6 +340,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   F = -X0X1X2 + X2^3, H = -2X0X1X2 - 6X2^3). This is
   the degree-18 formula of claim-054/055 in closed
   form and explains its (det A det B)^7 covariance.
+  Bridge (claim-058, VERIFIED_COMPUTATIONAL): exact
+  rational checks give c18 - h/24 = beta(Phi) * c
+  componentwise, i.e. Omega_18(claim-055) =
+  Omega_hessian/24 + beta * Omega_6; modulo the
+  degree-6 line the 570-term formula is the Hessian
+  formula scaled by the universal constant 1/24.
+  Script: verify_koszul_slice_radical_hessian_bridge.py
+  PASS. beta(Phi) (degree 12) not identified.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
