@@ -299,6 +299,12 @@
    "method": "Reran relayed verify_koszul_residual8_classification.py: 76 permutation types of coordinate (T,Y), mod-1009 witness ranks, fraction-free symbolic elimination over ZZ[x1..x18] for rank<=80 blocks, reversal involution and 6 flag positions asserted; compared all 76 output rows with residual8_classification.csv",
    "result": "PASS in seconds; 57 LE8 types (4983 pairs, all S), 19 GE9_generic types (2073 pairs); table matches script output exactly (claim-064 PROVEN_INFORMAL, computer-assisted)",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-residual8-coordinate-S-20261223",
+   "method": "19 GE9 types x 84 coordinate S: p=2 Koszul ranks 3 directions + p=3 reversal dual, mod 1009 and mod 2003; exact rational ranks (sympy) at each type's argmin s",
+   "result": "1588/1596 drop to bound<=8 (both primes identical); min-over-s max rank 46..76 per type, exact-rational confirmed at argmins; 8 non-dropping combinations listed in claim-065 (VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

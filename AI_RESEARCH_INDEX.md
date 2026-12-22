@@ -401,6 +401,13 @@ independent replay of Ivanov's R≥21 Lean formalisation
   (generic S) iff L in P' or L' in P. Table:
   residual8_classification.csv; docs/
   residual8-classification.md.
+  Special S in GE9 types (claim-065,
+  VERIFIED_COMPUTATIONAL): coordinate S drops the bound
+  to <=8 in 1588/1596 combinations (19 types x 84,
+  mod 1009 = mod 2003; exact rational at argmins,
+  min max-rank 46..76 per type). Only 8 combinations
+  retain bound 9. GE9 is generic-S-only. Script:
+  verify_koszul_residual8_coordinate_S.py PASS.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

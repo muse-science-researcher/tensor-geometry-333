@@ -609,6 +609,14 @@
    "novelty": "New here; relayed computer-assisted classification, independently rerun and table checked against script output (76/76 rows match)",
    "scope": "Characteristic 0; T,Y coordinate in a common basis, S arbitrary (LE8) resp. generic (GE9); permutation orbits, not GL orbits; special S in GE9 types undecided; necessary-condition exploration only, does not exclude r=22; not Lean-formalised.",
    "date": "2026-12-23"
+  },
+  {
+   "id": "claim-065",
+   "statement": "Special S in the GE9 types of claim-064 are abundant: coordinate S almost always drops the bound to <=8. For each of the 19 GE9_generic representative pairs (T,Y) and each of the 84 coordinate killed sets s for S (1596 combinations), p=2 Koszul ranks in the three directions plus the p=3 reversal dual were computed mod 1009 (identical table mod 2003). 1588/1596 combinations have all ranks <=80 (bound <=8); every GE9 type has such coordinate S, with minimum over s of the maximum rank ranging 46..76 (bound <=5..8), confirmed in exact rational arithmetic at each type's argmin s. Only 8 combinations retain rank >=81 (hence bound 9 in characteristic 0, certified by the mod-1009 minor): (T,Y,s) = (012,048,036), (048,036,012), and (036,012,s) for s in {048,057,138,156,237,246} (the six permutation transversals). So GE9 in claim-064 is genuinely generic-S-only; the special-S locus contains almost all coordinate points.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; census extending claim-064",
+   "scope": "Characteristic 0 for the 8 non-dropping combinations (mod-1009 rank>=81 certifies char-0 rank>=81) and for argmin drops (exact rational ranks); full 1588 drop count is mod-1009 and mod-2003 identical, not exact-rational for every combination. Coordinate S only; dimension/structure of the full special-S locus undecided. Does not exclude r=22; not Lean-formalised.",
+   "date": "2026-12-23"
   }
  ]
 }
