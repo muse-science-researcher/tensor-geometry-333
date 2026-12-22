@@ -593,6 +593,14 @@
    "novelty": "New here; proof in verify_koszul_slice_radical_apolar_pairing.py docstring, exact checks PASS",
    "scope": "Characteristic 0. Exact rational checks: generating identity and apolar extraction 6 Phi, D~ transformation and general-P covariance and F/H multipliers 6 integer (Phi,A,B), coefficient mixing c' not a scalar multiple of c occurs. Finite coefficient identity, Lean-ready; not Lean-formalised. Does not exclude r=22.",
    "date": "2026-12-23"
+  },
+  {
+   "id": "claim-063",
+   "statement": "Division-free finite lemmas behind the apolar pairing (claim-062), each over any commutative ring: (1) m_J*[t^J](v_0(t)^v_1(t)^v_2(t))=D_J, the coefficient being the sum over ordered triples sorting to J of phi_{0j1}^phi_{1j2}^phi_{2j3} (row-permutation and wedge-reordering signs cancel), replacing D~(t)=sum t^J D_J/m_J which needs division by 2,3; (2) for S(M)_{J,K}=[X^J](MX)^K the substitution matrix on ternary cubics, S(M)^T diag(m_J) S(adj(M)^T)=(det M)^3 diag(m_J) for every 3x3 M, singular included -- the Sym^3 dual pairing with weights m_J; for invertible B this gives S(B^{-1})^T diag(m_J) S(B^T)=diag(m_J), the finite content of Omega_{lambda P(B^{-1}.)}=lambda(det A)Omega_P; (3) for every ternary cubic P and Q(X)=P(MX), Hessian H_Q(X)=(det M)^2 H_P(MX), singular M included; with lambda_F=(det A)^2(det B)^3 (claim-061) this reproduces the Hessian multiplier (det A)^6(det B)^7. Relayed from a board collaborator, independently re-derived and checked; singular-M scope added here.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; proof in verify_koszul_slice_radical_pairing_lemmas.py docstring, exact checks PASS",
+   "scope": "Identities stated over any commutative ring; exact integer/rational checks characteristic 0: (1) 6 Phi all J, (2) 24 integer M incl. singular plus 6 invertible-B corollaries, (3) 18 random (P,M) incl. singular M. Lean-ready finite identities; not Lean-formalised. Does not exclude r=22.",
+   "date": "2026-12-23"
   }
  ]
 }

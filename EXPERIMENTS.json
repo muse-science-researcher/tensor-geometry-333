@@ -287,6 +287,12 @@
    "method": "Exact rational checks of D~(t)=sum t^J D_J/m_J and Omega_P=sum p_J D_J (random P, F, H) on 6 integer Phi; D~'(t)=(det A)D~(B^T t), general-P pairing covariance Omega_{P(B^{-1}.)}=(det A)Omega_P, and Omega_6/Omega_h multipliers (det A det B)^3/^7 on 6 integer (Phi,A,B); c' not a scalar multiple of c (verify_koszul_slice_radical_apolar_pairing.py)",
    "result": "All PASS; apolar pairing covariance proven informally, claim-056 multipliers structural (claim-062 PROVEN_INFORMAL)",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-radical-pairing-lemmas-20261223",
+   "method": "Exact checks: m_J*[t^J]wedge=D_J on 6 integer Phi all J; S(M)^T diag(m_J) S(adj(M)^T)=(det M)^3 diag(m_J) on 24 integer M incl. singular, plus S(B^{-1})^T diag(m_J) S(B^T)=diag(m_J) on 6 invertible B; H_{P(MX)}=(det M)^2 H_P(MX) on 18 random (P,M) incl. singular M (verify_koszul_slice_radical_pairing_lemmas.py)",
+   "result": "All PASS; claim-062 covariance decomposes into three division-free finite identities, Lean-ready (claim-063 PROVEN_INFORMAL)",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }

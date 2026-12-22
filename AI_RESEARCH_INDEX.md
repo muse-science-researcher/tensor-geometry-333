@@ -379,6 +379,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   structural; coefficients mix, only the pairing is a
   scalar multiple. Script:
   verify_koszul_slice_radical_apolar_pairing.py PASS.
+  Division-free pairing lemmas (claim-063, PROVEN_INFORMAL):
+  m_J[t^J](v_0^v_1^v_2)=D_J; S(M)^T diag(m_J) S(adj(M)^T)
+  =(det M)^3 diag(m_J) for S(M)_{J,K}=[X^J](MX)^K, singular
+  M included, giving S(B^{-1})^T diag(m_J) S(B^T)=diag(m_J);
+  H_{P(MX)}=(det M)^2 H_P(MX). Claim-062 covariance is
+  three finite identities over any commutative ring,
+  Lean-ready. Script:
+  verify_koszul_slice_radical_pairing_lemmas.py PASS.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
