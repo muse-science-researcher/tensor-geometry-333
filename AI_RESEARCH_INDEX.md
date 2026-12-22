@@ -328,6 +328,18 @@ independent replay of Ivanov's R≥21 Lean formalisation
   ansatz imposed only weights + S3 x S3 characters;
   both vanish on symmetric / zero-row / additive Phi.
   Script: verify_koszul_slice_radical_naturality.py PASS.
+  Hessian formula (claim-057, PROVEN_INFORMAL): the
+  second radical direction is the Hessian determinant
+  of the degree-6 cubic F(X) = sum_J c_J X^J. The Gram
+  matrix obeys sum_{I,J} G_IJ/(m_I m_J) X^I Y^J =
+  -F(X x Y), so G c = 0 and G h = 0 (h = Hessian
+  coefficients) are identities for an arbitrary
+  ternary cubic, verified exactly in its 10 generic
+  coefficients; Omega_18,D = -Omega_18,E and generic
+  independence from the degree-6 line hold (witness
+  F = -X0X1X2 + X2^3, H = -2X0X1X2 - 6X2^3). This is
+  the degree-18 formula of claim-054/055 in closed
+  form and explains its (det A det B)^7 covariance.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

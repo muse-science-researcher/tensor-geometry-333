@@ -545,6 +545,14 @@
    "novelty": "New here; exact checks here (verify_koszul_slice_radical_naturality.py PASS)",
    "scope": "Exact-arithmetic sampled checks, not a structural proof of naturality or of the degree-18 identity. Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
    "date": "2026-12-22"
+  },
+  {
+   "id": "claim-057",
+   "statement": "Hessian formula for the second radical direction: let F(X)=sum_J c_J X^J be the ternary cubic whose coefficients are the degree-6 radical formula of claim-051/053, and H(X)=det(d^2F/dX_i dX_j) its Hessian determinant, H=sum_J h_J X^J. Then G h = 0 and Omega_18=sum_J h_J D_J lies in the radical, generically independent of the degree-6 direction (witness F=-X0X1X2+X2^3, H=-2X0X1X2-6X2^3), with Omega_18,D=-Omega_18,E. Mechanism: the Gram matrix has the generating identity sum_{I,J} G_IJ/(m_I m_J) X^I Y^J = -F(X x Y) (m_J multiplicity factorials; cofactor expansion of the determinant of the six row generating vectors), so G c=0 and G h=0 reduce to polynomial identities for an arbitrary ternary cubic F, verified exactly in its 10 generic coefficients. This gives the degree-18 formula of claim-054/055 in closed form (Hessian of the degree-6 formula) and explains its GL covariance Omega_18 -> (det A det B)^7 Omega_18 via F -> (det A)^2 (det B)^3 F(B^{-1}X) and the Hessian transformation law. Equality with the explicit 570-term coefficients of claim-055 not yet checked coefficientwise; both span the same 2-dimensional radical generically, so they agree up to the degree-6 line and scale.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; relayed from an external collaborator, independently re-derived and checked (verify_koszul_slice_radical_hessian.py)",
+   "scope": "Characteristic 0. Exact polynomial identity in 10 generic cubic coefficients (no sampling) plus generating identity, G h=0, transpose identity on 8 exact integer examples and the witness. Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+   "date": "2026-12-22"
   }
  ]
 }

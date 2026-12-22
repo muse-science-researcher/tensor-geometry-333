@@ -1559,3 +1559,41 @@ checked); not Lean-formalised. Does not exclude r = 22.
 Next: the second radical direction (degree 18, a
 higher-irrep degree-12 sector, or the degree-24 Pfaffian
 formula), or Lean formalisation of this proof.
+
+### Hessian formula for the second radical direction (claim-057)
+
+The degree-18 formula of claim-054/055 has a closed form.
+Let `F(X) = sum_J c_J X^J` be the ternary cubic whose
+coefficients are the degree-6 radical formula
+(claim-051/053), and let `H(X) = det(d^2 F / dX_i dX_j)` be
+its Hessian determinant, `H = sum_J h_J X^J`. Then
+`G h = 0`, `Omega_18 = sum_J h_J D_J` lies in the radical,
+`Omega_18,D = -Omega_18,E`, and `h` is generically
+independent of `c` (witness `F = -X0X1X2 + X2^3`,
+`H = -2X0X1X2 - 6X2^3`).
+
+Mechanism: with `m_J` the product of multiplicity factorials
+of `J`, the Gram matrix has the generating identity
+
+    sum_{I,J} G_IJ/(m_I m_J) X^I Y^J = -F(X x Y),
+
+by cofactor expansion of the determinant of the six row
+generating vectors `v_i(X), v_i(Y)`: each row must contribute
+two distinct columns, the missed column per row forms a
+transversal, and the column pair contributes a component of
+`X x Y`. Hence `G c = 0` and `G h = 0` reduce to polynomial
+identities for an arbitrary ternary cubic `F`, verified
+exactly in its 10 generic coefficients
+(`verify_koszul_slice_radical_hessian.py`, no sampling; the
+generating identity, `G h = 0` and the transpose identity
+also checked on exact integer examples). The GL covariance
+`Omega_18 -> (det A det B)^7 Omega_18` of claim-056 follows
+from `F -> (det A)^2 (det B)^3 F(B^{-1} X)` and the Hessian
+transformation law.
+
+Status: PROVEN_INFORMAL (relayed construction, independently
+re-derived and checked); not Lean-formalised. Coefficientwise
+equality with the 570-term formula of claim-055 is unchecked;
+both span the same generic 2-dimensional radical, so they
+agree up to the degree-6 line and scale. Does not exclude
+r = 22.

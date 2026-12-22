@@ -251,6 +251,12 @@
    "method": "Exact rational evaluation of claim-051/055 formulas under random integer GL_3xGL_3 actions and on symmetric/zero-row/additive Phi (verify_koszul_slice_radical_naturality.py)",
    "result": "Omega_6 scales by (det A det B)^3 and Omega_18 by (det A det B)^7 exactly on 4 samples; both vanish on the three degenerate families (3 samples each). PASS (claim-056 VERIFIED_COMPUTATIONAL)",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-radical-hessian-20261222",
+   "method": "Exact polynomial arithmetic in the 10 generic coefficients of a ternary cubic: G defined by sum G_IJ/(m_I m_J) X^I Y^J=-F(X x Y), h from Hessian determinant; check G c=0, G h=0 identically; generating identity vs actual Gram matrix, transpose identity, witness independence on exact integer examples (verify_koszul_slice_radical_hessian.py)",
+   "result": "All PASS; second radical direction is the Hessian of the degree-6 cubic F (claim-057 PROVEN_INFORMAL)",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }
