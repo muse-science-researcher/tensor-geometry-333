@@ -227,6 +227,12 @@
    "method": "Degree-12 bracket-pair ansatz for radical coefficients c_J with transpose parity eps=+-1 and S3xS3 character equivariance (signed-orbit reduction 35700 -> 922-1096 unknowns), equations Omega_D=eps Omega_E sampled at 80 generic Phi mod 1000003, nullspace evaluation at 3 fresh Phi (verify_koszul_slice_radical_degree12.py)",
    "result": "All 4 character sectors x both parities: ranks 643-791, nullities 278-305, fresh Omega values lie in claim-051 canonical degree-6 line only (rank<=1, adjoining degree-6 Omega no increase); nonzero only in (0,0,-1),(1,1,-1),(1,1,+1). No character-sector degree-12 formula for second radical direction (claim-052 VERIFIED_COMPUTATIONAL)",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-radical-degree6-proof-20261222",
+   "method": "Line-by-line check of relayed hand proof of Omega_D=-Omega_E and G c=0 (cofactor identity + permutation decomposition; D_J wedge E_L=0 via generating-curve relation), plus exact rational checks (verify_koszul_slice_radical_proof.py)",
+   "result": "Proof valid in characteristic 0; script PASS on 15 exact examples including degenerate inputs; witness 8x8 principal minor 5308416; rank G<=8 for all Phi, =8 generically (claim-053 PROVEN_INFORMAL)",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }

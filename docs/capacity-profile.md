@@ -1516,3 +1516,46 @@ lifts for generic S.  Status: PROVEN_INFORMAL; not
 Lean-formalised.  Does not exclude r = 22.  Next: an
 explicit construction of W, or residual-<=8
 classification beyond the fixed middle.
+
+### Structural proof of the degree-6 radical identities (claim-053)
+
+The identities behind claim-051 now have a hand proof in
+characteristic 0 (full text: `radical-degree6-proof.md` in this
+directory, in Japanese with a beginner-facing introduction;
+exact-arithmetic checks in
+`verify_koszul_slice_radical_proof.py`, PASS on 15 examples
+including degenerate inputs):
+
+- Signed complementary minors `C_Phi(x,y,z)` (sign of the
+  9-position ordering times the bracket of the complementary
+  six positions) satisfy `sum_z C_Phi(x,y,z) phi_z = 0` by
+  cofactor expansion of a determinant with a repeated row.
+- Writing `6 Omega_D` as a sum `A_pi` over the six column
+  permutations, transposition sends `A_pi` to
+  `-sgn(pi) A_{pi^{-1}}`; in `Omega_D + Omega_E` only the
+  three transpositions survive, and each vanishes by the
+  cofactor identity summed over its fixed position. Hence
+  `Omega_D = -Omega_E` for arbitrary `Phi`.
+- `D_J wedge E_L = 0` for all `J, L`: the row generating
+  vectors `v_i(t)` and column generating vectors `w_j(s)`
+  obey `sum_i s_i v_i(t) = sum_j t_j w_j(s)`, one linear
+  relation among six vectors in the 6-dimensional `V`, so
+  their wedge vanishes; comparing coefficients gives the
+  claim. Hence `(G c)_J = vol(D_J wedge Omega_D) =
+  -vol(D_J wedge Omega_E) = 0`.
+- Therefore `rank G <= 8` for every `Phi` (alternating
+  10x10 matrix with a generically nonzero kernel vector,
+  so rank <= 9 over the function field and <= 8 by parity;
+  all 9-minors vanish identically), answering the a priori
+  rank question left open in claim-050. An explicit witness
+  has `c_012 = -1`, `c_222 = 1`,
+  `Omega_D = 7e013 - e034 - e125` and an 8x8 principal
+  minor `5308416`, so `rank G = 8` generically and the
+  radical is 2-dimensional there, one direction being the
+  degree-6 line.
+
+Status: PROVEN_INFORMAL (relayed hand proof, independently
+checked); not Lean-formalised. Does not exclude r = 22.
+Next: the second radical direction (degree 18, a
+higher-irrep degree-12 sector, or the degree-24 Pfaffian
+formula), or Lean formalisation of this proof.

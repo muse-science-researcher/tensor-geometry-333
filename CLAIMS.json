@@ -513,6 +513,14 @@
    "novelty": "New here; excludes the character sectors at invariant degree 12 for the second radical direction, narrowing claim-051's degree 12/18 alternative",
    "scope": "verify_koszul_slice_radical_degree12.py PASS (mod 1000003; 80 sampled generic Phi per sector, ranks saturated vs 160 samples in exploration; basis verified A x=0; fresh evaluation at 3 generic Phi, Omega rank <=1 and adjoining degree-6 Omega does not raise rank). Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
    "date": "2026-12-22"
+  },
+  {
+   "id": "claim-053",
+   "statement": "Structural proof of the degree-6 radical identities (claim-051) in characteristic 0: for arbitrary Phi, Omega_D = -Omega_E and G c = 0, where c is the degree-6 bracket formula and G the Gram matrix of the D_J. Proof: signed complementary minors C_Phi(x,y,z) satisfy sum_z C_Phi(x,y,z) phi_z = 0 (cofactor expansion); writing 6 Omega_D as a sum over the six column permutations A_pi, transposition sends A_pi to -sgn(pi) A_{pi^{-1}}, so only the three transpositions survive in Omega_D+Omega_E, and each vanishes by the cofactor identity at its fixed position. Separately D_J wedge E_L = 0 for all J,L, because the row generating vectors v_i(t) and column generating vectors w_j(s) obey sum_i s_i v_i(t) = sum_j t_j w_j(s), a linear relation among six vectors in the 6-dimensional V; hence (Gc)_J = vol(D_J wedge Omega_D) = -vol(D_J wedge Omega_E) = 0. Consequently rank G <= 8 for every Phi (alternating 10x10, generically nonzero kernel vector c, so rank <= 9 over the function field, hence <= 8 by parity, and all 9-minors vanish identically), and rank G = 8 on a nonempty Zariski open set (explicit witness with 8x8 principal minor 5308416, c_012=-1, c_222=1, Omega_D = 7e013 - e034 - e125). This closes the structural-proof gap left in claim-051 and explains a priori why rank G <= 8 (open in claim-050).",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; hand proof relayed from an external collaborator, independently checked line by line and by exact computation (verify_koszul_slice_radical_proof.py)",
+   "scope": "Characteristic 0 (division by 6 and by multiplicity factorials). Full proof in docs/radical-degree6-proof.md (Japanese, beginner-facing) with exact-arithmetic checks on 15 examples including degenerate inputs. Necessary-condition exploration only; does not exclude r=22. Not Lean-formalised.",
+   "date": "2026-12-22"
   }
  ]
 }

@@ -283,7 +283,21 @@ independent replay of Ivanov's R≥21 Lean formalisation
   sectors x both transpose parities evaluate into
   the canonical line only); degree 18, a
   higher-irrep degree-12 sector, or the Pfaffian
-  formula remain; structural proof open.
+  formula remain.
+  Structural proof (claim-053, PROVEN_INFORMAL):
+  Omega_D = -Omega_E and G c = 0 for arbitrary Phi
+  in characteristic 0. Signed complementary minors
+  obey sum_z C(x,y,z) phi_z = 0; decomposing
+  6 Omega_D over the six column permutations, only
+  the three transpositions survive transposition,
+  and each vanishes at its fixed position by the
+  cofactor identity. Also D_J wedge E_L = 0 (row
+  and column generating curves obey one linear
+  relation), giving G c = 0 directly. Hence
+  rank G <= 8 for every Phi, = 8 generically
+  (witness minor 5308416). Full proof:
+  docs/radical-degree6-proof.md; exact checks:
+  verify_koszul_slice_radical_proof.py.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
