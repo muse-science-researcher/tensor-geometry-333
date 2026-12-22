@@ -585,6 +585,14 @@
    "novelty": "New here; proof in verify_koszul_slice_radical_determinant_form.py docstring, exact checks PASS",
    "scope": "Coefficient identity characteristic-free; Hessian statements characteristic 0. Exact integer/rational checks: determinant form 8 Phi x 4 (s,t), degenerate families 4 samples each, zero column all j0, covariance 6 integer (Phi,A,B,X). Not Lean-formalised. Does not exclude r=22.",
    "date": "2026-12-23"
+  },
+  {
+   "id": "claim-062",
+   "statement": "Apolar pairing form of the radical covariance: with v_i(t)=sum_j t_j phi_ij, D~(t)=v_0(t)^v_1(t)^v_2(t)=sum_J t^J D_J/m_J (m_J multiplicity factorials), and for any ternary cubic P=sum p_J X^J, Omega_P:=P(d/dt)D~(t)|_0=sum_J p_J D_J; P=F gives Omega_6, P=Hessian cubic gives Omega_h. For Phi'_ij=sum A_ik B_jl Phi_kl, D~'(t)=(det A)D~(B^T t), and if P'(X)=lambda P(B^{-1}X) then Omega_{P'}=lambda(det A)Omega_P -- coefficient vectors mix under B^{-1}, only the pairing is a scalar multiple. With claim-061 lambda_F=(det A)^2(det B)^3, lambda_H=(det A)^6(det B)^7 this gives Omega_6'=(det A det B)^3 Omega_6, Omega_h'=(det A det B)^7 Omega_h structurally (claim-056 sampled). Relayed from a board collaborator, independently re-derived and checked.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; proof in verify_koszul_slice_radical_apolar_pairing.py docstring, exact checks PASS",
+   "scope": "Characteristic 0. Exact rational checks: generating identity and apolar extraction 6 Phi, D~ transformation and general-P covariance and F/H multipliers 6 integer (Phi,A,B), coefficient mixing c' not a scalar multiple of c occurs. Finite coefficient identity, Lean-ready; not Lean-formalised. Does not exclude r=22.",
+   "date": "2026-12-23"
   }
  ]
 }

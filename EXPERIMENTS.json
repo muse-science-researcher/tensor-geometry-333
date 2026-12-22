@@ -281,6 +281,12 @@
    "method": "Exact checks of F(s x t)=det[phi_0(s),phi_0(t),phi_1(s),phi_1(t),phi_2(s),phi_2(t)] on 8 integer Phi; c=h=Omega=0 on symmetric/additive/zero-row Phi; zero-column support F=c X_{j0}^3 with c!=0 occurring; F/Hessian GL covariance on 6 integer (Phi,A,B,X) (verify_koszul_slice_radical_determinant_form.py)",
    "result": "All PASS; determinant form proven informally, degenerate vanishing structural, covariance structural (claim-061 PROVEN_INFORMAL)",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-radical-apolar-pairing-20261223",
+   "method": "Exact rational checks of D~(t)=sum t^J D_J/m_J and Omega_P=sum p_J D_J (random P, F, H) on 6 integer Phi; D~'(t)=(det A)D~(B^T t), general-P pairing covariance Omega_{P(B^{-1}.)}=(det A)Omega_P, and Omega_6/Omega_h multipliers (det A det B)^3/^7 on 6 integer (Phi,A,B); c' not a scalar multiple of c (verify_koszul_slice_radical_apolar_pairing.py)",
+   "result": "All PASS; apolar pairing covariance proven informally, claim-056 multipliers structural (claim-062 PROVEN_INFORMAL)",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }

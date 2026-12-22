@@ -370,6 +370,15 @@ independent replay of Ivanov's R≥21 Lean formalisation
   zero column gives F=c X_{j0}^3, h=Omega_6=0, and
   F/Hessian GL covariance is structural. Script:
   verify_koszul_slice_radical_determinant_form.py PASS.
+  Apolar pairing (claim-062, PROVEN_INFORMAL):
+  D~(t)=v_0(t)^v_1(t)^v_2(t)=sum_J t^J D_J/m_J and
+  Omega_P=P(d/dt)D~(t)|_0=sum_J p_J D_J for any cubic P;
+  D~'(t)=(det A)D~(B^T t) and P'=lambda P(B^{-1}.)
+  give Omega_{P'}=lambda(det A)Omega_P, so the
+  Omega_6/Omega_h multipliers (det A det B)^3/^7 are
+  structural; coefficients mix, only the pairing is a
+  scalar multiple. Script:
+  verify_koszul_slice_radical_apolar_pairing.py PASS.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
