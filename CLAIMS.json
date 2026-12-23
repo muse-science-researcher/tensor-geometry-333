@@ -657,6 +657,14 @@
    "novelty": "New here; relayed counterexample, exact rational verification in verify_koszul_direction0_kernel_proof.py (common factor 36, coprime 33, rotated 26)",
    "scope": "Characteristic 0, generic S; supersedes claim-045 type phrasing only, not its sampled values; not Lean-formalised.",
    "date": "2026-12-23"
+  },
+  {
+   "id": "claim-071",
+   "statement": "Four-entry perturbations at the deepest coordinate point restore bound 9 for 5 of the 12 remaining types, but 7 types still need a fifth entry: for each of the 12 GE9_generic types that restored 0/1632 under three-entry perturbations (claim-068), at its argmin dropping coordinate killed set s (claim-065), all C(18,4)=3060 quadruples of Grassmannian-chart entries with value patterns (1,1,1,1) and (1,-1,2,-2) (6120 configurations per type, 73440 total; p=2 Koszul ranks in three directions plus p=3 reversal dual, batched float SVD with gap check, restoring/borderline rechecked mod 1009) were evaluated. Restoring rank>=81: (015,048) and (048,037) 84/6120 each (max 83), (015,046) 8/6120 (max 81), (013,048) and (048,013) 2/6120 each (max 81), patterns splitting evenly in every case (total 180/73440). The remaining 7 types -- (015,015), (015,018), (037,037), (037,046), (037,048), (048,015), (048,048) -- restore 0/6120 with census max rank <=80, so at the argmin point they need at least five chart entries moved at the tested value patterns.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; four-entry census extending claim-068",
+   "scope": "Argmin coordinate point per type only; value patterns tested only (1,1,1,1) and (1,-1,2,-2), not every value quadruple; ranks by float SVD with gap check plus mod-1009 recheck of restoring/borderline configurations. Dimension of the full special-S locus still undecided. Does not exclude r=22; not Lean-formalised.",
+   "date": "2026-12-23"
   }
  ]
 }

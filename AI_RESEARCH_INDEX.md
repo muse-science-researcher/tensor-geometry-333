@@ -444,6 +444,15 @@ independent replay of Ivanov's R≥21 Lean formalisation
   phrasing superseded (claim-070): same (3,1,1) gives
   33 and 36; correct invariants are c and D. Proof:
   docs/direction0-kernel-proof.md.
+  Four-entry perturbations at argmin S (claim-071,
+  VERIFIED_COMPUTATIONAL): all 3060 chart-entry
+  quadruples x patterns (1,1,1,1),(1,-1,2,-2) for the
+  12 types left by claim-068 restore bound 9 for
+  (015,048)/(048,037) 84/6120 each, (015,046) 8,
+  (013,048)/(048,013) 2 each; remaining 7 types
+  0/6120, census max rank <=80, so >=5 entries must
+  move at tested patterns. Script:
+  verify_koszul_residual8_four_entry_perturbation.py.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

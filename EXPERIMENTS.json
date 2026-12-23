@@ -329,6 +329,12 @@
    "method": "Audited relayed hand proof (Im Theta=ker delta, dim ker=10m+dim ker(M:P_3^m->P_4^2), rank/gcd classification of 2xm linear matrix, skew-S genericity witness) and reran verify_koszul_direction0_kernel_proof.py exact rational checks (q/Theta ranks, block determinants 1/3/4/9, delta Theta=0, 9 kernel cases)",
    "result": "PASS (after sympy .rank() API patch); kernel table 0/10/20/26/33/36/45 by (m,c,D); (m,a,b) counterexample 33 vs 36 at (3,1,1) (claim-069/070 PROVEN_INFORMAL)",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-residual8-four-entry-perturbation-20261223",
+   "method": "12 remaining GE9 types (claim-068 non-restoring) x argmin dropping coordinate S x all 3060 chart-entry quadruples x value patterns (1,1,1,1),(1,-1,2,-2): p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_four_entry_perturbation.py, 3-process pool)",
+   "result": "180/73440 configurations restore rank>=81: (015,048)/(048,037) 84 each (max 83), (015,046) 8, (013,048)/(048,013) 2 each; remaining 7 types restore 0/6120, census max rank <=80, so >=5 entries must move at tested patterns (claim-071, VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }
