@@ -417,6 +417,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   other 16 types never restore along an axis
   (max rank <=79). Script:
   verify_koszul_residual8_axis_perturbation.py.
+  Two-entry perturbations at argmin S (claim-067,
+  VERIFIED_COMPUTATIONAL): all 153 chart-entry pairs x
+  ratios {1,-1,2} at each type's argmin dropping
+  coordinate point restore bound 9 only for (036,012)
+  (384/459, max rank 88); other 18 types 0/459, census
+  max rank <=77, so >=3 entries must move at tested
+  ratios. Script:
+  verify_koszul_residual8_two_entry_perturbation.py.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

@@ -311,6 +311,12 @@
    "method": "19 GE9 types x 1588 dropping coordinate S x 18 single-entry chart-axis perturbations: p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_axis_perturbation.py)",
    "result": "756/28584 axis directions restore rank>=81, all in (036,012) 720 + (012,048)/(048,036) 18 each; other 16 types max rank<=79 along every axis; locus contains all axes through 1480/1588 dropping coordinate points (claim-066, VERIFIED_COMPUTATIONAL)",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-residual8-two-entry-perturbation-20261223",
+   "method": "19 GE9 types x argmin dropping coordinate S x all 153 chart-entry pairs x ratios {1,-1,2}: p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_two_entry_perturbation.py)",
+   "result": "384/8721 configurations restore rank>=81, all in type (036,012) (384/459, 128 per ratio, max rank 88); other 18 types restore 0/459 each with census max rank <=77, so at the argmin point at least three chart entries must move (tested ratios) to escape the special-S locus (claim-067, VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

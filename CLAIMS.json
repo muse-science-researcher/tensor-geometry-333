@@ -625,6 +625,14 @@
    "novelty": "New here; axis census extending claim-065",
    "scope": "Axis directions in the coordinate chart at dropping coordinate S only; ranks by float SVD with gap check plus mod-1009 recheck of restoring/borderline configurations (rank>=81 mod 1009 certifies char-0 restoration; non-restoration upper bounds are computational, not exact-rational for every configuration). Dimension of the full special-S locus still undecided. Does not exclude r=22; not Lean-formalised.",
    "date": "2026-12-23"
+  },
+  {
+   "id": "claim-067",
+   "statement": "Two-entry perturbations at the deepest coordinate point do not escape the special-S locus (except one type): for each of the 19 GE9_generic types, at its argmin dropping coordinate killed set s (claim-065; base max Koszul rank 46..76), all C(18,2)=153 pairs of Grassmannian-chart entries with values (1,ratio), ratio in {1,-1,2} (459 configurations per type, 8721 total; p=2 Koszul ranks in three directions plus p=3 reversal dual, batched float SVD with singular-value gap check, restoring/borderline rechecked mod 1009) were evaluated. For 18 of 19 types no configuration restores rank>=81 (bound 9); the maximum rank over the census is <=77. The exception is (036,012) (argmin s=013, base max rank 76), where 384/459 restore (128 per ratio, max rank 88). Hence at the argmin coordinate point, escaping the special-S locus needs at least three chart entries moved at the tested ratios for 18 types, one more than the axis census (claim-066) required.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; two-entry census extending claim-066",
+   "scope": "Argmin coordinate point per type only (not all 1588 dropping points); entry-value ratios tested only {1,-1,2}, not every ratio; ranks by float SVD with gap check plus mod-1009 recheck of restoring/borderline configurations (rank>=81 mod 1009 certifies char-0 restoration; non-restoration upper bounds are computational). Dimension of the full special-S locus still undecided. Does not exclude r=22; not Lean-formalised.",
+   "date": "2026-12-23"
   }
  ]
 }
