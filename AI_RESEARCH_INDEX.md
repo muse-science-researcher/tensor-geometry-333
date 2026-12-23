@@ -473,6 +473,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   45+26+10=81; non-opposite maximal types 312/231
   bounded by block counts plus one output-row
   relation. Proof: docs/beta-flag-proofs.md.
+  Six-entry perturbations at argmin S (claim-075,
+  VERIFIED_COMPUTATIONAL): all 18564 chart-entry
+  sextuples x patterns (1,1,1,1,1,1),(1,-1,2,-2,3,-3)
+  for the last 2 types restore bound 9 in 344/37128
+  each (max 82, identical pattern split 166/178);
+  threshold exactly 6 at tested patterns, perturbation
+  ladder closed. Script:
+  verify_koszul_residual8_six_entry_perturbation.py.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

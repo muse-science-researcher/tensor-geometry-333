@@ -347,6 +347,12 @@
    "method": "Audited relayed proofs (beta uniqueness via orbit sums + one shear + Pluecker straightening identity 24c18=h+2Bc; flag corollary hand proof via block decomposition 45+26+10=81 and non-opposite block bounds with output-row relations); reran verify_koszul_slice_radical_beta_certificate.py exact rational certificate",
    "result": "Certificate PASS, row-reduced forms match proof text; claim-073/074 PROVEN_INFORMAL",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-residual8-six-entry-perturbation-20261223",
+   "method": "2 remaining GE9 types (claim-072 non-restoring) x argmin dropping coordinate S x all 18564 chart-entry sextuples x value patterns (1,1,1,1,1,1),(1,-1,2,-2,3,-3): p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_six_entry_perturbation.py, 3-process pool; first run lost to a runtime restart, rerun sharded with checkpoints, then final script rerun)",
+   "result": "688/74256 configurations restore rank>=81: (037,048) and (048,015) 344/37128 each, max 82, identical pattern split 166/178; entry-count threshold exactly 6 at tested patterns, perturbation ladder closed (claim-075, VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

@@ -689,6 +689,14 @@
    "novelty": "New here; relayed hand proof, independently audited (block arithmetic and relation arguments checked)",
    "scope": "Characteristic 0; flags only (not general coordinate T,Y of claim-064); generic S for the 9 direction, all S for <=8; does not exclude r=22; not Lean-formalised.",
    "date": "2026-12-23"
+  },
+  {
+   "id": "claim-075",
+   "statement": "Six-entry perturbations at the deepest coordinate point restore bound 9 for the last 2 types, closing the perturbation ladder: for (037,048) and (048,015), the GE9_generic types that restored 0/17136 under five-entry perturbations (claim-072), at each type's argmin dropping coordinate killed set s (claim-065), all C(18,6)=18564 sextuples of Grassmannian-chart entries with value patterns (1,1,1,1,1,1) and (1,-1,2,-2,3,-3) (37128 configurations per type, 74256 total; p=2 Koszul ranks in three directions plus p=3 reversal dual, batched float SVD with gap check, restoring/borderline rechecked mod 1009) were evaluated. Each type restores rank>=81 in 344/37128 configurations (max 82; 286 at rank 81, 58 at rank 82; patterns 166 all-ones, 178 alternating -- identical counts for the two types, which are transpose duals). With claim-072, the entry-count threshold at the argmin point for these types is exactly six at the tested patterns, and every GE9_generic type restores bound 9 by moving at most six chart entries from its argmin coordinate point at the tested patterns.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; six-entry census closing the ladder of claim-065..072",
+   "scope": "Argmin coordinate point per type only; value patterns tested only (1,1,1,1,1,1) and (1,-1,2,-2,3,-3), not every value sextuple; ranks by float SVD with gap check plus mod-1009 recheck of restoring/borderline configurations. Dimension of the full special-S locus still undecided. Does not exclude r=22; not Lean-formalised.",
+   "date": "2026-12-23"
   }
  ]
 }
