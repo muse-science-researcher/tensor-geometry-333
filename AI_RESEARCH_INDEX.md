@@ -527,6 +527,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   degree<=1 kernel dims [10,156,130,90,78-83,130-182].
   Zero-row (1629) and (4,1,1) (900) supports uncertified.
   Script: verify_koszul_residual8_column_pair_certificate.py.
+  (4,1,1) certificate (claim-081, PROVEN_INFORMAL): the 900
+  row-count (4,1,1) supports lie in 108 coarse families (heavy
+  row arbitrary + 2 singleton entries); 10 exact polynomial
+  kernel vectors per family and direction (degrees
+  [1,1,3,1,2,3]), so rank <=80 at every parameter point.
+  With claim-080, 11445/13074 non-spread supports certified;
+  zero-row 1629 remain (direction 5 needs degree >=4).
+  Script: verify_koszul_residual8_411_certificate.py.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
