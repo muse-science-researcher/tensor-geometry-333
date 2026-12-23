@@ -335,6 +335,12 @@
    "method": "12 remaining GE9 types (claim-068 non-restoring) x argmin dropping coordinate S x all 3060 chart-entry quadruples x value patterns (1,1,1,1),(1,-1,2,-2): p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_four_entry_perturbation.py, 3-process pool)",
    "result": "180/73440 configurations restore rank>=81: (015,048)/(048,037) 84 each (max 83), (015,046) 8, (013,048)/(048,013) 2 each; remaining 7 types restore 0/6120, census max rank <=80, so >=5 entries must move at tested patterns (claim-071, VERIFIED_COMPUTATIONAL)",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-residual8-five-entry-perturbation-20261223",
+   "method": "7 remaining GE9 types (claim-071 non-restoring) x argmin dropping coordinate S x all 8568 chart-entry quintuples x value patterns (1,1,1,1,1),(1,-1,2,-2,3): p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_five_entry_perturbation.py, 3-process pool)",
+   "result": "636/119952 configurations restore rank>=81: (048,048) 588 (max 83), (015,015)/(037,037) 16 each (max 81), (015,018)/(037,046) 8 each (max 81); remaining 2 types (037,048)/(048,015) restore 0/17136, census max rank 80, so >=6 entries must move at tested patterns (claim-072, VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

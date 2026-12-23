@@ -453,6 +453,15 @@ independent replay of Ivanov's R≥21 Lean formalisation
   0/6120, census max rank <=80, so >=5 entries must
   move at tested patterns. Script:
   verify_koszul_residual8_four_entry_perturbation.py.
+  Five-entry perturbations at argmin S (claim-072,
+  VERIFIED_COMPUTATIONAL): all 8568 chart-entry
+  quintuples x patterns (1,1,1,1,1),(1,-1,2,-2,3) for
+  the 7 types left by claim-071 restore bound 9 for
+  (048,048) 588/17136, (015,015)/(037,037) 16 each,
+  (015,018)/(037,046) 8 each; remaining 2 types
+  (037,048)/(048,015) 0/17136, census max rank 80, so
+  >=6 entries must move at tested patterns. Script:
+  verify_koszul_residual8_five_entry_perturbation.py.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
