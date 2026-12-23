@@ -365,6 +365,12 @@
    "method": "Fix each of 18564 six-entry supports at argmin S for type (037,048) (dual type identical, checked) and evaluate 4 seeded random nonzero value vectors in -9..9 (74256 configurations, SVD+gap, rank>=80 mod-1009 recheck); recompute claim-075 two-pattern restoring support set in same script (verify_koszul_residual8_six_entry_random_values.py, 3-shard checkpoints after a runtime restart lost the first run; aggregate PASS)",
    "result": "Non-spread supports 0/52296 restoring; spread 710/21960 (590 rank81, 120 rank82); random restoring support set = 178 elements, exactly the claim-075 pattern-restoring set (claim-077, VERIFIED_COMPUTATIONAL). Identical vanishing on non-spread supports not proved.",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-residual8-column-pair-families-20261224",
+   "method": "Recompute >>123 support case split; seeded random evaluation (20 trials/family, mod-1009 ranks) of 15 column-pair, 6 single-column and 3 zero-row linear families at argmin S; constant-kernel dimensions by float SVD for all pairs; degree<=1 polynomial kernel dimensions for pair (0,1) directions 0,3,4 by dense SVD of the 10920x1170 coefficient system (verify_koszul_residual8_column_pair_families.py, PASS)",
+   "result": "Non-spread 13074 = 10545 (<=4 cols) + 1629 (zero row) + 900 ((4,1,1)); column-pair generic max rank <=79, zero-row <=78, single untouched column 81 (cols 1-4) / 80 (col 0) / 79 (col 5); constant kernel dims [0,12,10,6,6,10]; degree<=1 kernel dims 10/90/78 in directions 0/3/4 for pair (0,1) (claim-078, VERIFIED_COMPUTATIONAL). Identical vanishing not proved.",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

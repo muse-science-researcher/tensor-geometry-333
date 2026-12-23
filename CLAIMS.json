@@ -713,6 +713,14 @@
    "novelty": "New here; generic-value refinement of claim-076",
    "scope": "Argmin coordinate point only; seeded random values, so identical vanishing of the 81-minors on non-spread supports is supported but not proved; float SVD with gap check plus mod-1009 recheck. Dimension of the full special-S locus still undecided. Does not exclude r=22; not Lean-formalised.",
    "date": "2026-12-24"
+  },
+  {
+   "id": "claim-078",
+   "statement": "Column-pair and zero-row families at the deepest GE9 type (037,048), argmin s=015: board post >>123 case split recomputed (non-spread supports 13074 = 10545 using <=4 columns + 1629 zero-row with >=5 columns + 900 row-count (4,1,1) with >=5 columns; the 2 claim-077 supports restoring in fewer than 4 trials restore in exactly 3 each, one 6-column, one 5-column). Seeded random evaluation (20 trials per family, ranks mod 1009): every column-pair family (2 untouched chart columns, arbitrary 3x4 block) has generic max Koszul rank <=79 (per-pair maxima 76-79), every zero-row family (one killed row of A identically zero, arbitrary 2x6 block) <=78, versus 83 for the full 3x6 block. Sharpness: exactly 1 untouched column gives generic max 81 for columns 1-4, 80 for column 0, 79 for column 5. Constant right-kernel dimensions of the 6 Koszul matrices are [0,12,10,6,6,10] for every column pair (14 in the last direction for pairs (1,2),(3,4)); for pair (0,1) the degree<=1 polynomial right-kernel spaces in directions 0,3,4 have dimensions 10,90,78 (float SVD).",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; family-level refinement of claim-077 following board post >>123",
+   "scope": "Argmin coordinate point only; seeded random evaluation and float SVD, so identical vanishing of the 81-minors on non-spread supports is supported but not proved; exact extraction of 10 polynomial kernel vectors per direction would certify the column-pair families. The 900 (4,1,1) supports and the family bounds remain open. Dimension of the full special-S locus still undecided. Does not exclude r=22; not Lean-formalised.",
+   "date": "2026-12-24"
   }
  ]
 }

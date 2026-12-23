@@ -497,6 +497,17 @@ independent replay of Ivanov's R≥21 Lean formalisation
   claim-075 pattern-restoring supports. Identical vanishing
   on non-spread supports supported, not proved. Script:
   verify_koszul_residual8_six_entry_random_values.py.
+  Column-pair / zero-row families (claim-078,
+  VERIFIED_COMPUTATIONAL): non-spread supports split as
+  13074 = 10545 (<=4 columns) + 1629 (zero row, >=5 columns)
+  + 900 (row counts (4,1,1), >=5 columns); seeded generic
+  max Koszul rank <=79 on every column-pair family and <=78
+  on every zero-row family (full block 83); one untouched
+  column gives 81 for columns 1-4, 80/79 for columns 0/5.
+  Constant kernel dims [0,12,10,6,6,10] per pair; degree<=1
+  polynomial kernel dims 10/90/78 in directions 0/3/4 for
+  pair (0,1). Identical vanishing still unproved. Script:
+  verify_koszul_residual8_column_pair_families.py.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
