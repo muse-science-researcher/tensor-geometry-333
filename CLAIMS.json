@@ -641,6 +641,22 @@
    "novelty": "New here; three-entry census extending claim-067",
    "scope": "Argmin coordinate point per type only; value patterns tested only (1,1,1) and (1,-1,2), not every value triple; ranks by float SVD with gap check plus mod-1009 recheck of restoring/borderline configurations. Dimension of the full special-S locus still undecided. Does not exclude r=22; not Lean-formalised.",
    "date": "2026-12-23"
+  },
+  {
+   "id": "claim-069",
+   "statement": "General proof and complete classification of the direction-0 kernel for fixed-image-line middle factor (proving claim-044's criterion and the 10m formula): characteristic 0, middle factor kills column 0, A=M_3/S with dim S=3, R = matrices supported in rows 1,2 identified with K^2 x K^3, U=Y cap R, m=dim U<=3, c=max_{0!=a in K^2} dim(U cap (Ka x K^3)), D = [K^2 x Kb subset U for some nonzero b]. For all S in a nonempty Zariski open set and simultaneously all Y: kernel dimension of direction-0 p=2 Koszul map is 0 (m=0), 10 (m=1), 20 (m=2,c<=1), 26 (m=2,c=2), 33 (m=3,c<=1,no D), 36 (m=3,c=2 or D), 45 (m=3,c=3); ranks 90/80/70/64/57/54/45. In particular rank<=80 iff Y cap R != 0. Proof: with B=Lambda^3 A, q(b)=b wedge v_0 wedge v_1 wedge v_2 in P_3 (v_j=sum_i x_i phi_ij), Theta(omega)_i=sum_j phi_ij wedge omega_j, delta(b)=sum_i x_i q(b_i): delta Theta=0, and for generic S q is surjective and Theta injective, so Im Theta = ker delta (both 45-dimensional); direction 0 is two copies of Theta followed by rho on coefficients, so its kernel is (Im Theta)^2 cap (B x U), and with M(x)=[u_1 x ... u_m x] for a basis of U, dim ker = 10m + dim ker(M:P_3^m -> P_4^2) exactly. The excess is classified by the rank of the 2xm linear matrix M: rank 1 iff c=m (excess 6 for m=2, 15 for m=3); rank 2, m=2 excess 0; rank 2, m=3 excess 3 or 6 according as the gcd g of the 2x2 minors has degree 0 or 1, and deg g=1 iff c=2 or D. Genericity by hand at S=skew-symmetric: q contains all cubes x^3 (polarisation gives surjectivity) and Theta splits into weight blocks with det(N^t N)=1,3,4,9. Full proof docs/direction0-kernel-proof.md; exact rational checks verify_koszul_direction0_kernel_proof.py (9 cases incl. rotated and common-factor types, PASS).",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; relayed general proof, independently audited line by line and script rerun (sympy rank API patched)",
+   "scope": "Characteristic 0; generic S (nonempty open set), all Y simultaneously; direction-0 p=2 only; special S, other directions open; does not exclude r=22; not Lean-formalised.",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "claim-070",
+   "statement": "Correction to claim-045's kernel-type classification: the type (m,a,b) (a/b = intersection dimensions of U=ker rho with the two coordinate K^3 summands) does NOT determine the direction-0 kernel dimension for arbitrary U. Counterexamples at generic S: M=[[x0,0,x1],[0,x0,x2]] (c=1 but D holds) has kernel dimension 36, while M=[[x0,x1,0],[0,x0,x1]] (c=1, no D) has 33, both with coordinate-row intersection dimensions (1,1), i.e. same (m,a,b)=(3,1,1); also U={(v,v): v in span(e0,e1)} has a=b=0 but c=2 and kernel dimension 26 at m=2. The correct invariants are c=max_a dim(U cap (Ka x K^3)) and the common-factor condition D (claim-069). Claim-045's measured table remains valid for the coordinate/random types actually sampled; its 'depends only on type (m,a,b)' phrasing is superseded.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; relayed counterexample, exact rational verification in verify_koszul_direction0_kernel_proof.py (common factor 36, coprime 33, rotated 26)",
+   "scope": "Characteristic 0, generic S; supersedes claim-045 type phrasing only, not its sampled values; not Lean-formalised.",
+   "date": "2026-12-23"
   }
  ]
 }

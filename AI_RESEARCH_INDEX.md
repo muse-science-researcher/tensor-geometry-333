@@ -433,6 +433,17 @@ independent replay of Ivanov's R≥21 Lean formalisation
   remaining 12 types 0/1632, census max rank <=80, so
   >=4 entries must move at tested patterns. Script:
   verify_koszul_residual8_three_entry_perturbation.py.
+  Direction-0 kernel proved (claim-069,
+  PROVEN_INFORMAL): for generic S and all Y, dim ker
+  = 10m + dim ker(M:P_3^m -> P_4^2), M the 2xm linear
+  matrix of U=Y cap R; full table by (m,c,D):
+  0/10/20/26/33/36/45, ranks 90/80/70/64/57/54/45,
+  so rank<=80 iff Y cap R != 0 (claim-044 proved).
+  Mechanism Im Theta = ker delta via q(b)=b wedge
+  v_0 wedge v_1 wedge v_2. Claim-045's (m,a,b) type
+  phrasing superseded (claim-070): same (3,1,1) gives
+  33 and 36; correct invariants are c and D. Proof:
+  docs/direction0-kernel-proof.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

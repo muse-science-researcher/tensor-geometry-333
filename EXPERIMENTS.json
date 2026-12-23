@@ -323,6 +323,12 @@
    "method": "19 GE9 types x argmin dropping coordinate S x all 816 chart-entry triples x value patterns (1,1,1),(1,-1,2): p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_three_entry_perturbation.py)",
    "result": "1737/31008 configurations restore rank>=81: (036,012) 1569/1632, (012,048)/(048,036) 12 each, (013,013)/(013,015)/(037,013)/(037,015) 36 each; remaining 12 types restore 0/1632, census max rank <=80, so >=4 entries must move at tested patterns (claim-068, VERIFIED_COMPUTATIONAL)",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-direction0-kernel-proof-20261223",
+   "method": "Audited relayed hand proof (Im Theta=ker delta, dim ker=10m+dim ker(M:P_3^m->P_4^2), rank/gcd classification of 2xm linear matrix, skew-S genericity witness) and reran verify_koszul_direction0_kernel_proof.py exact rational checks (q/Theta ranks, block determinants 1/3/4/9, delta Theta=0, 9 kernel cases)",
+   "result": "PASS (after sympy .rank() API patch); kernel table 0/10/20/26/33/36/45 by (m,c,D); (m,a,b) counterexample 33 vs 36 at (3,1,1) (claim-069/070 PROVEN_INFORMAL)",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }
