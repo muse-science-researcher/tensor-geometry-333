@@ -481,6 +481,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   threshold exactly 6 at tested patterns, perturbation
   ladder closed. Script:
   verify_koszul_residual8_six_entry_perturbation.py.
+  Restoring sextuples are exactly spread out (claim-076,
+  VERIFIED_COMPUTATIONAL): all 344 per type use all 3 killed
+  rows with counts (2,2,2)/(3,2,1) and 5-6 of 6 columns
+  (224 each column once, 120 one doubled/one empty); all 58
+  rank-82 use each column once; 178 distinct sextuples
+  (166 both patterns, 12 alternating only); baseline spread
+  sextuples 5490/18564. Script:
+  verify_koszul_residual8_six_entry_structure.py.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

@@ -353,6 +353,12 @@
    "method": "2 remaining GE9 types (claim-072 non-restoring) x argmin dropping coordinate S x all 18564 chart-entry sextuples x value patterns (1,1,1,1,1,1),(1,-1,2,-2,3,-3): p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_six_entry_perturbation.py, 3-process pool; first run lost to a runtime restart, rerun sharded with checkpoints, then final script rerun)",
    "result": "688/74256 configurations restore rank>=81: (037,048) and (048,015) 344/37128 each, max 82, identical pattern split 166/178; entry-count threshold exactly 6 at tested patterns, perturbation ladder closed (claim-075, VERIFIED_COMPUTATIONAL)",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-residual8-six-entry-structure-20261224",
+   "method": "Recompute claim-075 census (2 types x 18564 sextuples x 2 patterns, SVD+gap, mod-1009 recheck) and tabulate row/column count profiles of restoring configurations (verify_koszul_residual8_six_entry_structure.py, 2-process pool; first serial run timed out at 600s on second type and a restart lost one rerun, final script PASS)",
+   "result": "344 restoring per type, all with row counts (2,2,2)/(3,2,1) and 5-6 columns used (224 all-six-columns, 120 one doubled/one empty); all 58 rank-82 use each column once; 178 distinct sextuples (166 both patterns, 12 alternating only); baseline spread sextuples 5490/18564 (claim-076, VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

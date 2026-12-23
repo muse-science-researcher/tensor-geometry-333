@@ -697,6 +697,14 @@
    "novelty": "New here; six-entry census closing the ladder of claim-065..072",
    "scope": "Argmin coordinate point per type only; value patterns tested only (1,1,1,1,1,1) and (1,-1,2,-2,3,-3), not every value sextuple; ranks by float SVD with gap check plus mod-1009 recheck of restoring/borderline configurations. Dimension of the full special-S locus still undecided. Does not exclude r=22; not Lean-formalised.",
    "date": "2026-12-23"
+  },
+  {
+   "id": "claim-076",
+   "statement": "Structure of the restoring six-entry perturbations (claim-075 census recomputed): for (037,048) and (048,015) at their argmin dropping coordinate killed set s, with chart entries (r,c), r=0..2 indexing killed positions s[r] and c=0..5 the columns of the 9x6 matrix A, all 18564 sextuples x patterns (1,1,1,1,1,1),(1,-1,2,-2,3,-3) per type (float SVD with gap check, restoring/borderline rechecked mod 1009), the 344 restoring configurations per type are exactly spread out: every one uses all 3 killed rows with row counts (2,2,2) (100) or a permutation of (3,2,1) (244), never a row count >=4 or a missing row; and uses 5 or 6 of the 6 columns, column counts (1,1,1,1,1,1) (224) or (2,1,1,1,1,0) up to order (120), never a column count >=3 or <=4 columns. All 58 rank-82 configurations use each column exactly once (rank 81: 166 with 6 columns, 120 with 5). Restoring configurations come from 178 distinct sextuples, 166 restoring under both patterns and 12 only under the alternating pattern. Baseline: only 5490/18564 sextuples have row counts in {(2,2,2),(3,2,1)} with >=5 columns used. Identical counts for both types.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; structural refinement of claim-075",
+   "scope": "Argmin coordinate point per type only; two value patterns only, not every value sextuple; float SVD with gap check plus mod-1009 recheck. Dimension of the full special-S locus still undecided. Does not exclude r=22; not Lean-formalised.",
+   "date": "2026-12-24"
   }
  ]
 }
