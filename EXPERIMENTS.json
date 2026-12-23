@@ -371,6 +371,12 @@
    "method": "Recompute >>123 support case split; seeded random evaluation (20 trials/family, mod-1009 ranks) of 15 column-pair, 6 single-column and 3 zero-row linear families at argmin S; constant-kernel dimensions by float SVD for all pairs; degree<=1 polynomial kernel dimensions for pair (0,1) directions 0,3,4 by dense SVD of the 10920x1170 coefficient system (verify_koszul_residual8_column_pair_families.py, PASS)",
    "result": "Non-spread 13074 = 10545 (<=4 cols) + 1629 (zero row) + 900 ((4,1,1)); column-pair generic max rank <=79, zero-row <=78, single untouched column 81 (cols 1-4) / 80 (col 0) / 79 (col 5); constant kernel dims [0,12,10,6,6,10]; degree<=1 kernel dims 10/90/78 in directions 0/3/4 for pair (0,1) (claim-078, VERIFIED_COMPUTATIONAL). Identical vanishing not proved.",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-beta-cube-20261224",
+   "method": "Audited relayed proof that beta=-(lambda^2/12) I_6(kernel cube) (invariant-ring 1-dimensionality + diagonal normalisation; independent four-epsilon contraction + single Pluecker relation proof); reran exact integer certificate",
+   "result": "Certificate PASS (93 pairs, 6^4 contractions, 72 translates); claim-079 PROVEN_INFORMAL",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }

@@ -721,6 +721,14 @@
    "novelty": "New here; family-level refinement of claim-077 following board post >>123",
    "scope": "Argmin coordinate point only; seeded random evaluation and float SVD, so identical vanishing of the 81-minors on non-spread supports is supported but not proved; exact extraction of 10 polynomial kernel vectors per direction would certify the column-pair families. The 900 (4,1,1) supports and the family bounds remain open. Dimension of the full special-S locus still undecided. Does not exclude r=22; not Lean-formalised.",
    "date": "2026-12-24"
+  },
+  {
+   "id": "claim-079",
+   "statement": "Beta is the degree-6 invariant of the kernel cube: for Phi of rank 6 with 3x9 kernel-basis matrix K read as a 3x3x3 cube K_{alpha,3i+j}, signed complementary minors q_I=(-1)^{sum I} det Phi_{I^c} satisfy q_I=lambda p_I for kernel minors p_I=det K_I, and beta(Phi)=-(lambda^2/12) I_6(K), where I_6 is the Bremner-Hu-Oeding degree-6 SL3^3 invariant normalised to 1 on the diagonal cube. Short proof: replacing brackets by signed kernel minors gives an SL3^3-invariant sextic (kernel-basis change acts by det^2, remaining factors are inverse-transposes of Phi's row/column actions), the cube invariant ring has generators in degrees 6,9,12 so the sextic part is 1-dimensional, and the diagonal cube fixes kappa=-1/12 (only O_3 nonzero there). Independent proof without assuming beta covariance: the four-epsilon contraction C over two kernel minors equals 3O0-O1+2O2-O3+O5 by orbit table, one Pluecker relation summed over 72 row/column/transpose images gives O0+O1=3O5, hence C/6=4O0+2O2-O3-2O5=12 beta and C=-6 I_6; weight (det A det B)^4 recovered from dual-wedge scaling. Rank<6: all q_I vanish and beta=0. Short evaluation formula via Fisher-Radicevic Lemma 3.1 adjugate traces. Combined with claim-073: 24 c18 = h - 2 lambda^2 I_6(K) c. Full proof docs/cube-beta.md, exact integer certificate verify_koszul_slice_radical_beta_cube.py (93 balanced pairs, 6^4 contractions, 72 translates, no sampling).",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; relayed proof, independently audited and certificate rerun PASS; I_6 and invariant-ring generation are cited classical results",
+   "scope": "Characteristic 0; rank-6 Phi for kernel-cube statement, beta=0 below rank 6; 570-term identification still uses claim-073; does not exclude r=22; not Lean-formalised.",
+   "date": "2026-12-24"
   }
  ]
 }

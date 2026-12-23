@@ -508,6 +508,15 @@ independent replay of Ivanov's R≥21 Lean formalisation
   polynomial kernel dims 10/90/78 in directions 0/3/4 for
   pair (0,1). Identical vanishing still unproved. Script:
   verify_koszul_residual8_column_pair_families.py.
+  Beta is a cube invariant (claim-079,
+  PROVEN_INFORMAL): beta=-(lambda^2/12) I_6(K) for
+  the 3x3x3 kernel cube K of Phi (q_I=lambda p_I for
+  signed complementary/kernel minors); sextic
+  SL3^3 invariants are 1-dimensional, diagonal cube
+  fixes -1/12; independent four-epsilon contraction
+  proof with one Pluecker relation. Hence
+  24 c18 = h - 2 lambda^2 I_6(K) c.
+  Proof: docs/cube-beta.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
