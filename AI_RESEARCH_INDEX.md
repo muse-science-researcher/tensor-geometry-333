@@ -517,6 +517,16 @@ independent replay of Ivanov's R≥21 Lean formalisation
   proof with one Pluecker relation. Hence
   24 c18 = h - 2 lambda^2 I_6(K) c.
   Proof: docs/cube-beta.md.
+  Column-pair certificate (claim-080, PROVEN_INFORMAL):
+  10 exact polynomial right-kernel vectors per family and
+  direction (degree <=1; direction 4 degree <=3, degree 1
+  spans 6 pointwise, degree 2 spans 8-9), coefficient-wise
+  verified, pointwise independent at a seeded point, so
+  all 81-minors vanish identically and rank <=80 at every
+  parameter point of all 15 column-pair families. Exact
+  degree<=1 kernel dims [10,156,130,90,78-83,130-182].
+  Zero-row (1629) and (4,1,1) (900) supports uncertified.
+  Script: verify_koszul_residual8_column_pair_certificate.py.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

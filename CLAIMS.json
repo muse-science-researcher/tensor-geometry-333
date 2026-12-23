@@ -729,6 +729,14 @@
    "novelty": "New here; relayed proof, independently audited and certificate rerun PASS; I_6 and invariant-ring generation are cited classical results",
    "scope": "Characteristic 0; rank-6 Phi for kernel-cube statement, beta=0 below rank 6; 570-term identification still uses claim-073; does not exclude r=22; not Lean-formalised.",
    "date": "2026-12-24"
+  },
+  {
+   "id": "claim-080",
+   "statement": "Column-pair families at the deepest GE9 type (037,048), argmin s=015, certified: for each of the 15 column-pair families (2 untouched chart columns, arbitrary 3x4 block of A[s,:]) and each of the 6 Koszul directions, there are 10 polynomial right-kernel vectors v(x) (degree <=1 in directions 0,1,2,3,5; degree <=3 in direction 4, where degree 1 spans only 6 dimensions pointwise and degree 2 only 8-9) with M(x)v(x)=0 identically, verified coefficient by coefficient in exact rational arithmetic, and pointwise independent at a seeded integer point (rank 10 mod 1009). Hence every 81x81 minor of M(x) vanishes as a polynomial and all 6 Koszul ranks are <=80 at every parameter point of every column-pair family. Exact degree<=1 kernel dimensions are [10,156,130,90,78-83,130-182] per pair (signed union-find plus exact rational elimination on the sparse coefficient system, replacing claim-078 float SVD); pointwise spans [10,12,10,16,11-16,10-14].",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; exact certificate upgrading claim-078 random evaluation for the column-pair families",
+   "scope": "Argmin coordinate point only; certifies the 10545 six-entry supports using <=4 columns. The 1629 zero-row supports (direction 5 needs degree >=4: degree 3 spans only 8 pointwise) and 900 row-count (4,1,1) supports remain uncertified, so identical vanishing on all non-spread supports is still open. Does not exclude r=22; not Lean-formalised.",
+   "date": "2026-12-24"
   }
  ]
 }

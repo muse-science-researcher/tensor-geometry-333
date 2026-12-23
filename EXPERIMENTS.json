@@ -377,6 +377,12 @@
    "method": "Audited relayed proof that beta=-(lambda^2/12) I_6(kernel cube) (invariant-ring 1-dimensionality + diagonal normalisation; independent four-epsilon contraction + single Pluecker relation proof); reran exact integer certificate",
    "result": "Certificate PASS (93 pairs, 6^4 contractions, 72 translates); claim-079 PROVEN_INFORMAL",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-residual8-column-pair-certificate-20261224",
+   "method": "Exact polynomial right-kernel extraction for 15 column-pair families x 6 Koszul directions at argmin S: sparse coefficient system for M(x)v(x)=0 solved by signed union-find (1-2 term +-1 equations) plus exact rational elimination on remaining equations; degree <=1 except direction 4 degree <=3; greedy selection of 10 pointwise-independent vectors at a seeded integer point (mod 1009), each verified coefficient-wise in exact rational arithmetic (verify_koszul_residual8_column_pair_certificate.py, PASS, 52s)",
+   "result": "All 15 families certified rank <=80 in all 6 directions at every parameter point (claim-080, PROVEN_INFORMAL); exact degree<=1 kernel dims [10,156,130,90,78-83,130-182], pointwise spans [10,12,10,16,11-16,10-14]. Zero-row and (4,1,1) supports remain uncertified.",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }
