@@ -617,6 +617,14 @@
    "novelty": "New here; census extending claim-064",
    "scope": "Characteristic 0 for the 8 non-dropping combinations (mod-1009 rank>=81 certifies char-0 rank>=81) and for argmin drops (exact rational ranks); full 1588 drop count is mod-1009 and mod-2003 identical, not exact-rational for every combination. Coordinate S only; dimension/structure of the full special-S locus undecided. Does not exclude r=22; not Lean-formalised.",
    "date": "2026-12-23"
+  },
+  {
+   "id": "claim-066",
+   "statement": "The special-S locus of claim-065 is axis-thick at coordinate points: escaping it needs at least two chart entries moved, except in the three types with non-dropping coordinate S. For each of the 19 GE9_generic types and each of the 1588 dropping coordinate killed sets s, all 18 single-entry axis perturbations of the quotient map in the Grassmannian chart (X[row,col]=1 on killed rows; t!=0 is a diagonal equivalence, so the whole axis line) were evaluated: p=2 Koszul ranks in three directions plus p=3 reversal dual, batched float SVD with singular-value gap check (min counted-nonzero singular value >=0.20, counted-zero <1e-8), restoring and borderline (max>=79) configurations rechecked mod 1009. Only 756/28584 axis directions restore rank>=81 (bound 9), all in types (036,012) (720 directions, 72/78 s), (012,048) and (048,036) (18 directions, 18 s each, max rank 84). The other 16 types never restore along any axis from any dropping coordinate point (max rank <=79). Hence the special-S locus contains every chart axis through 1480/1588 dropping coordinate points.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; axis census extending claim-065",
+   "scope": "Axis directions in the coordinate chart at dropping coordinate S only; ranks by float SVD with gap check plus mod-1009 recheck of restoring/borderline configurations (rank>=81 mod 1009 certifies char-0 restoration; non-restoration upper bounds are computational, not exact-rational for every configuration). Dimension of the full special-S locus still undecided. Does not exclude r=22; not Lean-formalised.",
+   "date": "2026-12-23"
   }
  ]
 }

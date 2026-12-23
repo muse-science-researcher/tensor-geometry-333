@@ -408,6 +408,15 @@ independent replay of Ivanov's R≥21 Lean formalisation
   min max-rank 46..76 per type). Only 8 combinations
   retain bound 9. GE9 is generic-S-only. Script:
   verify_koszul_residual8_coordinate_S.py PASS.
+  Axis perturbations of special S (claim-066,
+  VERIFIED_COMPUTATIONAL): single-entry chart-axis
+  moves from the 1588 dropping coordinate points
+  restore bound 9 in only 756/28584 directions, all
+  in the 3 types with non-dropping coordinate S
+  ((036,012) 720; (012,048),(048,036) 18 each); the
+  other 16 types never restore along an axis
+  (max rank <=79). Script:
+  verify_koszul_residual8_axis_perturbation.py.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

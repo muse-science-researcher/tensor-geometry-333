@@ -305,6 +305,12 @@
    "method": "19 GE9 types x 84 coordinate S: p=2 Koszul ranks 3 directions + p=3 reversal dual, mod 1009 and mod 2003; exact rational ranks (sympy) at each type's argmin s",
    "result": "1588/1596 drop to bound<=8 (both primes identical); min-over-s max rank 46..76 per type, exact-rational confirmed at argmins; 8 non-dropping combinations listed in claim-065 (VERIFIED_COMPUTATIONAL)",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-residual8-axis-perturbation-20261223",
+   "method": "19 GE9 types x 1588 dropping coordinate S x 18 single-entry chart-axis perturbations: p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_axis_perturbation.py)",
+   "result": "756/28584 axis directions restore rank>=81, all in (036,012) 720 + (012,048)/(048,036) 18 each; other 16 types max rank<=79 along every axis; locus contains all axes through 1480/1588 dropping coordinate points (claim-066, VERIFIED_COMPUTATIONAL)",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }
