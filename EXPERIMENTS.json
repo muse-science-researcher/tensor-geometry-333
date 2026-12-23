@@ -341,6 +341,12 @@
    "method": "7 remaining GE9 types (claim-071 non-restoring) x argmin dropping coordinate S x all 8568 chart-entry quintuples x value patterns (1,1,1,1,1),(1,-1,2,-2,3): p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_five_entry_perturbation.py, 3-process pool)",
    "result": "636/119952 configurations restore rank>=81: (048,048) 588 (max 83), (015,015)/(037,037) 16 each (max 81), (015,018)/(037,046) 8 each (max 81); remaining 2 types (037,048)/(048,015) restore 0/17136, census max rank 80, so >=6 entries must move at tested patterns (claim-072, VERIFIED_COMPUTATIONAL)",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-beta-flag-proofs-20261223",
+   "method": "Audited relayed proofs (beta uniqueness via orbit sums + one shear + Pluecker straightening identity 24c18=h+2Bc; flag corollary hand proof via block decomposition 45+26+10=81 and non-opposite block bounds with output-row relations); reran verify_koszul_slice_radical_beta_certificate.py exact rational certificate",
+   "result": "Certificate PASS, row-reduced forms match proof text; claim-073/074 PROVEN_INFORMAL",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }
