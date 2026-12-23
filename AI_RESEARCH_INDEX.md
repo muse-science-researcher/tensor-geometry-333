@@ -489,6 +489,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   (166 both patterns, 12 alternating only); baseline spread
   sextuples 5490/18564. Script:
   verify_koszul_residual8_six_entry_structure.py.
+  Random values on fixed supports (claim-077,
+  VERIFIED_COMPUTATIONAL): 18564 supports x 4 seeded random
+  nonzero value vectors at argmin S; non-spread supports
+  restore 0/52296, spread 710/21960 (590 rank 81, 120 rank
+  82); random restoring support set is exactly the 178
+  claim-075 pattern-restoring supports. Identical vanishing
+  on non-spread supports supported, not proved. Script:
+  verify_koszul_residual8_six_entry_random_values.py.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

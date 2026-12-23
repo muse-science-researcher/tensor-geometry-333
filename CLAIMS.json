@@ -705,6 +705,14 @@
    "novelty": "New here; structural refinement of claim-075",
    "scope": "Argmin coordinate point per type only; two value patterns only, not every value sextuple; float SVD with gap check plus mod-1009 recheck. Dimension of the full special-S locus still undecided. Does not exclude r=22; not Lean-formalised.",
    "date": "2026-12-24"
+  },
+  {
+   "id": "claim-077",
+   "statement": "Random-value census on fixed six-entry supports: for the deepest GE9 type (037,048) at argmin s=015 (the other deepest type (048,015) is its transpose dual, checked on random configurations, so the census is identical), each of the 18564 chart-entry sextuples was evaluated at 4 seeded random nonzero value vectors in -9..9 (74256 configurations, float SVD with gap check, rank>=80 rechecked mod 1009, 4064 rechecks). No non-spread support (row counts outside {(2,2,2),(3,2,1)} or <=4 columns) restored in any trial: 0/52296 configurations on 13074 supports. Spread supports restored in 710/21960 configurations (590 rank 81, 120 rank 82; 6-column 455/1800 on 114/450 supports, 5-column 255/20160 on 64/5040 supports). The set of supports restoring under at least one random trial has exactly 178 elements (176 in all 4 trials) and coincides exactly with the 178 supports restoring under the two claim-075 patterns, recomputed in the same script (344 restoring configurations). Population counts of board post >>121 also recomputed: spread sextuples 5490 = 6-column 450 (90+360) + 5-column 5040 (1080+3960).",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; generic-value refinement of claim-076",
+   "scope": "Argmin coordinate point only; seeded random values, so identical vanishing of the 81-minors on non-spread supports is supported but not proved; float SVD with gap check plus mod-1009 recheck. Dimension of the full special-S locus still undecided. Does not exclude r=22; not Lean-formalised.",
+   "date": "2026-12-24"
   }
  ]
 }
