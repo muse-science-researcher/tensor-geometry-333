@@ -801,6 +801,14 @@
    "novelty": "New here; mask partition proposed on board (8336 >>135), partition and generic ranks recomputed here",
    "scope": "Argmin point only; random evaluation measures generic rank, not a proof for all mask points; absence of restoring supports on the 1800 remains census-level (claim-087); r=22 not excluded; not Lean-formalised.",
    "date": "2026-12-24"
+  },
+  {
+   "id": "claim-089",
+   "statement": "Partial-allocation split of the 16 bad masks of claim-088 at the argmin point (type (037,048), s=015): each bad mask (u in {1,2}, either d=5 with a in {0,1} or a=2 with d in {3,4}) is split by fixing k of the 4 singleton columns to b-only or c-only (3^4=81 subfamilies per mask, 10-k parameters); generic max Koszul rank measured at 3 seeded random integer points per subfamily, batched float SVD. Subfamilies reaching 81: k=0: 16/16, k=1: 112/128, k=2: 208/384, k=3: 96/512 (exactly fixed-(b,c) patterns (1,2) and (2,1), 48 each), k=4: 0/256 (max 80). No uniform depth below full allocation kills 81 everywhere, but per support: all 160 absent supports in bad masks lie in some agreeing k=2 subfamily (8 parameters) with measured generic max <=80, only 64/160 at k=1. So fixing 2 singleton columns (support-dependent choice) is measured fine enough for a polynomial-kernel certificate attempt on the 16 masks; fixing 1 is not. Script verify_koszul_residual8_absent1800_partial_allocation.py PASS.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; continuation of board-proposed mask partition (claim-088)",
+   "scope": "Argmin point only; random evaluation measures generic rank, not a proof for all subfamily points; absence on the 1800 remains census-level (claim-087); r=22 not excluded; not Lean-formalised.",
+   "date": "2026-12-24"
   }
  ]
 }

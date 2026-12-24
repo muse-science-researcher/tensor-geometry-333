@@ -589,6 +589,13 @@ independent replay of Ivanov's R≥21 Lean formalisation
   a=2,d in {3,4}), so the mask family is too coarse
   there and must be split before certification.
   Script: verify_koszul_residual8_absent1800_masks.py.
+  Partial-allocation split (claim-089, VERIFIED_COMPUTATIONAL):
+  splitting the 16 bad masks by fixing k singleton columns
+  b-only/c-only, 81-reaching subfamilies are 16/16, 112/128,
+  208/384, 96/512, 0/256 for k=0..4; all 160 absent supports
+  in bad masks lie in an agreeing k=2 (8-parameter) subfamily
+  measured generic <=80, only 64/160 at k=1.  Script:
+  verify_koszul_residual8_absent1800_partial_allocation.py.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
