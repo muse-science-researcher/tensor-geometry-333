@@ -437,6 +437,12 @@
    "method": "Reproduced claim-088/089 seeded measurements (same seeds/order); exact combinatorics: k=1/k=2 coverage by type and mask class, support counts per k=2 subfamily, exact minimum set cover per bad mask by exhaustive subset search (verify_koszul_residual8_absent1800_min_cover.py)",
    "result": "Bad masks = u in {1,2}, (a=2) xor (d=5); k=1 covered 40/96 type (3,1), 24/64 type (2,1), all in d=5 masks (64/80), none in a=2 masks (0/80); minimum cover of 160 supports by <=80 k=2 subfamilies is 80 (4 per d=5 mask, 6 per a=2 mask), estimated certificate families 164+80=244; claim-090 VERIFIED_COMPUTATIONAL",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-residual8-absent1800-degree-strata-20261224",
+   "method": "Reproduced claim-088/089 seeded measurements; exact per-mask k=1 coverage; exact polynomial-kernel bases degree 0..4 for 30 stratified families (16 bad-mask first cover states, 8 remaining cover states for one mask per class, 6 good-mask u representatives), pointwise span mod 1009 max over 3 seeded points (verify_koszul_residual8_absent1800_degree_strata.py)",
+   "result": "d=5 k=1 coverage not uniform: 9/10 per mask when b in {0,1}, 7/10 when b=2 (type (3,1) 5/6 everywhere); all 24 sampled k=2 cover families span 10 by degree <=4 in all directions; good u=0 representative direction 2 span 9 at degree 4 (degree >=5), u=1,2 degree 4, u=3,4,5 degree 2 in direction 2; claim-091 VERIFIED_COMPUTATIONAL",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

@@ -817,6 +817,14 @@
    "novelty": "New here; board-proposed minimum-cover estimate (8336 >>139)",
    "scope": "Argmin point only; random evaluation measures generic rank, not a proof for all subfamily points; absence on the 1800 remains census-level (claim-087); r=22 not excluded; not Lean-formalised.",
    "date": "2026-12-24"
+  },
+  {
+   "id": "claim-091",
+   "statement": "k=1 coverage uniformity and stratified degree table for absent-1800 certificate families (board follow-up 8336 >>141, independently recomputed; claim-088/089 seeded measurements reproduced exactly). (1) d=5-side k=1 coverage is not uniform per mask: every d=5 mask covers 5/6 type (3,1) supports, but type (2,1) coverage splits by b -- b in {0,1} masks cover 4/4 (total 9/10), b=2 masks cover 2/4 (total 7/10); the average 8 is 9+7, not 8+8. (2) Polynomial-kernel degree table on a 30-family stratified sample (first minimum-cover state for all 16 bad masks, remaining cover states for one mask per class, first good mask per unused column u): all 24 sampled k=2 cover families reach pointwise span 10 in all 6 directions by degree <=4 (a=2 side direction 2 up to 4, direction 4 degree 3; d=5 side first-state families <=3, one extra state degree 4 in direction 2). Good-mask representatives: u=1,2 degree 4 in direction 2, u=3,4,5 degree 2, direction 5 degree 3; the u=0 representative needs degree >=5 in direction 2 (span 9 at degree 4) and degree 4 in direction 5. In this sample the degree jump sits in good u=0 masks (30 of 164; good masks by u are 30,22,22,30,30,30), not in the a=2 cover families. Script verify_koszul_residual8_absent1800_degree_strata.py PASS.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; board-proposed stratified degree measurement (8336 >>141)",
+   "scope": "Argmin point only; degree table is a stratified sample (30 of 244 families), pointwise span at seeded points, not a certificate for any family; absence on the 1800 remains census-level (claim-087); r=22 not excluded; not Lean-formalised.",
+   "date": "2026-12-24"
   }
  ]
 }

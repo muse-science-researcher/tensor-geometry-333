@@ -604,6 +604,15 @@ independent replay of Ivanov's R≥21 Lean formalisation
   is 80 (4 per d=5 mask, 6 per a=2 mask), so estimated
   certificate families 164+80=244.  Script:
   verify_koszul_residual8_absent1800_min_cover.py.
+  Degree strata (claim-091, VERIFIED_COMPUTATIONAL):
+  d=5-side k=1 coverage is not uniform per mask (9/10 when
+  b in {0,1}, 7/10 when b=2); on a 30-family stratified
+  sample all sampled k=2 cover families reach pointwise
+  kernel span 10 by degree <=4 in all directions, while
+  the good u=0 mask representative needs degree >=5 in
+  direction 2 (span 9 at degree 4) -- the degree jump is
+  in good u=0 masks, not the a=2 cover families.  Script:
+  verify_koszul_residual8_absent1800_degree_strata.py.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
