@@ -473,6 +473,12 @@
    "method": "Exact mod-1009 kernel dimensions of claim-094 certificate matrix over claim-095 seeded sample design; common-kernel test by stacking 10 sampled matrices per candidate/direction; Koszul ratio/ceiling/deficit arithmetic",
    "result": "Kernel dim exactly 2 in 602/720, >=3 in 118, never <2; common kernel dim 0 in all 12 candidate/direction stacks; Koszul ceilings 11/12/12/12/12/12/11; claim-096 VERIFIED_COMPUTATIONAL",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-laderman-candidate-a-kernel-span-20261225",
+   "method": "Exact mod-1009 kernel bases of claim-094 certificate matrix: per-group kernel-dim>=3 split under claim-095 small-integer design, uniform mod-1009 control, cumulative span and pairwise intersections of dimension-2 kernels, annihilator of the span",
+   "result": "ge3 split A:16/13/12 B:9/4/6 C:13/11/9 D:12/4/9; uniform control dim exactly 2 in 717/720, 3 in 3/720; dimension-2 kernels span a fixed 18-dim coordinate subspace W in all 12 groups (+2 per kernel, cap at 9th sample, pairwise intersections 0); claim-097 VERIFIED_COMPUTATIONAL",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

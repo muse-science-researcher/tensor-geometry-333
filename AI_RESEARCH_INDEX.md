@@ -650,6 +650,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   (never below 2), no common kernel vector across stacked
   samples; Koszul ceilings 11/12/12/12/12/12/11.
   Script: verify_laderman_candidate_a_kernel.py.
+  Certificate kernel span (claim-097, VERIFIED_COMPUTATIONAL):
+  kernel-dim>=3 split A:16/13/12 B:9/4/6 C:13/11/9 D:12/4/9
+  under the small-integer (-3..3) design, but only 3/720 with
+  uniform mod-1009 entries; dimension-2 kernels span a fixed
+  18-dim coordinate subspace W in all 12 groups (+2 per kernel,
+  cap at the 9th sample, pairwise intersections 0), with the
+  same 3 forbidden coordinates in each 9-block.
+  Script: verify_laderman_candidate_a_kernel_span.py.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
