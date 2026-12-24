@@ -46,7 +46,8 @@
     "beta identified as kernel-cube invariant 2026-12-24 (claim-079): beta=-(lambda^2/12) I_6(K), so 24c18=h-2 lambda^2 I_6(K)c; remaining: Lean formalisation, non-coordinate T,Y, special-S locus; still does not exclude r=22",
     "projection-frame bounds and I_6 flag criterion 2026-12-24 (claim-082/083): r=22 needs >=4 frame exceptions (>=7 if second factors independent), m=0 minimum 25; I_6(I,N,N')=tr(NN')^2 detects opposite flags, rho_A>80 iff I_6!=0; remaining: Lean formalisation, row-missing supports, non-coordinate T,Y; still does not exclude r=22",
     "Laderman anatomy 2026-12-24 (claim-084): 4 fused 2x2 subcubes, 4*7-6-3+4=23; at most 2 terms coincide with simplex 25 under common basis change; periodic (Z/3)^3 subcube placements (27 candidates, Laderman 4 pairwise Hamming distance 2) suggested for exhaustive search; still does not exclude r=22",
-    "subcube configuration limits 2026-12-24 (claim-086): max 4 pairwise edge-sharing periodic subcubes (54, one orbit); >=5 continuous plane blocks force common direction; open fusion condition via left inverses; still does not exclude r=22"
+    "subcube configuration limits 2026-12-24 (claim-086): max 4 pairwise edge-sharing periodic subcubes (54, one orbit); >=5 continuous plane blocks force common direction; open fusion condition via left inverses; still does not exclude r=22",
+    "Laderman centre/corners local improvement 2026-12-25 (claim-094): moving centre+exterior+shared edges+<=3 private terms cannot save one term except possibly one block's private triple (4 candidates, residual rank 13 or 14); next decide candidate A 14->13 or prove rank 14; still does not exclude general r=22"
    ],
    "note": "Dimension-only capacity table m(S)<=8/9/12 (dim 1/2/3) plus rank counts cannot exclude r=22 (general-position all-rank-3 configuration witness, 2026-12-18); needs forced clustering, structure-refined L(S), or 3-factor simultaneous capacity. See docs/capacity-profile.md."
   },

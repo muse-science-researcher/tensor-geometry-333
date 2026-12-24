@@ -841,6 +841,14 @@
    "novelty": "New here; component decomposition of the reduced polynomial-kernel system",
    "scope": "Argmin point only; pointwise span at seeded points (span >=10 at a point is exact for that point); absence on the 1800 remains census-level (claim-087); r=22 not excluded; not Lean-formalised.",
    "date": "2026-12-25"
+  },
+  {
+   "id": "claim-094",
+   "statement": "Laderman local-improvement exclusion around centre+corners: with N={19..23} (centre+exterior), E={1,3,6,10,11,14} (shared edges), D the 12 block-private terms, residuals R_S for S=N+E+J, J subset of D, cannot be redecomposed with |S|-1 terms (which would give a 22-term decomposition with the rest fixed) except possibly when |J|=3 and J is exactly one block's private triple D_A/D_B/D_C/D_D. Certificate: project one factor 9->3 by P_ab=(9a+b+1)^3 mod 1009, form 27x27 skew block K from slices X,Y,Z; rank-1 term contributes rank<=2, so rank(R_S)>=ceil(rank K/2), max over 3 directions, mod-1009 nonzero minor certifies characteristic-0 bound. Counts: |J|=0:1/1 excluded (scores 22,22,22), |J|=1:12/12, |J|=2:66/66, |J|=3:216/220 excluded, remaining 4 block triples score (25,25,25) giving bound 13 (rank 13 or 14 undecided). Monotonicity: improvement of smaller set lifts to larger, so any local improvement moving <=3 private terms must move exactly one block's triple. Geometry: 8 corners {1,3}^3 split into even-parity [3,2,2] code (block outer ends) and odd coset (exterior terms), fifth periodic subcube meeting each block in one vertex. Full note docs/laderman-center-corners.md, exact integer certificate verify_laderman_center_corners.py rerun PASS.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; relayed note and certificate, independently rerun PASS",
+   "scope": "Characteristic 0; local improvements of this Laderman decomposition fixing terms outside S only; 4 candidates undecided (13 would give r=22); wider changes/other decompositions untouched; not Lean-formalised.",
+   "date": "2026-12-25"
   }
  ]
 }

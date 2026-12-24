@@ -628,6 +628,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   all 14 reach span >=10 (6 reach 11, 8 reach 10), so u=0
   direction 2 is covered by degree <=5.  Script:
   verify_koszul_residual8_absent1800_u0_direction2_degree5.py.
+  Laderman local improvement (claim-094,
+  PROVEN_INFORMAL): centre+exterior+shared-edge
+  terms plus <=3 private terms cannot be
+  redecomposed saving one term, except possibly
+  exactly one block's private triple (4 candidates,
+  residual rank 13 or 14; 13 would give r=22).
+  Mod-1009 projected Koszul certificate, exact.
+  Note: docs/laderman-center-corners.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

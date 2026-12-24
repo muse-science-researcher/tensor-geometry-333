@@ -455,6 +455,12 @@
    "method": "Exact polynomial-kernel basis degree 5, direction 2, for the 14 u=0 families short at degree 4 (claim-092), via component decomposition of the union-find-reduced system (max component <=46 variables, exact Fraction RREF per component); pointwise span mod 1009 max over 5 seeded points; degree-4 representative validation (verify_koszul_residual8_absent1800_u0_direction2_degree5.py)",
    "result": "All 14 reach span >=10 at degree 5 (6 reach 11, 8 reach 10); u=0 direction 2 covered by degree <=5; about 17s per family versus direct run stopped at about 4.5 minutes; claim-093 VERIFIED_COMPUTATIONAL",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-laderman-center-corners-20261225",
+   "method": "Audited relayed centre/corners local-improvement exclusion; reran exact mod-1009 Koszul-type certificate over all J subsets up to size 3",
+   "result": "216/220 excluded at |J|=3, remaining 4 block triples; claim-094 PROVEN_INFORMAL",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }
