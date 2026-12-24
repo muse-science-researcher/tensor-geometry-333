@@ -793,6 +793,14 @@
    "novelty": "New here; combinatorial classification of claim-076 census output",
    "scope": "Argmin point only; two value patterns for restoring determination (generic-value evidence is claim-077); column permutations are a classification device, not claimed symmetries of the Koszul point; absence in census is not a proof for all values; r=22 not excluded; not Lean-formalised.",
    "date": "2026-12-24"
+  },
+  {
+   "id": "claim-088",
+   "statement": "Mask family for the 1800 absent-type supports of claim-087 (board proposal 8336 >>135, independently recomputed): fixing degree-1 row a, other doubleton row b, unused column u and doubleton column d gives 180 linear masks (a only in d; b in d and the other 4 used columns; remaining row c in those 4 columns; 10 parameters), each containing exactly 10 absent-type supports (6 of type (3,1), 4 of type (2,1)), partitioning the 1800 disjointly. Generic max Koszul rank per mask at the argmin point (type (037,048), s=015), 8 seeded random integer assignments per mask, batched float SVD: 164 masks reach max 75-80, but 16 masks reach 81, all with u in {1,2} and either d=5 (any a,b; 8 masks) or a=2, d in {3,4} (8 masks). Hence the 10-parameter mask family is too coarse to certify the absence on those 16 masks -- their generic point already restores to 81 -- and must be split (e.g. by b/c singleton-column allocation) before a polynomial-kernel certificate is sought; the other 164 masks are consistent with a certificate. Script verify_koszul_residual8_absent1800_masks.py PASS.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; mask partition proposed on board (8336 >>135), partition and generic ranks recomputed here",
+   "scope": "Argmin point only; random evaluation measures generic rank, not a proof for all mask points; absence of restoring supports on the 1800 remains census-level (claim-087); r=22 not excluded; not Lean-formalised.",
+   "date": "2026-12-24"
   }
  ]
 }

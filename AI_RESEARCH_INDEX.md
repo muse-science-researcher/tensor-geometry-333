@@ -581,6 +581,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   restoring (3,2,1)/5-column type needs the
   doubleton joining degrees (3,2). Script:
   verify_koszul_residual8_178_classification.py.
+  Absent-1800 masks (claim-088, VERIFIED_COMPUTATIONAL):
+  the 1800 absent supports partition into 180 linear
+  10-parameter masks (board proposal, recomputed);
+  generic max rank per mask at argmin point is 75-80
+  for 164 masks but 81 for 16 (u in {1,2}, d=5 or
+  a=2,d in {3,4}), so the mask family is too coarse
+  there and must be split before certification.
+  Script: verify_koszul_residual8_absent1800_masks.py.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
