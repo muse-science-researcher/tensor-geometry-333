@@ -785,6 +785,14 @@
    "novelty": "New here; relayed note, enumeration independently rerun, proofs audited",
    "scope": "Characteristic 0 for tensor statements; configuration maximality only under pairwise-edge-sharing condition; does not exclude general r=22 decomposition; not Lean-formalised.",
    "date": "2026-12-24"
+  },
+  {
+   "id": "claim-087",
+   "statement": "Bipartite-type classification of the 178 restoring supports at the argmin point (type (037,048), killed set s=015): spread supports (5490) fall into exactly 6 types up to row S3 x column S6 permutations (column-pattern multisets). The 178 restoring supports (claim-076/077 census, two value patterns) occupy only 4 types: row counts (2,2,2) with 6 columns used 38/90, (3,2,1) with 6 columns 76/360, (2,2,2) with 5 columns 16/1080, (3,2,1) with 5 columns 48/2160 where the doubleton column joins the degree-3 and degree-2 rows. The two (3,2,1)/5-column types whose doubleton column joins degree (3,1) or (2,1) rows (1080+720=1800 spread supports) contain no restoring support in the census. Non-spread supports are already certified rank<=80 for all values (claims 080/081/085), so the census was rerun on spread supports only; 344 restoring configurations, 178 supports, SVD gap 0.014. Script verify_koszul_residual8_178_classification.py PASS.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; combinatorial classification of claim-076 census output",
+   "scope": "Argmin point only; two value patterns for restoring determination (generic-value evidence is claim-077); column permutations are a classification device, not claimed symmetries of the Koszul point; absence in census is not a proof for all values; r=22 not excluded; not Lean-formalised.",
+   "date": "2026-12-24"
   }
  ]
 }

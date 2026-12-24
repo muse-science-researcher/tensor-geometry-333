@@ -413,6 +413,12 @@
    "method": "Audited relayed note on periodic subcube placements, continuous plane version, DFT non-vanishing; reran exhaustive 4/5-set enumeration",
    "result": "54 four-families, 0 five-families; claim-086 PROVEN_INFORMAL",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-residual8-178-classification-20261224",
+   "method": "Reran claim-076 census on the 5490 spread supports only (non-spread certified by claims 080/081/085) x two value patterns at argmin point; classified supports by column-pattern multiset up to row permutations (verify_koszul_residual8_178_classification.py)",
+   "result": "178 restoring supports in 4 of 6 bipartite types (38/90, 76/360, 16/1080, 48/2160); two (3,2,1)/5-column types (1800 supports) have none; claim-087 VERIFIED_COMPUTATIONAL",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

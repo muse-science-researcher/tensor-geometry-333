@@ -570,6 +570,17 @@ independent replay of Ivanov's R≥21 Lean formalisation
   plane direction; no vanishing DFT mode for
   Laderman multiplicity. Note:
   docs/subcube-configurations.md.
+  178-support classification (claim-087,
+  VERIFIED_COMPUTATIONAL): spread supports at the
+  argmin point form exactly 6 bipartite types
+  (row S3 x column S6); restoring 178 occupy 4
+  (38/90, 76/360, 16/1080, 48/2160). The two
+  (3,2,1)/5-column types whose doubleton column
+  joins degree (3,1) or (2,1) rows (1800 supports)
+  have no restoring support in the census; the
+  restoring (3,2,1)/5-column type needs the
+  doubleton joining degrees (3,2). Script:
+  verify_koszul_residual8_178_classification.py.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
