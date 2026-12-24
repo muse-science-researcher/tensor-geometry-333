@@ -745,6 +745,22 @@
    "novelty": "New here; exact certificate for the (4,1,1) part of claim-078 split, same method as claim-080",
    "scope": "Argmin coordinate point only; with claim-080 certifies 11445 of the 13074 non-spread supports. The 1629 zero-row supports remain uncertified (direction 5 needs degree >=4), so identical vanishing on all non-spread supports is still open. Does not exclude r=22; not Lean-formalised.",
    "date": "2026-12-24"
+  },
+  {
+   "id": "claim-082",
+   "statement": "Projection-frame restricted lower bound: fix a projective frame (4 lines in K^3, any 3 independent); call a term A_s (x) B_s (x) C_s in a decomposition of M_3 normal if A_s preserves at least 3 of the 4 lines, exceptional otherwise, m exceptions, B_s,C_s arbitrary. Then r=24 needs m>=3, r=23 needs m>=4, r=22 needs m>=4; if exceptional second factors are linearly independent, r=23 needs m>=5 and r=22 needs m>=7. In particular m=0 minimum is 25, attained by the simplex decomposition M_n=I^{x3}-sum_{distinct i,j,k} P_ij (x) P_jk (x) P_ki (P_ij rank-1 projections from n+1 simplex vectors; n=2 gives Strassen 7, n=3 gives 25; known simplex construction, Grochow-Moore). Proof: observe first factor via q_a(X)=X v_a mod L_a, image H_a of dimension 6, quotient by exceptional contributions E_a, bound l_a=dim(H_a cap E_a)<=min(2 t_a, m-w+t_a) with W exceptional second-factor span, sum t_a<=w+d, 3d<=w; equality-case lemma forces row-span of W to be all of V^* via contraction M_3 -> I (x) I, excluding small m. Applies per factor cyclically; exception sets differ per side, counts do not add. Full proof docs/projection-frame.md sections 1-2.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Simplex decomposition known (cited); restricted lower bound derived in relayed note, priority not claimed; independently audited",
+   "scope": "Characteristic 0; restriction on one factor relative to a fixed frame only (not a lower bound for arbitrary rank-1 A_s); does not exclude r=22 in general; not Lean-formalised.",
+   "date": "2026-12-24"
+  },
+  {
+   "id": "claim-083",
+   "statement": "I_6 detects opposite flags: for rank-1 R=u alpha, S=v gamma and any 3x3 X, I_6(X,R,S)=([st] det(X+sR+tS))^2 (weight argument: reduce to R=E11,S=E22, remaining weight forces X_33^2, diagonal cube fixes coefficient; dependent case by polynomiality). For nilpotent flag matrices N=u alpha (L=<u> in P=ker alpha), N'=v gamma: I_6(I,N,N')=tr(NN')^2=alpha(v)^2 gamma(u)^2, zero iff L' in P or L in P' (non-opposite flags of claim-064/074); nonzero gives complementary projections NN'/tr, N'N/tr and V=L+(P cap P')+L'. Via claim-079, auxiliary quotient with kernel basis I,N,N' (when independent) has beta=-lambda^2 tr(NN')^2/12. Also first-direction residual rank rho_A>80 iff I_6(I,N,N')!=0, by block dimension bounds min(15 b_k,20 d_k) over dimension sequences (opposite 321/321 gives 45+26+10=81 with claim-074 block ranks; non-opposite <=80), simplifying claim-074's first-direction part (other directions still needed). Full proof docs/projection-frame.md sections 3-4.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; relayed proof, independently audited; connects beta/I_6 (claim-079) with flag criterion (claim-074)",
+   "scope": "Characteristic 0; auxiliary-quotient beta formula only when I,N,N' independent, not for arbitrary first quotient; does not exclude r=22; not Lean-formalised.",
+   "date": "2026-12-24"
   }
  ]
 }

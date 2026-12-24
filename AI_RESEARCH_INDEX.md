@@ -535,6 +535,16 @@ independent replay of Ivanov's R≥21 Lean formalisation
   With claim-080, 11445/13074 non-spread supports certified;
   zero-row 1629 remain (direction 5 needs degree >=4).
   Script: verify_koszul_residual8_411_certificate.py.
+  Projection frame (claim-082/083, PROVEN_INFORMAL):
+  simplex decomposition M_3=I^{x3}-sum P_ij(x)P_jk(x)
+  P_ki (25 terms; n=2 Strassen 7); one-sided frame
+  restriction: r=22 needs >=4 exceptional first
+  factors (>=7 if exceptional second factors
+  independent), m=0 minimum 25. I_6(X,R,S)=
+  ([st]det(X+sR+tS))^2 for rank-1 R,S; for flag
+  nilpotents I_6(I,N,N')=tr(NN')^2, zero iff flags
+  non-opposite; rho_A>80 iff I_6!=0.
+  Proof: docs/projection-frame.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
