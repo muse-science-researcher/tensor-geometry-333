@@ -449,6 +449,12 @@
    "method": "Exact polynomial-kernel basis degree 4, direction 2, for all 30 good u=0 masks, pointwise span mod 1009 max over 5 seeded points; representative (0,1,0,1) progression degrees 0..4; direct degree-5 kernel run stopped after about 4.5 minutes without finishing (verify_koszul_residual8_absent1800_u0_direction2.py)",
    "result": "16/30 u=0 masks reach span >=10 at degree 4, 14 short; a=2 layer (10) all reach (span 14 with d=5), a!=2 d=5 (4) all span 9, a!=2 d!=5 split 6/10; all b=2 masks short, plus exactly 4 named b!=2 masks; representative progression 5,5,7,8,9; claim-092 VERIFIED_COMPUTATIONAL",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-residual8-absent1800-u0-direction2-degree5-20261225",
+   "method": "Exact polynomial-kernel basis degree 5, direction 2, for the 14 u=0 families short at degree 4 (claim-092), via component decomposition of the union-find-reduced system (max component <=46 variables, exact Fraction RREF per component); pointwise span mod 1009 max over 5 seeded points; degree-4 representative validation (verify_koszul_residual8_absent1800_u0_direction2_degree5.py)",
+   "result": "All 14 reach span >=10 at degree 5 (6 reach 11, 8 reach 10); u=0 direction 2 covered by degree <=5; about 17s per family versus direct run stopped at about 4.5 minutes; claim-093 VERIFIED_COMPUTATIONAL",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

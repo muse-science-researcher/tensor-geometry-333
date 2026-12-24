@@ -621,6 +621,13 @@ independent replay of Ivanov's R≥21 Lean formalisation
   degrees 0..4; direct degree-5 kernel run too slow
   (stopped after about 4.5 minutes), cheaper method needed.
   Script: verify_koszul_residual8_absent1800_u0_direction2.py.
+  Degree 5 for the 14 short families (claim-093,
+  VERIFIED_COMPUTATIONAL): component decomposition of the
+  union-find-reduced kernel system (max component <=46
+  variables) makes degree 5 exact in about 17s per family;
+  all 14 reach span >=10 (6 reach 11, 8 reach 10), so u=0
+  direction 2 is covered by degree <=5.  Script:
+  verify_koszul_residual8_absent1800_u0_direction2_degree5.py.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

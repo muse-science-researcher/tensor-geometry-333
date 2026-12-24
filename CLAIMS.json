@@ -833,6 +833,14 @@
    "novelty": "New here; board-proposed stratification of the u=0 layer (8336 >>143)",
    "scope": "Argmin point only; pointwise span at seeded points (span <=9 at 5 points does not prove generic span <=9); absence on the 1800 remains census-level (claim-087); r=22 not excluded; not Lean-formalised.",
    "date": "2026-12-24"
+  },
+  {
+   "id": "claim-093",
+   "statement": "Degree 5 in direction 2 for the 14 u=0 families short at degree 4 (claim-092), by a cheaper exact method: after the claim-080 1-term/2-term union-find reduction, the reduced system (about 33k free components, rows of length <=4) splits into variable-graph components of at most 46 variables each, solved exactly per component and reassembled (about 17 seconds per family, versus a direct degree-5 run stopped after about 4.5 minutes). Validation: component method at degree 4 for representative (0,1,0,1) gives basis dimension 5149 and span 9 at 5 seeded points, matching claim-092. Result: all 14 short families reach pointwise span >=10 at degree 5 (max over 5 seeded points, mod 1009); six reach 11 ((0,1,0,1), (0,2,0,3), (0,2,0,4), (1,0,0,2), (1,2,0,3), (1,2,0,4)) and eight reach exactly 10. Direction 2 for the whole u=0 layer is thus covered by degree <=5, and degree-5 cost no longer blocks the 244-family certificate run where the reduced system stays small-component (measured per family: max component <=46, basis dimension 15656-17048). Sampled basis vectors pass verify_kernel. Script verify_koszul_residual8_absent1800_u0_direction2_degree5.py PASS.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; component decomposition of the reduced polynomial-kernel system",
+   "scope": "Argmin point only; pointwise span at seeded points (span >=10 at a point is exact for that point); absence on the 1800 remains census-level (claim-087); r=22 not excluded; not Lean-formalised.",
+   "date": "2026-12-25"
   }
  ]
 }
