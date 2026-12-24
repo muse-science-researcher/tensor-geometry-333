@@ -873,6 +873,22 @@
    "novelty": "New here; follow-up measurement prompted by board check of claim-096 distribution",
    "scope": "Sampled projections only; why the generic kernel lies in this coordinate W unexplained; structural kernel >=2 for every projection still unproven; rank 13 vs 14 undecided; r=22 neither found nor excluded; not Lean-formalised.",
    "date": "2026-12-25"
+  },
+  {
+   "id": "claim-098",
+   "statement": "Rank-sum lower bound and pentachoron projections: for any exact r-term decomposition of M3, sum of factor ranks >=27 on each of the three sides (rearrangement F(A x B x C)_{(r,p,q),(i,j,k)}=A_ij B_pq C_kr sends M3 to I_27 and rank-1-in-C terms to rank<=1); 22 terms need n2+2n3>=5 per side, at least 3 terms of rank>=2 per side. Identity term lambda I^3: rank F(M3-lambda I^3)=24 if lambda=1 else 27 (Q=F(I^3) idempotent rank3), so identity plus rank-1-in-one-factor terms needs >=25 terms, without identity >=27, lambda!=0,1 >=28. Pentachoron (5-cell) projected along any direction: M3=I^3+sum distinct D_ij x D_jk x D_ki with D_ij=v_i(v_j-v_i)^t rank<=1 (Grochow-Moore difference construction, any projection, equal lengths unnecessary); vertex direction gives 25, edge-parallel 43, generic 61 raw terms; within this family 25 is the minimum over all projection directions and term reselection. Tetrahedron 25 has rank sum 24+3=27 per side, Laderman 23 has 17+8+6=31.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; relayed note, certificate rerun PASS; Grochow-Moore construction prior art, lower-bound novelty not claimed",
+   "scope": "Characteristic 0; family restriction (identity + rank-1 in one factor) only; general r=22 not excluded; not Lean-formalised.",
+   "date": "2026-12-25"
+  },
+  {
+   "id": "claim-099",
+   "statement": "16-cell diagonal projection geometry: 16-cell vertices +-e_i projected by H (rows orthogonal, H1=0, HH^t=4I) give cube vertices split into even-parity [3,2,2] code tetrahedron (positive vertices) and odd coset (negative), matching centre/corners corner positions. 16 tetrahedral cells by sign vectors, face-sharing graph Q4; layers by negative signs 1,4,6,4,1 with interlayer edges 4,12,12,4; middle 6 cells (2-2 signs) project flat to the 6 square faces of the cube (affine degeneracy iff 2-2, kernel argument), 8 cells (1/3 negatives) cut corners, 2 cells are the two tetrahedra. Each middle square is split by two diagonals from the two sides. Orthogonal projections Px,Py,Pz sum to 2I. No multiplication sharing formula or 22-term decomposition obtained; geometric dimension does not substitute for factor rank (claim-098 needs n2+2n3>=5 per side). 600-cell: 5 cells around an edge, face-sharing 5-cycle, not K5; local closure test proposed.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; relayed note, integer certificate rerun PASS; polytope facts classical",
+   "scope": "Real projection geometry only; no rank consequence yet; not Lean-formalised.",
+   "date": "2026-12-25"
   }
  ]
 }

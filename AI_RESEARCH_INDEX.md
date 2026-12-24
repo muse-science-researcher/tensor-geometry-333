@@ -658,6 +658,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   cap at the 9th sample, pairwise intersections 0), with the
   same 3 forbidden coordinates in each 9-block.
   Script: verify_laderman_candidate_a_kernel_span.py.
+  Rank-sum bound (claim-098, PROVEN_INFORMAL):
+  factor-rank sums >=27 per side; 22 terms need
+  n2+2n3>=5 per side; identity+rank-1 family
+  >=25 for every pentachoron projection.
+  16-cell shadow (claim-099): parity tetrahedra
+  plus 6 square faces; geometry only, no sharing
+  formula yet. Notes: docs/pentachoron-rank-sum.md,
+  docs/16cell-600cell.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
