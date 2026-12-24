@@ -897,6 +897,14 @@
    "novelty": "New here; rectangle observation and scope questions from board check of claims 097-099, identification and verification here",
    "scope": "Set identification exact; kernel vanishing sampled (359 dim-2 kernels) plus claim-097 span measurement, no proof for every P and no explanation of the mechanism; rank-sum scope clarification of claim-098, general r=22 not excluded; not Lean-formalised.",
    "date": "2026-12-25"
+  },
+  {
+   "id": "claim-101",
+   "statement": "Global sieve for rank<=r without symmetry assumptions: with L the 9-dim slice space (dim L=9), R(T)<=r iff some r-dim E=L+span of k=r-9 rank-1 matrices is spanned by its rank-1 matrices. Necessary conditions from all 1296 2x2 minors of Y(x,z): rank D<=C(r,2) and rank D-rank D_*<=36. Integer examples mod 1009 attain full column rank: M3 r=22,k=13, D 240 columns vs allowed 231; residuals A-D r=13,k=4, 87 vs 78. Hence a nonempty Zariski-open set of auxiliary-matrix tuples is excluded wholesale; all solutions lie in the closed set where all 232-minors (M3) resp. 79-minors (residuals) vanish; codimension not implied. Rational 1-parameter families reduce to finitely many roots after one threshold-exceeding point. Fixed E exact criterion: (sqrt I_E)_1=0 over algebraically closed field. Residual specialisation: 13-term decomposition gives 126 five-planes in Gr(5,9) (20 unknowns per chart) each passing Koszul bounds (5 slices rank<=54, 3 slices rank<=18) and, where invertible slice exists, commutation Y adj(X) Z=Z adj(X) Y; <=125 admissible 5-planes would contradict. Coordinate 5-planes: 6 excluded per direction per residual by bundled exact code rerun PASS (M3 (9,22,195,240), residuals (9,13,42,87), excluded [6,6,6] each). Nullstellenssatz gives finite certificate in principle.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; relayed note and code, independently rerun PASS; method novelty not claimed",
+   "scope": "Characteristic 0; necessary conditions and open-set exclusion only; general r=22 and residual 13 undecided; non-coordinate 5-planes uncomputed; not Lean-formalised.",
+   "date": "2026-12-25"
   }
  ]
 }

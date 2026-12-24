@@ -675,6 +675,13 @@ independent replay of Ivanov's R≥21 Lean formalisation
   >=27 on all three sides, 25-term bound fixed-side
   only. Script:
   verify_forbidden_coords_rank_sum_scope.py.
+  Global sieve (claim-101, PROVEN_INFORMAL):
+  rank<=r iff slice space extends by k=r-9
+  rank-1 matrices to a space spanned by rank-1s;
+  2x2-minor rank conditions exclude a Zariski-open
+  set of auxiliary tuples (240 vs 231 for r=22,
+  87 vs 78 for residuals); residual 5-plane
+  conditions in Gr(5,9). Note: docs/global-sieve.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
