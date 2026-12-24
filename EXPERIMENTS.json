@@ -407,6 +407,12 @@
    "method": "Exact polynomial right-kernel extraction for 3 zero-row families (one killed row zero, 2x6 block arbitrary, 12 parameters) x 6 Koszul directions at argmin S, reusing claim-080 machinery (signed union-find + exact rational elimination); degree-span table measured first (direction 5, zero rows 0/1: spans 0,2,2,8,13 at D=0..4), degrees [0,0,3,1,0,4] for zero rows 0,1 and [0,0,2,0,0,3] for zero row 5; greedy selection of 10 pointwise-independent vectors at seeded integer points (mod 1009), each verified coefficient-wise (verify_koszul_residual8_zero_row_certificate.py, PASS)",
    "result": "All 3 families certified rank <=80 in all 6 directions at every parameter point (claim-085, PROVEN_INFORMAL); 1629 zero-row supports certified. With claim-080/081 all 13074 non-spread supports at the argmin point have bound <=8 for all values on the support.",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-subcube-configurations-20261224",
+   "method": "Audited relayed note on periodic subcube placements, continuous plane version, DFT non-vanishing; reran exhaustive 4/5-set enumeration",
+   "result": "54 four-families, 0 five-families; claim-086 PROVEN_INFORMAL",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }

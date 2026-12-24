@@ -562,6 +562,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   decomposition under common cyclic basis change
   (finite incidence proof, 2 attained).
   Note: docs/laderman-vs-simplex.md.
+  Subcube limits (claim-086, PROVEN_INFORMAL):
+  periodic 2x2x2 subcubes on (Z/3)^3 pairwise
+  edge-sharing: max 4, 54 families, one orbit
+  {000,011,101,110}; >=5 continuous 2-plane blocks
+  with pairwise intersection dim 2 force a common
+  plane direction; no vanishing DFT mode for
+  Laderman multiplicity. Note:
+  docs/subcube-configurations.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

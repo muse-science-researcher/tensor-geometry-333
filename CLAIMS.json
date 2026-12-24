@@ -777,6 +777,14 @@
    "novelty": "New here; exact certificate for the zero-row part of claim-078 split, same method as claim-080/081; answers the degree-span question raised on the board (thread 8336 post 128)",
    "scope": "Argmin coordinate point of type (037,048) only; six-entry perturbations of that point, not other coordinate points or general S. Does not exclude r=22; not Lean-formalised.",
    "date": "2026-12-24"
+  },
+  {
+   "id": "claim-086",
+   "statement": "Periodic subcube configuration limits: on (Z/3)^3, 2x2x2 subcubes Q_a=prod{a_d,a_d+1} (27 placements, |Q_a cap Q_b|=2^{3-d_H}) pairwise sharing exactly an edge iff placement words agree in exactly one coordinate. Maximum such family is 4; 54 four-families, one orbit under independent index permutations, normal form {000,011,101,110} (each coordinate 2+2 split, three distinct perfect matchings); exhaustive check 17550 four-sets give 54, 80730 five-sets give 0 (rerun PASS). Continuous version: product subspaces P_i (x) Q_i (x) R_i of 2-planes in three 3-spaces, pairwise intersection dimension 2, with >=5 members forces one direction's plane common to all (counting: some value repeats 3 times in one coordinate, then all share it); 4 members with no common direction reduce at plane level to Laderman type. DFT check: indicator of one periodic subcube has no vanishing frequency, and equal-weight sum of 4 has none either (phase sum of 4 cube roots of unity cannot vanish), so Laderman multiplicity distribution has no completely cancelling mode. Open: when geometric overlap becomes actual multiplication sharing (fusion condition in terms of images/kernels/left inverses), left-inverse deformation freedom, >=5 common-direction cost accounting. Full note docs/subcube-configurations.md.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; relayed note, enumeration independently rerun, proofs audited",
+   "scope": "Characteristic 0 for tensor statements; configuration maximality only under pairwise-edge-sharing condition; does not exclude general r=22 decomposition; not Lean-formalised.",
+   "date": "2026-12-24"
   }
  ]
 }
