@@ -761,6 +761,14 @@
    "novelty": "New here; relayed proof, independently audited; connects beta/I_6 (claim-079) with flag criterion (claim-074)",
    "scope": "Characteristic 0; auxiliary-quotient beta formula only when I,N,N' independent, not for arbitrary first quotient; does not exclude r=22; not Lean-formalised.",
    "date": "2026-12-24"
+  },
+  {
+   "id": "claim-084",
+   "statement": "Laderman 23 vs simplex 25 anatomy: Laderman's decomposition is four overlapping 2x2 subcube Strassen decompositions (index blocks A=12/12/12, B=13/12/13, C=13/23/12, D=12/23/13) fused along 6 shared edges via T_s^H+T_s^{H'}-e_ijk=T_s, plus centre term 19 and 4 exterior terms: 4*7-6-3+4=23 against naive 4*8-6-3+4=27 (Sedoglavic prior art for Strassen-to-Laderman construction). Factor rank types: simplex 24x(1,1,1)+1x(3,3,3); Laderman 13x(1,1,1), 4x(2,2,2), 2 each of (3,1,1),(1,3,1),(1,1,3). Standard-frame normal terms (claim-082 test): factor1 terms 3,6,23; factor2 1,5,6,9,18,23; factor3 19,20,23 (frame-dependent). Under common cyclic basis changes (XAY^{-1},YBZ^{-1},ZCX^{-1}) with term permutation and within-term rescaling, at most 2 terms of the two decompositions can coincide exactly (finite proof via line/plane incidence records, 4 surviving triples rejected by first-factor image independence), and 2 is attained by explicit X,Y,Z. Full note docs/laderman-vs-simplex.md, exact integer certificate verify_laderman_vs_simplex.py (all 729 components, 4 local products, 6 edge fusions, overlap candidates).",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Subcube anatomy and overlap bound derived in relayed note; Sedoglavic cited for construction; independently audited, certificate rerun PASS",
+   "scope": "Characteristic 0; these two specific decompositions only; no conclusion on partial-sum sharing, flip distance, other 23-term decompositions, or r=22; not Lean-formalised.",
+   "date": "2026-12-24"
   }
  ]
 }

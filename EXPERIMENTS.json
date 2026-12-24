@@ -395,6 +395,12 @@
    "method": "Audited relayed note: simplex projection decomposition (known), one-sided frame-restricted exception lower bounds, I_6(X,R,S) square formula and opposite-flag criterion I_6(I,N,N')=tr(NN')^2, first-direction rho_A>80 iff I_6!=0",
    "result": "claim-082/083 PROVEN_INFORMAL",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-laderman-vs-simplex-20261224",
+   "method": "Audited relayed anatomy of Laderman as 4 fused 2x2 subcubes vs simplex 25; reran exact integer certificate including overlap finite proof",
+   "result": "Certificate PASS; claim-084 PROVEN_INFORMAL",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }

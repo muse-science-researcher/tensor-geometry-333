@@ -545,6 +545,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   nilpotents I_6(I,N,N')=tr(NN')^2, zero iff flags
   non-opposite; rho_A>80 iff I_6!=0.
   Proof: docs/projection-frame.md.
+  Laderman anatomy (claim-084, PROVEN_INFORMAL):
+  four overlapping 2x2 subcube Strassen blocks fused
+  on 6 edges, 4*7-6-3+4=23; factor rank types
+  13x111+4x222+2x(311,131,113) vs simplex
+  24x111+333; at most 2 terms coincide with simplex
+  decomposition under common cyclic basis change
+  (finite incidence proof, 2 attained).
+  Note: docs/laderman-vs-simplex.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
