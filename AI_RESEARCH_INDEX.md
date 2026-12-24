@@ -666,6 +666,15 @@ independent replay of Ivanov's R≥21 Lean formalisation
   plus 6 square faces; geometry only, no sharing
   formula yet. Notes: docs/pentachoron-rank-sum.md,
   docs/16cell-600cell.md.
+  Forbidden coordinates identified (claim-100,
+  VERIFIED_COMPUTATIONAL): each claim-097 forbidden
+  set is a 2x2 rectangle minus a pivot (0 for
+  directions 0,1; 3 for direction 2) and equals the
+  union of the candidate's dedicated-term supports
+  in the slice matrices' column factor; rank-sum
+  >=27 on all three sides, 25-term bound fixed-side
+  only. Script:
+  verify_forbidden_coords_rank_sum_scope.py.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

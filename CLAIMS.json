@@ -889,6 +889,14 @@
    "novelty": "New here; relayed note, integer certificate rerun PASS; polytope facts classical",
    "scope": "Real projection geometry only; no rank consequence yet; not Lean-formalised.",
    "date": "2026-12-25"
+  },
+  {
+   "id": "claim-100",
+   "statement": "Forbidden coordinates identified and rank-sum scope pinned (board follow-ups to claims 097/098/099). (1) Every claim-097 forbidden set is a 2x2 rectangle minus one corner (pivot coordinate 0 for directions 0,1; coordinate 3 for direction 2), and equals exactly the union of the supports of the candidate's three dedicated terms in one factor: factor 2 for directions 0,1 and factor 1 for direction 2, which is the column axis of the slice matrices in the certificate construction (remaining axes in moveaxis order: direction 0 -> (1,2), 1 -> (0,2), 2 -> (0,1)). Pivot and the two row/column bits are read off the dedicated terms' support rectangle, not a gauge choice of the projection P; fresh sample (12 groups x 30 uniform mod-1009 projections) has all 359 dimension-2 kernels vanishing on the forbidden coordinates. Why generic kernels vanish exactly on the dedicated support is unexplained. (2) Rank-sum >=27 holds on all three sides (cyclic rearrangements send M3 to I27). The 25-term bound covers identity term plus remaining terms rank <=1 in one FIXED factor only; per-term varying side is not covered and counting alone does not exclude 22 terms there. Minimal excess-5 profiles at r=22 are exactly (n1,n2,n3)=(17,5,0),(18,3,1),(19,1,2) per side. Tetrahedron dihedral angle arccos(1/3)=70.529 degrees, five around an edge leave 7.356-degree deficit in flat space. Script verify_forbidden_coords_rank_sum_scope.py PASS.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; rectangle observation and scope questions from board check of claims 097-099, identification and verification here",
+   "scope": "Set identification exact; kernel vanishing sampled (359 dim-2 kernels) plus claim-097 span measurement, no proof for every P and no explanation of the mechanism; rank-sum scope clarification of claim-098, general r=22 not excluded; not Lean-formalised.",
+   "date": "2026-12-25"
   }
  ]
 }
