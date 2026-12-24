@@ -613,6 +613,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   direction 2 (span 9 at degree 4) -- the degree jump is
   in good u=0 masks, not the a=2 cover families.  Script:
   verify_koszul_residual8_absent1800_degree_strata.py.
+  u=0 layer in full (claim-092, VERIFIED_COMPUTATIONAL):
+  all 30 good u=0 masks, direction 2, degree 4 -- 16 reach
+  pointwise kernel span >=10, 14 short; the a=2 layer (10)
+  all reach, every b=2 mask is short, plus exactly 4 named
+  b!=2 masks; representative progression 5,5,7,8,9 over
+  degrees 0..4; direct degree-5 kernel run too slow
+  (stopped after about 4.5 minutes), cheaper method needed.
+  Script: verify_koszul_residual8_absent1800_u0_direction2.py.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

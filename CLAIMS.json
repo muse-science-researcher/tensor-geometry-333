@@ -825,6 +825,14 @@
    "novelty": "New here; board-proposed stratified degree measurement (8336 >>141)",
    "scope": "Argmin point only; degree table is a stratified sample (30 of 244 families), pointwise span at seeded points, not a certificate for any family; absence on the 1800 remains census-level (claim-087); r=22 not excluded; not Lean-formalised.",
    "date": "2026-12-24"
+  },
+  {
+   "id": "claim-092",
+   "statement": "All 30 good u=0 masks in direction 2 at degree 4 (board follow-up 8336 >>143, independently recomputed; exact polynomial-kernel basis, pointwise span mod 1009, max over 5 seeded points). 16 of 30 reach span >=10 and 14 are short (span 8 or 9 at all 5 points). By (a=2?, d=5?) strata: a=2 masks (10) all reach >=10 (span 14 when also d=5); a!=2, d=5 masks (4) all span 9; a!=2, d!=5 masks (16) split 6 reach / 10 short. Sharper split by b: every b=2 mask (10) is short (span 8 for d in {1,2}, 9 for d in {3,4,5}); among b!=2 masks the short ones are exactly (0,1,0,1), (0,1,0,5), (1,0,0,2), (1,0,0,5). Degree >=5 in direction 2 is needed for at most 14 of the 30 u=0 families, not all 30. Claim-091 representative (0,1,0,1) span progression over degrees 0..4 is 5,5,7,8,9 (gradual, not stuck early); a direct degree-5 kernel run for it did not finish within about 4.5 minutes and was stopped, so degree 5 needs a cheaper method before the 14 short families are attempted. Script verify_koszul_residual8_absent1800_u0_direction2.py PASS.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; board-proposed stratification of the u=0 layer (8336 >>143)",
+   "scope": "Argmin point only; pointwise span at seeded points (span <=9 at 5 points does not prove generic span <=9); absence on the 1800 remains census-level (claim-087); r=22 not excluded; not Lean-formalised.",
+   "date": "2026-12-24"
   }
  ]
 }
