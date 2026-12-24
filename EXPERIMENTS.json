@@ -461,6 +461,12 @@
    "method": "Audited relayed centre/corners local-improvement exclusion; reran exact mod-1009 Koszul-type certificate over all J subsets up to size 3",
    "result": "216/220 excluded at |J|=3, remaining 4 block triples; claim-094 PROVEN_INFORMAL",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-laderman-candidate-a-probe-20261225",
+   "method": "Random-projection ranks of claim-094 certificate matrix (exact mod 1009), unprojected Koszul flattening ranks p=1..7, LM search for 13-term decomposition of candidate A (random/drop-one/merge-pair starts, R=14 control)",
+   "result": "K rank capped at 25 in 720 trials (generic controls 26/27); Koszul best bound 12; no 13-term decomposition found, best residual 1.0; claim-095 VERIFIED_COMPUTATIONAL",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

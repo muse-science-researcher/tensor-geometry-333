@@ -636,6 +636,15 @@ independent replay of Ivanov's R≥21 Lean formalisation
   residual rank 13 or 14; 13 would give r=22).
   Mod-1009 projected Koszul certificate, exact.
   Note: docs/laderman-center-corners.md.
+  Candidate probe (claim-095, VERIFIED_COMPUTATIONAL):
+  projected certificate matrix rank never above 25 in
+  720 seeded random projections (generic rank-13/14
+  controls give 26/27), unprojected Koszul flattenings
+  p=1..7 best bound 12, LM search finds no 13-term
+  decomposition of candidate A (best residual 1.0).
+  Rank 13 vs 14 still undecided.  Script:
+  verify_laderman_candidate_a_probe.py; note:
+  docs/laderman-candidate-a-probe.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

@@ -849,6 +849,14 @@
    "novelty": "New here; relayed note and certificate, independently rerun PASS",
    "scope": "Characteristic 0; local improvements of this Laderman decomposition fixing terms outside S only; 4 candidates undecided (13 would give r=22); wider changes/other decompositions untouched; not Lean-formalised.",
    "date": "2026-12-25"
+  },
+  {
+   "id": "claim-095",
+   "statement": "Probe of the four undecided Laderman residuals of claim-094 (residual rank 13 or 14; 13 would give a 22-term decomposition). (1) The projected Koszul certificate matrix K (27x27) never exceeds rank 25 over 60 seeded random projections per candidate and direction (exact mod 1009, 720 trials), although generic rank-13 tensors in 3x9x9 give K rank 26 and generic rank-14 give 27 (float controls); so this certificate family appears capped at 25 on these residuals and cannot prove 14 by choice of projection, with a structural kernel of dimension >=2 for every projection conjectured but unproven. (2) Unprojected Koszul flattenings Phi_p, p=1..7, have identical ranks 81/315/663/840/663/315/81 for all four candidates (float SVD), best bound 840/70=12 at p=4, weaker than the projected bound 13. (3) Levenberg-Marquardt search for a 13-term decomposition of candidate A: 10 random starts best residual about 1.386, 14 drop-one-term starts best 1.0 (dropping an exterior term), merge-pair starts best 1.0; R=14 control returns to about 1.6e-8. No 13-term decomposition found. Script verify_laderman_candidate_a_probe.py PASS, note docs/laderman-candidate-a-probe.md.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; measurements around claim-094 candidates",
+   "scope": "Random-projection cap is sampled, not proven for all projections; Koszul ranks float SVD; LM failure is search observation, not exclusion of rank 13; r=22 neither found nor excluded; not Lean-formalised.",
+   "date": "2026-12-25"
   }
  ]
 }
