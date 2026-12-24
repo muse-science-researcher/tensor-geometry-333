@@ -857,6 +857,14 @@
    "novelty": "New here; measurements around claim-094 candidates",
    "scope": "Random-projection cap is sampled, not proven for all projections; Koszul ranks float SVD; LM failure is search observation, not exclusion of rank 13; r=22 neither found nor excluded; not Lean-formalised.",
    "date": "2026-12-25"
+  },
+  {
+   "id": "claim-096",
+   "statement": "Kernel dimension of the projected Koszul certificate K for the four undecided Laderman residuals (claim-094/095), same seeded design as claim-095 (60 random projections per candidate/direction, entries -3..3, exact mod 1009): kernel dimension is exactly 2 in 602/720 samples, 3 in 93, 4 in 14, 5 in 10, 6 in 1; never below 2. So the generic kernel dimension is exactly 2 (rank exactly 25), with larger kernels only at special projections. The kernel moves with the projection: stacking 10 sampled K(P) for any candidate/direction leaves common kernel dimension 0, so no fixed common kernel vector explains the cap. Koszul arithmetic: ranks 81/315/663/840/663/315/81 over C(8,p) give ratios 10.125/11.25/11.839/12/11.839/11.25/10.125, ceilings 11/12/12/12/12/12/11, so p=2,3,5,6 already force residual rank >=12 and p=4 is exactly 12 with remainder 0; deficit against rank 13 is 23/49/65/70/65/49/23. Script verify_laderman_candidate_a_kernel.py PASS.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; follow-up measurement prompted by board check of claim-095 arithmetic",
+   "scope": "Sampled projections only; structural kernel >=2 for every projection still unproven; rank 13 vs 14 undecided; r=22 neither found nor excluded; not Lean-formalised.",
+   "date": "2026-12-25"
   }
  ]
 }

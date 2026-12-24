@@ -645,6 +645,11 @@ independent replay of Ivanov's R≥21 Lean formalisation
   Rank 13 vs 14 still undecided.  Script:
   verify_laderman_candidate_a_probe.py; note:
   docs/laderman-candidate-a-probe.md.
+  Certificate kernel (claim-096, VERIFIED_COMPUTATIONAL):
+  kernel dimension exactly 2 in 602/720 sampled projections
+  (never below 2), no common kernel vector across stacked
+  samples; Koszul ceilings 11/12/12/12/12/12/11.
+  Script: verify_laderman_candidate_a_kernel.py.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

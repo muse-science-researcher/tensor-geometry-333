@@ -467,6 +467,12 @@
    "method": "Random-projection ranks of claim-094 certificate matrix (exact mod 1009), unprojected Koszul flattening ranks p=1..7, LM search for 13-term decomposition of candidate A (random/drop-one/merge-pair starts, R=14 control)",
    "result": "K rank capped at 25 in 720 trials (generic controls 26/27); Koszul best bound 12; no 13-term decomposition found, best residual 1.0; claim-095 VERIFIED_COMPUTATIONAL",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-laderman-candidate-a-kernel-20261225",
+   "method": "Exact mod-1009 kernel dimensions of claim-094 certificate matrix over claim-095 seeded sample design; common-kernel test by stacking 10 sampled matrices per candidate/direction; Koszul ratio/ceiling/deficit arithmetic",
+   "result": "Kernel dim exactly 2 in 602/720, >=3 in 118, never <2; common kernel dim 0 in all 12 candidate/direction stacks; Koszul ceilings 11/12/12/12/12/12/11; claim-096 VERIFIED_COMPUTATIONAL",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }
