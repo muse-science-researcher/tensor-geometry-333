@@ -905,6 +905,14 @@
    "novelty": "New here; relayed note and code, independently rerun PASS; method novelty not claimed",
    "scope": "Characteristic 0; necessary conditions and open-set exclusion only; general r=22 and residual 13 undecided; non-coordinate 5-planes uncomputed; not Lean-formalised.",
    "date": "2026-12-25"
+  },
+  {
+   "id": "claim-102",
+   "statement": "Laderman neighbourhood residuals all have full rank: B={1,3,6,10,11,14,19,20,21,22,23} (centre+exterior+shared edges), D the 12 private terms; for every J subset of D with |J|<=3, rank R_J=11+|J| in characteristic 0, in particular the four remaining candidates A-D of claim-094 have rank exactly 14, not 13. No subset can be shortened. Hence no 22-term decomposition keeps 9 or more of the 12 private terms of this Laderman decomposition unchanged (also under common invertible basis change); arbitrary 9-term retention and general r=22 not excluded. Proof: 216 cases by full-rank projected Koszul certificate; 4 candidates by forced-term argument - rank 2r-1 sum of rank<=2 terms forces column or row space containment, irreducibility fixes one side per direction (arrow j->k), H_jk dimension exactly 35=(V_j x W_k)+span of 8 known outer products forces surviving unknown terms parallel to known terms, arrow cycle forces 5 terms F identical to known T_i, leaving rank<=8, but peeling lemma (3 terms) plus core Koszul bound 6 gives remaining rank exactly 9, contradiction. Exact mod-1009 minors plus rational independence checks, bundled code rerun PASS: forced/peel/core sets per candidate, K=11 each, 216+4=220 covered.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; relayed computer-assisted proof, independently rerun PASS; novelty not claimed",
+   "scope": "Characteristic 0; this Laderman decomposition's neighbourhood only (keep >=9 private terms); general r=22, border rank not excluded; not Lean-formalised.",
+   "date": "2026-12-25"
   }
  ]
 }

@@ -682,6 +682,13 @@ independent replay of Ivanov's R≥21 Lean formalisation
   set of auxiliary tuples (240 vs 231 for r=22,
   87 vs 78 for residuals); residual 5-plane
   conditions in Gr(5,9). Note: docs/global-sieve.md.
+  Laderman neighbourhood closed (claim-102,
+  PROVEN_INFORMAL): residuals moving centre+
+  exterior+shared edges+<=3 private terms all
+  have full rank; candidates A-D rank exactly 14
+  (forced-term argument). No 22-term decomposition
+  keeps >=9 of the 12 private terms. General
+  r=22 not excluded. Note: docs/laderman-forced14.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

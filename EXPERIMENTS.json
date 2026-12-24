@@ -503,6 +503,12 @@
    "method": "Audited relayed global sieve note; reran span_sieve exact mod-1009 code",
    "result": "claim-101 PROVEN_INFORMAL; full column rank examples, 6 coordinate 5-planes excluded per direction",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-laderman-forced14-20261225",
+   "method": "Audited relayed forced-term proof; reran exact verify_forced14 code",
+   "result": "claim-102 PROVEN_INFORMAL; candidates A-D rank 14, all 220 covered",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }
