@@ -431,6 +431,12 @@
    "method": "Reproduced claim-088 bad-mask identification (same seed); split each of 16 bad masks into 81 partial-allocation subfamilies (fix k singleton columns b-only/c-only), generic max Koszul rank at 3 seeded random integer points each, batched float SVD (verify_koszul_residual8_absent1800_partial_allocation.py)",
    "result": "81-reaching subfamilies k=0..4: 16/16, 112/128, 208/384, 96/512, 0/256; all 160 absent supports in bad masks have an agreeing k=2 (8-param) subfamily measured <=80, only 64/160 at k=1; claim-089 VERIFIED_COMPUTATIONAL",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-residual8-absent1800-min-cover-20261224",
+   "method": "Reproduced claim-088/089 seeded measurements (same seeds/order); exact combinatorics: k=1/k=2 coverage by type and mask class, support counts per k=2 subfamily, exact minimum set cover per bad mask by exhaustive subset search (verify_koszul_residual8_absent1800_min_cover.py)",
+   "result": "Bad masks = u in {1,2}, (a=2) xor (d=5); k=1 covered 40/96 type (3,1), 24/64 type (2,1), all in d=5 masks (64/80), none in a=2 masks (0/80); minimum cover of 160 supports by <=80 k=2 subfamilies is 80 (4 per d=5 mask, 6 per a=2 mask), estimated certificate families 164+80=244; claim-090 VERIFIED_COMPUTATIONAL",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

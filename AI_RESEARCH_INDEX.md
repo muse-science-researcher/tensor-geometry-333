@@ -596,6 +596,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   in bad masks lie in an agreeing k=2 (8-parameter) subfamily
   measured generic <=80, only 64/160 at k=1.  Script:
   verify_koszul_residual8_absent1800_partial_allocation.py.
+  Minimum k=2 cover (claim-090, VERIFIED_COMPUTATIONAL):
+  bad masks are u in {1,2} with (a=2) xor (d=5); k=1 coverage
+  is by mask class, not type (d=5 masks 64/80 covered, a=2
+  masks 0/80; by type 40/96 and 24/64); exact minimum cover
+  of the 160 bad-mask absent supports by <=80 k=2 subfamilies
+  is 80 (4 per d=5 mask, 6 per a=2 mask), so estimated
+  certificate families 164+80=244.  Script:
+  verify_koszul_residual8_absent1800_min_cover.py.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

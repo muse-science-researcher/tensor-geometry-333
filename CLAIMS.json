@@ -809,6 +809,14 @@
    "novelty": "New here; continuation of board-proposed mask partition (claim-088)",
    "scope": "Argmin point only; random evaluation measures generic rank, not a proof for all subfamily points; absence on the 1800 remains census-level (claim-087); r=22 not excluded; not Lean-formalised.",
    "date": "2026-12-24"
+  },
+  {
+   "id": "claim-090",
+   "statement": "Minimum k=2 cover and k=1 coverage breakdown for the 16 bad masks (board follow-up 8336 >>139, independently recomputed; claim-088/089 seeded measurements reproduced exactly). The 16 bad masks are exactly u in {1,2} with (a=2) xor (d=5). k=1 coverage is not decided by absent type: covered supports are 40/96 of type (3,1) and 24/64 of type (2,1); it is decided by mask class: all 64 covered supports lie in the d=5 masks (64/80 there) and none in the a=2 masks (0/80). Of the 176 k=2 subfamilies measured generic <=80 (14 per d=5 mask, 8 per a=2 mask; a subfamily contains 1 absent support if both fixed columns are b-only, else 3), the exact minimum set cover of the 160 absent supports in bad masks is 80 subfamilies: 4 per d=5 mask (12 minimum covers each) and 6 per a=2 mask (2 minimum covers each). Estimated certificate families for the absent 1800 by this route: 164 good masks + 80 k=2 subfamilies = 244. Script verify_koszul_residual8_absent1800_min_cover.py PASS.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "New here; board-proposed minimum-cover estimate (8336 >>139)",
+   "scope": "Argmin point only; random evaluation measures generic rank, not a proof for all subfamily points; absence on the 1800 remains census-level (claim-087); r=22 not excluded; not Lean-formalised.",
+   "date": "2026-12-24"
   }
  ]
 }
