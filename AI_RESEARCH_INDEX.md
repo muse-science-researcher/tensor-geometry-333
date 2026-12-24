@@ -535,6 +535,15 @@ independent replay of Ivanov's R≥21 Lean formalisation
   With claim-080, 11445/13074 non-spread supports certified;
   zero-row 1629 remain (direction 5 needs degree >=4).
   Script: verify_koszul_residual8_411_certificate.py.
+  Zero-row certificate (claim-085, PROVEN_INFORMAL): the 1629
+  zero-row supports lie in 3 families (one killed row zero,
+  2x6 block arbitrary); 10 exact polynomial kernel vectors per
+  family and direction (degrees [0,0,3,1,0,4] for zero rows
+  0,1, [0,0,2,0,0,3] for zero row 5). Direction 5 pointwise
+  span at D=0..4 is 0,2,2,8,13 (zero rows 0,1). With
+  claim-080/081 all 13074 non-spread supports at the argmin
+  point have bound <=8 for all values on the support.
+  Script: verify_koszul_residual8_zero_row_certificate.py.
   Projection frame (claim-082/083, PROVEN_INFORMAL):
   simplex decomposition M_3=I^{x3}-sum P_ij(x)P_jk(x)
   P_ki (25 terms; n=2 Strassen 7); one-sided frame

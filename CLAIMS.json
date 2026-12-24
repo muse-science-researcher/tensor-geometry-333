@@ -769,6 +769,14 @@
    "novelty": "Subcube anatomy and overlap bound derived in relayed note; Sedoglavic cited for construction; independently audited, certificate rerun PASS",
    "scope": "Characteristic 0; these two specific decompositions only; no conclusion on partial-sum sharing, flip distance, other 23-term decompositions, or r=22; not Lean-formalised.",
    "date": "2026-12-24"
+  },
+  {
+   "id": "claim-085",
+   "statement": "Zero-row families at the deepest GE9 type (037,048), argmin s=015, certified, closing the non-spread identical vanishing at that point: the 1629 zero-row six-entry supports using >=5 columns lie in 3 linear families (one killed row of A[s,:] identically zero, other 2x6 block arbitrary, 12 parameters). For each family and each of the 6 Koszul directions there are 10 polynomial right-kernel vectors v(x) with M(x)v(x)=0 identically, verified coefficient by coefficient in exact rational arithmetic, pointwise independent at a seeded integer point (rank 10 mod 1009). Degrees: zero rows 0,1 use [0,0,3,1,0,4], zero row 5 uses [0,0,2,0,0,3]. Pointwise span of the degree<=D kernel in the tight directions: zero row 0/1 direction 5 spans 0,2,2,8,13 at D=0..4 (the D=3 and D=4 jumps make the certificate possible), direction 2 spans 0,1,8,10,11; zero row 5 direction 5 spans 0,6,7,12, direction 2 spans 1,6,13. Hence every 81x81 minor vanishes as a polynomial on each family and all 6 Koszul ranks are <=80 at every parameter point. With claim-080 (10545 supports, <=4 columns) and claim-081 (900 supports, row-count (4,1,1)), all 13074 non-spread six-entry supports at the argmin point have bound <=8 for all values on the support; only the 5490 spread supports can restore bound 9, and claim-076/077 locate the restoring ones among 178 supports (verified computationally).",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; exact certificate for the zero-row part of claim-078 split, same method as claim-080/081; answers the degree-span question raised on the board (thread 8336 post 128)",
+   "scope": "Argmin coordinate point of type (037,048) only; six-entry perturbations of that point, not other coordinate points or general S. Does not exclude r=22; not Lean-formalised.",
+   "date": "2026-12-24"
   }
  ]
 }
