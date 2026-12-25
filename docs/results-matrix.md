@@ -48,9 +48,18 @@ m=5 direction; (16,0,5)^3 remains type-feasible.
 
 | m\f | 0 | 1 | 2 | 3 | 4 | 5+ |
 |---|---|---|---|---|---|---|
-| <=4 | excluded (claim-104: some direction m<=4 forces r>=22, equality case not excluded by that claim alone) ||||||
-| 5 | open | open | **excluded (17,3,2) claim-106** | open | open, delta=3 forces type (18,0,4) shape in that direction | open f=5 |
+| <=2 | excluded (rank sum <27) ||||||
+| 3 | excluded | excluded | excluded | open (19,0,3), delta=1 | - | - |
+| 4 | excluded | excluded | **excluded (18,2,2), claim-106** | open (18,1,3), delta=2 | open (18,0,4), delta=3 | - |
+| 5 | open | open | open (17,3,2), delta=2 | open | open (17,1,4), delta=4 | open f=5 |
 | 6+ | open | open | open | open | open | open |
+
+Correction (claim-116, 2026-12-25 audit): an earlier version of this
+table printed (17,3,2) as the excluded r=22 cell and delta=3 for the
+m=5,f=4 cell. Both were wrong: claim-106 excludes (18,2,2) (m=4),
+and (17,1,4) has delta=4. Of 276 one-direction types at r=22, the
+rules of claims 103-112 exclude only 12, all with m<=4; every m=5
+cell is open. verify_results_matrix_audit.py re-derives the tables.
 
 ## Type matrix, r=20 (in case Ivanov falls)
 
@@ -73,7 +82,7 @@ otherwise open, but m>=6 in every direction is forced
 
 ## Reading the matrix
 
-The examined region is: the thinnest layer (m=5) of r=21, one cell
+The examined region is: the thinnest layer (m=5) of r=21, no m>=5 cell
 of r=22, the Laderman neighbourhood, and the capacity/Koszul
 ceilings. The unexamined region is most of m>=6 and most of r=22.
 The classification itself - every decomposition has coordinates
