@@ -1065,6 +1065,14 @@
    "novelty": "Synthesis/map and wording correction, no new theorem",
    "scope": "Characteristic 0; feasible type tables not asserted to occur; general lower bound 22 not proved.",
    "date": "2026-12-26"
+  },
+  {
+   "id": "claim-122",
+   "statement": "r=21,m=6 both ends excluded: (15,6,0) delta0 computer-assisted (incidence logic Z3 unsat n=6, sat n=4,5), (15,1,5) and (15,0,6) hand proof via claim-119 equality impossibility, (15,2,4) also excluded. r=21,m=6 forces 1<=f<=3. General lower bound 22 and m>=7 not concluded. Relayed proof independently audited, certificate rerun PASS (sympy DomainMatrix rank patched to Matrix.rank, disclosed; local Z3 4.8.12).",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "No novelty claimed; Z3 certificate not attached, solver verdict used for finite part",
+   "scope": "Characteristic 0, exact, no retention/integrality/symmetry.",
+   "date": "2026-12-26"
   }
  ]
 }
