@@ -533,6 +533,12 @@
    "method": "Audited relayed defect-one hand proof; reran boundary local-example certificate",
    "result": "claim-106 PROVEN_INFORMAL; (16,3,2) and (18,2,2) excluded",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-defect-two-20261225",
+   "method": "Audited relayed defect-two hand proof; reran exact certificate",
+   "result": "claim-107 PROVEN_INFORMAL; (16,2,3) excluded, boundary 16/16",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }

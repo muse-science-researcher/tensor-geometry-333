@@ -715,6 +715,11 @@ independent replay of Ivanov's R≥21 Lean formalisation
   1 rank-2 term; (16,3,2) r=21 and (18,2,2)
   r=22 excluded; r=21,m=5 needs f>=3. Note:
   docs/defect-one.md.
+  Defect-two (claim-107, PROVEN_INFORMAL):
+  rank-sum 29, 3 invertible => at most 1 rank-2;
+  (16,2,3) r=21 excluded; r=21,m=5 needs f>=4.
+  Type (19,0,3) other sides h>=5. Note:
+  docs/defect-two.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

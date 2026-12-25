@@ -945,6 +945,14 @@
    "novelty": "New here; relayed hand proof, boundary certificate rerun PASS; novelty/review/Lean unconfirmed",
    "scope": "Characteristic 0 exact rank; general lower bound 22 not proved; not Lean-formalised.",
    "date": "2026-12-25"
+  },
+  {
+   "id": "claim-107",
+   "statement": "Rank-sum 29 with 3 invertible terms allows at most 1 rank-2 term (characteristic 0, one direction cyclically; no retention/integrality/symmetry). Type (16,2,3) at r=21,m=5,f=3 excluded; f=3 forces r>=22. r=21,m=5 table: f=0 sum bound, f=1 claim-104, f=2 claim-106, f=3 here, f=4 (16,1,4) delta3 and f=5 (16,0,5) delta4 remain. Proof: delta=2 defect, invertible triple classified into 3 cases (p/q rank patterns, 8 types up to duality/permutation), key lemmas sum F_s=X, dim<B1z,B2z,B3z>>=2, sum B_s P=Y for planes P; rank-2 term defect rank1 forces unique line E_h, defect rank2 forces A_i invertible and uniqueness up to scalar, second rank-2 term collides in all cases. Boundary sharp locally: invertible 3 + rank-2 1 satisfies all 16 blocks (certificate PASS). Byproducts rank-sum28 r=22: type (17,4,1) at least 2 of 4 rank-2 terms rank>=2 on both other sides; type (19,0,3) other sides (19-h,3,h) with h>=5, rank sums>=35 (strengthening claim-103 h>=2, full appendix proof with sign vectors).",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; relayed hand proof, certificate rerun PASS; novelty/review/Lean unconfirmed",
+   "scope": "Characteristic 0 exact rank; general lower bound 22 not proved; not Lean-formalised.",
+   "date": "2026-12-25"
   }
  ]
 }
