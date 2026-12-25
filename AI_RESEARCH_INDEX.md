@@ -743,7 +743,7 @@ independent replay of Ivanov's R≥21 Lean formalisation
   type (16,1,4) r=21 excluded whole; r=21,m=5
   only f=5 remains. Notes: docs/defect-three-312.md,
   docs/defect-three-332.md.
-  m=5 frontier r=21 (claim-113, VERIFIED_COMPUTATIONAL):
+  m=5 frontier r=21 (claim-114, VERIFIED_COMPUTATIONAL):
   claims 109/110 updated with claim-112; 233/253 types
   unexcluded, m=5 only (16,0,5); coupling m<=7 infeasible
   exactly 90/4096 (delta0 plus m=5); (16,0,5)^3 table still

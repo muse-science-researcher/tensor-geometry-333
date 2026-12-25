@@ -1,6 +1,6 @@
-# 8336 r=21 の m=5 フロンティア（claim-113）
+# 8336 r=21 の m=5 フロンティア（claim-114）
 
-2026年12月25日。claim-113（VERIFIED_COMPUTATIONAL、簿記的統合であり
+2026年12月25日。claim-114（VERIFIED_COMPUTATIONAL、簿記的統合であり
 新しい証明ではない）。検算: `verify_m5_frontier_r21.py` PASS
 （scipy milp による整数線形計画の列挙）。
 
