@@ -1073,6 +1073,14 @@
    "novelty": "No novelty claimed; Z3 certificate not attached, solver verdict used for finite part",
    "scope": "Characteristic 0, exact, no retention/integrality/symmetry.",
    "date": "2026-12-26"
+  },
+  {
+   "id": "claim-123",
+   "statement": "r=21 type frontier after claim-122 (bookkeeping synthesis; no new proof): open one-direction types 228/253 (225 with m>=7 plus m=6 residuals (15,5,1),(15,4,2),(15,3,3)). Three directions: 228^3=11852352 ordered triples, infeasible exactly 15, the same claim-103 (15,4,2) large-f corner as claim-120; m=(6,6,6) residual 27 triples all type-feasible. Route clarification: (15,2,4) was excluded by docs/m6-ends.md section 4.2 rank comparison (Theorem 3), not by claim-119 equality impossibility (that route covers (15,1,5),(15,0,6) via section 3; (15,6,0) is section 2 Z3). No direct transfer to r=22,m=5 (s=5,t=17 vs s=6,t=15); analogue open. verify_type_frontier_r21_m6ends.py PASS; docs/type-frontier-r21-m6ends.md.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "Synthesis/map and route clarification, no new theorem",
+   "scope": "Characteristic 0; feasible type tables not asserted to occur; general lower bound 22 not proved.",
+   "date": "2026-12-26"
   }
  ]
 }

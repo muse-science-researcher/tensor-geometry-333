@@ -786,6 +786,10 @@ independent replay of Ivanov's R≥21 Lean formalisation
   remaining boundary. Note: docs/m6-layer-r21.md.
   m=6 ends excluded (claim-122): r=21,m=6 forces
   1<=f<=3. docs/m6-ends.md.
+  Frontier after claim-122 (claim-123,
+  VERIFIED_COMPUTATIONAL): 228 open types,
+  infeasible 15/228^3, m=(6,6,6) residual 27.
+  docs/type-frontier-r21-m6ends.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

@@ -599,6 +599,12 @@
    "method": "Arithmetic audit of claim-120 counts and m=6 tail rank sums (verify_m6_layer_r21.py)",
    "result": "claim-121 VERIFIED_COMPUTATIONAL; 207936 = exactly-one-special at fixed position; m=6 tau=17 for all f<=5, 18 for f=6, claim-119 stops at equality",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-type-frontier-m6ends-20261226",
+   "method": "Reran verify_8336_m6.py (PASS, Z3 4.8.12) and enumerated r=21 type frontier/coupling after claim-122 (verify_type_frontier_r21_m6ends.py)",
+   "result": "claim-123 VERIFIED_COMPUTATIONAL; 228 open types, infeasible 15/11852352, m=(6,6,6) residual 27 feasible",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }
