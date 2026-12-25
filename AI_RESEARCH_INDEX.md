@@ -752,6 +752,16 @@ independent replay of Ivanov's R≥21 Lean formalisation
   (16,0,5) not excluded; dimension count -13,
   conjecture f<=4 at delta=4. Note:
   docs/delta4-challenge.md.
+  Results matrix (claim-115, VERIFIED_COMPUTATIONAL)
+  and audit/correction (claim-116): r=20 206/231,
+  r=21 233/253, r=22 264/276 one-direction types open;
+  r=22 exclusions all m<=4, m=5 layer untouched.
+  Note: docs/results-matrix.md.
+  Type coupling r=22 (claim-117, VERIFIED_COMPUTATIONAL):
+  m<=7 coupling infeasible exactly 396/13824
+  (delta=0 type (17,5,0) plus m<=4 type); all 216
+  m=(5,5,5) tables feasible. Note:
+  docs/type-coupling-r22.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

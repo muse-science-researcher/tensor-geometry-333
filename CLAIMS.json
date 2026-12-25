@@ -1025,6 +1025,14 @@
    "novelty": "Correction of own bookkeeping; no new theorem",
    "scope": "Characteristic 0; open means not excluded by claims 103-112, not existence.",
    "date": "2026-12-25"
+  },
+  {
+   "id": "claim-117",
+   "statement": "r=22 three-direction type coupling (bookkeeping synthesis of claims 103/104/106/107/108/112, r=22 analogue of claims 110/114; no new proof): 264/276 one-direction types unexcluded (matches claim-116), m=5 layer all six types (17,5,0)..(17,0,5), m<=4 open types exactly (19,0,3),(18,1,3),(18,0,4). With m<=7 per direction (24 types, 13824 ordered triples, delta=0/1 diagonal constraints, scipy milp; claim-110's (15,4,2) pattern constraint is r=21-specific and not applied), infeasible triples are exactly the 396 containing both the delta=0 type (17,5,0) and an m<=4 type (hand argument: delta=0 forces m>=5 in other directions). All 216 m=(5,5,5) tables feasible: coupling does not touch the r=22 m=5 layer. verify_type_coupling_r22.py PASS; docs/type-coupling-r22.md.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "Synthesis/map, no new theorem",
+   "scope": "Characteristic 0; feasible type tables not asserted to occur; general 22 and <=21 unexcluded.",
+   "date": "2026-12-26"
   }
  ]
 }

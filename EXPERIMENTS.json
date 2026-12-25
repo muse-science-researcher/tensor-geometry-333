@@ -575,6 +575,12 @@
    "method": "Reran one-direction type frontier and three-direction 27-cell coupling (scipy milp) with claim-112 exclusion of (16,1,4)",
    "result": "claim-114 VERIFIED_COMPUTATIONAL; m=5 only (16,0,5), coupling infeasible exactly 90/4096 delta0+m5 triples",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-type-coupling-r22-20261226",
+   "method": "r=22 analogue of claim-110/114 three-direction 27-cell coupling (scipy milp, m<=7, delta=0/1 diagonal constraints)",
+   "result": "claim-117 VERIFIED_COMPUTATIONAL; infeasible exactly 396/13824 (delta=0 type (17,5,0) plus m<=4 type); all 216 m=(5,5,5) tables feasible",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }
