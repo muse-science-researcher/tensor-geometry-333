@@ -993,6 +993,14 @@
    "novelty": "New here; relayed hand proof + claim-111 Z3 part, certificates rerun PASS; novelty/review/Lean unconfirmed; type exclusion computer-assisted via form I",
    "scope": "Characteristic 0 exact rank; not Lean-formalised.",
    "date": "2026-12-25"
+  },
+  {
+   "id": "claim-113",
+   "statement": "Delta=4,f=5 type (16,0,5) exploration, NOT excluded. Dimension count expected moduli -13 (f=delta+1 dimensionally possible only to delta=3), numerical searches stall/escape to degenerate boundary (discovery only). Proved structure assuming delta4 f5: evaluation lemma dim>=2 all four families, Segre rank<=1 combinations exist, rank restrictions, A5-equivariant pentachoron ansatz excluded exactly, reduction from delta3 boundary, f=6 minor dichotomy. Conjecture f<=4 also at delta=4 would close m=5 layer; unproved. m>=6 untouched.",
+   "status": "UNDER_INVESTIGATION",
+   "novelty": "Exploration note; numerical parts not proof",
+   "scope": "Characteristic 0; (16,0,5) not excluded.",
+   "date": "2026-12-25"
   }
  ]
 }

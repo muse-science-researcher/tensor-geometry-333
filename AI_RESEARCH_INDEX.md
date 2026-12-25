@@ -743,6 +743,10 @@ independent replay of Ivanov's R≥21 Lean formalisation
   type (16,1,4) r=21 excluded whole; r=21,m=5
   only f=5 remains. Notes: docs/defect-three-312.md,
   docs/defect-three-332.md.
+  Delta4 challenge (claim-113, UNDER_INVESTIGATION):
+  (16,0,5) not excluded; dimension count -13,
+  conjecture f<=4 at delta=4. Note:
+  docs/delta4-challenge.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
