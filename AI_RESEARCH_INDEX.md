@@ -695,6 +695,12 @@ independent replay of Ivanov's R≥21 Lean formalisation
   one shared rank-1 defect, 3 invertible terms
   force other sides >=29. General r=22 not
   excluded. Note: docs/split-defect.md.
+  Sandwich22 (claim-104, PROVEN_INFORMAL):
+  <=21 terms excluded if some side has <=4
+  rank>=2 terms (hand proof), or if 7 Laderman
+  private terms retained (792 choices, residual
+  >=15). Remaining: all sides m>=5. Note:
+  docs/sandwich22.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

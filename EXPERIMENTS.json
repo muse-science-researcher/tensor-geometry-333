@@ -515,6 +515,12 @@
    "method": "Audited relayed split-defect note; reran rational certificate",
    "result": "claim-103 PROVEN_INFORMAL; defects 0/0/1/4",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-sandwich22-20261225",
+   "method": "Audited relayed sandwich22 note; reran certificate with sympy QQ patch",
+   "result": "claim-104 PROVEN_INFORMAL; PASS 792 retained sets",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }

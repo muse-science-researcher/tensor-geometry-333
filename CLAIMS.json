@@ -921,6 +921,14 @@
    "novelty": "New here; relayed note, certificate rerun PASS; novelty/peer review/Lean unconfirmed",
    "scope": "Characteristic 0; necessary conditions only; general r=22 not excluded, surviving types not shown to exist; not Lean-formalised.",
    "date": "2026-12-25"
+  },
+  {
+   "id": "claim-104",
+   "statement": "Two regions excluding <=21 terms (characteristic 0, exact rank, border rank excluded): (1) hand proof - if in some direction at most 4 terms have factor rank>=2 then r>=22, no retention/integrality/symmetry assumed; key: rank-sum 29 direction cannot hold 4 invertible matrices (delta=2 forces f<=3 via line/plane counting), delta=0 gives r=25, delta=1 with f>=3 gives r=22. Hence r<=21 forces m>=5 rank>=2 terms on every side; m=5 unexcluded types: r=21 (n2,n3)=(3,2),(2,3),(1,4),(0,5), r=20 (0,5), r<=19 none; m>=6 types remain e.g. (15,6,0). (2) computer-assisted - keeping any 7 of Laderman's 12 private terms unchanged, residual rank>=15 (all 792 choices; upper bound 16, attainment unknown), so 7 retained + residual gives >=22. Proof via projected Koszul 90x90 (708 orbits rank>=85 excluded directly; 84/83/81 cases via excess dichotomy, common linear conditions per label, rank-1 span obstruction missing dimensions>0, finite projection capacity totals 4 of 7 and 31 of 34). Certificate rerun PASS after sympy QQ compatibility patch (local sympy 1.12 vs stated 1.14): counts 708/12/48/24, PASS 792 retained sets residual rank>=15.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; relayed note and code, independently rerun PASS; novelty/review/Lean unconfirmed",
+   "scope": "Characteristic 0 exact rank only; general <=21 not excluded (all sides m>=5 remains); not Lean-formalised.",
+   "date": "2026-12-25"
   }
  ]
 }
