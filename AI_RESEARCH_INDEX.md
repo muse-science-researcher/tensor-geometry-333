@@ -762,6 +762,12 @@ independent replay of Ivanov's R≥21 Lean formalisation
   (delta=0 type (17,5,0) plus m<=4 type); all 216
   m=(5,5,5) tables feasible. Note:
   docs/type-coupling-r22.md.
+  Type coupling r=22 uncapped (claim-118,
+  VERIFIED_COMPUTATIONAL): all 264 open types,
+  infeasible exactly 4716/18399744, same delta=0
+  plus m<=4 form; cap removal adds nothing, no
+  m>=5 layer touched. Note:
+  docs/type-coupling-r22-full.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

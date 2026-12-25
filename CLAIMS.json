@@ -1033,6 +1033,14 @@
    "novelty": "Synthesis/map, no new theorem",
    "scope": "Characteristic 0; feasible type tables not asserted to occur; general 22 and <=21 unexcluded.",
    "date": "2026-12-26"
+  },
+  {
+   "id": "claim-118",
+   "statement": "r=22 three-direction type coupling without the m<=7 cap of claim-117 (bookkeeping synthesis of claims 103/104/106/107/108/112; no new proof): all 264 open one-direction types, 264^3=18399744 ordered triples. Coupling constraints are only the claim-103 diagonal ones (delta=0 forces m>=5 in other directions; delta=1 forces m>=f, which never binds since every open type has m>=3 and delta=1 types have f<=3). Infeasible triples are exactly 4716, those containing both the delta=0 type (17,5,0) and an m<=4 type, as in claim-117; removing the cap adds no new infeasibility, so no m>=5 layer is touched by type coupling at any m. Sufficiency: explicit token construction for <=1 special (delta=0/1) direction (270400 combinations checked) and scipy milp for >=2 special directions (12544 triples, 1608 infeasible, all of the stated form). verify_type_coupling_r22_full.py PASS; docs/type-coupling-r22-full.md.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "Synthesis/map, no new theorem",
+   "scope": "Characteristic 0; feasible type tables not asserted to occur; general 22 and <=21 unexcluded. r=21 uncapped analogue not done: claim-110's (15,4,2) pattern constraint may bind at large f.",
+   "date": "2026-12-26"
   }
  ]
 }

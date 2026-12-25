@@ -581,6 +581,12 @@
    "method": "r=22 analogue of claim-110/114 three-direction 27-cell coupling (scipy milp, m<=7, delta=0/1 diagonal constraints)",
    "result": "claim-117 VERIFIED_COMPUTATIONAL; infeasible exactly 396/13824 (delta=0 type (17,5,0) plus m<=4 type); all 216 m=(5,5,5) tables feasible",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-type-coupling-r22-full-20261226",
+   "method": "r=22 three-direction coupling over all 264 open types (no m cap): counting necessity, explicit token construction for <=1 special direction, scipy milp for >=2 special directions",
+   "result": "claim-118 VERIFIED_COMPUTATIONAL; infeasible exactly 4716/18399744 (delta=0 type (17,5,0) plus m<=4 type); cap removal adds nothing beyond claim-117",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }
