@@ -772,6 +772,12 @@ independent replay of Ivanov's R≥21 Lean formalisation
   relayed, audited): (16,0,5) gone, m=5 layer
   closed, r=21 forces m>=6 all directions.
   docs/defect-four-f5.md.
+  Type coupling r=21 uncapped (claim-120,
+  VERIFIED_COMPUTATIONAL): all 232 open types,
+  infeasible exactly 15/12487168, only the
+  (15,4,2) large-f corner (other f 21 and >=20);
+  m=(6,6,6) all 343 tables feasible. Note:
+  docs/type-coupling-r21-full.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

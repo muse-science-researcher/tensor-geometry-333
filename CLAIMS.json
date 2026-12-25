@@ -1049,6 +1049,14 @@
    "novelty": "No novelty claimed; independent review/formalisation pending",
    "scope": "Characteristic 0, exact decomposition, no retention/integrality/symmetry. Local 5-term system nonexistence not claimed.",
    "date": "2026-12-26"
+  },
+  {
+   "id": "claim-120",
+   "statement": "r=21 three-direction type coupling without the m<=7 cap of claim-110, after claim-119 closed the m=5 layer (bookkeeping synthesis of claims 103/104/106/107/108/112/119; no new proof): 232/253 one-direction types open, every open type m>=6, 232^3=12487168 ordered triples. Delta=0 type (15,6,0) needs m>=6 in other directions and delta=1 types (14,7,0),(15,5,1) need m>=f with f<=1, so neither binds; the claim-110/114 delta=0+m=5 infeasibility vanished with the m=5 layer itself. The only binding condition is claim-103's (15,4,2) off-diagonal pattern against very large f: infeasible triples are exactly 15, those containing a (15,4,2) direction whose other two directions have f=(21,>=20) or (>=20,21) (f=21 is type (0,0,21) only; the 19 non-invertible terms absorb at most 19 rank-3 slots). Sufficiency: explicit token construction for <=1 special direction (207936 combinations checked), scipy milp for >=2 special directions (11008 triples, 0 infeasible). m=(6,6,6): all 343 type triples feasible, so coupling does not touch the smallest remaining layer. verify_type_coupling_r21_full.py PASS; docs/type-coupling-r21-full.md.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "Synthesis/map, no new theorem",
+   "scope": "Characteristic 0; feasible type tables not asserted to occur; general lower bound 22 not proved.",
+   "date": "2026-12-26"
   }
  ]
 }

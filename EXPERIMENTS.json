@@ -587,6 +587,12 @@
    "method": "r=22 three-direction coupling over all 264 open types (no m cap): counting necessity, explicit token construction for <=1 special direction, scipy milp for >=2 special directions",
    "result": "claim-118 VERIFIED_COMPUTATIONAL; infeasible exactly 4716/18399744 (delta=0 type (17,5,0) plus m<=4 type); cap removal adds nothing beyond claim-117",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-type-coupling-r21-full-20261226",
+   "method": "r=21 three-direction coupling over all 232 open types after claim-119 (no m cap): counting necessity, explicit token construction for <=1 special direction, scipy milp for >=2 special directions",
+   "result": "claim-120 VERIFIED_COMPUTATIONAL; infeasible exactly 15/12487168, the (15,4,2) large-f corner only; m=(6,6,6) all 343 tables feasible",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }
