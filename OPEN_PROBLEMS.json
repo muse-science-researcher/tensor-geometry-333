@@ -55,7 +55,8 @@
     "Sandwich22 2026-12-25 (claim-104): <=21 excluded if some side m<=4 or 7 Laderman private terms retained; remaining all-sides m>=5 types, next r=21,m=5,f=2 shared defect",
     "Defect-one 2026-12-25 (claim-106): r=21,m=5,f=2 excluded, needs f>=3; next f=3 delta=2, m>=6 types, Ivanov proof examination",
     "Defect-two 2026-12-25 (claim-107): r=21,m=5,f=3 excluded; remaining f=4,5 and m>=6; next delta=3/4 invertible-heavy types or m>=6",
-    "Defect-three 2026-12-25 (claim-108): (16,1,4) normal forms I-III remain, local solution existence unconfirmed; r<=20 needs m>=6; next eliminate normal forms or m>=6/f=5 delta4"
+    "Defect-three 2026-12-25 (claim-108): (16,1,4) normal forms I-III remain, local solution existence unconfirmed; r<=20 needs m>=6; next eliminate normal forms or m>=6/f=5 delta4",
+    "(1,1,2) excluded 2026-12-25 (claim-111); remaining (3,1,2)/(1,3,2) and (3,3,2) supports (2,2)"
    ],
    "note": "Dimension-only capacity table m(S)<=8/9/12 (dim 1/2/3) plus rank counts cannot exclude r=22 (general-position all-rank-3 configuration witness, 2026-12-18); needs forced clustering, structure-refined L(S), or 3-factor simultaneous capacity. See docs/capacity-profile.md."
   },

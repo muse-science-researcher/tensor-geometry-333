@@ -557,6 +557,12 @@
    "method": "Enumerated 4913 ordered type triples (m<=7/direction) as 27-cell integer tables under claims 103/104/106/107/108 coupling constraints via scipy milp",
    "result": "claim-110 VERIFIED_COMPUTATIONAL; infeasible exactly delta0 (15,6,0) plus m=5 direction (186/4913); m=(5,5,5) all survive type counting",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-112-20261225",
+   "method": "Audited relayed (1,1,2) exclusion; reran Z3 certificate and without-square control",
+   "result": "claim-111 PROVEN_INFORMAL; unsat 848 vars/20087 constraints, control sat",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }

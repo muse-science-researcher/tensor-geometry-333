@@ -733,6 +733,11 @@ independent replay of Ivanov's R≥21 Lean formalisation
   three-direction 27-cell tables, m<=7/direction; infeasible
   exactly delta0 (15,6,0) plus an m=5 direction (186/4913);
   m=(5,5,5) survives type counting. Note: docs/type-coupling-r21.md.
+  (1,1,2) exclusion (claim-111, PROVEN_INFORMAL,
+  computer-assisted Z3 unsat): delta=3 invertible
+  4 + (1,1,2) impossible; (16,1,4) rank-2 term
+  has A or B invertible. Note:
+  docs/defect-three-112.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
