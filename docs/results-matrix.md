@@ -1,0 +1,81 @@
+# Results matrix: r = 20, 21, 22, 23
+
+2026-12-25. How the infinite search space is classified, and which
+cells have been examined. Characteristic 0. One direction at a time
+unless stated. "Excluded" = no exact decomposition of that type in
+that direction; "open" = not excluded by the results cited, NOT
+evidence that a decomposition exists.
+
+## Coordinates
+
+For a decomposition with r terms, in one factor direction:
+
+- m = number of terms whose factor has rank >= 2
+- f = number of terms whose factor is invertible (rank 3)
+- type (n1,n2,n3) = (r-m, m-f, f)
+- defect delta = rank sum - 27 = r + m + f - 27
+
+Every decomposition lands in exactly one cell (r,m,f) per direction,
+and one cell in each of the three directions simultaneously.
+
+## Global bounds
+
+| r | status |
+|---|---|
+| <=19 | excluded classically (Blaser 2003, R>=19); Ivanov 2026 claim R>=21 replay-verified here, expert review unconfirmed |
+| 20 | excluded if Ivanov stands; independently: m>=6 in every direction (claims 104,108) |
+| 21 | open. m=5 layer almost closed (below); m>=6 open |
+| 22 | open. One cell excluded (below); Laderman neighbourhood closed |
+| 23 | exists (Laderman 1976). Type of Laderman itself: see below |
+
+Machine-verified here: 15<=R<=23 (claim-017, native_decide axiom
+disclosed). Working range 21<=R<=23 pending expert review of Ivanov.
+
+## Type matrix, r=21
+
+| m\f | 0 | 1 | 2 | 3 | 4 | 5 | 6+ |
+|---|---|---|---|---|---|---|---|
+| <=4 | excluded (claim-104) |||||||
+| 5 | rank sum | excluded 106 | excluded 106/107 | excluded 107 | excluded 112 | **open (16,0,5), delta=4** | - |
+| 6 | open (15,6,0) delta=0 | open | open | open | open | open | open f=6 |
+| 7+ | open | open | open | open | open | open | open |
+
+Three directions simultaneously (claim-114): 233/253 one-direction
+types open; coupling excludes exactly delta=0 coexisting with an
+m=5 direction; (16,0,5)^3 remains type-feasible.
+
+## Type matrix, r=22
+
+| m\f | 0 | 1 | 2 | 3 | 4 | 5+ |
+|---|---|---|---|---|---|---|
+| <=4 | excluded (claim-104: some direction m<=4 forces r>=22, equality case not excluded by that claim alone) ||||||
+| 5 | open | open | **excluded (17,3,2) claim-106** | open | open, delta=3 forces type (18,0,4) shape in that direction | open f=5 |
+| 6+ | open | open | open | open | open | open |
+
+## Type matrix, r=20 (in case Ivanov falls)
+
+m<=4 excluded; m=5,f=5 excluded (claim-108); m=5,f<=1 rank sum;
+otherwise open, but m>=6 in every direction is forced
+(claims 104+108).
+
+## Other classification axes (where else the infinite was cut)
+
+| axis | examined | result | open |
+|---|---|---|---|
+| Laderman neighbourhood | keep >=9/12 private terms | no 22 (claim-102) | keep <=8: 309/495 closed, 186 frontier (claim-105) |
+| Laderman keep-7 | residual rank | >=15, total >=22 (claim-104) | attainment of 15 |
+| Capacity / substitution | dim S 2..8 | method ceiling fixed (claim-027) | second substitution |
+| Koszul residual<=8 | 76 coordinate types | 57 all-S, 19 generic-9 (claim-064); non-spread supports proved (claim-085) | 178 spread supports; 244-family certificates |
+| Projection frame | normal terms, m exceptions | r=22 needs m>=4, indep. m>=7 (claim-082) | general frames |
+| Global sieve | auxiliary tuples, no symmetry | open set excluded, 126 five-planes (claim-101) | simultaneous condition |
+| Defect ladder | delta=0..3, f=delta+1 | f<=delta+1 fails at delta<=3 in m=5 layer (claims 103-112) | delta=4, f=5 (claim-113 exploration) |
+| Search | numerical, near Laderman | no 22 found, weak negative | away from Laderman |
+
+## Reading the matrix
+
+The examined region is: the thinnest layer (m=5) of r=21, one cell
+of r=22, the Laderman neighbourhood, and the capacity/Koszul
+ceilings. The unexamined region is most of m>=6 and most of r=22.
+The classification itself - every decomposition has coordinates
+(r,m,f,delta) in three directions, with the couplings above - is
+the map on which future exclusions can be plotted cell by cell.

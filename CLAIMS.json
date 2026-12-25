@@ -1009,6 +1009,14 @@
    "novelty": "Bookkeeping update of claims 109/110 with claim-112; no new proof",
    "scope": "Characteristic 0 exact rank; verify_m5_frontier_r21.py PASS (scipy milp enumeration).",
    "date": "2026-12-25"
+  },
+  {
+   "id": "claim-115",
+   "statement": "Results matrix r=20,21,22,23: classification by (r,m,f,delta) per direction plus Laderman-neighbourhood, capacity, Koszul, projection-frame, global-sieve, defect-ladder and search axes; examined vs open cells plotted. Bookkeeping synthesis of claims 017,027,064,082,085,101,102,104-108,112-114; no new exclusion. r=22 cell (17,3,2) excluded claim-106; r=21 m=5 only (16,0,5) open; m>=6 and most of r=22 open.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "Synthesis/map, no new theorem",
+   "scope": "Characteristic 0; open means not excluded, not existence.",
+   "date": "2026-12-25"
   }
  ]
 }
