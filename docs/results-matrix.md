@@ -22,10 +22,11 @@ and one cell in each of the three directions simultaneously.
 
 | r | status |
 |---|---|
-| <=19 | excluded classically (Blaser 2003, R>=19); Ivanov 2026 claim R>=21 replay-verified here, expert review unconfirmed |
+| <=18 | excluded classically (Blaser 2003, R>=19 excludes r<=18); Ivanov 2026 claim R>=21 replay-verified here, expert review unconfirmed |
+| 19 | excluded if Ivanov stands; classically open |
 | 20 | excluded if Ivanov stands; independently: m>=6 in every direction (claims 104,108) |
-| 21 | open. m=5 layer almost closed (below); m>=6 open |
-| 22 | open. One cell excluded (below); Laderman neighbourhood closed |
+| 21 | open. m=5 layer closed (claim-119); m>=6 in all directions forced; m>=6 types open |
+| 22 | open. No m>=5 cell excluded; Laderman neighbourhood closed |
 | 23 | exists (Laderman 1976). Type of Laderman itself: see below |
 
 Machine-verified here: 15<=R<=23 (claim-017, native_decide axiom
@@ -36,7 +37,7 @@ disclosed). Working range 21<=R<=23 pending expert review of Ivanov.
 | m\f | 0 | 1 | 2 | 3 | 4 | 5 | 6+ |
 |---|---|---|---|---|---|---|---|
 | <=4 | excluded (claim-104) |||||||
-| 5 | rank sum | excluded 106 | excluded 106/107 | excluded 107 | excluded 112 | **open (16,0,5), delta=4** | - |
+| 5 | rank sum | excluded 106 | excluded 106/107 | excluded 107 | excluded 112 | excluded claim-119 | - |
 | 6 | open (15,6,0) delta=0 | open | open | open | open | open | open f=6 |
 | 7+ | open | open | open | open | open | open | open |
 

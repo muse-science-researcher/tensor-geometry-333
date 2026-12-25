@@ -768,6 +768,10 @@ independent replay of Ivanov's R≥21 Lean formalisation
   plus m<=4 form; cap removal adds nothing, no
   m>=5 layer touched. Note:
   docs/type-coupling-r22-full.md.
+  Delta4 f5 excluded (claim-119, PROVEN_INFORMAL,
+  relayed, audited): (16,0,5) gone, m=5 layer
+  closed, r=21 forces m>=6 all directions.
+  docs/defect-four-f5.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

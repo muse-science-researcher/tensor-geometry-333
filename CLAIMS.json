@@ -1041,6 +1041,14 @@
    "novelty": "Synthesis/map, no new theorem",
    "scope": "Characteristic 0; feasible type tables not asserted to occur; general 22 and <=21 unexcluded. r=21 uncapped analogue not done: claim-110's (15,4,2) pattern constraint may bind at large f.",
    "date": "2026-12-26"
+  },
+  {
+   "id": "claim-119",
+   "statement": "Two matricisations exclude delta=4,f=5: choosing 5 invertible terms in one direction, remaining terms rank sum >=17, direction rank sum >=32, delta>=5. Type (16,0,5) r=21,m=5,f=5 excluded; also (16,1,4) alternative proof. Hand proof elementary linear algebra, independent of claim-103/SMT/Ivanov. With claims 104,106,107: r=21 forces m>=6 in all three directions. General lower bound 22 not proved. Equality conditions for tail17 and r=21,m=6,f=5/f=6 (a=b=4,u=12,v=8,p=q=5). Relayed proof independently audited, certificate rerun PASS.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "No novelty claimed; independent review/formalisation pending",
+   "scope": "Characteristic 0, exact decomposition, no retention/integrality/symmetry. Local 5-term system nonexistence not claimed.",
+   "date": "2026-12-26"
   }
  ]
 }
