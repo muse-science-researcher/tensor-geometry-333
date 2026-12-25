@@ -551,6 +551,12 @@
    "method": "Enumerated all 253 per-direction types at r=21 against exclusion rules of claims 103/104/106/107/108",
    "result": "claim-109 VERIFIED_COMPUTATIONAL; m=5 leaves (16,1,4),(16,0,5); m>=6 untouched by one-direction rules",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-type-coupling-r21-20261225",
+   "method": "Enumerated 4913 ordered type triples (m<=7/direction) as 27-cell integer tables under claims 103/104/106/107/108 coupling constraints via scipy milp",
+   "result": "claim-110 VERIFIED_COMPUTATIONAL; infeasible exactly delta0 (15,6,0) plus m=5 direction (186/4913); m=(5,5,5) all survive type counting",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

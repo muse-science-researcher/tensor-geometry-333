@@ -729,6 +729,10 @@ independent replay of Ivanov's R≥21 Lean formalisation
   synthesis of claims 103/104/106/107/108; m=5 leaves
   (16,1,4),(16,0,5) only; all m>=6 types unexcluded by
   one-direction rules. Note: docs/type-frontier-r21.md.
+  Type coupling r=21 (claim-110, VERIFIED_COMPUTATIONAL):
+  three-direction 27-cell tables, m<=7/direction; infeasible
+  exactly delta0 (15,6,0) plus an m=5 direction (186/4913);
+  m=(5,5,5) survives type counting. Note: docs/type-coupling-r21.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

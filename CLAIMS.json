@@ -969,6 +969,14 @@
    "novelty": "Bookkeeping synthesis of prior claims; no novelty claimed",
    "scope": "Characteristic 0 exact rank, r=21, one direction (cyclically all three); not Lean-formalised.",
    "date": "2026-12-25"
+  },
+  {
+   "id": "claim-110",
+   "statement": "Three-direction rank-type coupling for hypothetical r=21, m=n2+n3<=7 every direction (17 types/direction, 4913 ordered triples), bookkeeping synthesis of claims 103/104/106/107/108 (no new proof): coupling the directions through the 27 rank-triple cells with delta=0 (other ranks >= this rank), delta=1 (other >= this-1), claim-108 restrictions at type (16,1,4), and delta=2 invertible-pair rank(A_s B_t)<=2 at type (15,4,2), exactly 186 triples are infeasible as type tables -- precisely those containing a (15,6,0) delta=0 direction and an m=5 direction (hand direction: delta=0 forces m>=6 on other sides, valid beyond m<=7; converse by MILP enumeration). 4727 triples remain feasible as type tables, including all 8 m=(5,5,5) combinations of (16,1,4)/(16,0,5), so type counting plus claim-108 restrictions cannot close m=5; normal-form geometry or delta4/f5 handling is needed. Feasible tables not asserted to occur; general lower bound 22 not proved. verify_type_coupling_r21.py PASS.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "Bookkeeping synthesis of prior claims; no novelty claimed",
+   "scope": "Characteristic 0 exact rank, r=21, m<=7 every direction for the enumeration; not Lean-formalised.",
+   "date": "2026-12-25"
   }
  ]
 }
