@@ -563,6 +563,12 @@
    "method": "Audited relayed (1,1,2) exclusion; reran Z3 certificate and without-square control",
    "result": "claim-111 PROVEN_INFORMAL; unsat 848 vars/20087 constraints, control sat",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-f4-20261225",
+   "method": "Audited relayed normal-form II/III hand proofs; reran boundary/finite certificates",
+   "result": "claim-112 PROVEN_INFORMAL; (16,1,4) excluded",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }

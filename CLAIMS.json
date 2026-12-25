@@ -985,6 +985,14 @@
    "novelty": "New here; relayed computer-assisted proof, Z3 rerun unsat + control sat; novelty/review/Lean unconfirmed",
    "scope": "Characteristic 0 exact rank; computer-assisted dimension conditions; not Lean-formalised.",
    "date": "2026-12-25"
+  },
+  {
+   "id": "claim-112",
+   "statement": "Delta=3, invertible C x4 admits no rank-2 C term at all (characteristic 0). Normal form I (1,1,2) claim-111 computer-assisted; II (3,1,2)/(1,3,2) and III (3,3,2) hand proof here: exceptional point support sizes (1,1),(1,2),(1,3),(2,2) each excluded by image/kernel incidence; III also independent alternative proof (8336_332). Hence type (16,1,4) r=21,m=5,f=4 excluded whole. Rank sum30 f=4 forces type (18,0,4) r=22. r=21,m=5 remaining only f=5 type (16,0,5) delta4; m>=6 separate; general lower bound 22 not proved. Boundary: invertible 3 + (3,1,2) and + (3,3,2) local examples, certificates PASS rerun.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; relayed hand proof + claim-111 Z3 part, certificates rerun PASS; novelty/review/Lean unconfirmed; type exclusion computer-assisted via form I",
+   "scope": "Characteristic 0 exact rank; not Lean-formalised.",
+   "date": "2026-12-25"
   }
  ]
 }

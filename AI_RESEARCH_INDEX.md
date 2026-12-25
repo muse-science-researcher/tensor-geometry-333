@@ -738,6 +738,11 @@ independent replay of Ivanov's R≥21 Lean formalisation
   4 + (1,1,2) impossible; (16,1,4) rank-2 term
   has A or B invertible. Note:
   docs/defect-three-112.md.
+  f=4 exclusion (claim-112, PROVEN_INFORMAL):
+  delta=3 invertible 4 admits no rank-2 term;
+  type (16,1,4) r=21 excluded whole; r=21,m=5
+  only f=5 remains. Notes: docs/defect-three-312.md,
+  docs/defect-three-332.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
