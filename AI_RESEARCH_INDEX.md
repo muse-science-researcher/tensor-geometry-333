@@ -720,6 +720,11 @@ independent replay of Ivanov's R≥21 Lean formalisation
   (16,2,3) r=21 excluded; r=21,m=5 needs f>=4.
   Type (19,0,3) other sides h>=5. Note:
   docs/defect-two.md.
+  Defect-three (claim-108, PROVEN_INFORMAL):
+  delta=3 => f<=4; f=4 + rank-2 term forces
+  other sides rank 1 or 3, no rank 2; (16,1,4)
+  restricted, not excluded; r<=20 needs m>=6.
+  Note: docs/defect-three.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

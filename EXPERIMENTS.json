@@ -539,6 +539,12 @@
    "method": "Audited relayed defect-two hand proof; reran exact certificate",
    "result": "claim-107 PROVEN_INFORMAL; (16,2,3) excluded, boundary 16/16",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-defect-three-20261225",
+   "method": "Audited relayed defect-three hand proof; reran exact certificate",
+   "result": "claim-108 PROVEN_INFORMAL; delta3 f<=4, (16,1,4) restricted not excluded",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }
