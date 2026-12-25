@@ -913,6 +913,14 @@
    "novelty": "New here; relayed computer-assisted proof, independently rerun PASS; novelty not claimed",
    "scope": "Characteristic 0; this Laderman decomposition's neighbourhood only (keep >=9 private terms); general r=22, border rank not excluded; not Lean-formalised.",
    "date": "2026-12-25"
+  },
+  {
+   "id": "claim-103",
+   "statement": "Split-defect identity constraining general 22-term decompositions (no Laderman retention, integrality or symmetry assumed): with C_s=U_s V_s^t full column rank, N=sum c_s, delta=N-27, block matrix D_ts=delta_ts I - V_t^t A_s B_t U_s satisfies D^2=D, rank D=tr D=delta; equivalently rank[delta_ts C_t - C_t A_s B_t C_s]=sum c_s-27, cyclically. Rank-sum 27 (delta=0): types (17,5,0),(18,3,1),(19,1,2) reduce to (17,5,0) only - invertible term forces others c_t<=1, sum<=24, so invertible term needs >=25 terms; each term a_s,b_s>=c_s; five rank-2 terms obey pairwise inclusion dichotomy on all 20 ordered pairs. Rank-sum 28 (delta=1): all terms share one rank-1 defect D=vu^t; >=2 invertible terms each have form (2,2,3); 3 invertible terms (type (19,0,3)) force other two sides rank sums odd >=29, types (19-h,3,h) h>=2, at least one (3,3,1) term with explicit nonvanishing determinants. Rank-sum >=29: identity still applies, types not excluded. Certificate rerun PASS: defects 0,0,1,4 for matrix units/simplex/split simplex/Laderman in all directions.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "New here; relayed note, certificate rerun PASS; novelty/peer review/Lean unconfirmed",
+   "scope": "Characteristic 0; necessary conditions only; general r=22 not excluded, surviving types not shown to exist; not Lean-formalised.",
+   "date": "2026-12-25"
   }
  ]
 }

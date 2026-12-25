@@ -689,6 +689,12 @@ independent replay of Ivanov's R≥21 Lean formalisation
   (forced-term argument). No 22-term decomposition
   keeps >=9 of the 12 private terms. General
   r=22 not excluded. Note: docs/laderman-forced14.md.
+  Split defect (claim-103, PROVEN_INFORMAL):
+  block defect D idempotent of rank sum c_s-27;
+  rank-sum 27 forces type (17,5,0) only, sum 28
+  one shared rank-1 defect, 3 invertible terms
+  force other sides >=29. General r=22 not
+  excluded. Note: docs/split-defect.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

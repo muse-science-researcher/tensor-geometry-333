@@ -50,7 +50,8 @@
     "Laderman centre/corners local improvement 2026-12-25 (claim-094): moving centre+exterior+shared edges+<=3 private terms cannot save one term except possibly one block's private triple (4 candidates, residual rank 13 or 14); next decide candidate A 14->13 or prove rank 14; still does not exclude general r=22",
     "Pentachoron/16-cell 2026-12-25 (claims 098-099): rank-sum >=27 per side, identity+rank-1 family >=25 for every pentachoron projection; 16-cell shadow = parity tetrahedra + 6 square faces, no sharing formula yet; next middle-square diagonal identity test, sign-exchange equivalence on candidate triples, 600-cell 5-cycle closure",
     "Global sieve 2026-12-25 (claim-101): auxiliary rank-1 span reformulation, minor-rank necessary conditions exclude Zariski-open set; residual 5-plane conditions in Gr(5,9), 126-plane simultaneous condition; next non-coordinate 5-plane family, commutation vs singular component split",
-    "Laderman neighbourhood closed 2026-12-25 (claim-102): residuals with <=3 private terms moved all full rank, candidates A-D rank 14; no 22-term decomposition keeping >=9 private terms; next >=4 private terms / multi-block, global sieve 5-planes"
+    "Laderman neighbourhood closed 2026-12-25 (claim-102): residuals with <=3 private terms moved all full rank, candidates A-D rank 14; no 22-term decomposition keeping >=9 private terms; next >=4 private terms / multi-block, global sieve 5-planes",
+    "Split defect 2026-12-25 (claim-103): general 22-term rank types constrained, sum27 only (17,5,0), sum28 shared rank-1 defect; next five rank-2 inclusion pairs with other sides small defect, sum28 common defect elimination"
    ],
    "note": "Dimension-only capacity table m(S)<=8/9/12 (dim 1/2/3) plus rank counts cannot exclude r=22 (general-position all-rank-3 configuration witness, 2026-12-18); needs forced clustering, structure-refined L(S), or 3-factor simultaneous capacity. See docs/capacity-profile.md."
   },

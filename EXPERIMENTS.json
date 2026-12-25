@@ -509,6 +509,12 @@
    "method": "Audited relayed forced-term proof; reran exact verify_forced14 code",
    "result": "claim-102 PROVEN_INFORMAL; candidates A-D rank 14, all 220 covered",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-split-defect-20261225",
+   "method": "Audited relayed split-defect note; reran rational certificate",
+   "result": "claim-103 PROVEN_INFORMAL; defects 0/0/1/4",
+   "status": "PROVEN_INFORMAL"
   }
  ]
 }
