@@ -961,6 +961,14 @@
    "novelty": "New here; relayed hand proof, certificate rerun PASS; novelty/review/Lean unconfirmed",
    "scope": "Characteristic 0 exact rank; (16,1,4) not excluded; general lower bound 22 not proved; not Lean-formalised.",
    "date": "2026-12-25"
+  },
+  {
+   "id": "claim-109",
+   "statement": "Per-direction rank-type frontier for hypothetical r=21, bookkeeping synthesis of claims 103/104/106/107/108 (no new proof): of 253 types (n1,n2,n3), 234 are not excluded by those one-direction rules. m=n2+n3=5 leaves only (16,1,4) delta3 (restricted by claim-108, normal forms remain) and (16,0,5) delta4; (16,3,2)/(16,2,3) excluded by claims 106/107. All 7 m=6 types (15,6,0)..(15,0,6) and all m>=7 types remain unexcluded, so one-direction counting alone cannot touch m>=6; next must be (16,1,4) normal-form elimination, delta4/f5, or a three-direction coupling. Unexcluded types are not asserted to occur; general lower bound 22 not proved. verify_type_frontier_r21.py PASS.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "Bookkeeping synthesis of prior claims; no novelty claimed",
+   "scope": "Characteristic 0 exact rank, r=21, one direction (cyclically all three); not Lean-formalised.",
+   "date": "2026-12-25"
   }
  ]
 }

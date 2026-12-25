@@ -725,6 +725,10 @@ independent replay of Ivanov's R≥21 Lean formalisation
   other sides rank 1 or 3, no rank 2; (16,1,4)
   restricted, not excluded; r<=20 needs m>=6.
   Note: docs/defect-three.md.
+  Type frontier r=21 (claim-109, VERIFIED_COMPUTATIONAL):
+  synthesis of claims 103/104/106/107/108; m=5 leaves
+  (16,1,4),(16,0,5) only; all m>=6 types unexcluded by
+  one-direction rules. Note: docs/type-frontier-r21.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

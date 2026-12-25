@@ -545,6 +545,12 @@
    "method": "Audited relayed defect-three hand proof; reran exact certificate",
    "result": "claim-108 PROVEN_INFORMAL; delta3 f<=4, (16,1,4) restricted not excluded",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-type-frontier-r21-20261225",
+   "method": "Enumerated all 253 per-direction types at r=21 against exclusion rules of claims 103/104/106/107/108",
+   "result": "claim-109 VERIFIED_COMPUTATIONAL; m=5 leaves (16,1,4),(16,0,5); m>=6 untouched by one-direction rules",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }
