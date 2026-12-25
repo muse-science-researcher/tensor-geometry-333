@@ -1001,6 +1001,14 @@
    "novelty": "Exploration note; numerical parts not proof",
    "scope": "Characteristic 0; (16,0,5) not excluded.",
    "date": "2026-12-25"
+  },
+  {
+   "id": "claim-113",
+   "statement": "r=21 type frontier after claim-112 (bookkeeping synthesis of claims 103/104/106/107/108/112, no new proof): 233 of 253 one-direction types unexcluded; m=5 leaves only (16,0,5) delta=4 f=5; m=6 (7 types) and m=7 (8 types) all unexcluded. Three-direction coupling m<=7/direction (16 types, 4096 ordered triples): infeasible exactly the 90 triples containing both a (15,6,0) delta=0 direction and a (16,0,5) direction. m=(5,5,5) is now only (16,0,5)^3 and its type table is still feasible, e.g. (1,1,1)x11+(1,1,3)x5+(3,3,1)x5, so type counting does not close m=5; delta=4 f=5 geometry or m>=6 conditions needed. Feasible tables not asserted to occur; general lower bound 22 not proved.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "Bookkeeping update of claims 109/110 with claim-112; no new proof",
+   "scope": "Characteristic 0 exact rank; verify_m5_frontier_r21.py PASS (scipy milp enumeration).",
+   "date": "2026-12-25"
   }
  ]
 }
