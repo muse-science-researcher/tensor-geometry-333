@@ -1057,6 +1057,14 @@
    "novelty": "Synthesis/map, no new theorem",
    "scope": "Characteristic 0; feasible type tables not asserted to occur; general lower bound 22 not proved.",
    "date": "2026-12-26"
+  },
+  {
+   "id": "claim-121",
+   "statement": "r=21 m=6 layer table and claim-120 counting correction (bookkeeping synthesis; no new proof): open types 232 = all m>=6 types (sum_{m=6}^{21}(m+1)=232), infeasible 15 = 3 positions x 5 ordered large-f pairs, no double count. 207936 = 4x228^2 is exactly-one-special at fixed position (ordered 623808; zero-special 228^3 uncounted, constraint-free; >=2 special 11008); claim-120 wording corrected, conclusion unchanged. Claim-119 parameterised: 5 invertible (or 4 invertible + 1 rank-2) in one direction forces tail rank sum tau>=17, delta>=5, independent of r. In the m=6 layer (15,6-f,f), selecting the five highest-rank terms gives tau=17 exactly for every f<=5 and tau=18 for f=6: claim-119 reaches f=5 and f=4 only as equality conditions, f=6 has slack 1 for any 5 invertible and (a,b,u,v,p,q)=(4,4,12,8,5,5) forced for all 6, so m=6 is where the bound stops at equality; remaining boundary is f<=3. The (16,1,4) alternative proof in claim-119 section 4 is direct, not via claim-108. verify_m6_layer_r21.py PASS; docs/m6-layer-r21.md.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "Synthesis/map and wording correction, no new theorem",
+   "scope": "Characteristic 0; feasible type tables not asserted to occur; general lower bound 22 not proved.",
+   "date": "2026-12-26"
   }
  ]
 }

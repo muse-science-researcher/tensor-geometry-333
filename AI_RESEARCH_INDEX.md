@@ -778,6 +778,12 @@ independent replay of Ivanov's R≥21 Lean formalisation
   (15,4,2) large-f corner (other f 21 and >=20);
   m=(6,6,6) all 343 tables feasible. Note:
   docs/type-coupling-r21-full.md.
+  m=6 layer table (claim-121,
+  VERIFIED_COMPUTATIONAL): 207936 = exactly-one-
+  special at fixed position (claim-120 wording
+  corrected); m=6 tail tau=17 for all f<=5, 18 for
+  f=6, claim-119 stops at equality, f<=3 is the
+  remaining boundary. Note: docs/m6-layer-r21.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
