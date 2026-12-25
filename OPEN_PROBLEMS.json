@@ -52,7 +52,8 @@
     "Global sieve 2026-12-25 (claim-101): auxiliary rank-1 span reformulation, minor-rank necessary conditions exclude Zariski-open set; residual 5-plane conditions in Gr(5,9), 126-plane simultaneous condition; next non-coordinate 5-plane family, commutation vs singular component split",
     "Laderman neighbourhood closed 2026-12-25 (claim-102): residuals with <=3 private terms moved all full rank, candidates A-D rank 14; no 22-term decomposition keeping >=9 private terms; next >=4 private terms / multi-block, global sieve 5-planes",
     "Split defect 2026-12-25 (claim-103): general 22-term rank types constrained, sum27 only (17,5,0), sum28 shared rank-1 defect; next five rank-2 inclusion pairs with other sides small defect, sum28 common defect elimination",
-    "Sandwich22 2026-12-25 (claim-104): <=21 excluded if some side m<=4 or 7 Laderman private terms retained; remaining all-sides m>=5 types, next r=21,m=5,f=2 shared defect"
+    "Sandwich22 2026-12-25 (claim-104): <=21 excluded if some side m<=4 or 7 Laderman private terms retained; remaining all-sides m>=5 types, next r=21,m=5,f=2 shared defect",
+    "Defect-one 2026-12-25 (claim-106): r=21,m=5,f=2 excluded, needs f>=3; next f=3 delta=2, m>=6 types, Ivanov proof examination"
    ],
    "note": "Dimension-only capacity table m(S)<=8/9/12 (dim 1/2/3) plus rank counts cannot exclude r=22 (general-position all-rank-3 configuration witness, 2026-12-18); needs forced clustering, structure-refined L(S), or 3-factor simultaneous capacity. See docs/capacity-profile.md."
   },

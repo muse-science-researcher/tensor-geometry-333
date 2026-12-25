@@ -710,6 +710,11 @@ independent replay of Ivanov's R≥21 Lean formalisation
   Global-sieve control on Laderman: rank D=253
   and diff 36, both tight. Note:
   docs/retention-frontier-k8.md.
+  Defect-one (claim-106, PROVEN_INFORMAL):
+  rank-sum 28, >=2 invertible terms => at most
+  1 rank-2 term; (16,3,2) r=21 and (18,2,2)
+  r=22 excluded; r=21,m=5 needs f>=3. Note:
+  docs/defect-one.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
