@@ -929,6 +929,14 @@
    "novelty": "New here; relayed note and code, independently rerun PASS; novelty/review/Lean unconfirmed",
    "scope": "Characteristic 0 exact rank only; general <=21 not excluded (all sides m>=5 remains); not Lean-formalised.",
    "date": "2026-12-25"
+  },
+  {
+   "id": "claim-105",
+   "statement": "Retention frontier measurement + global-sieve control (VERIFIED_COMPUTATIONAL, mod 1009, verify_retention_frontier_k8.py PASS). Keeping k=8 of Laderman's 12 private terms (move 4, residual upper bound 15): one projected Koszul matrix (same projection as claim-104, max over 3 directions) has rank>=85 for 309/495 retained sets, excluding residual<=14 there, so lower bound 23 holds for those. Remaining 186 sets form 10 orbits with generic Koszul rank 79-84, stable over 60 random projections x 3 directions per representative; single-projection Koszul cannot close them - the excess dichotomy of claim-104 must be extended to ranks 82/80/79 (excess budgets 2/4/5), which k=7 did not need. k=6: 918/924 have rank>=85 but that only gives residual>=15 (total>=21); Koszul ceiling 90=15x6 cannot exclude residual 15, so k=6 needs another tool. Global-sieve control (claim-101): for the true Laderman 23-term decomposition, choosing the 14 auxiliary rank-1 matrices from the true factors B_s(x)C_s extending the slice space L to dim 23 gives rank D=253=C(23,2) exactly and rank D-rank D_*=36 exactly; both necessary conditions are tight on the known solution (generic auxiliary choice: 262 columns full rank, drop exactly 9). Clarifications: claim-101's 126 five-planes are distinct choices from one dual basis; finiteness of the admissible set is not shown and coordinate-plane exclusion does not touch non-coordinate planes. Claim-103: rank-sum 27 type (17,5,0) only, via defect idempotence excluding invertible terms, not counting alone; 20 pairs are ordered 5x4.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "Measurement here; novelty/review/Lean unconfirmed",
+   "scope": "k=8 lower bound 23 only for the 309/495 retained sets measured; remaining 186 open; general r=22 and <=21 not excluded; not Lean-formalised.",
+   "date": "2026-12-25"
   }
  ]
 }

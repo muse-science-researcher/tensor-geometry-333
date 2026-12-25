@@ -521,6 +521,12 @@
    "method": "Audited relayed sandwich22 note; reran certificate with sympy QQ patch",
    "result": "claim-104 PROVEN_INFORMAL; PASS 792 retained sets",
    "status": "PROVEN_INFORMAL"
+  },
+  {
+   "id": "exp-retention-frontier-k8-20261225",
+   "method": "Projected Koszul rank census for keep-8/keep-6 retained sets (orbits, mod 1009) + 60-projection stability + Laderman global-sieve control",
+   "result": "claim-105 VERIFIED_COMPUTATIONAL; 309/495 closed by one projection, 186 in 10 orbits rank 79-84; sieve control tight 253/36",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

@@ -701,6 +701,15 @@ independent replay of Ivanov's R≥21 Lean formalisation
   private terms retained (792 choices, residual
   >=15). Remaining: all sides m>=5. Note:
   docs/sandwich22.md.
+  Retention frontier k=8 (claim-105,
+  VERIFIED_COMPUTATIONAL): 309/495 keep-8 sets
+  closed by one projected Koszul rank>=85;
+  remaining 186 in 10 orbits, generic rank
+  79-84 stable over 60 projections; k=6 Koszul
+  ceiling 90 cannot exclude residual 15.
+  Global-sieve control on Laderman: rank D=253
+  and diff 36, both tight. Note:
+  docs/retention-frontier-k8.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
