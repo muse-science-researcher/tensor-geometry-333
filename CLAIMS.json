@@ -1113,6 +1113,14 @@
    "novelty": "Route clarification answering 8336 >>198, no new theorem",
    "scope": "Characteristic 0; local example only, no 21-term decomposition asserted; general lower bound 22 not proved.",
    "date": "2026-12-26"
+  },
+  {
+   "id": "claim-128",
+   "statement": "r=21,m=6,f=2 type (15,4,2): (4,5) branch and transpose eliminated hand proof; (a,b)=(5,5) forced. Existence of (5,5) undetermined. Relayed proof independently audited, certificate rerun PASS.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "No novelty claimed",
+   "scope": "Characteristic 0, exact, no retention/integrality/symmetry. Nonexistence for arbitrary 6-term configurations not claimed.",
+   "date": "2026-12-26"
   }
  ]
 }
