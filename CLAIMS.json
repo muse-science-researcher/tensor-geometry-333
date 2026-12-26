@@ -1161,6 +1161,14 @@
    "novelty": "No novelty claimed; consequences of claim-129/132",
    "scope": "r=21,m=6,f=2,(5,5),(2,1,1),u=13 branch only; excludes nothing new.",
    "date": "2026-12-26"
+  },
+  {
+   "id": "claim-134",
+   "statement": "(5,5) u=13 (t,w,h)=(2,1,1) branch: kernel dichotomy in the (L) alternative of eq.(9), via the A-relation multiplied by B and pi. Phi_2=c Phi_1 with K_*=ker B_* not in P forces c!=0 and m_2=c m_1 (m_i=alpha_i G_i z_0, z_0 generating P_1 cap P_2), hence a rank<=1 combination alpha_2 C_1-c alpha_1 C_2 with both coefficients nonzero, pi A_1|_W and pi A_2|_W isomorphisms with alpha_1 pi A_1|_W+alpha_2 pi A_2|_W=0 (W=im B_*), and pi A_i=x_i tensor phi for i=3,4,5,6; in particular c=0 implies K_* in P. Phi_1=0 forces ker B_1 in P, and Phi_2=0 forces ker B_2 in P. Remaining (L) cases: K_* in P, K_* not in P with the extra m-proportionality, Phi_j=0 with ker B_j in P, and the rank-1 shared-row-space subcase. F_5 sanity check (1536 + 96 exhaustive instances, 400 samples).",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "No novelty claimed; consequences of claim-129/132/133",
+   "scope": "r=21,m=6,f=2,(5,5),(2,1,1),u=13 branch only; excludes nothing new.",
+   "date": "2026-12-26"
   }
  ]
 }

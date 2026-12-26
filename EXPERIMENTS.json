@@ -635,6 +635,12 @@
    "method": "F_5 check of B_* elimination identity (all Phi_1,c; random F_i,G_j) and (R-ii) rank-1 combination samples; verify_m6_f2_55_eq9_consequences.py",
    "result": "claim-133 PROVEN_INFORMAL; B_* identity 9375 instances, rank-1 combination 400 samples, PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-m6-f2-55-eq9-kernel-dichotomy-20261226",
+   "method": "Exhaustive F_5 check of the restriction equation and Phi=0 evaluation, plus rank-1 combination samples; verify_m6_f2_55_eq9_kernel_dichotomy.py",
+   "result": "claim-134 PROVEN_INFORMAL; restriction equation 1536 instances, Phi=0 evaluation 96 instances, rank-1 combination 400 samples, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

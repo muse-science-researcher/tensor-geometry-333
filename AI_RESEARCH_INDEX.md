@@ -826,6 +826,12 @@ independent replay of Ivanov's R≥21 Lean formalisation
   and B_j rank exactly 2; (R-ii) forces a rank<=1
   combination aC_3+bC_4, a,b both nonzero.
   docs/m6-f2-55-eq9-consequences.md.
+  (L) kernel dichotomy (claim-134, PROVEN_INFORMAL):
+  Phi_2=c Phi_1 with ker B_* not in P forces c!=0,
+  m_2=c m_1 and a rank<=1 combination of C_1,C_2;
+  Phi_1=0 (resp. Phi_2=0) forces ker B_1 in P
+  (resp. ker B_2 in P).
+  docs/m6-f2-55-eq9-kernel-dichotomy.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
