@@ -808,7 +808,11 @@ independent replay of Ivanov's R≥21 Lean formalisation
   (5,5) narrowed (claim-129), not excluded.
   docs/m6-f2-55.md.
   Lemma generality inventory (claim-130):
-  docs/lemma-generality-inventory.md.
+  docs/lemma-generality-inventory.md (audit 3-column
+  amendment 2026-12-26).
+  (5,5) u<=11+max(t,w) derivation (claim-131,
+  VERIFIED_COMPUTATIONAL): not a coincidence; the two
+  u=13 types differ in mechanism. docs/m6-f2-55-u-bound.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

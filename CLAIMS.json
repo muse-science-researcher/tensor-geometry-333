@@ -1137,6 +1137,14 @@
    "novelty": "Inventory/synthesis, generalised statements are sketches not proved",
    "scope": "Classification of existing claims; no new exclusion.",
    "date": "2026-12-26"
+  },
+  {
+   "id": "claim-131",
+   "statement": "(5,5) branch u<=11+max(t,w) is not a coincidence: h>=1 gives R_A<=1+t, R_B<=1+w, k=0, so u<=10+t+w and min(t,w)<=1 converts it; h=0 gives R_A=R_B=2, k<=1, u<=13. The two u=13 types differ in mechanism ((2,2,0) needs k=1, (2,1,1) needs R_A+R_B=5). Support census 66 = 6/24/24/12 re-enumerated. Lemma inventory (claim-130) amended with audit 3 columns (statement/proof/numeric).",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "No novelty claimed; short consequence of claim-125/129",
+   "scope": "r=21,m=6,f=2,(5,5) branch only; excludes nothing new.",
+   "date": "2026-12-26"
   }
  ]
 }

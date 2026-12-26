@@ -617,6 +617,12 @@
    "method": "Exact SymPy check of claim-125 sec.5 (5,5) local example supports/kernels, support-pattern enumeration, >>198 arithmetic; reran verify_8336_m6_f2.py PASS",
    "result": "claim-127 VERIFIED_COMPUTATIONAL; T={1,2}, U={3,4} disjoint, pair coincidence not forced",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-m6-f2-55-u-bound-20261226",
+   "method": "Support-pattern re-enumeration (66 ordered pairs) and bound arithmetic per (t,w,h) type; verify_m6_f2_55_u_bound.py",
+   "result": "claim-131 VERIFIED_COMPUTATIONAL; types 6/24/24/12, u=12-fixed 36/66, u=13-possible 30/66",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }
