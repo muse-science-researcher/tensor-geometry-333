@@ -41,11 +41,12 @@ disclosed). Working range 21<=R<=23 pending expert review of Ivanov.
 | 6 | excluded claim-122 | open (15,5,1) | open (15,4,2) | excluded claim-124 | excluded claim-122 | excluded claim-122 | excluded claim-122 |
 | 7+ | open | open | open | open | open | open | open |
 
-Three directions simultaneously (claim-123, after claims 119/122):
-228/253 one-direction types open (225 with m>=7, m=6 residuals
-(15,5,1),(15,4,2),(15,3,3)); of 228^3 ordered triples exactly 15 are
-infeasible, the claim-103 (15,4,2) large-f corner; m=(6,6,6) residual
-27 triples all type-feasible.
+Three directions simultaneously (claim-126, after claims 119/122/124/125):
+227/253 one-direction types open (225 with m>=7, m=6 residuals
+(15,5,1),(15,4,2) -- the latter partially excluded, claim-125); of
+227^3 ordered triples exactly 15 are infeasible, the claim-103
+(15,4,2) large-f corner; m=(6,6,6) residual 8 triples all
+type-feasible.
 
 ## Type matrix, r=22
 

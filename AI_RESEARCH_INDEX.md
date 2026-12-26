@@ -794,6 +794,11 @@ independent replay of Ivanov's R≥21 Lean formalisation
   (15,5,1),(15,4,2). docs/m6-f3.md.
   m=6,f=2 partial (claim-125): (a,b)=(4,5)/(5,5)
   only. docs/m6-f2.md.
+  Frontier after 124/125 (claim-126,
+  VERIFIED_COMPUTATIONAL): 227 open types,
+  infeasible 15/227^3, m=(6,6,6) residual 8;
+  same-kernel pair is among rank-2 terms and does
+  not enlarge the 15. docs/type-frontier-r21-m6f3.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

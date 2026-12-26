@@ -1097,6 +1097,14 @@
    "novelty": "No novelty claimed",
    "scope": "Characteristic 0, exact, no retention/integrality/symmetry.",
    "date": "2026-12-26"
+  },
+  {
+   "id": "claim-126",
+   "statement": "r=21 type frontier after claims 124/125 (bookkeeping; no new proof): open one-direction types 227/253 (225 m>=7 plus m=6 residuals (15,5,1),(15,4,2)); 227^3=11697083 triples, infeasible exactly 15 (claim-103 (15,4,2) large-f corner, partners (0,0,21),(0,1,20),(1,0,20)); m=(6,6,6) residual 8 triples all type-feasible; both residuals closing would give 225 types and 0 infeasible. Incidence index is n2=6-f (UNSAT only f=0; SAT f=1,2), so incidence alone closes neither residual. Claim-125 same-kernel pair lies among the four rank-2 terms, not the invertible two ((4,5): B-relation pair shares image P/left kernel, right kernels differ; (5,5): A support shares right kernel, B mirror), and does not by itself enlarge the 15 at type level. verify_type_frontier_r21_m6f3.py PASS; docs/type-frontier-r21-m6f3.md.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "Synthesis/map and route clarification, no new theorem",
+   "scope": "Characteristic 0; feasible type tables not asserted to occur; general lower bound 22 not proved.",
+   "date": "2026-12-26"
   }
  ]
 }
