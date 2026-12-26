@@ -854,6 +854,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   g_3=g_4=0 exactly and column blocks 3,4 collapse as
   Delta_{j,s}=v1'_j b_s. Excludes nothing new.
   docs/m6-f2-55-block-collapse.md.
+  Kernel/g-support (claim-138, PROVEN_INFORMAL): the projection
+  im V -> direct sum_{j=3}^6 P_j has kernel K v_0 or 0
+  (equality iff v_0 blocks 3..6 vanish; in the special form
+  v_0 is then proportional to (alpha_1 z_0, alpha_2 z_0,0,0,0,0));
+  (R-i) g support is a trichotomy (pure A / pure B / mixed),
+  not exclusive, with coordinatewise column-collapse
+  equivalences. Excludes nothing new.
+  docs/m6-f2-55-kernel-g-support.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
