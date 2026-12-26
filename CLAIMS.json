@@ -1129,6 +1129,14 @@
    "novelty": "No novelty claimed",
    "scope": "Characteristic 0, exact, no retention/integrality/symmetry.",
    "date": "2026-12-26"
+  },
+  {
+   "id": "claim-130",
+   "statement": "Lemma generality inventory: which lemmas survive removing 3x3 special circumstances. A general: defect identity, two matricisations/projection, type bookkeeping/matrix method, global sieve, capacity framework, simplex, invariant-theory method. B parameterised proof uses 3: defect ladder (f=delta+1 stopping at delta=3 is 3x3 accident), m=6 layer, Koszul capacity table, flags, keep frontier. C 3x3-specific: W/beta/Hessian arc, beta=I6, Laderman anatomy, type numbers; methods remain A. Porting to <4,4,4>: defect+matricisations, type matrix, global sieve.",
+   "status": "VERIFIED_COMPUTATIONAL",
+   "novelty": "Inventory/synthesis, generalised statements are sketches not proved",
+   "scope": "Classification of existing claims; no new exclusion.",
+   "date": "2026-12-26"
   }
  ]
 }
