@@ -847,6 +847,13 @@ independent replay of Ivanov's R≥21 Lean formalisation
   identically, forcing Phi_i=lam m_i rho, V_i=lam alpha_i
   z_0 rho for a common lam!=0.
   docs/m6-f2-55-row-sharing-obstacle.md.
+  Block collapse (claim-137, PROVEN_INFORMAL): in the
+  special form V_i=lam alpha_i z_0 rho, row blocks 1,2 of
+  Delta collapse (alpha_2 Delta_{1,s}=alpha_1 Delta_{2,s},
+  image in K z_0, for every s); in (R-i), g=f-cb has
+  g_3=g_4=0 exactly and column blocks 3,4 collapse as
+  Delta_{j,s}=v1'_j b_s. Excludes nothing new.
+  docs/m6-f2-55-block-collapse.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

@@ -653,6 +653,12 @@
    "method": "Exhaustive F_5 check of support-pair census and quadratic obstacle coefficient classification; verify_m6_f2_55_row_sharing_obstacle.py",
    "result": "claim-136 PROVEN_INFORMAL; support census 66, quadratic obstacle 276480 instances (1920 identically zero), PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+    },
+  {
+   "id": "exp-m6-f2-55-block-collapse-20261227",
+   "method": "Exhaustive F_5 check of claim-136 identically-zero recount, (L) row-block collapse and (R-i) column-block collapse; verify_m6_f2_55_block_collapse.py",
+   "result": "claim-137 PROVEN_INFORMAL; identically zero 1920/276480, row collapse 15000 pairs, column collapse 78125 instances, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

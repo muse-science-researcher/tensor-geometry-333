@@ -1185,6 +1185,14 @@
    "novelty": "No novelty claimed; consequence of claim-129/132/133",
    "scope": "r=21,m=6,f=2,(5,5),(2,1,1),u=13 branch only; excludes nothing new.",
    "date": "2026-12-27"
+    },
+  {
+   "id": "claim-137",
+   "statement": "(5,5) u=13 (t,w,h)=(2,1,1) branch: block collapse at the two remaining entrances. (L) special form V_i=lam alpha_i z_0 rho (i=1,2, claim-136; equality is exact since G_i:P_i->X/D_i is an isomorphism and V_i has codomain P_i): for every s, Delta_{1,s}=lam alpha_1 z_0(rho F_s), Delta_{2,s}=lam alpha_2 z_0(rho F_s), so alpha_2 Delta_{1,s}=alpha_1 Delta_{2,s} with image in K z_0; for s not in {1,2} C_1A_sB_1|_{P_s} and C_2A_sB_2|_{P_s} are proportional with ratio alpha_1:alpha_2, tr Delta_{i,i}=lam alpha_i (rho F_i)(z_0), and the projection im V -> direct sum_{j=3}^6 P_j has kernel of dimension at most 1. (R-i) (claim-132): g=f-cb satisfies g_3=g_4=0 exactly (P_3=P_4=P) and g_j=gamma_j l_P for j=5,6; column blocks collapse as Delta_{j,s}=v1'_j b_s (s=3,4) and Delta_{j,s}|_P=v1'_j b_s|_P (s=5,6), so column blocks 3,4 are rank<=1 in every block and v1' is recovered from column block 3. F_5 sanity check (claim-136 identically-zero recount 1920/276480; row collapse 15000 pairs; column collapse 78125 instances).",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "No novelty claimed; consequences of claim-129/132/136",
+   "scope": "r=21,m=6,f=2,(5,5),(2,1,1),u=13 branch only; excludes nothing new.",
+   "date": "2026-12-27"
   }
  ]
 }
