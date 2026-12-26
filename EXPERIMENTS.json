@@ -665,6 +665,12 @@
    "method": "Exhaustive F_5 check of projection-kernel identification and g-support column equivalences in collapsed abstract model; verify_m6_f2_55_kernel_g_support.py",
    "result": "claim-138 PROVEN_INFORMAL; kernel 372000 instances (K v0: 72000, zero: 300000), column equivalences 15600+37440, three support types nonempty abstractly, PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-m6-f2-55-kernel-g-independence-20261227",
+   "method": "F_5 check of six abstract models (ker pi nonzero/zero x g pure A/pure B/mixed) against claim-137/138 premises; verify_m6_f2_55_kernel_g_independence.py",
+   "result": "claim-139 PROVEN_INFORMAL; all 6 combinations realised abstractly, g(v0)=1 only for ker nonzero with pure A/mixed, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

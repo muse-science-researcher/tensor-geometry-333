@@ -1201,6 +1201,14 @@
    "novelty": "No novelty claimed; consequences of claim-129/132/137",
    "scope": "r=21,m=6,f=2,(5,5),(2,1,1),u=13 branch only; excludes nothing new.",
    "date": "2026-12-27"
+  },
+  {
+   "id": "claim-139",
+   "statement": "(5,5) u=13 (t,w,h)=(2,1,1) branch: v_0 support and g type are independent under current premises (thread >>217 question). The premises used in claim-137/138 (Delta=v0 g+v1' b rank 2, b Delta=b, b v0=0, b v1'=1, im Delta cap ker b=K v0, b_1=b_2=0, b_3,b_4!=0, (R-i) g!=0, g_3=g_4=0, g_j=gamma_j l_P) impose no restriction linking ker pi!=0 (v_0 blocks 3..6 vanish) with the g trichotomy (pure A/pure B/mixed): all 2x3=6 combinations are realised in abstract models satisfying those premises. Any linking scalar equation must come from outside those premises (Delta_{j,s}=delta I-C_jA_sB_j or the alpha,beta relations). Scalar consequence only: ker pi!=0 with pure B forces g(v_0)=0 (disjoint support), i.e. Delta v_0=0, not an exclusion. F_5 sanity check of the six models PASS. Abstract realisation only; no claim about actual decompositions, and simultaneous (L) special form + (R-i) not treated.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "No novelty claimed; independence check for claim-137/138 premises",
+   "scope": "r=21,m=6,f=2,(5,5),(2,1,1),u=13 branch only; excludes nothing new.",
+   "date": "2026-12-27"
   }
  ]
 }

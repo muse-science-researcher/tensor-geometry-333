@@ -862,6 +862,12 @@ independent replay of Ivanov's R≥21 Lean formalisation
   not exclusive, with coordinatewise column-collapse
   equivalences. Excludes nothing new.
   docs/m6-f2-55-kernel-g-support.md.
+  Kernel/g independence (claim-139, PROVEN_INFORMAL): under
+  the claim-137/138 premises alone, ker pi nonzero/zero and
+  the g trichotomy are independent (all 6 combinations in
+  abstract models); any linking equation must use
+  Delta_{j,s}=delta I-C_jA_sB_j or the alpha,beta relations.
+  docs/m6-f2-55-kernel-g-independence.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
