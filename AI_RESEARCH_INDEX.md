@@ -839,6 +839,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   and image K(c m_1-m_2); Phi_j=0 gives pi A_4 B_j
   exactly rank 1, kernel exactly P, image K m_j.
   docs/m6-f2-55-eq9-h4-dichotomy.md.
+  Row-sharing obstacle (claim-136, PROVEN_INFORMAL):
+  in the shared-row-space case Phi_i=u_i rho (u_1,u_2
+  independent), alpha_4 r_c pi A_4 (B_2-cB_1) z_0 is the
+  quadratic det(u_2-cu_1, c m_1-m_2); either it is nonzero
+  for some c, forcing z_0 not in P, or it vanishes
+  identically, forcing Phi_i=lam m_i rho, V_i=lam alpha_i
+  z_0 rho for a common lam!=0.
+  docs/m6-f2-55-row-sharing-obstacle.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

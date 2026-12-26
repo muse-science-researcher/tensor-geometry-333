@@ -647,6 +647,12 @@
    "method": "Exhaustive F_5 check of the H_4 restriction equation, Phi=0 nonvanishing, and rank-1/kernel=P classification; verify_m6_f2_55_eq9_h4_dichotomy.py",
    "result": "claim-135 PROVEN_INFORMAL; restriction equation 184320 instances, Phi=0 384 instances, rank-1/kernel 25 instances, PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-m6-f2-55-row-sharing-obstacle-20261227",
+   "method": "Exhaustive F_5 check of support-pair census and quadratic obstacle coefficient classification; verify_m6_f2_55_row_sharing_obstacle.py",
+   "result": "claim-136 PROVEN_INFORMAL; support census 66, quadratic obstacle 276480 instances (1920 identically zero), PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

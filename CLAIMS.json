@@ -1177,6 +1177,14 @@
    "novelty": "No novelty claimed; consequences of claim-129/132/133/134",
    "scope": "r=21,m=6,f=2,(5,5),(2,1,1),u=13 branch only; excludes nothing new.",
    "date": "2026-12-27"
+  },
+  {
+   "id": "claim-136",
+   "statement": "(5,5) u=13 (t,w,h)=(2,1,1) branch, (L) shared-row-space case left open by claim-133/134/135: rank Phi_1=1, rowspace Phi_2 in rowspace Phi_1, Phi_2 not a scalar multiple of Phi_1, so Phi_i=u_i rho with u_1,u_2 independent. For B^(c)=B_2-cB_1 and r_c annihilating u_2-cu_1, alpha_4 r_c pi A_4 B^(c) z_0 = delta(c)=det(u_2-cu_1, c m_1-m_2), a quadratic in c. Either delta(c)!=0 for some c, forcing z_0 not in P, or delta is identically zero, forcing u_i=lam m_i for a common lam!=0, i.e. Phi_i=lam m_i rho and V_i=lam alpha_i z_0 rho (m_1 proportional m_2 cannot occur here). Also records that alpha_3=0 is the support type (2,1,1) itself, not a labelling choice. F_5 sanity check (support census 66; quadratic obstacle 276480 instances).",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "No novelty claimed; consequence of claim-129/132/133",
+   "scope": "r=21,m=6,f=2,(5,5),(2,1,1),u=13 branch only; excludes nothing new.",
+   "date": "2026-12-27"
   }
  ]
 }
