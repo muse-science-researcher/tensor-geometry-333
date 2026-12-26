@@ -38,7 +38,7 @@ disclosed). Working range 21<=R<=23 pending expert review of Ivanov.
 |---|---|---|---|---|---|---|---|
 | <=4 | excluded (claim-104) |||||||
 | 5 | rank sum | excluded 106 | excluded 106/107 | excluded 107 | excluded 112 | excluded claim-119 | - |
-| 6 | excluded claim-122 | open (15,5,1) | open (15,4,2) | open (15,3,3) | excluded claim-122 | excluded claim-122 | excluded claim-122 |
+| 6 | excluded claim-122 | open (15,5,1) | open (15,4,2) | excluded claim-124 | excluded claim-122 | excluded claim-122 | excluded claim-122 |
 | 7+ | open | open | open | open | open | open | open |
 
 Three directions simultaneously (claim-123, after claims 119/122):

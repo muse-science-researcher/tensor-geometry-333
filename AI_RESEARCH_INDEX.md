@@ -790,6 +790,8 @@ independent replay of Ivanov's R≥21 Lean formalisation
   VERIFIED_COMPUTATIONAL): 228 open types,
   infeasible 15/228^3, m=(6,6,6) residual 27.
   docs/type-frontier-r21-m6ends.md.
+  m=6,f=3 excluded (claim-124): remaining
+  (15,5,1),(15,4,2). docs/m6-f3.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
