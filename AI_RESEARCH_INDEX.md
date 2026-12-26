@@ -805,6 +805,8 @@ independent replay of Ivanov's R≥21 Lean formalisation
   disjoint. docs/m6-f2-pair-coincidence.md.
   m=6,f=2 (4,5) branch eliminated (claim-128):
   (5,5) forced. docs/m6-f2-45.md.
+  (5,5) narrowed (claim-129), not excluded.
+  docs/m6-f2-55.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

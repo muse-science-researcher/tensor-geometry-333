@@ -1121,6 +1121,14 @@
    "novelty": "No novelty claimed",
    "scope": "Characteristic 0, exact, no retention/integrality/symmetry. Nonexistence for arbitrary 6-term configurations not claimed.",
    "date": "2026-12-26"
+  },
+  {
+   "id": "claim-129",
+   "statement": "r=21,m=6,f=2 (5,5) branch narrowed, not excluded: rank12/13 both restricted; common defect formula, quartic determinant factorisation, rank-1 linear combination of corresponding C pair when supports disjoint. Relayed proof independently audited, certificate rerun PASS.",
+   "status": "PARTIALLY_PROVEN",
+   "novelty": "No novelty claimed",
+   "scope": "Characteristic 0, exact, no retention/integrality/symmetry.",
+   "date": "2026-12-26"
   }
  ]
 }
