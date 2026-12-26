@@ -1089,6 +1089,14 @@
    "novelty": "No novelty claimed",
    "scope": "Characteristic 0, exact, no retention/integrality/symmetry.",
    "date": "2026-12-26"
+  },
+  {
+   "id": "claim-125",
+   "statement": "r=21,m=6,f=2 type (15,4,2) partial exclusion: (a,b) only (4,5) or (5,5) up to swap, with stated R/S/u/v/p/q conditions; (4,4),(4,6) and generic-kernel case excluded; both remaining branches need two terms sharing right or left kernel. Type not fully excluded. Relayed proof independently audited, certificate rerun PASS.",
+   "status": "PARTIALLY_PROVEN",
+   "novelty": "No novelty claimed",
+   "scope": "Characteristic 0, exact, no retention/integrality/symmetry.",
+   "date": "2026-12-26"
   }
  ]
 }
