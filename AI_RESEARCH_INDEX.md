@@ -819,6 +819,13 @@ independent replay of Ivanov's R≥21 Lean formalisation
   invertible with ell G_4 proportional to ell G_3;
   left side Phi_1=0 / Phi_2=c Phi_1 / shared row line.
   docs/m6-f2-55-eq9.md.
+  Eq.(9) consequences (claim-133, PROVEN_INFORMAL):
+  Phi_2=c Phi_1 gives the B_* equations without m
+  proportionality (B_* rank exactly 2; if ker B_* not in P,
+  A_3,A_4,A_5,A_6 send im B_* to D); Phi_j=0 gives V_j=0
+  and B_j rank exactly 2; (R-ii) forces a rank<=1
+  combination aC_3+bC_4, a,b both nonzero.
+  docs/m6-f2-55-eq9-consequences.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

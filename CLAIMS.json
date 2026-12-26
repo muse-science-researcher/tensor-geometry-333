@@ -1153,6 +1153,14 @@
    "novelty": "No novelty claimed; reformulation of claim-129 eq.(9)",
    "scope": "r=21,m=6,f=2,(5,5),(2,1,1),u=13 branch only; excludes nothing new.",
    "date": "2026-12-26"
+  },
+  {
+   "id": "claim-133",
+   "statement": "(5,5) u=13 (t,w,h)=(2,1,1) branch: consequences of the eq.(9) classification (claim-132). From pi A_i B_j|_{P_i}=delta_ij G_j-Phi_j F_i (j=1,2): in the Phi_2=c Phi_1 subcase the B_*=B_2-cB_1 equations (10') hold without any m_2=c m_1 proportionality, B_* has rank exactly 2, ker B_* not in P_2 (nor P_1 if c!=0), A_5,A_6 send im B_* to D, A_3,A_4 send B_*(P) to D, and if ker B_* not in P then A_3,A_4,A_5,A_6 all send the same plane im B_* to D. Phi_1=0 (resp. Phi_2=0) gives V_1=0 (resp. V_2=0), B_1 (resp. B_2) rank exactly 2 with A_5,A_6 sending its image plane to D. Rank-1 shared-row-space subcase: Delta_{1,i},Delta_{2,i} rank<=1 for all i. (R-ii): ell G_4 proportional to ell G_3 forces a rank<=1 combination aC_3+bC_4 with a,b both nonzero, and some j in {5,6} has ell C_j^{-1}|_P proportional to ell G_3 nontrivially. (R-i): pi A_k B_j|_P rank<=1 for j=1,2, k=3,4,5,6. F_5 sanity check (9375 + 400 instances).",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "No novelty claimed; consequences of claim-129/132",
+   "scope": "r=21,m=6,f=2,(5,5),(2,1,1),u=13 branch only; excludes nothing new.",
+   "date": "2026-12-26"
   }
  ]
 }

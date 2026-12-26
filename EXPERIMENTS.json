@@ -629,6 +629,12 @@
    "method": "Exhaustive F_5 check of the eq.(9) alternative classification; verify_m6_f2_55_eq9.py",
    "result": "claim-132 PROVEN_INFORMAL; right dichotomy 5400 instances, left classification 6625 instances, PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-m6-f2-55-eq9-consequences-20261226",
+   "method": "F_5 check of B_* elimination identity (all Phi_1,c; random F_i,G_j) and (R-ii) rank-1 combination samples; verify_m6_f2_55_eq9_consequences.py",
+   "result": "claim-133 PROVEN_INFORMAL; B_* identity 9375 instances, rank-1 combination 400 samples, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }
