@@ -832,6 +832,13 @@ independent replay of Ivanov's R≥21 Lean formalisation
   Phi_1=0 (resp. Phi_2=0) forces ker B_1 in P
   (resp. ker B_2 in P).
   docs/m6-f2-55-eq9-kernel-dichotomy.md.
+  H_4 dichotomy (claim-135, PROVEN_INFORMAL):
+  Phi_2=c Phi_1 gives alpha_4 pi A_4 B_* z_0=c m_1-m_2,
+  so either m_2=c m_1 (rank<=1 combination of C_1,C_2)
+  or pi A_4 B_* is exactly rank 1 with kernel exactly P
+  and image K(c m_1-m_2); Phi_j=0 gives pi A_4 B_j
+  exactly rank 1, kernel exactly P, image K m_j.
+  docs/m6-f2-55-eq9-h4-dichotomy.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

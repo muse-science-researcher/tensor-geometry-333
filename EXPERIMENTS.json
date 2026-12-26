@@ -641,6 +641,12 @@
    "method": "Exhaustive F_5 check of the restriction equation and Phi=0 evaluation, plus rank-1 combination samples; verify_m6_f2_55_eq9_kernel_dichotomy.py",
    "result": "claim-134 PROVEN_INFORMAL; restriction equation 1536 instances, Phi=0 evaluation 96 instances, rank-1 combination 400 samples, PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-m6-f2-55-eq9-h4-dichotomy-20261227",
+   "method": "Exhaustive F_5 check of the H_4 restriction equation, Phi=0 nonvanishing, and rank-1/kernel=P classification; verify_m6_f2_55_eq9_h4_dichotomy.py",
+   "result": "claim-135 PROVEN_INFORMAL; restriction equation 184320 instances, Phi=0 384 instances, rank-1/kernel 25 instances, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

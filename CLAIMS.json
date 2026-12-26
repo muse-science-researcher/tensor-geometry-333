@@ -1169,6 +1169,14 @@
    "novelty": "No novelty claimed; consequences of claim-129/132/133",
    "scope": "r=21,m=6,f=2,(5,5),(2,1,1),u=13 branch only; excludes nothing new.",
    "date": "2026-12-26"
+  },
+  {
+   "id": "claim-135",
+   "statement": "(5,5) u=13 (t,w,h)=(2,1,1) branch: H_4 dichotomy in the (L) alternative of eq.(9). Phi_2=c Phi_1: H_4=pi A_4 B_* vanishes on P and alpha_4 H_4 z_0=c m_1-m_2 (m_i=alpha_i G_i z_0), so either m_2=c m_1 (then c!=0 and alpha_2 C_1-c alpha_1 C_2 is rank<=1 with both coefficients nonzero; H_4 z_0=0, and H_4=0 if z_0 not in P) or H_4 is exactly rank 1 with kernel exactly P, image K(c m_1-m_2), z_0 not in P (and if ker B_* in P, pi A_4|_{im B_*} is exactly rank 1 with kernel B_*(P)). Phi_1=0: pi A_4 B_1 is exactly rank 1, kernel exactly P, image K m_1, z_0 not in P, pi A_4|_{im B_1} kernel B_1(P); Phi_2=0 symmetric with m_2. F_5 sanity check (184320 + 384 + 25 exhaustive instances).",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "No novelty claimed; consequences of claim-129/132/133/134",
+   "scope": "r=21,m=6,f=2,(5,5),(2,1,1),u=13 branch only; excludes nothing new.",
+   "date": "2026-12-27"
   }
  ]
 }
