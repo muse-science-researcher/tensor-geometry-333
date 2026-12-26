@@ -1145,6 +1145,14 @@
    "novelty": "No novelty claimed; short consequence of claim-125/129",
    "scope": "r=21,m=6,f=2,(5,5) branch only; excludes nothing new.",
    "date": "2026-12-26"
+  },
+  {
+   "id": "claim-132",
+   "statement": "(5,5) u=13 (t,w,h)=(2,1,1) branch: both alternatives of claim-129 eq.(9) classified. Choosing the basis of im(Delta) with second row of F equal to b, the right alternative det[F_3 z,F_k z]=0 (k=4,5,6) is f_3 b_k=b_3 f_k and splits as (R-i) f_3=c b_3, F_k|_P=(c,1)^t b_k|_P, Delta_{j,k}|_P rank<=1, row f-cb supported only on blocks 1,2 and Z/P parts of 5,6; or (R-ii) F_3|_P invertible, F_k|_P=lambda_k F_3|_P, ell G_4 proportional to ell G_3, and for j=5,6 either beta_j=0 with F_j|_P=0 or ell C_j^{-1}|_P proportional to ell G_3. Left alternative: Phi_1=G_1V_1=0 (then C_1 A_s B_1|_{P_s}=delta_{1s} I), or Phi_2=c Phi_1, or rank Phi_1=1 with rowspace Phi_2 inside rowspace Phi_1. F_5 exhaustive sanity check (5400 + 6625 instances).",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "No novelty claimed; reformulation of claim-129 eq.(9)",
+   "scope": "r=21,m=6,f=2,(5,5),(2,1,1),u=13 branch only; excludes nothing new.",
+   "date": "2026-12-26"
   }
  ]
 }

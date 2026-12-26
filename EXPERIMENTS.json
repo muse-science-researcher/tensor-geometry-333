@@ -623,6 +623,12 @@
    "method": "Support-pattern re-enumeration (66 ordered pairs) and bound arithmetic per (t,w,h) type; verify_m6_f2_55_u_bound.py",
    "result": "claim-131 VERIFIED_COMPUTATIONAL; types 6/24/24/12, u=12-fixed 36/66, u=13-possible 30/66",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-m6-f2-55-eq9-20261226",
+   "method": "Exhaustive F_5 check of the eq.(9) alternative classification; verify_m6_f2_55_eq9.py",
+   "result": "claim-132 PROVEN_INFORMAL; right dichotomy 5400 instances, left classification 6625 instances, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

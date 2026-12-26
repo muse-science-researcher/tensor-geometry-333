@@ -813,6 +813,12 @@ independent replay of Ivanov's R≥21 Lean formalisation
   (5,5) u<=11+max(t,w) derivation (claim-131,
   VERIFIED_COMPUTATIONAL): not a coincidence; the two
   u=13 types differ in mechanism. docs/m6-f2-55-u-bound.md.
+  (5,5) u=13 (2,1,1) eq.(9) alternatives classified
+  (claim-132, PROVEN_INFORMAL): right side splits into
+  rank-1 F_k|_P with localised row f-cb, or F_3|_P
+  invertible with ell G_4 proportional to ell G_3;
+  left side Phi_1=0 / Phi_2=c Phi_1 / shared row line.
+  docs/m6-f2-55-eq9.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
