@@ -799,6 +799,10 @@ independent replay of Ivanov's R≥21 Lean formalisation
   infeasible 15/227^3, m=(6,6,6) residual 8;
   same-kernel pair is among rank-2 terms and does
   not enlarge the 15. docs/type-frontier-r21-m6f3.md.
+  (5,5) pair coincidence (claim-127,
+  VERIFIED_COMPUTATIONAL): A/B same-kernel pairs
+  need not coincide; local example T={1,2},U={3,4}
+  disjoint. docs/m6-f2-pair-coincidence.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

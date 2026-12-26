@@ -611,6 +611,12 @@
    "method": "Enumerated r=21 type frontier/coupling after claims 124/125; reran verify_8336_m6_f3.py and verify_8336_m6_f2.py (both PASS)",
    "result": "claim-126 VERIFIED_COMPUTATIONAL; 227 open types, infeasible 15/11697083, m=(6,6,6) residual 8 feasible",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-m6-f2-pair-coincidence-20261226",
+   "method": "Exact SymPy check of claim-125 sec.5 (5,5) local example supports/kernels, support-pattern enumeration, >>198 arithmetic; reran verify_8336_m6_f2.py PASS",
+   "result": "claim-127 VERIFIED_COMPUTATIONAL; T={1,2}, U={3,4} disjoint, pair coincidence not forced",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }
