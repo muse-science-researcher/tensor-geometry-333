@@ -719,6 +719,12 @@
    "method": "Rational abstract A1 linear algebra: disjoint row supports over 13 coordinates, zero-row criterion over all 2^5 beta supports x beta_6 x alpha_6 cases (320), rank 3 on 200 random trials when >=2 groups touched; verify_m6_f1_y1_kprime_row_independence.py",
    "result": "claim-148 PARTIALLY_PROVEN; (**) rank exactly 3, coupling must come from CAB side, PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-m6-f1-y1-xi-pair-relation-20261228",
+   "method": "Rational abstract A1 linear algebra: (**) + pair-nonvanishing + xi_6!=0 satisfiable in 240 cases (24 beta supports touching >=2 groups x beta_6 x alpha_6 position); rank-2 realisation of nonzero pairs with prescribed image plane, 300 trials; invertible realisation of xi_6, 100 trials; verify_m6_f1_y1_xi_pair_relation.py",
+   "result": "claim-149 PARTIALLY_PROVEN; per-term relation is only pair-nonvanishing, coupling must be cross-term, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

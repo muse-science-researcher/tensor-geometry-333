@@ -1281,6 +1281,14 @@
    "novelty": "Structural consequence of claim-147 equations; novelty not claimed",
    "scope": "Characteristic 0, case A1 only. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
    "date": "2026-12-28"
+  },
+  {
+   "id": "claim-149",
+   "statement": "Per-term relation of the two used coordinates of xi_s in case A1 of the (15,5,1) y=1 branch (claims 146-148), answering 8336 >>234: for beta_s!=0, C_s xi_s=z_1!=0 and ker C_s=K d_{h(s)}, so the two coordinates delta_g^*(xi_s), g!=h(s), are not both zero; conversely every nonzero pair is realised by a rank-2 C_s with that kernel, C_s xi_s=z_1 and any prescribed image plane through z_1 (equivalently any left-kernel direction n_s in Pi, n_s!=0). Likewise xi_6 has only xi_6!=0. Hence the per-term relation closes pair by pair and is only the open nonvanishing condition. Moreover (**) together with all pair-nonvanishing conditions and xi_6!=0 is satisfiable: each bad locus is a proper subspace of the 10-dimensional solution space (a coordinate (s,g) is forced zero only if it is the unique nonzero coefficient in row g; both coordinates of a beta_s!=0 pair forced would contradict beta support touching >=2 groups, claim-146), and char 0. So no exclusion comes from (**) plus per-term C_s data alone; coupling must entangle the five terms via CAB/projection identities, R_A=5 independence, or beta-side relations.",
+   "status": "PARTIALLY_PROVEN",
+   "novelty": "Structural consequence of claims 146-148; novelty not claimed",
+   "scope": "Characteristic 0, case A1 only. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
+   "date": "2026-12-28"
   }
  ]
 }
