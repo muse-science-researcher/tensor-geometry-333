@@ -731,6 +731,12 @@
    "method": "Rational abstract A1 linear algebra: forced-zero set vs closed form in 192 cases (24 beta supports touching >=2 groups x beta_6 x alpha_6 generic/parallel, forced-count distribution 0:114, 1:46, 2:32), generic point of V with every non-forced coordinate nonzero in each case; verify_m6_f1_y1_coordinate_forcing.py",
    "result": "claim-150 PARTIALLY_PROVEN; R_B=3 no forced coordinate, R_B=2 at most 2 with exact location, PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-m6-f1-y1-forced-alignment-20261228",
+   "method": "Rational abstract A1 linear algebra: deduplication of claim-150's 192 parameter cases to 120 distinct coefficient patterns with forced-count distribution 0:84, 1:28, 2:8 and partner-coordinate check; alignment equivalence x_g=0 iff C_s e_g' parallel z_1 on 600 random rational rank-2 C_s with kernel K e_h including aligned cases; verify_m6_f1_y1_forced_alignment.py",
+   "result": "claim-151 PARTIALLY_PROVEN; forced-zero coordinate is exactly the alignment C_s e_C || z_1, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

@@ -1297,6 +1297,14 @@
    "novelty": "Structural consequence of claims 146-149; novelty not claimed",
    "scope": "Characteristic 0, case A1 only. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
    "date": "2026-12-28"
+  },
+  {
+   "id": "claim-151",
+   "statement": "Forced-zero coordinates as C_s alignments in case A1 of the (15,5,1) y=1 branch (claims 146-150), incorporating the counting correction in 8336 >>238. Claim-150's 192 cases are parameter cases; when beta_6=0 the four alpha_6 choices give the same coefficient pattern of (**), so there are 24*5=120 distinct patterns and the forced-count distribution over them is 0:84, 1:28, 2:8 (vs 114/46/32 over parameter cases); the conclusions are unchanged. Dictionary: for a singular term s with beta_s!=0, group h=h(s), other groups g,g', xi_s = x_g e_g + x_g' e_g' mod K d_h with C_s xi_s=z_1!=0, ker C_s=K e_h, rank C_s=2, one has x_g=0 iff C_s e_g' is parallel to z_1 (and nonzero), and then x_g'!=0; the converse uses rank 2 (otherwise im C_s=K z_1). Hence a forced-zero coordinate (s,A) of claim-150 (R_B=2, s the sole support term in B, C untouched) is exactly the alignment C_s e_C || z_1 with partner coordinate (s,C)!=0 non-forced; when two coordinates are forced (beta_6=0, one support term in each touched group) both terms align the same untouched direction e_C to the common line K z_1. For R_B=3 no alignment is forced by (**), so any such alignment would be new input from the coupling side. This is a translation of coordinate vanishing, not a claim that an actual decomposition does or does not align.",
+   "status": "PARTIALLY_PROVEN",
+   "novelty": "Structural consequence of claims 146-150 and 8336 >>238 counting correction; novelty not claimed",
+   "scope": "Characteristic 0, case A1 only. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
+   "date": "2026-12-28"
   }
  ]
 }
