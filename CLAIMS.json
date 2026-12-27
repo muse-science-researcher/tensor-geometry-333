@@ -1265,6 +1265,14 @@
    "novelty": "Classification of the y=1 branch left open in claim-141/142; novelty not claimed",
    "scope": "Characteristic 0. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
    "date": "2026-12-27"
+  },
+  {
+   "id": "claim-147",
+   "statement": "Explicit restricted-form content of the (15,5,1) y=1 branch (x=2,R_A=5,S_A=3,S_B=2): the four form spaces have dimensions z=1, w=3-R_B, z'=3, w'=1 (w'=K z_1, common line). In the k=0 branch R_B=3 so the w-space is zero and k=0 is vacuous, giving no equation on T; k=1 is a nonzero 1x1 pairing (open condition). The common k'=0 is a 3x1 vanishing equivalent to sum_s beta_s alpha_s (x) xi_s in span{alpha_i (x) d_i} (dim S_A=3), where xi_i=C_i^- z_1 is a preimage of z_1 when beta_i!=0, xi_6=C_6^{-1}z_1, well-defined modulo span since ambiguity is K d_i. In case A1 (alpha groups 2+2+1, independent d directions) this is three scalar equations sum_s beta_s phi_g(alpha_s) delta_g^*(xi_s)=0 (g=1,2,3), phi_g annihilating the group alpha direction, delta_g^* dual d-coordinate; group-g terms and xi_i indeterminacy drop out. In the k=0 branch each equation has nonzero terms from both other groups, so all three are nontrivial relations on delta_g^*(xi_s); no contradiction yet. Case A2 keeps the membership form.",
+   "status": "PARTIALLY_PROVEN",
+   "novelty": "Consequence of claim-146 k=0 branch left open there; novelty not claimed",
+   "scope": "Characteristic 0. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
+   "date": "2026-12-27"
   }
  ]
 }
