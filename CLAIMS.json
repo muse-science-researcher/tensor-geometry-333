@@ -1289,6 +1289,14 @@
    "novelty": "Structural consequence of claims 146-148; novelty not claimed",
    "scope": "Characteristic 0, case A1 only. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
    "date": "2026-12-28"
+  },
+  {
+   "id": "claim-150",
+   "statement": "Coordinate forcing classification for (**) in case A1 of the (15,5,1) y=1 branch (claims 146-149), refining the limitation noted in 8336 >>236 that only pair-nonvanishing, not individual coordinate nonvanishing, was available. Since the three rows of (**) have pairwise disjoint supports over the 13 coordinates (claim-148), a coordinate is forced zero on the 10-dimensional solution space V iff it carries the unique nonzero coefficient of its row. If R_B=3 (beta support touches all three groups) no coordinate is forced: for a singular coordinate (s,g) the third group supplies another nonzero coefficient in row g, and likewise for xi_6 coordinates. If R_B=2 with touched groups A,B and untouched C, row C never forces (its singular coefficients are the whole support, size>=2); row A forces only when |supp cap B|=1 and the beta_6 term is absent from row A (beta_6=0 or alpha_6 parallel u_A), forcing that sole s in B at (s,A), and symmetrically for row B; xi_6 coordinates are never forced. Hence at most 2 forced coordinates, and 2 only when beta_6=0 with exactly one support term in each touched group; beta_6!=0 with alpha_6 generic gives none. Consequently V contains a point where every non-forced coordinate is simultaneously nonzero (finite union of proper hyperplanes, char 0): all 13 when R_B=3, all but at most 2 when R_B=2. This is satisfiability of (**) plus per-term conditions, not a claim that an actual decomposition attains the nonvanishing; a cross-term coupling forcing a non-forced coordinate to zero would be genuinely new input.",
+   "status": "PARTIALLY_PROVEN",
+   "novelty": "Structural consequence of claims 146-149; novelty not claimed",
+   "scope": "Characteristic 0, case A1 only. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
+   "date": "2026-12-28"
   }
  ]
 }
