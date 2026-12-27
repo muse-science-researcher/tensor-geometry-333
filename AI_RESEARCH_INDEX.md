@@ -868,6 +868,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   abstract models); any linking equation must use
   Delta_{j,s}=delta I-C_jA_sB_j or the alpha,beta relations.
   docs/m6-f2-55-kernel-g-independence.md.
+  Simultaneous special form + (R-i) (claim-140,
+  PROVEN_INFORMAL): adding V_i=lam alpha_i z_0 rho to the
+  claim-139 premises still leaves all 6 combinations;
+  v_0 refines to 3 states via p=rho(x_0) (ker pi nonzero,
+  ker pi zero with p!=0, ker pi zero with p=0), 9 abstract
+  models in all, rho F = p g + q b, forced g(v_0)=0 also
+  for p=0 x pure A. Thread >>219 support census recounted.
+  docs/m6-f2-55-special-ri-simultaneous.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

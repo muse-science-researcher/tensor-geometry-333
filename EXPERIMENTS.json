@@ -671,6 +671,12 @@
    "method": "F_5 check of six abstract models (ker pi nonzero/zero x g pure A/pure B/mixed) against claim-137/138 premises; verify_m6_f2_55_kernel_g_independence.py",
    "result": "claim-139 PROVEN_INFORMAL; all 6 combinations realised abstractly, g(v0)=1 only for ker nonzero with pure A/mixed, PASS",
    "status": "VERIFIED_COMPUTATIONAL"
-  }
+  },
+ {
+  "id": "exp-m6-f2-55-special-ri-simultaneous-20261227",
+  "method": "F_5 check of nine abstract models ((L) special form + (R-i): 3 v_0 states x g pure A/pure B/mixed) and recount of thread >>219 support census; verify_m6_f2_55_special_ri_simultaneous.py",
+  "result": "claim-140 PROVEN_INFORMAL; all 9 combinations realised abstractly, support census 945 pairs matches >>219, PASS",
+  "status": "VERIFIED_COMPUTATIONAL"
+ }
  ]
 }
