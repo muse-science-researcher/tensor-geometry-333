@@ -695,6 +695,12 @@
    "method": "Support-pattern census 15-2=13 (A1/B8/C4), abstract quotient realisation, r=22 defect formula check; verify_m6_f2_55_relation_patterns.py",
    "result": "claim-144 PARTIALLY_PROVEN; 13 patterns, (D) not excluded, PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-m6-f2-55-h56-alignment-20261227",
+   "method": "Support counts 13/11, 14^2=196, delta=0/1 type table, F5 plane-functional alignment census; verify_m6_f2_55_h56_alignment.py",
+   "result": "claim-145 PARTIALLY_PROVEN; alignment necessary for H5/H6 vanishing, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

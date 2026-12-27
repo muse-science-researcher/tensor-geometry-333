@@ -884,6 +884,8 @@ independent replay of Ivanov's R≥21 Lean formalisation
   (claim-143): docs/m6-f2-55-relation-support-r22-families.md.
   Relation patterns 13/15, state (D), dual 16 combos (claim-144):
   docs/m6-f2-55-relation-patterns-dual.md.
+  H5/H6 vanishing alignment, 196 fine states, delta=0 table (claim-145):
+  docs/m6-f2-55-h56-vanishing-alignment.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

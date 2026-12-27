@@ -1249,6 +1249,14 @@
    "novelty": "Answers thread >>227; novelty not claimed",
    "scope": "Characteristic 0. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
    "date": "2026-12-27"
+  },
+  {
+   "id": "claim-145",
+   "statement": "Supplement to claim-144 (thread >>229): fine state count is 13 support patterns + (D) = 14 per side, at most 196 combinations (claim-144's 16 was the coarse A/B/C/D count); linkage unknown. H5,H6!=0 does not follow by the Hp,Hq one-line argument: b5=beta5*ell*C5^{-1} restricted to P can vanish with beta5!=0. H5=0 implies beta5=0 or P=ker(ell C5^{-1}) (alignment), similarly H6; converse false. Under beta5*beta6!=0 and non-alignment, H5,H6!=0 and supports drop to 11 (A1/B6/C4). Dually Phi5=0 implies alpha5=0 or z0 in C5*D. Simultaneous row/dual {5} needs both alignment/coefficient conditions; no combination yet excluded. r=22 delta=0 types (17,5,0),(18,3,1),(19,1,2) have local widths 10,9,8 and m=5,4,3, so dimensions entering the local obstacle are not determined by delta alone; local realisations for the latter two not constructed.",
+   "status": "PARTIALLY_PROVEN",
+   "novelty": "Answers thread >>229; novelty not claimed",
+   "scope": "Characteristic 0. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
+   "date": "2026-12-27"
   }
  ]
 }
