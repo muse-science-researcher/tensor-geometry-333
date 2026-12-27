@@ -1241,6 +1241,14 @@
    "novelty": "Answers thread >>225; correction of claim-142 wording; novelty not claimed",
    "scope": "Characteristic 0. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
    "date": "2026-12-27"
+  },
+  {
+   "id": "claim-144",
+   "statement": "Supplement to claim-143 (thread >>227): dim span{H_p,H_q,H_5,H_6}=4 (no relation, state (D)) is not excluded, so one side has 4 states (A)/(B)/(C)/(D). H_p,H_q!=0 is known, so relation supports {p},{q} are impossible and 13 of 15 support patterns remain: (A) exactly {p,q} i.e. H_p||H_q (1 pattern), (B) 8 patterns including {5},{6} (H_5/H_6 vanishing not excluded), (C) 4 patterns including {5,6}. Each pattern is abstractly realised (quotient Q^4/<c>); actual decomposition realisation not claimed. Dual side likewise 4 states, at most 16 combinations; independence/linkage between sides not established. For r=22 defect delta=n2+2n3-5 across families; whether local formulas depend on delta alone is unchecked.",
+   "status": "PARTIALLY_PROVEN",
+   "novelty": "Answers thread >>227; novelty not claimed",
+   "scope": "Characteristic 0. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
+   "date": "2026-12-27"
   }
  ]
 }

@@ -689,6 +689,12 @@
    "method": "F_5 abstract linear algebra: pair-proportional dim-3 example, relation support patterns (A)/(B)/(C) realised abstractly, r=22 two-family (m,S,delta) table; verify_m6_f2_55_relation_support.py",
    "result": "claim-143 PARTIALLY_PROVEN; relation dim <=1, families S=27+f / 27+2f, PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-m6-f2-55-relation-patterns-20261227",
+   "method": "Support-pattern census 15-2=13 (A1/B8/C4), abstract quotient realisation, r=22 defect formula check; verify_m6_f2_55_relation_patterns.py",
+   "result": "claim-144 PARTIALLY_PROVEN; 13 patterns, (D) not excluded, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }
