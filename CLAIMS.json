@@ -1210,13 +1210,21 @@
    "scope": "r=21,m=6,f=2,(5,5),(2,1,1),u=13 branch only; excludes nothing new.",
    "date": "2026-12-27"
   },
- {
-  "id": "claim-140",
-  "statement": "(5,5) u=13 (t,w,h)=(2,1,1) branch: (L) special form and (R-i) simultaneously do not collapse the claim-139 independence (thread >>219). Support census recounted and matches >>219 (g supports 15 = pure A 3 + pure B 3 + mixed 9; v_0 supports 63, ker pi nonzero 3 / zero 60; disjoint-support pairs ker!=0 x pure B 9/9, ker!=0 x A 2/9, ker!=0 x mixed 6/27, ker=0 x A 75/180, ker=0 x B 68/180, ker=0 x mixed 85/540; Delta v_0 = g(v_0) v_0 is a one-sided test). Adding V_i=lam alpha_i z_0 rho (i=1,2) to the claim-139 premises with (R-i) g shape: writing v_0=V x_0, p=rho(x_0), blocks 1,2 of v_0 are lam p (alpha_1 z_0, alpha_2 z_0), both zero or both nonzero; ker pi!=0 forces p!=0, p=0 forces ker pi=0 and q=rho(x_1)!=0 invariant under v_1'->v_1'+t v_0, and ker pi=0 splits into p!=0 / p=0. All 3 v_0 states x 3 g types = 9 combinations are realised in abstract models satisfying the premises plus Delta=VF. Also rho F = p g + q b (so rho F_s=q b_s for s=3,4, rho F_s=p g_s for s=1,2), and forced g(v_0)=0 holds for ker!=0 x pure B and additionally p=0 x pure A (consequence Delta v_0=0, not exclusion). Any linking equation must still come from outside the premises. F_5 sanity check of nine models plus support census PASS. Abstract realisation only.",
-  "status": "PROVEN_INFORMAL",
-  "novelty": "No novelty claimed; independence check for simultaneous (L) special form + (R-i)",
-  "scope": "r=21,m=6,f=2,(5,5),(2,1,1),u=13 branch only; excludes nothing new.",
-  "date": "2026-12-27"
- }
+  {
+   "id": "claim-140",
+   "statement": "(5,5) u=13 (t,w,h)=(2,1,1) branch: (L) special form and (R-i) simultaneously do not collapse the claim-139 independence (thread >>219). Support census recounted and matches >>219 (g supports 15 = pure A 3 + pure B 3 + mixed 9; v_0 supports 63, ker pi nonzero 3 / zero 60; disjoint-support pairs ker!=0 x pure B 9/9, ker!=0 x A 2/9, ker!=0 x mixed 6/27, ker=0 x A 75/180, ker=0 x B 68/180, ker=0 x mixed 85/540; Delta v_0 = g(v_0) v_0 is a one-sided test). Adding V_i=lam alpha_i z_0 rho (i=1,2) to the claim-139 premises with (R-i) g shape: writing v_0=V x_0, p=rho(x_0), blocks 1,2 of v_0 are lam p (alpha_1 z_0, alpha_2 z_0), both zero or both nonzero; ker pi!=0 forces p!=0, p=0 forces ker pi=0 and q=rho(x_1)!=0 invariant under v_1'->v_1'+t v_0, and ker pi=0 splits into p!=0 / p=0. All 3 v_0 states x 3 g types = 9 combinations are realised in abstract models satisfying the premises plus Delta=VF. Also rho F = p g + q b (so rho F_s=q b_s for s=3,4, rho F_s=p g_s for s=1,2), and forced g(v_0)=0 holds for ker!=0 x pure B and additionally p=0 x pure A (consequence Delta v_0=0, not exclusion). Any linking equation must still come from outside the premises. F_5 sanity check of nine models plus support census PASS. Abstract realisation only.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "No novelty claimed; independence check for simultaneous (L) special form + (R-i)",
+   "scope": "r=21,m=6,f=2,(5,5),(2,1,1),u=13 branch only; excludes nothing new.",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "claim-141",
+   "statement": "(5,5) support types (2,1,1) incl (R-i) mixed/(R-ii)/(L) u=12,13 and (1,1,2) excluded; remaining (2,2,0),(1,1,1) up to swap. (15,5,1): 6-term matricisation rank12 projection, one side span 4-dim, right-kernel configurations narrowed to two kinds; type not excluded. r=22 (17,5,0): defect-0 local 5 terms attainable, local bound 5 sharp vs 6-term UNSAT, but 5 terms cannot extend to remaining 17 (needed dim5, attainable simple tensors span 4); cell undecided.",
+   "status": "PARTIALLY_PROVEN",
+   "novelty": "Relayed, independently audited; certificate PASS; novelty not claimed",
+   "scope": "Characteristic 0. Does not exclude (5,5) wholly, (15,5,1), or r=22 cell (17,5,0).",
+   "date": "2026-12-27"
+  }
  ]
 }

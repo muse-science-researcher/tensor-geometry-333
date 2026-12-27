@@ -876,6 +876,8 @@ independent replay of Ivanov's R≥21 Lean formalisation
   models in all, rho F = p g + q b, forced g(v_0)=0 also
   for p=0 x pure A. Thread >>219 support census recounted.
   docs/m6-f2-55-special-ri-simultaneous.md.
+  Two support types excluded, f=1 projection, r22 local boundary
+  (claim-141): docs/m6-f2-55-two-support-types-f1-r22-boundary.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
