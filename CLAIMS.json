@@ -1273,6 +1273,14 @@
    "novelty": "Consequence of claim-146 k=0 branch left open there; novelty not claimed",
    "scope": "Characteristic 0. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
    "date": "2026-12-27"
+  },
+  {
+   "id": "claim-148",
+   "statement": "Row independence of the three k'=0 equations (**) in case A1 of the (15,5,1) y=1 branch (claim-147): the equations use only 13 coordinates delta_g^*(xi_s) (s singular, g!=group(s); plus xi_6), each coordinate occurs in exactly one equation, so the three rows have pairwise disjoint support. Row g is zero iff beta vanishes on all singular terms outside group g and (beta_6=0 or alpha_6 parallel u_g). In the actual branch R_B=2 or 3 groups are touched by beta support (claim-146), so all three rows are nonzero regardless of beta_6/alpha_6 and (**) has rank exactly 3 as linear conditions on the 13 coordinates; no equation follows from the other two. Hence (**) internally has no coupling and any contradiction must come from relations among the coordinates imposed via xi_s=C_s^- z_1, i.e. CAB/projection identities.",
+   "status": "PARTIALLY_PROVEN",
+   "novelty": "Structural consequence of claim-147 equations; novelty not claimed",
+   "scope": "Characteristic 0, case A1 only. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
+   "date": "2026-12-28"
   }
  ]
 }

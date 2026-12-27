@@ -713,6 +713,12 @@
    "method": "Rational abstract A1 linear algebra: form-space dimensions 1/1/0/3/1, membership (*) iff three scalar equations (**) on 300 random trials, invariance under xi_i -> xi_i + t d_i; verify_m6_f1_y1_kprime_equation.py",
    "result": "claim-147 PARTIALLY_PROVEN; k=0 vacuous, k'=0 explicit 3 equations, PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-m6-f1-y1-kprime-row-independence-20261228",
+   "method": "Rational abstract A1 linear algebra: disjoint row supports over 13 coordinates, zero-row criterion over all 2^5 beta supports x beta_6 x alpha_6 cases (320), rank 3 on 200 random trials when >=2 groups touched; verify_m6_f1_y1_kprime_row_independence.py",
+   "result": "claim-148 PARTIALLY_PROVEN; (**) rank exactly 3, coupling must come from CAB side, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

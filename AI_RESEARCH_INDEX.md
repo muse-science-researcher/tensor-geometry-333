@@ -890,6 +890,8 @@ independent replay of Ivanov's R≥21 Lean formalisation
   docs/m6-f1-y1-classification.md.
   (15,5,1) y=1 k=0 vacuous, k'=0 explicit equations (claim-147):
   docs/m6-f1-y1-kprime-equation.md.
+  (15,5,1) y=1 A1 (**) row independence, rank 3 (claim-148):
+  docs/m6-f1-y1-kprime-row-independence.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
