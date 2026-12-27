@@ -1305,6 +1305,14 @@
    "novelty": "Structural consequence of claims 146-150 and 8336 >>238 counting correction; novelty not claimed",
    "scope": "Characteristic 0, case A1 only. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
    "date": "2026-12-28"
+  },
+  {
+   "id": "claim-152",
+   "statement": "Case A2 (d_i span a plane E) of the (15,5,1) y=1 branch, complementing the A1 analysis of claims 146-151. Here (R_B,k)=(2,1) is forced, beta support touches at least two d-directions, direction partitions are 2+2+1, 2+1+1+1, 1+1+1+1+1, and W=<alpha_i (x) d_i> is the kernel in K^2 (x) E of the rank-2 form B with B(alpha_i,d_i)=0. With a fixed complement K^3=E+K e_3, c_s the K^3/E coordinate of xi_s and eta_s=B(alpha_s,xi_s^E), equation (*) of claim-147 is equivalent to the split system sum beta_s c_s alpha_s=0 in K^2 and sum beta_s eta_s=0; the second equation is intrinsic modulo the first under change of complement. For singular s, (c_s,eta_s) is well-defined modulo K d_s and [xi_s] -> (c_s,eta_s) is an isomorphism K^3/K d_s -> K^2, so the c and eta sides are independent and C_s xi_s=z_1!=0 is (c_s,eta_s)!=(0,0). Forced vanishing: c_6 is never forced; a singular c_s is forced iff the support has exactly two directions, s is the sole support term in its direction, and the sixth term is absent or alpha_6 is parallel to the other direction; no eta_s is forced (fixed complement). Without the sixth term, support/forced counts by partition are 2+2+1: 24 supports, 10/6/8 with 0/1/2 forced; 2+1+1+1: 25, 13/3/9; 1+1+1+1+1: 26, 16/0/10. Non-forced c_s and all support eta_s can be simultaneously nonzero in the solution space of the split system. Alignment form: c_s=0 iff xi_s in E iff C_s(E)=K z_1, the A2 analogue of claim-151's forced alignment; when two coordinates are forced both terms align the same fixed plane E to the common line. Compatibility classification only, not a claim about an actual decomposition.",
+   "status": "PARTIALLY_PROVEN",
+   "novelty": "Structural consequence of claims 141 and 146-147; novelty not claimed",
+   "scope": "Characteristic 0, case A2 only. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
+   "date": "2026-12-28"
   }
  ]
 }

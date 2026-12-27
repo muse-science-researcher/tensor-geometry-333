@@ -898,6 +898,8 @@ independent replay of Ivanov's R≥21 Lean formalisation
   docs/m6-f1-y1-coordinate-forcing.md.
   (15,5,1) y=1 A1 forced-zero = C_s alignment C_s e_C || z_1, 120 distinct
   patterns 84/28/8 (claim-151): docs/m6-f1-y1-forced-alignment.md.
+  (15,5,1) y=1 A2 (*) splits 2+1, forced c_s classified, alignment
+  C_s(E)=K z_1 (claim-152): docs/m6-f1-y1-a2-kprime-split.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
