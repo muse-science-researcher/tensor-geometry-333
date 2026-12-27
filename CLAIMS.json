@@ -1225,6 +1225,14 @@
    "novelty": "Relayed, independently audited; certificate PASS; novelty not claimed",
    "scope": "Characteristic 0. Does not exclude (5,5) wholly, (15,5,1), or r=22 cell (17,5,0).",
    "date": "2026-12-27"
+  },
+  {
+   "id": "claim-142",
+   "statement": "Support census recount: 66 ordered (T,U), claim-141 removes 36, remaining (2,2,0) 6 + (1,1,1) 24 = 30; u=13 only in the 6 disjoint supports. q=rho(x_1) is not invariant when p=rho(x_0)!=0 (normalisable to 0); only p=0,q!=0 is invariant content, so v_0 3-state count stands. Shared-plane lemma transfers to (1,1,1): dim span{H_p,H_q,H_5,H_6}>=3 and dual Phi version, excluding (R-i)/(R-ii)-type collapse there (not an exclusion of the type). (15,5,1) left/right configurations are not 4 independent combos: y=2 both sides 2+2+1, y<=1 bound first by S_B. r=22 (17,5,0) extension obstacle is geometric (needed 5, attainable span 4); f>=1 types have defect rank 2f and do not inherit it automatically.",
+   "status": "PARTIALLY_PROVEN",
+   "novelty": "Answers thread >>221/>>223 questions on claim-140/141; novelty not claimed",
+   "scope": "Characteristic 0. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
+   "date": "2026-12-27"
   }
  ]
 }

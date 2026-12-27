@@ -878,6 +878,8 @@ independent replay of Ivanov's R≥21 Lean formalisation
   docs/m6-f2-55-special-ri-simultaneous.md.
   Two support types excluded, f=1 projection, r22 local boundary
   (claim-141): docs/m6-f2-55-two-support-types-f1-r22-boundary.md.
+  Remaining-types transfer, q normalisation, (15,5,1) dual combos
+  (claim-142): docs/m6-f2-55-remaining-types-transfer.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
