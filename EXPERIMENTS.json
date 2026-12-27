@@ -701,6 +701,12 @@
    "method": "Support counts 13/11, 14^2=196, delta=0/1 type table, F5 plane-functional alignment census; verify_m6_f2_55_h56_alignment.py",
    "result": "claim-145 PARTIALLY_PROVEN; alignment necessary for H5/H6 vanishing, PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-m6-f1-y1-classification-20261227",
+   "method": "(R_B,k) solution census, beta-support census against 2+2+1 d-groups, A2 partitions, F5 common-line plane check; verify_m6_f1_y1_classification.py",
+   "result": "claim-146 PARTIALLY_PROVEN; (R_B,k)=(2,1) or (3,0), k=0 only A1 all-groups, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

@@ -1257,6 +1257,14 @@
    "novelty": "Answers thread >>229; novelty not claimed",
    "scope": "Characteristic 0. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
    "date": "2026-12-27"
+  },
+  {
+   "id": "claim-146",
+   "statement": "Classification of the (15,5,1) y=1 branch (x=2,S_A=3,S_B=2,R_A=5): exact rank formula gives u=9+R_B+k=12 with R_B>=2 and k<=min(1,3-R_B), so (R_B,k) is (2,1) or (3,0); S_A+S_B=5 saturates the transpose bound so k'=0. In A-side case A1 (d-groups 2+2+1, independent d directions) R_B equals the number of d-groups met by supp(beta) on singular terms: exactly 2 groups (15 supports, sizes 8/6/1) iff (2,1), all 3 groups (9 supports, sizes 4/4/1) iff (3,0). In case A2 (d in a plane, alpha/d partitions 2+2+1, 2+1+1+1 or 1+1+1+1+1) R_B<=2 forces (2,1) and beta-weighted d_i span the plane. Hence k=0 only in A1 with supp(beta) meeting all three groups; beta_6 undetermined. S_B=2 with scalar beta means normals on supp(beta) span a dual plane, so those image planes share a common line, distinct ones meeting exactly in it; an alpha-direction pair inside supp(beta) has independent normals by R_A=5.",
+   "status": "PARTIALLY_PROVEN",
+   "novelty": "Classification of the y=1 branch left open in claim-141/142; novelty not claimed",
+   "scope": "Characteristic 0. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
+   "date": "2026-12-27"
   }
  ]
 }
