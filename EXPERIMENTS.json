@@ -683,6 +683,12 @@
    "method": "Support census enumeration, F_p q-normalisation check, (15,5,1) table consistency; verify_m6_f2_55_remaining_types_transfer.py; claim-141 verify_8336_next.py rerun PASS",
    "result": "claim-142 PARTIALLY_PROVEN; census 66 total / 30 remaining, q normalisable iff p!=0, PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-m6-f2-55-relation-support-20261227",
+   "method": "F_5 abstract linear algebra: pair-proportional dim-3 example, relation support patterns (A)/(B)/(C) realised abstractly, r=22 two-family (m,S,delta) table; verify_m6_f2_55_relation_support.py",
+   "result": "claim-143 PARTIALLY_PROVEN; relation dim <=1, families S=27+f / 27+2f, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

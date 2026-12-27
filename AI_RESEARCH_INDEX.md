@@ -880,6 +880,8 @@ independent replay of Ivanov's R≥21 Lean formalisation
   (claim-141): docs/m6-f2-55-two-support-types-f1-r22-boundary.md.
   Remaining-types transfer, q normalisation, (15,5,1) dual combos
   (claim-142): docs/m6-f2-55-remaining-types-transfer.md.
+  Relation support for (1,1,1), r22 two families, claim-142 correction
+  (claim-143): docs/m6-f2-55-relation-support-r22-families.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

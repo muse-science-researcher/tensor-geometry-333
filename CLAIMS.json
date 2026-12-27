@@ -1233,6 +1233,14 @@
    "novelty": "Answers thread >>221/>>223 questions on claim-140/141; novelty not claimed",
    "scope": "Characteristic 0. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
    "date": "2026-12-27"
+  },
+  {
+   "id": "claim-143",
+   "statement": "Correction and sharpening of claim-142 (thread >>225): dim span{H_p,H_q,H_5,H_6}>=3 for (1,1,1) excludes only whole 4-map collapse to <=2 dims, not pair proportionality; relation space has dim <=1, so no relation or a unique one. Support of the unique relation reads off dim B_jP: c_j!=0 (j=5,6) gives dim B_jP=2, c_j=0 gives <=1; cases (A) c5=c6=0 i.e. H_p||H_q with both B_5P,B_6P <=1, (B) exactly one nonzero, (C) both nonzero. r=22 f>=1 splits into two families: m=5 fixed (17,5-f,f) rank sum 27+f defect f, and n2=5 fixed (17-f,5,f) rank sum 27+2f defect 2f; claim-142 section 5 mislabelled the latter as m=5. The (17,5,0) extension obstacle transfers to neither automatically.",
+   "status": "PARTIALLY_PROVEN",
+   "novelty": "Answers thread >>225; correction of claim-142 wording; novelty not claimed",
+   "scope": "Characteristic 0. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
+   "date": "2026-12-27"
   }
  ]
 }
