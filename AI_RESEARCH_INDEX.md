@@ -962,6 +962,12 @@ independent replay of Ivanov's R≥21 Lean formalisation
   with claim-167 the remaining part of family (H) is normal
   form III outside the common-point chart (claim-168):
   docs/r22-1750-normal-form-ii-exclusion.md.
+  Chart complement inventoried (claim-169): F=G on H cap I
+  (explicit identity), fourth intersection r*=[XY:XZ:YZ] for
+  X=ln-mh, Y=h(a-b)-n(c-d), Z=l(a-b)-m(c-d), common point iff
+  Phi=0 (Phi linear in k); remaining III is exactly H prop. I,
+  one of X,Y,Z zero, Y+Z/bX+nZ/dX+hZ zero, or Phi!=0:
+  docs/r22-1750-chart-complement.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

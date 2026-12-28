@@ -815,6 +815,12 @@
    "method": "Hand proof: e3 exclusion both sides, one-position-killing projection on r=[1:Q:w] (Q=l/h) forcing >=7 effective terms, line kernel-dimension count [F=0]+[G=0]+[H=0], Q=-1 case, F/G identically zero spanning-dimension count (<=3, <=4 with D=0 kernel). Symbolic SymPy checks of inverse columns, O-column determinant, elimination-column independence, line formulas (verify_r22_1750_normal_form_ii.py).",
    "result": "claim-168 PROVEN_INFORMAL; script PASS (cross matrices printed); normal form II excluded in full, remaining (H) part is normal form III outside common-point chart; cell and r=22 not excluded",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-claim-169",
+   "description": "Symbolic SymPy checks for claim-169: F-G=alpha*H+beta*I identity, r*=[XY:XZ:YZ] on H and I, F(r*)=-XYZ*Phi with Phi k-coefficient Y(bX+nZ)(dX+hZ), relations nZ-mY=X(a-b) and lY-hZ=-X(c-d), chart-coordinate equivalence Phi=0 iff k=(1+Q)(s+t)-Q (verify_r22_1750_chart_complement.py).",
+   "result": "claim-169 PROVEN_INFORMAL; script PASS; chart complement decomposed into H proportional I / one of X,Y,Z zero / Y+Z or bX+nZ or dX+hZ zero / Phi!=0; no new exclusion",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

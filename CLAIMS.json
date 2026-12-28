@@ -1441,6 +1441,12 @@
    "novelty": "Novelty not claimed; relayed proof, independently audited",
    "scope": "Characteristic 0, (H) family (17,5,0), normal form II only, common point or not, collisions/tangencies/line components included. With claim-167 the remaining part of family (H) is normal form III outside the common-point chart (H proportional to I, no common point, etc.); (H) itself not derived from general five terms; (17,5,0) cell as a whole, r=22, other configurations and other types not excluded.",
    "date": "2026-12-28"
+  },
+  {
+   "id": "claim-169",
+   "statement": "Normal form III common-point chart complement inventory (hand proof, symbolic checks). Type (17,5,0), family (H), normal form III of claim-154, decision forms F,G,H,I of claim-155. Identity F-G = alpha*H + beta*I with alpha=(dk-1)p+(c-1)q+(hk+l)w, beta=(1-bk)p+(1-a)q-(m+kn)w, so F=G on H cap I and a fourth common point is decided by one value, not two. With X=l*n-m*h, Y=h*(a-b)-n*(c-d), Z=l*(a-b)-m*(c-d) (the 2x2 minors of the H,I coefficient vectors): H proportional to I iff X=Y=Z=0; relations nZ-mY=X(a-b), lY-hZ=-X(c-d) imply exactly two of X,Y,Z cannot vanish (a!=b, mn!=0); otherwise r*=[XY:XZ:YZ] lies on H and I, is the fourth intersection when XYZ!=0, and collapses to a coordinate point when exactly one of X,Y,Z vanishes (then H cap I is only the three coordinate points). For XYZ!=0, r*=[1:Q:W] with Q=Z/Y, W=Z/X and F(r*)=G(r*)=-XYZ*Phi, Phi a polynomial linear in k with k-coefficient Y*(bX+nZ)*(dX+hZ); fourth common point iff Phi=0. Claim-167 chart conditions are equivalent to XYZ!=0, Y+Z!=0, bX+nZ!=0, dX+hZ!=0, Phi=0; in chart coordinates Phi=0 is k=(1+Q)(s+t)-Q. Hence the part of normal form III not closed by claim-167 is exactly: (1) H proportional to I, (2) exactly one of X,Y,Z zero, (3) XYZ!=0 but Y+Z=0 or bX+nZ=0 or dX+hZ=0, (4) nondegenerate but Phi!=0 (open part, only a nonempty open subset excluded by claim-155). No new exclusion; (H) itself not derived; (17,5,0) cell, r=22, other configurations/types not excluded. Script verify_r22_1750_chart_complement.py PASS. Doc docs/r22-1750-chart-complement.md.",
+   "status": "PROVEN_INFORMAL",
+   "date": "2026-12-28"
   }
  ]
 }
