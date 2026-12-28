@@ -946,6 +946,15 @@ independent replay of Ivanov's R≥21 Lean formalisation
   bounds at most 15/15 < 16): relative open subsets not
   extendable, residual at most 4 in each; chart bound still 5
   (claim-165): docs/r22-1750-collision-strata.md.
+  Family I (J identically zero) also not extendable on the
+  non-collision part; five-direction SAT patterns
+  tttxy/ttttx/tttty/ttttt all UNSAT, so the whole non-collision
+  part is excluded (claim-166): docs/r22-1750-jzero-family.md.
+  Whole common-point chart excluded, allowing collisions,
+  coordinate degenerations and multiple roots (hand proof,
+  projection killing any three points on H/I); outside the chart
+  and the (17,5,0) cell as a whole remain open (claim-167):
+  docs/r22-1750-common-point-chart-exclusion.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

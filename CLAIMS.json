@@ -1417,6 +1417,22 @@
    "novelty": "Novelty not claimed; relayed proof, independently audited",
    "scope": "Characteristic 0, (H) family (17,5,0), normal form III common-point chart, the 19 listed families' relative open subsets only. Codimension-2 components in general, family I interior, remaining collision part, chart boundary, other types, cell and r=22 not excluded; (H) itself not derived.",
    "date": "2026-12-28"
+  },
+  {
+   "id": "claim-166",
+   "statement": "J-identically-zero family removed on the non-collision part of the normal form III common-point chart (computer-assisted, Z3 SAT). W=1, r0=[1:Q:1], s=1/(b+n), t=1/(d+h), k=(1+Q)(s+t)-Q, m=Q(1/s-a), n=1/s-b, l=Q(1/t-c), h=1/t-d; reciprocals (X,Y,Z,D0)=(1/a,1/b,1/c,1/d), X-Y and Z-D0 nonzero and distinct; non-collision means a/m, -b/n, c/l, -d/h pairwise distinct. Under family I (Y=kX, D0=kZ, X+Z=1, i.e. a=kb, c=kd; the J-identically-zero family left open by claim-164) no (17,5,0) 22-term extension exists. Five left directions are inspected simultaneously: the type patterns tttxy/ttttx/tttty/ttttt (t = ordinary T value, x: T=1/k, y: T=1) are each encoded with boolean and cardinality constraints over 25 right-candidate slots (main points e1,e2,r0 at most 3 each; small-group, FG, singles and corners at most 1 each) and are all UNSAT in Z3. Together with claim-164 the whole non-collision part of the chart is excluded. Script verify_r22_1750_jzero.py (Python 3 + Z3 shared library via ctypes, no Python bindings) prints tttxy/ttttx/tttty/ttttt unsat, PASS. Docs: docs/r22-1750-jzero-family.md.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Novelty not claimed; relayed proof, independently audited",
+   "scope": "Characteristic 0, (H) family (17,5,0), normal form III common-point chart, non-collision part, family I only. Collision part, chart boundary/outside, other configurations, other types, cell and r=22 not excluded; (H) itself not derived.",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "claim-167",
+   "statement": "Whole common-point chart excluded (hand proof, symbolic checks; claimed independent of finite-field checks, resultants and SAT). Normal form III, type (17,5,0), W=1 chart: r0=[1:Q:1], k=(1+Q)(s+t)-Q, m=Q(1/s-a), n=1/s-b, l=Q(1/t-c), h=1/t-d, Qst(1+Q)mn l habcd != 0, k != 0,1, mh != nl, reciprocals X=1/a, Y=1/b, Z=1/c, D0=1/d with X-Y and Z-D0 distinct nonzero values. The five retained terms in this chart cannot be extended to a 22-term decomposition, allowing single-point collisions, coordinate-point degenerations and multiple roots of the decision forms F,G,H,I. Key step: on H (resp. I), after deleting any three points other than e3 at least 4 effective right factors remain (projection killing any three points), giving lower bounds incompatible with the left third row needing 5 distinct T directions. Script verify_r22_1750_collision.py (Python 3 + SymPy) checks retained-term projection vanishing, three-column determinants, pole-coincidence conditions, endpoint tangencies and identically-zero coefficient comparisons; PASS. Case split and lower bounds are by hand. Docs: docs/r22-1750-common-point-chart-exclusion.md.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Novelty not claimed; relayed proof, independently audited",
+   "scope": "Characteristic 0, (H) family (17,5,0), normal form III four-form common-point chart only, collisions/degenerations/multiple roots inside the chart included. Outside the chart (H proportional to I, no common point, five terms not satisfying the normal-form hypotheses) no conclusion; (H) itself not derived; (17,5,0) cell as a whole, r=22, other configurations and other types not excluded.",
+   "date": "2026-12-28"
   }
  ]
 }

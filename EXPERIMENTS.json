@@ -803,6 +803,12 @@
    "method": "Regular: exact symbolic identities (J, first-row diagonalisation, second-row determinants k*(b*k-1), -k*(d*k-1), witness, common tangent), hand dimension count. Strata: mod-101 kernel dimensions, intersection transversality and Bezout bounds for 9 representative families, lifted to characteristic 0. verify_r22_1750_regular.py, verify_r22_1750_strata.py.",
    "result": "claims 164-165 PROVEN_INFORMAL; regular PASS; strata bounds (15,15)/(15,15)/(14,13)/(15,15)/(14,15)/(11,12)/(13,14)/(12,13)/(15,15), PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-r22-1750-jzero-collision-20261228",
+   "method": "Jzero: five left directions simultaneously, type patterns tttxy/ttttx/tttty/ttttt encoded as boolean/cardinality constraints over 25 right-candidate slots, Z3 via ctypes libz3 (verify_r22_1750_jzero.py). Collision: hand proof via projection killing any three points on H/I (at least 4 effective right factors remain), symbolic SymPy checks of projection vanishing, determinants, pole coincidences, endpoint tangencies (verify_r22_1750_collision.py).",
+   "result": "claims 166-167 PROVEN_INFORMAL; jzero tttxy/ttttx/tttty/ttttt all unsat PASS; collision PASS; common-point chart closed, cell and r=22 not excluded",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }
