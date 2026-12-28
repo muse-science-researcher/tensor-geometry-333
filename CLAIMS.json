@@ -1496,6 +1496,27 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, claim-173 explicit family, generic parameters (displayed minors/conditions nonzero) only. No conclusion for the (17,5,0) cell, r=22, other configurations/types. Computer-assisted exact minor computation; not independently refereed or formalised.",
    "date": "2026-12-29"
+  },
+  {
+   "id": "claim-177",
+   "statement": "The explicit coincidence-type-23 family containing the whole claim-173 five-parameter family (and a further coordinate region where the top-left entry of B0 vanishes) does not extend to a 22-term decomposition of type (17,5,0); same for its images under basis changes, per-term scalars, relabelling and transpose. Certificate: capacity count 330 -> 30 after two rank tests, representative and whole family PASS. This closes one concrete family of coincidence type 23 only; arbitrary realisations of the same type, the other 25 types, the (17,5,0) cell and r=22 are not excluded. Doc: docs/r22-1750-nine-point-family.md; script: verify_r22_1750_nine_point_family.py.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, exact decomposition, the stated explicit family only. Computer-assisted; not independently refereed or formalised.",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "claim-178",
+   "statement": "Coincidence type 23, branch (H0): A0 invertible and G0=K1+K2, and its transpose branch (B0 invertible, K0=G1 cap G2), do not extend to 22 terms of type (17,5,0). The proof does not depend on the nine points, their coordinates, or generic simplicity from claim-177. Type 23 as a whole is not excluded; the unresolved part is outside (H0) and its transpose. Doc: docs/r22-1750-type23-branch.md; script: verify_r22_1750_type23_branch.py.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, coincidence type 23 branch (H0) and transpose only. Computer-assisted; not independently refereed or formalised.",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "claim-179",
+   "statement": "The five-term local example of claim-178 section 7.1 does not extend to 22 terms of type (17,5,0): 16 residual terms are needed where at most 12 fit, by counting right-side conic candidates and transposed left-side candidates simultaneously. In the same coincidence type 23 with A0 and B0 both invertible, in the stated parametrisation the nonextendable points contain a nonempty Zariski open set. The special closed set, other central ranks, the (17,5,0) cell and r=22 are not excluded. Published script carries three SymPy compatibility patches (nullspace_from_rref -> nullspace; rref(method='GJ') -> rref(); as_expr -> K.to_sympy), mathematics unchanged. Doc: docs/r22-1750-type23-conics.md; script: verify_r22_1750_type23_conics.py.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, coincidence type 23, stated example and A0,B0-invertible branch parametrisation only. Computer-assisted; not independently refereed or formalised.",
+   "date": "2026-12-29"
   }
  ]
 }

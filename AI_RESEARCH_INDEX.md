@@ -1014,6 +1014,17 @@ independent replay of Ivanov's R≥21 Lean formalisation
   [1/2:3/2:1] so no rank-1 residual A there generically;
   infinity points kernel dim 3 with explicit rank-1 members:
   docs/r22-1750-universal-kernels.md.
+  Outside (H), coincidence type 23: the explicit family containing
+  the whole claim-173 five-parameter family is nonextendable
+  (claim-177, capacity 330 -> 30); branch (H0) A0 invertible,
+  G0=K1+K2 and its transpose are nonextendable (claim-178);
+  the claim-178 section 7.1 example is nonextendable (16 needed,
+  at most 12 fit) and A0,B0 both invertible is nonextendable on
+  a nonempty Zariski open set of the stated parametrisation
+  (claim-179, conics counted on both sides). Type 23 whole, the
+  other 25 types and the special closed set remain open:
+  docs/r22-1750-nine-point-family.md,
+  docs/r22-1750-type23-branch.md, docs/r22-1750-type23-conics.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
