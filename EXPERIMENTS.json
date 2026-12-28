@@ -809,6 +809,12 @@
    "method": "Jzero: five left directions simultaneously, type patterns tttxy/ttttx/tttty/ttttt encoded as boolean/cardinality constraints over 25 right-candidate slots, Z3 via ctypes libz3 (verify_r22_1750_jzero.py). Collision: hand proof via projection killing any three points on H/I (at least 4 effective right factors remain), symbolic SymPy checks of projection vanishing, determinants, pole coincidences, endpoint tangencies (verify_r22_1750_collision.py).",
    "result": "claims 166-167 PROVEN_INFORMAL; jzero tttxy/ttttx/tttty/ttttt all unsat PASS; collision PASS; common-point chart closed, cell and r=22 not excluded",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-r22-1750-normal-form-ii-20261228",
+   "method": "Hand proof: e3 exclusion both sides, one-position-killing projection on r=[1:Q:w] (Q=l/h) forcing >=7 effective terms, line kernel-dimension count [F=0]+[G=0]+[H=0], Q=-1 case, F/G identically zero spanning-dimension count (<=3, <=4 with D=0 kernel). Symbolic SymPy checks of inverse columns, O-column determinant, elimination-column independence, line formulas (verify_r22_1750_normal_form_ii.py).",
+   "result": "claim-168 PROVEN_INFORMAL; script PASS (cross matrices printed); normal form II excluded in full, remaining (H) part is normal form III outside common-point chart; cell and r=22 not excluded",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

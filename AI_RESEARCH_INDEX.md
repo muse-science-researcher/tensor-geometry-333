@@ -955,6 +955,13 @@ independent replay of Ivanov's R≥21 Lean formalisation
   projection killing any three points on H/I); outside the chart
   and the (17,5,0) cell as a whole remain open (claim-167):
   docs/r22-1750-common-point-chart-exclusion.md.
+  Normal form II excluded in full, common point or not,
+  collisions/tangencies/line components allowed (hand proof,
+  one-position-killing projection forcing >=7 effective terms,
+  line kernel count, F/G identically-zero spanning count);
+  with claim-167 the remaining part of family (H) is normal
+  form III outside the common-point chart (claim-168):
+  docs/r22-1750-normal-form-ii-exclusion.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

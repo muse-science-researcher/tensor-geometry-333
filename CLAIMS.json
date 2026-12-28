@@ -1433,6 +1433,14 @@
    "novelty": "Novelty not claimed; relayed proof, independently audited",
    "scope": "Characteristic 0, (H) family (17,5,0), normal form III four-form common-point chart only, collisions/degenerations/multiple roots inside the chart included. Outside the chart (H proportional to I, no common point, five terms not satisfying the normal-form hypotheses) no conclusion; (H) itself not derived; (17,5,0) cell as a whole, r=22, other configurations and other types not excluded.",
    "date": "2026-12-28"
+  },
+  {
+   "id": "claim-168",
+   "statement": "Normal form II excluded in full (hand proof, symbolic checks). Type (17,5,0), normal form II of claim-154: the five retained terms cannot be extended to a 22-term decomposition, regardless of whether the four decision forms F,G,H,I have a common point, allowing collisions, tangencies and line components (I = w(l p - h q) splits; F or G identically zero handled by spanning-dimension count). Parameters k != 0,1, mn l h c rho != 0, a != b (a,b individually may vanish). Key steps: e3 excluded on both sides via the left third-row lemma (>=5 T directions); projection M_u = X3(O*+uV*), v=E kills the w=0 line and any one chosen position on r=[1:Q:w], Q=l/h, leaving >=5 effective terms (exactly 5 forces exactly one with zero left third row), hence >=7 effective terms in total; on the line p=1,q=Q kernel dimension per position is at most [F=0]+[G=0]+[H=0] (<=5 total when F,G not identically zero), Q=-1 leaves at most 1 effective term after deleting D=0, and F==0/G==0 (forcing Q=-k, B=-D resp. A=-QD, not both since a!=b) gives a quadratic family spanning at most 3 dimensions, at most 4 with the D=0 kernel. Script verify_r22_1750_normal_form_ii.py (Python 3 + SymPy) checks inverse-matrix columns, O-column determinant, x/y elimination-column independence and line formulas; PASS. Projection rank argument and case split are by hand. Docs: docs/r22-1750-normal-form-ii-exclusion.md.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Novelty not claimed; relayed proof, independently audited",
+   "scope": "Characteristic 0, (H) family (17,5,0), normal form II only, common point or not, collisions/tangencies/line components included. With claim-167 the remaining part of family (H) is normal form III outside the common-point chart (H proportional to I, no common point, etc.); (H) itself not derived from general five terms; (17,5,0) cell as a whole, r=22, other configurations and other types not excluded.",
+   "date": "2026-12-28"
   }
  ]
 }
