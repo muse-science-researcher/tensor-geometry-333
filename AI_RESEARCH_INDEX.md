@@ -968,6 +968,13 @@ independent replay of Ivanov's R≥21 Lean formalisation
   Phi=0 (Phi linear in k); remaining III is exactly H prop. I,
   one of X,Y,Z zero, Y+Z/bX+nZ/dX+hZ zero, or Phi!=0:
   docs/r22-1750-chart-complement.md.
+  Boundary X=0 generic point excluded (claim-170): claim-155
+  counting restricted to the X=0 stratum (HI pair has no off-axis
+  point, intersections [5,3,3,3,3,0], 24 distinct candidates,
+  max collinear 4, F_61 certificate, Hensel inside the stratum);
+  proper closed subset of the stratum, Y=0/Z=0 strata, H prop. I,
+  boundary (3) and Phi!=0 remain:
+  docs/r22-1750-boundary-x.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

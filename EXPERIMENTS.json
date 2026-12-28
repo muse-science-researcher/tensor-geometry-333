@@ -821,6 +821,12 @@
    "description": "Symbolic SymPy checks for claim-169: F-G=alpha*H+beta*I identity, r*=[XY:XZ:YZ] on H and I, F(r*)=-XYZ*Phi with Phi k-coefficient Y(bX+nZ)(dX+hZ), relations nZ-mY=X(a-b) and lY-hZ=-X(c-d), chart-coordinate equivalence Phi=0 iff k=(1+Q)(s+t)-Q (verify_r22_1750_chart_complement.py).",
    "result": "claim-169 PROVEN_INFORMAL; script PASS; chart complement decomposed into H proportional I / one of X,Y,Z zero / Y+Z or bX+nZ or dX+hZ zero / Phi!=0; no new exclusion",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-claim-170",
+   "description": "Finite-field certificate over F_61 for claim-170 (X=0 boundary stratum of normal form III): transverse off-axis pair intersections [5,3,3,3,3,0], 24 distinct candidates, axis kernel dims 3, off-axis kernel dim 1, 136 pairwise coprime residual quadratics, max collinear 4 (verify_r22_1750_boundary_x.py).",
+   "result": "claim-170 PROVEN_INFORMAL; script PASS; generic point of X=0 stratum nonextendable, proper closed subset remains",
+   "date": "2026-12-29"
   }
  ]
 }
