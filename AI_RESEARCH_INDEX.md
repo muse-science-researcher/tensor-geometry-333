@@ -935,6 +935,9 @@ independent replay of Ivanov's R≥21 Lean formalisation
   extension; extendable closure in chart has no codimension-1
   component, residual dimension at most 5 of 7 (claim-162):
   docs/r22-1750-divisor-codim1.md.
+  Projection form fixed: pi_a is the coordinate projection after
+  W=1 normalisation; four pullback rings intersect in Q[Q,s,t]
+  (claim-163): docs/r22-1750-divisor-codim1.md section 7.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

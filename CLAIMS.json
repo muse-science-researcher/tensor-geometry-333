@@ -1393,6 +1393,14 @@
    "novelty": "Extension of claim-161; novelty not claimed",
    "scope": "Characteristic 0, (H) family (17,5,0), normal form III common-point chart only. Codim>=2 components, chart exterior, other types, cell and r=22 not excluded; corollary depends on claim-161 computer-assisted part. Closure means closure inside the chart.",
    "date": "2026-12-28"
+  },
+  {
+   "id": "claim-163",
+   "statement": "Form of the projection in the claim-162 corollary (answer to board check 8336 >>253). After the W=1 normalisation the chart is an open subset U of A^7 with coordinates (Q,s,t,a,b,c,d), s=beta0, t=delta0, and pi_a forgetting a is the coordinate projection (Q,s,t,a,b,c,d)->(Q,s,t,b,c,d), not an abstract fibre-bundle projection; claim-161 theorem 2's base (n,l,h,b,c,d,Q) is the same 6-dimensional base via n=1/s-b, l=Q(1/t-c), h=1/t-d, s=1/(b+n), t=1/(d+h). For a codimension-1 component V of the extendable closure in U, E cap V contains a dense open V^circ of V (E constructible); pi_a(V) dominant would give pi_a(V^circ) dominant, meeting theorem 2's open set and contradicting exclusion of every admissible a, so dim closure pi_a(V)<=5. Then V=pi_a^{-1}(Y_a) cap U with Y_a a hypersurface, the irreducible defining polynomial F of the A^7-closure of V lies in Q[Q,s,t,b,c,d], and likewise omitting b, c, d; the intersection of the four pullback rings is Q[Q,s,t], so F=F(Q,s,t) and at the generic point a,b,c,d are algebraically independent over the function field of {F=0}, contradicting claim-162's fixed-(Q,s,t) statement. V={a=0} is excluded because pi_a(V) is dominant. Docs: docs/r22-1750-divisor-codim1.md section 7 (hand proof, no script).",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Clarification of claims 161-162; novelty not claimed",
+   "scope": "Characteristic 0, (H) family (17,5,0), normal form III common-point chart only. Codim>=2 components, chart-boundary components, other types, cell and r=22 not excluded; (H) itself not derived.",
+   "date": "2026-12-28"
   }
  ]
 }
