@@ -857,6 +857,12 @@
    "description": "Certificate for claim-175 (universal primal candidates, claim-173 family; H,I nonsingular): coefficient ideal of the ten maximal minors of F(l) in parameters, Groebner bases in charts l2=1 (three generators g1,g2,g3) and l2=0 (monomial basis), exactly 8 universal points (4 rational + 2 quadratic + [1:0:0],[0:1:0]) each killing all minors identically; det H=-mn(a-b)/4, det I=-ell*h*(c-d)/4 (verify_r22_1750_universal_candidates.py; SymPy).",
    "result": "claim-175 PROVEN_INFORMAL; script PASS; universal candidates exactly 8, no I=0 gap between claims 171/172, dual pairing undecided",
    "date": "2026-12-29"
+  },
+  {
+   "id": "exp-claim-176",
+   "description": "Certificate for claim-176 (kernels at universal primal candidates, claim-173 family): exhibited kernel bases and complementary minors of F(l) at the 8 universal points; finite 6 points kernel dim 1 (4 rank-1 generators D0 w^T incl. quadratic pair, 2 rank-2 generators with minors (p-v)/(8(u-1)) and -(p+3r+2v)/(2(3q+2u+1))), infinity 2 points kernel dim 3 with explicit rank-1 members (verify_r22_1750_universal_kernels.py; SymPy).",
+   "result": "claim-176 PROVEN_INFORMAL; script PASS; rank-1 A possible at 6 of 8 universal points, excluded at [-1:0:1] and [1/2:3/2:1] for generic parameters, dual pairing undecided",
+   "date": "2026-12-29"
   }
  ]
 }

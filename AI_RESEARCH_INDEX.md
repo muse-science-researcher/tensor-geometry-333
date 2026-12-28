@@ -1007,6 +1007,13 @@ independent replay of Ivanov's R≥21 Lean formalisation
   H,I nonsingular (det H=-mn(a-b)/4, det I=-l*h*(c-d)/4), so no
   I=0 gap between claims 171/172; Y+D0=k completion of claim-171
   section 5 remains open: docs/r22-1750-universal-candidates.md.
+  Kernels at the 8 universal points classified for generic
+  parameters (claim-176): finite 6 points kernel dim 1, rank-1
+  generator D0 w^T at 4 (incl. quadratic pair, whose equation is
+  the remaining orthogonality), rank-2 generator at [-1:0:1] and
+  [1/2:3/2:1] so no rank-1 residual A there generically;
+  infinity points kernel dim 3 with explicit rank-1 members:
+  docs/r22-1750-universal-kernels.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

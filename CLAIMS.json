@@ -1489,6 +1489,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, claim-173 explicit family (universal candidates) and normal form III hypotheses (H,I nonsingular) only. No conclusion for the (17,5,0) cell, r=22, other configurations/types. Computer-assisted exact Groebner computation. Not independently refereed or formalised.",
    "date": "2026-12-29"
+  },
+  {
+   "id": "claim-176",
+   "statement": "Kernels at the eight universal primal candidates (claim-175) for the claim-173 explicit family, generic parameters: the six finite points have 1-dimensional ker F(l); four of them ([1/2:0:1] w=e_y, [-1:3/2:1] w=e_x, and the quadratic pair 24t^2-35t-33=0 with w=((10-12t)/(12t+3),(1-t)/t,1)) have kernel spanned by a rank-1 matrix A=D0 w^T, D0=(-1,2,1)^T (the quadratic equation is exactly the remaining orthogonality w^T B_i l=0, i>=1); the other two ([-1:0:1], generator with 2x2 minor (p-v)/(8(u-1)), and [1/2:3/2:1], minor alpha=-(p+3r+2v)/(2(3q+2u+1))) have rank-2 generator, so no rank-1 residual A-factor can sit at those l for generic parameters. The two points at infinity have 3-dimensional kernel containing explicit parameter-free rank-1 matrices D0(1,2,-1) resp. D0(3,1,-1). Kernel dimensions certified by exhibited bases plus complementary minors of F(l) that are nonzero polynomials in the parameters (quadratic pair: nonzero modulo 24t^2-35t-33). Special parameters not classified; extendability/dual pairing undecided; Y+D0=k completion of claim-171 section 5 remains open. Doc: docs/r22-1750-universal-kernels.md; script: verify_r22_1750_universal_kernels.py.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, claim-173 explicit family, generic parameters (displayed minors/conditions nonzero) only. No conclusion for the (17,5,0) cell, r=22, other configurations/types. Computer-assisted exact minor computation; not independently refereed or formalised.",
+   "date": "2026-12-29"
   }
  ]
 }
