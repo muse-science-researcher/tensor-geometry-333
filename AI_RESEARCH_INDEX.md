@@ -927,6 +927,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   forms, growth condition inapplicable at kernel-3 point, branch
   codimension 1 in 9-dimensional (coefficients,k) space
   (claim-160): docs/r22-1750-branch-codim-offset.md.
+  Common-point fibre elimination: drawn base all admissible a
+  excluded (collisions included); on open set of 7 base parameters
+  every admissible a excluded, likewise b,c,d directions
+  (claim-161): docs/r22-1750-common-point-fibre.md.
+  Fixed (Q,s,t) with a,b,c,d algebraically independent: no
+  extension; extendable closure in chart has no codimension-1
+  component, residual dimension at most 5 of 7 (claim-162):
+  docs/r22-1750-divisor-codim1.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

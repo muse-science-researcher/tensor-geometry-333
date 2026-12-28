@@ -1377,6 +1377,22 @@
    "novelty": "Clarification of claims 154-159; novelty not claimed",
    "scope": "Characteristic 0, (H) family (17,5,0). Does not compute exact L, bound extendable points in branch, exclude branch/cell/r=22; (H) itself not derived.",
    "date": "2026-12-28"
+  },
+  {
+   "id": "claim-161",
+   "statement": "Normal form III common-point chart, fibre elimination. Theorem 1: at the claim-158 drawn base (n,l,h,b,c,d)=(24,31,42,32,1,34), Q=268/213, W=-268/141, m=(47a+640)/71, every admissible a (including collision values a=-2560/401, 320/1077, -1088/229 where kernel dimensions grow) is non-extendable to a (17,5,0) 22-term decomposition, outside the H/I-proportional chart (mh=n*l). Theorem 2: on a nonempty Zariski open set of the 7 base parameters (n,l,h,b,c,d,Q), every admissible a over each base is excluded, including base-dependent special values; by the section 9 symmetries the same holds in the b,c,d directions. Mixed case: deg M=48, gcd(M,M')=gcd(M,Y)=1. Pure case: no fivefold root of the degree-24 product except AB (T=0, excluded) and HI (outside chart). Codimension-1 consequence: any codim-1 component of the extendable closure in the chart depends only on Q,W,beta0,delta0, hence after scaling W=1 only on Q,beta0,delta0. Docs: docs/r22-1750-common-point-fibre.md; verify_r22_1750_common_point_fibre.py PASS (compatibility patch: S.prod modulus drop replaced by explicit products from S.Poly(1,T,modulus=P)).",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Extension of claims 157-160; novelty not claimed",
+   "scope": "Characteristic 0, (H) family (17,5,0), normal form III common-point chart only. Branch as a whole, codim>=2 components, chart exterior, cell and r=22 not excluded; (H) itself not derived.",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "claim-162",
+   "statement": "No codimension-1 residual component in the normal form III common-point chart. With W=1, s=beta0, t=delta0 fixed arbitrarily (Qst(1+Q)!=0, k=(1+Q)(s+t)-Q not 0,1), if a,b,c,d are algebraically independent over (Q,s,t) then no (17,5,0) 22-term extension exists; the fixed-(Q,s,t) statement needs no numerical computation from claim-161. Small-group roots are transcendental over any two of their three coefficients, FG roots use all four coefficients, and the mixed condition J/a=0 meets no group, so the second factor vanishes in at most one group. Corollary via claim-161 theorem 2 and section 9: the closure of the extendable set in the chart has no codimension-1 component; residual dimension at most 5 in the normalised 7-dimensional space. Docs: docs/r22-1750-divisor-codim1.md (hand proof, no script).",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Extension of claim-161; novelty not claimed",
+   "scope": "Characteristic 0, (H) family (17,5,0), normal form III common-point chart only. Codim>=2 components, chart exterior, other types, cell and r=22 not excluded; corollary depends on claim-161 computer-assisted part.",
+   "date": "2026-12-28"
   }
  ]
 }

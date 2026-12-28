@@ -791,6 +791,12 @@
    "method": "Exact symbolic: generic coefficients, Q,W from H=I=0, k rational formula from claim-158, F=G=H=I=0 identically; counting offset arithmetic. verify_r22_1750_branch_codim_offset.py",
    "result": "claim-160 PROVEN_INFORMAL; branch codim 1 in 9-dim parameter space, anti-correlation cap 3, growth condition inapplicable at kernel-3 point, PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-r22-1750-common-point-fibre-20261228",
+   "method": "Exact rational elimination for ordinary-point products; discriminant/resultant nonvanishing by finite-field reduction; AC collinearity mod 229/227. Two datasets (drawn base and c=2 variant). verify_r22_1750_common_point_fibre.py (S.prod modulus compatibility patch).",
+   "result": "claim-161 PROVEN_INFORMAL; Mixed 48 simple roots coprime to Y both datasets, Pure discriminant degree 542/546, maximum collinear 3, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }
