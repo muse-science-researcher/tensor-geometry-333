@@ -58,7 +58,7 @@
     "Defect-three 2026-12-25 (claim-108): (16,1,4) normal forms I-III remain, local solution existence unconfirmed; r<=20 needs m>=6; next eliminate normal forms or m>=6/f=5 delta4",
     "(1,1,2) excluded 2026-12-25 (claim-111); remaining (3,1,2)/(1,3,2) and (3,3,2) supports (2,2)",
     "f=4 excluded whole 2026-12-25 (claim-112); r=21,m=5 only f=5 (16,0,5) delta4 remains; next delta4 or m>=6",
-    "r=22 (17,5,0) family (H): analyse exceptional closed subset of II/III (claim-155, 16-e<=L+M), derive (H) or treat other configurations"
+    "r=22 (17,5,0) family (H): exceptional set narrowed (claims 155-165: generic II/III excluded, common-point chart no codim-1 component, non-collision residual <=4 of 7 via family I, 19 collision/X/Y families residual <=4); next family I interior, remaining collision part, chart boundary, derive (H) or treat other configurations"
    ],
    "note": "Dimension-only capacity table m(S)<=8/9/12 (dim 1/2/3) plus rank counts cannot exclude r=22 (general-position all-rank-3 configuration witness, 2026-12-18); needs forced clustering, structure-refined L(S), or 3-factor simultaneous capacity. See docs/capacity-profile.md."
   },

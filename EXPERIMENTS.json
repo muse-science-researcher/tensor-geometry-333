@@ -797,6 +797,12 @@
    "method": "Exact rational elimination for ordinary-point products; discriminant/resultant nonvanishing by finite-field reduction; AC collinearity mod 229/227. Two datasets (drawn base and c=2 variant). verify_r22_1750_common_point_fibre.py (S.prod modulus compatibility patch).",
    "result": "claim-161 PROVEN_INFORMAL; Mixed 48 simple roots coprime to Y both datasets, Pure discriminant degree 542/546, maximum collinear 3, PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-r22-1750-regular-strata-20261228",
+   "method": "Regular: exact symbolic identities (J, first-row diagonalisation, second-row determinants k*(b*k-1), -k*(d*k-1), witness, common tangent), hand dimension count. Strata: mod-101 kernel dimensions, intersection transversality and Bezout bounds for 9 representative families, lifted to characteristic 0. verify_r22_1750_regular.py, verify_r22_1750_strata.py.",
+   "result": "claims 164-165 PROVEN_INFORMAL; regular PASS; strata bounds (15,15)/(15,15)/(14,13)/(15,15)/(14,15)/(11,12)/(13,14)/(12,13)/(15,15), PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

@@ -1401,6 +1401,22 @@
    "novelty": "Clarification of claims 161-162; novelty not claimed",
    "scope": "Characteristic 0, (H) family (17,5,0), normal form III common-point chart only. Codim>=2 components, chart-boundary components, other types, cell and r=22 not excluded; (H) itself not derived.",
    "date": "2026-12-28"
+  },
+  {
+   "id": "claim-164",
+   "statement": "Codimension-2 removal on the non-collision part of the normal form III common-point chart (hand proof, symbolic checks only). W=1, s=beta0, t=delta0, k=(1+Q)(s+t)-Q, m=Q(1/s-a), n=1/s-b, l=Q(1/t-c), h=1/t-d; reciprocals (X,Y,Z,D0)=(1/a,1/b,1/c,1/d). Non-collision means a/m, -b/n, c/l, -d/h are pairwise distinct (coordinate degenerations, common roots, multiple roots, tangencies not excluded). If a (17,5,0) 22-term extension exists on the non-collision part, then family I holds: Y=kX, D0=kZ, X+Z=1 (families II: Y+D0=k, X=Z=1 and III: X+Z=1, Y=D0=k arise intermediately and are removed). Each family imposes 3 independent linear conditions on the reciprocals at fixed (Q,s,t), so the residual dimension on the non-collision part is at most 4 of 7; in particular no non-collision 5-dimensional component arises from root collisions of the quadratics. Existence inside family I is not claimed; the dimension bound does not apply to the collision part. Script verify_r22_1750_regular.py checks J, first-row diagonalisation, second-row determinants k*(b*k-1) and -k*(d*k-1), the 7-dimensional witness and common-tangent substitution; dimension count and case split are by hand. Docs: docs/r22-1750-regular-codim2.md.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Novelty not claimed; relayed proof, independently audited",
+   "scope": "Characteristic 0, (H) family (17,5,0), normal form III common-point chart, non-collision part only. Family I interior, collision part, chart boundary, other types, cell and r=22 not excluded; (H) itself not derived.",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "claim-165",
+   "statement": "Collision and coordinate-degeneration strata: 19 families from the six v-equalities (vA=a/m, vB=-b/n, vC=c/l, vD=-d/h) and X: 1/a+1/c=1, Y: 1/b+1/d=k, taking two independent conditions (triple collisions 4, double pairs 3 minus AC+BD outside chart, equality+X/Y 12, X+Y 1; each irreducible 5-dimensional). On a nonempty relative open subset of each family no (17,5,0) 22-term extension exists, so the residual set inside each family has dimension at most 4; the chart-wide bound remains 5. Eight symmetry orbits, nine checked representatives with pure/mixed independent-right-factor upper bounds 0001 (15,15), 0011 (15,15), 0110 (14,13), 0102X (15,15), 0121X (14,15), 0123XY (11,12), 0012X (13,14), 0112X (12,13), plus symmetric check 0102Y (15,15), all below the required 16. Counting: kernel-dimension budget 8+e plus line/quadratic additions; mod-101 checks lifted to characteristic 0 via transversality and Bezout bounds (FG,FH,FI,GH,GI,HI: 5,3,3,3,3,1). Example family ABC contains a point with 4-dimensional right kernel at [1:-1:45], still bound 15/15; existence of an extendable component is not assumed. Only the listed double intersections are treated; simultaneous root-sharing and collinearity conditions and special points inside families remain open. Docs: docs/r22-1750-collision-strata.md, verify_r22_1750_strata.py PASS.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Novelty not claimed; relayed proof, independently audited",
+   "scope": "Characteristic 0, (H) family (17,5,0), normal form III common-point chart, the 19 listed families' relative open subsets only. Codimension-2 components in general, family I interior, remaining collision part, chart boundary, other types, cell and r=22 not excluded; (H) itself not derived.",
+   "date": "2026-12-28"
   }
  ]
 }

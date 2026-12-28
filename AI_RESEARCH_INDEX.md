@@ -938,6 +938,14 @@ independent replay of Ivanov's R≥21 Lean formalisation
   Projection form fixed: pi_a is the coordinate projection after
   W=1 normalisation; four pullback rings intersect in Q[Q,s,t]
   (claim-163): docs/r22-1750-divisor-codim1.md section 7.
+  Non-collision part of common-point chart: extension forces
+  family I (Y=kX, D0=kZ, X+Z=1), residual dimension at most 4
+  of 7, no non-collision 5-dim component (claim-164):
+  docs/r22-1750-regular-codim2.md.
+  19 collision/X/Y families (8 orbits, 9 representatives,
+  bounds at most 15/15 < 16): relative open subsets not
+  extendable, residual at most 4 in each; chart bound still 5
+  (claim-165): docs/r22-1750-collision-strata.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
