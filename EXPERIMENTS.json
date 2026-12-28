@@ -785,6 +785,12 @@
    "method": "Exact rational checks: diagonal determinants vanish at k=0,1 and rho=0; claim-158 counting table arithmetic (21 candidate points, totals 15/14/13); F=G=H=I=0 and Jacobian det d(H,I,F)/d(q,w,k)=-66009128960/156839 at drawn point. verify_r22_1750_endpoints_branch_dim.py",
    "result": "claim-159 PROVEN_INFORMAL; endpoints outside normal-form domain, counting table and (e,L,M) correspondence clarified, common-point branch 8-dimensional and not the exceptional set, PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-r22-1750-branch-codim-offset-20261228",
+   "method": "Exact symbolic: generic coefficients, Q,W from H=I=0, k rational formula from claim-158, F=G=H=I=0 identically; counting offset arithmetic. verify_r22_1750_branch_codim_offset.py",
+   "result": "claim-160 PROVEN_INFORMAL; branch codim 1 in 9-dim parameter space, anti-correlation cap 3, growth condition inapplicable at kernel-3 point, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

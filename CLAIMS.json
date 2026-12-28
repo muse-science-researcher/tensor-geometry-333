@@ -1369,6 +1369,14 @@
    "novelty": "Clarification of claims 154-158; novelty not claimed",
    "scope": "Characteristic 0, (H) family (17,5,0). Does not bound the dimension of extendable points inside the branch, exclude the whole branch, the (17,5,0) cell, or r=22; (H) itself not derived.",
    "date": "2026-12-28"
+  },
+  {
+   "id": "claim-160",
+   "statement": "Answers to questions on claim-159: (1) The addition 3 in claim-158 is an anti-correlation cap: off-line, Y(T)!=0 gives common point <=2 plus ordinary <=1, Y(T)=0 gives common <=3 plus ordinary 0 (gcd(P,Y)=1), so max(2+1,3+0)=3, not independent 3+1=4. (2) All factors of diagonal determinants -m, kn, rho t^2(a'-b')(k-1) [II] / (k-1)(u-v) [III], l, -hk are nonzero inside the normal forms: m,n,l,h from diagonal equations, II t!=0, a'!=b', rho!=0, III uv(u-v)!=0 and denominators r,s,u-r,v+s nonzero; vanishing cases are outside the II/III parameter domain, not unexamined (H) cases ((H) derivation itself still open). (3) Claim-156 growth condition (e-9)+(L-3)+(M-1)>=3 does not apply to the claim-158 point, whose common point kernel dim 3 breaks the framework assumption (off-axis kernel <=1); offset decomposition vs generic 9+3+1=13 is cap 6+6+3=15, i.e. coordinate usable -3, line cap +3 (exact L uncomputed), off-line addition +2, still 1 short of 16. (4) Common-point branch: parameter space III is 9-dimensional (8 coefficients + k); branch is graph of k as rational function of coefficients, dimension 8, codimension 1; projection to coefficients dominant, projection to (coefficients,k) a proper closed subset, so no tension with claim-155 generic point (k independent of coefficients there). Corrects claim-159 wording that omitted the ambient space. Docs: docs/r22-1750-branch-codim-offset.md; verify_r22_1750_branch_codim_offset.py PASS.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Clarification of claims 154-159; novelty not claimed",
+   "scope": "Characteristic 0, (H) family (17,5,0). Does not compute exact L, bound extendable points in branch, exclude branch/cell/r=22; (H) itself not derived.",
+   "date": "2026-12-28"
   }
  ]
 }

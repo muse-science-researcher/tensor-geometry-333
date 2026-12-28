@@ -923,6 +923,10 @@ independent replay of Ivanov's R≥21 Lean formalisation
   claim-158 counting table 15/14/13 and (e,L,M) correspondence;
   common-point branch is 8-dimensional, not the exceptional set
   (claim-159): docs/r22-1750-endpoints-branch-dimension.md.
+  Addition-3 anti-correlation cap, nonzero conditions inside normal
+  forms, growth condition inapplicable at kernel-3 point, branch
+  codimension 1 in 9-dimensional (coefficients,k) space
+  (claim-160): docs/r22-1750-branch-codim-offset.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
