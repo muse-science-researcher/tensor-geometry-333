@@ -909,6 +909,10 @@ independent replay of Ivanov's R≥21 Lean formalisation
   Generic II/III not extendable by 17 terms (bilateral conditions,
   16-e<=L+M); exceptional proper closed subset remains (claim-155):
   docs/r22-1750-bilateral-generic-nonextension.md.
+  Allowed-line maximum is L=3 (generic (e,L,M)=(9,3,1));
+  exception inside the finite-candidate framework needs total
+  growth >=3 in e,L,M (claim-156):
+  docs/r22-1750-exception-margin.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

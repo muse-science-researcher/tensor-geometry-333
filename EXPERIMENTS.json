@@ -761,6 +761,12 @@
    "method": "F_307 nonvanishing certificate for two integer specialisations of II/III: rational local CAB 25/25, transverse off-axis intersections [5,3,3,3,3,1], axis dimensions [3,3,3], 26 one-dimensional kernels, 153 pairwise coprime quadratics, six-point lines through axis 1 (II) / 0 (III), other lines max 4; lifted to characteristic 0 in doc. verify_r22_1750_bilateral.py",
    "result": "claim-155 PROVEN_INFORMAL; generic II/III not extendable by 17 terms, exceptional proper closed subset remains, necessary condition 16-e<=L+M, PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-r22-1750-exception-margin-20261228",
+   "method": "F_307 candidate re-enumeration for the two claim-155 specialisations: 26 candidates each, allowed-line (not through [0:0:1]) maximum 3, all >=4-point lines through [0:0:1] (II: 6 and 4 points; III: 4 points); exception-route arithmetic (e-9)+(L-3)+(M-1)>=3, 10 minimal routes. verify_r22_1750_exception_margin.py",
+   "result": "claim-156 PROVEN_INFORMAL; generic (e,L,M)=(9,3,1), margin 7>4, exception needs total growth >=3, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

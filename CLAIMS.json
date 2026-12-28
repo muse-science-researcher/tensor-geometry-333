@@ -1337,6 +1337,14 @@
    "novelty": "Computer-assisted structural consequence of claim-154 normal forms; novelty not claimed",
    "scope": "Characteristic 0, (H) family, generic points of II/III only. A proper closed exceptional subset remains; does not exclude the (17,5,0) cell as a whole or r=22, and (H) itself is not derived.",
    "date": "2026-12-28"
+  },
+  {
+   "id": "claim-156",
+   "statement": "Sharpening of claim-155's line bound: at generic points of normal forms II/III the allowed-line maximum is L=3, not 4 (every line through >=4 of the 26 candidates passes through [0:0:1] and is therefore not an allowed r.xi=0 line; II has 6- and 4-point such lines, III one 4-point line, checked at the two F_307 specialisations and lifted as in claim-155 section 6.2). Hence generic (e,L,M)=(9,3,1), margin 7>3+1. Any exceptional parameter inside the finite-candidate framework (no common components, off-axis kernel dimensions <=1) needs (e-9)+(L-3)+(M-1)>=3; the 10 minimal routes with total growth exactly 3 are (9,3,4),(9,4,3),(9,5,2),(9,6,1),(10,3,3),(10,4,2),(10,5,1),(11,3,2),(11,4,1),(12,3,1). Single-mechanism exceptions need L>=6, M>=4, or e>=12. Counting only F_p-rational candidates is not evidence about the exceptional locus (candidates over the algebraic closure are missed). Docs: docs/r22-1750-exception-margin.md; verify_r22_1750_exception_margin.py PASS.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Structural consequence of claim-155; novelty not claimed",
+   "scope": "Characteristic 0, (H) family II/III. Does not exclude the exceptional closed subset, the (17,5,0) cell, or r=22; (H) itself not derived.",
+   "date": "2026-12-28"
   }
  ]
 }
