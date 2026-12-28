@@ -1001,6 +1001,12 @@ independent replay of Ivanov's R≥21 Lean formalisation
   transpose side (line plus 9 points); dual pairing of the two
   bases remains undecided:
   docs/r22-1750-beyond-coincidence-primal.md.
+  Universal primal candidates are exactly 8 points (claim-175,
+  coefficient-ideal Groebner: 4 rational + 2 quadratic with
+  24l1^2-35l1-33=0 + [1:0:0],[0:1:0], not a separated product);
+  H,I nonsingular (det H=-mn(a-b)/4, det I=-l*h*(c-d)/4), so no
+  I=0 gap between claims 171/172; Y+D0=k completion of claim-171
+  section 5 remains open: docs/r22-1750-universal-candidates.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

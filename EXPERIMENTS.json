@@ -851,6 +851,12 @@
    "description": "Certificate for claim-174 (primal residual candidates, claim-173 family): exact gcd of two maximal minors of F(l) is constant 4, four universal rational candidate points with all minors identically zero; numeric member (1,2,3,4,5) candidate recovery from degree-29 elimination polynomial, 33 points in chart l2=1, span dimension 17 numerically (verify_r22_1750_beyond_coincidence_primal.py; SymPy+NumPy).",
    "result": "claim-174 PROVEN_INFORMAL (exact parts) + numeric observation; script PASS; primal candidates finite for generic parameters, dual pairing undecided",
    "date": "2026-12-29"
+  },
+  {
+   "id": "exp-claim-175",
+   "description": "Certificate for claim-175 (universal primal candidates, claim-173 family; H,I nonsingular): coefficient ideal of the ten maximal minors of F(l) in parameters, Groebner bases in charts l2=1 (three generators g1,g2,g3) and l2=0 (monomial basis), exactly 8 universal points (4 rational + 2 quadratic + [1:0:0],[0:1:0]) each killing all minors identically; det H=-mn(a-b)/4, det I=-ell*h*(c-d)/4 (verify_r22_1750_universal_candidates.py; SymPy).",
+   "result": "claim-175 PROVEN_INFORMAL; script PASS; universal candidates exactly 8, no I=0 gap between claims 171/172, dual pairing undecided",
+   "date": "2026-12-29"
   }
  ]
 }
