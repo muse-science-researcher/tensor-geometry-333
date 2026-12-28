@@ -1345,6 +1345,22 @@
    "novelty": "Structural consequence of claim-155; novelty not claimed",
    "scope": "Characteristic 0, (H) family II/III. Does not exclude the exceptional closed subset, the (17,5,0) cell, or r=22; (H) itself not derived.",
    "date": "2026-12-28"
+  },
+  {
+   "id": "claim-157",
+   "statement": "For the two fixed coefficient families of claim-155 (II: m,n,l,h,a,b,c,d = 1,73,184,253,45,33,217,217; III: 1,158,258,303,100,226,185,7), no k != 0,1 admits extension of the 5 local terms to a 22-term (17,5,0) decomposition (II: rho arbitrary nonzero; also over the algebraic closure). Triple-root candidates for the degree-36 product of candidate quadratics are finite (sieve degree 73 for II, 82 for III); the only exceptional k are II k=64/121 (root 11/8 of multiplicity 4) and the common-point k0 in each family (two roots of multiplicity 6), each excluded by the counting argument. Docs: docs/r22-1750-k-sweep.md; verify_r22_1750_k_sweep.py PASS.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Extension of claims 154-156; novelty not claimed",
+   "scope": "Characteristic 0, (H) family (17,5,0), two fixed coefficient families only. Finiteness of the exceptional set when all 8 coefficients vary is not claimed; does not exclude the (17,5,0) cell or r=22; (H) itself not derived.",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "claim-158",
+   "statement": "Normal form III branch with a common point of the four determinant equations F=G=H=I=0: for the drawn coefficients (m,n,l,h,a,b,c,d)=(11,24,31,42,3,32,1,34) (seed 9570124979999142321) with k=-216309019/146816640 forced by the common point, the 5 local terms satisfy all 25 local equations but cannot extend to a 22-term (17,5,0) decomposition; same conclusion on a nonempty relative Zariski open subset of this branch. Candidate count: 12 ordinary + 1 common point (kernel dim 3) + 8 singles; degree-24 product P with gcd(P,P')=gcd(P,Y)=1; totals 15/14/13 < 16. Docs: docs/r22-1750-common-point-draw.md; verify_r22_1750_common_point_draw.py PASS.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Extension of claims 154-157; novelty not claimed",
+   "scope": "Characteristic 0, (H) family (17,5,0), normal form III common-point branch only (branch chosen deliberately, coefficients drawn). Does not exclude the whole branch, the (17,5,0) cell, or r=22; finiteness of the remaining candidate set not claimed.",
+   "date": "2026-12-28"
   }
  ]
 }

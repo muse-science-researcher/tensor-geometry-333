@@ -767,6 +767,18 @@
    "method": "F_307 candidate re-enumeration for the two claim-155 specialisations: 26 candidates each, allowed-line (not through [0:0:1]) maximum 3, all >=4-point lines through [0:0:1] (II: 6 and 4 points; III: 4 points); exception-route arithmetic (e-9)+(L-3)+(M-1)>=3, 10 minimal routes. verify_r22_1750_exception_margin.py",
    "result": "claim-156 PROVEN_INFORMAL; generic (e,L,M)=(9,3,1), margin 7>4, exception needs total growth >=3, PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-r22-1750-k-sweep-20261228",
+   "method": "Exact symbolic elimination over Q(k,T): product of candidate quadratics (degree 36), triple-root sieve via resultants/discriminants (degree 73 II / 82 III), finite-field nonvanishing certificates for higher-degree factors, exceptional k multiplicity and line checks. verify_r22_1750_k_sweep.py",
+   "result": "claim-157 PROVEN_INFORMAL; both fixed families excluded for all k != 0,1, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-r22-1750-common-point-draw-20261228",
+   "method": "Drawn coefficients (seed 9570124979999142321), rational local CAB 25/25, candidate enumeration 12 ordinary + 1 common + 8 singles, degree-24 gcd checks. verify_r22_1750_common_point_draw.py",
+   "result": "claim-158 PROVEN_INFORMAL; drawn example and relative open subset of common-point branch not extendable, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

@@ -913,6 +913,12 @@ independent replay of Ivanov's R≥21 Lean formalisation
   exception inside the finite-candidate framework needs total
   growth >=3 in e,L,M (claim-156):
   docs/r22-1750-exception-margin.md.
+  Two fixed coefficient families excluded for all k != 0,1
+  (triple-root sieve degree 73/82; exceptional k finite)
+  (claim-157): docs/r22-1750-k-sweep.md.
+  Normal form III common-point branch: drawn example
+  (seed 9570124979999142321) and relative open subset not
+  extendable (claim-158): docs/r22-1750-common-point-draw.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
