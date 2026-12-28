@@ -845,6 +845,12 @@
    "description": "Certificate for claim-173 (local solutions outside (H)): 5-parameter family local equations, residual row-direction restriction (9 points off the line, ranks 7/10/17), and Z3 count of coincidence types excluding (H) and transpose (26 orbits, 3715 labelled assignments, complement UNSAT) (verify_r22_1750_beyond_coincidence.py; Z3 via z3-solver or libz3).",
    "result": "claim-173 PROVEN_INFORMAL; script PASS; (H)-outside local solutions exist with >=5-dim freedom, extendability undecided",
    "date": "2026-12-29"
+  },
+  {
+   "id": "exp-claim-174",
+   "description": "Certificate for claim-174 (primal residual candidates, claim-173 family): exact gcd of two maximal minors of F(l) is constant 4, four universal rational candidate points with all minors identically zero; numeric member (1,2,3,4,5) candidate recovery from degree-29 elimination polynomial, 33 points in chart l2=1, span dimension 17 numerically (verify_r22_1750_beyond_coincidence_primal.py; SymPy+NumPy).",
+   "result": "claim-174 PROVEN_INFORMAL (exact parts) + numeric observation; script PASS; primal candidates finite for generic parameters, dual pairing undecided",
+   "date": "2026-12-29"
   }
  ]
 }

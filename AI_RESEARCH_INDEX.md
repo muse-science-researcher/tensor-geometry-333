@@ -995,6 +995,12 @@ independent replay of Ivanov's R≥21 Lean formalisation
   transpose (Z3, complement UNSAT, not all claimed realisable);
   extendability undecided:
   docs/r22-1750-beyond-coincidence-family.md.
+  Primal residual candidates for that family are finite for
+  generic parameters (claim-174, exact minor gcd; four universal
+  rational points; numeric span 17 for one member), unlike the
+  transpose side (line plus 9 points); dual pairing of the two
+  bases remains undecided:
+  docs/r22-1750-beyond-coincidence-primal.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

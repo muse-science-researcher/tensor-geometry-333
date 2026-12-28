@@ -1475,6 +1475,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, local five-term equations for type (17,5,0) only. Extendability to 22 terms undecided; neither existence nor nonexistence of a 22-term decomposition follows, and no infinitude of decompositions is claimed. The 26-type count is solver-dependent and does not claim all types occur. (17,5,0) cell, r=22, other configurations/types not decided. Not independently refereed or formalised.",
    "date": "2026-12-29"
+  },
+  {
+   "id": "claim-174",
+   "statement": "Primal residual candidates for the claim-173 explicit family are finite for generic parameters (exact minor computation; span dimension 17 is a numeric observation, not a proof). For the 5-parameter local family outside (H), the primal residual condition C_i A B_i l=0 (i=0..4) is a 10x9 linear system F(l) in A. Two maximal minors of F have constant gcd 4 over QQ(p,q,r,u,v)[l0,l1,l2], so for generic parameters the candidate locus {l in P^2 : ker F(l)!=0} has no curve component and is finite, unlike the transpose side (claim-173 section 5: line Rd=0 plus 9 points off it). Four rational points [1/2:0:1], [-1:0:1], [1/2:3/2:1], [-1:3/2:1] are candidates for all parameters (all ten maximal minors vanish identically). Numeric observation for the member (p,q,r,u,v)=(1,2,3,4,5): elimination in chart l2=1 gives a degree-29 polynomial for l1 (factored in the doc), 33 candidate points, each kernel 1-dimensional, and the simple tensors A (x) l span 17 dimensions numerically. Extendability to 22 terms remains undecided: primal and transpose bases must still be paired dually, which is not checked. Doc: docs/r22-1750-beyond-coincidence-primal.md; script: verify_r22_1750_beyond_coincidence_primal.py.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, claim-173 explicit family only; finiteness for generic parameters (special parameters may have larger candidate locus); span 17 numeric only. No conclusion for the (17,5,0) cell, r=22, other configurations/types. Not independently refereed or formalised.",
+   "date": "2026-12-29"
   }
  ]
 }
