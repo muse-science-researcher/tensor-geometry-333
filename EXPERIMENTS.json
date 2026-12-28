@@ -743,6 +743,12 @@
    "method": "Rational abstract A2 linear algebra: support/direction enumeration for partitions 2+2+1, 2+1+1+1, 1+1+1+1+1 with span-criterion forced c_s and counts 24:10/6/8, 25:13/3/9, 26:16/0/10, sixth-direction adjunction with c_6 never forced; 226 random rational A2 configurations checking (*) iff split system and (c_s,eta_s) isomorphism; 352 random rank-2 C_s checking c_s=0 iff C_s(E)=K z_1; verify_m6_f1_y1_a2_kprime_split.py",
    "result": "claim-152 PARTIALLY_PROVEN; A2 (*) splits 2+1, forced c_s classified, alignment C_s(E)=K z_1, PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-m6-f1-y1-a2-sixth-patterns-20261228",
+   "method": "Rational abstract A2 linear algebra: all 452 patterns (direction partitions 2+2+1, 2+1+1+1, 1+1+1+1+1 x beta supports touching >=2 directions x sixth-term states absent/parallel-to-a-singular-direction/new-direction), span-criterion forced c_s checked against claim-152 classification, c_6 never forced, distributions 120:84/28/8, 150:117/24/9, 182:152/20/10, two-forced only with sixth absent; eta equation all-nonzero solutions on random rational data; verify_m6_f1_y1_a2_sixth_patterns.py",
+   "result": "claim-153 PARTIALLY_PROVEN; A2 forcing patterns with sixth term total 452 (353/72/27), forced term has eta_s!=0, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

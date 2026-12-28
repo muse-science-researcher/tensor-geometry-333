@@ -1313,6 +1313,14 @@
    "novelty": "Structural consequence of claims 141 and 146-147; novelty not claimed",
    "scope": "Characteristic 0, case A2 only. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
    "date": "2026-12-28"
+  },
+  {
+   "id": "claim-153",
+   "statement": "Sixth-term-inclusive forcing patterns in case A2 of the (15,5,1) y=1 branch, completing claim-152's table (which counted only the absent-sixth case), as claim-151 completed claim-150 in case A1. A pattern is a beta support touching >=2 directions together with a sixth-term state: absent, alpha_6 parallel to one of the singular directions, or alpha_6 in a new direction; forced vanishing of c_s in the c-side equation of claim-152's split system depends only on this data. Totals and forced-count distributions (0/1/2) by direction partition: 2+2+1: 120 patterns, 84/28/8; 2+1+1+1: 150, 117/24/9; 1+1+1+1+1: 182, 152/20/10; overall 452 patterns, 353/72/27. The 2+2+1 numbers coincide numerically with A1's 120 patterns 84/28/8 (claim-151) but count a different equation. Two forced c's occur only with the sixth term absent (alpha_6 would have to be parallel to both support directions), so the 27 two-forced patterns are exactly claim-152's absent-sixth ones (8/9/10), and a present sixth term caps forcing at one; c_6 is never forced. Eta side: a forced term has c_s=0 hence eta_s!=0 since (c_s,eta_s)!=(0,0); the eta equation over a support of >=2 terms has solutions with every support eta_s simultaneously nonzero, and c/eta independence makes this compatible with the forced alignment C_s(E)=K z_1 within the split system; when the support is exactly two terms, both forced, sixth absent, the ratio eta_s/eta_t=-beta_t/beta_s is fixed with both nonzero. Compatibility/forcing classification only; no claim that an actual decomposition realises the alignment or the nonvanishing. Docs: docs/m6-f1-y1-a2-sixth-patterns.md; verify_m6_f1_y1_a2_sixth_patterns.py PASS.",
+   "status": "PARTIALLY_PROVEN",
+   "novelty": "Structural consequence of claims 146 and 152; novelty not claimed",
+   "scope": "Characteristic 0, case A2 only. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
+   "date": "2026-12-28"
   }
  ]
 }
