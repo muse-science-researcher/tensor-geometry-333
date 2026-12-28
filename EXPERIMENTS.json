@@ -827,6 +827,24 @@
    "description": "Finite-field certificate over F_61 for claim-170 (X=0 boundary stratum of normal form III): transverse off-axis pair intersections [5,3,3,3,3,0], 24 distinct candidates, axis kernel dims 3, off-axis kernel dim 1, 136 pairwise coprime residual quadratics, max collinear 4 (verify_r22_1750_boundary_x.py).",
    "result": "claim-170 PROVEN_INFORMAL; script PASS; generic point of X=0 stratum nonextendable, proper closed subset remains",
    "date": "2026-12-29"
+  },
+  {
+   "id": "exp-claim-171",
+   "description": "Symbolic certificate for claim-171 (normal form III, H proportional to I): factorisation of F-G under proportionality, conic parametrisation, ordinary-intersection and collision quadratics (verify_r22_1750_hi_proportional.py).",
+   "result": "claim-171 PROVEN_INFORMAL; script PASS; H proportional to I part of normal form III nonextendable",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "exp-claim-172",
+   "description": "Symbolic certificate for claim-172 (normal form III, H,I non-proportional): projected determinants H 1/(k*m*n), I -1/(h*k*l), elimination-column independence, mixed condition J, pole coincidence and tangency conditions (verify_r22_1750_hi_nonproportional.py).",
+   "result": "claim-172 PROVEN_INFORMAL; script PASS; with claims 168+171 the whole family (H) is nonextendable, necessity of (H) unproved",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "exp-claim-173",
+   "description": "Certificate for claim-173 (local solutions outside (H)): 5-parameter family local equations, residual row-direction restriction (9 points off the line, ranks 7/10/17), and Z3 count of coincidence types excluding (H) and transpose (26 orbits, 3715 labelled assignments, complement UNSAT) (verify_r22_1750_beyond_coincidence.py; Z3 via z3-solver or libz3).",
+   "result": "claim-173 PROVEN_INFORMAL; script PASS; (H)-outside local solutions exist with >=5-dim freedom, extendability undecided",
+   "date": "2026-12-29"
   }
  ]
 }

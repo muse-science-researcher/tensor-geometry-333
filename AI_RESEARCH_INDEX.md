@@ -975,6 +975,26 @@ independent replay of Ivanov's R≥21 Lean formalisation
   proper closed subset of the stratum, Y=0/Z=0 strata, H prop. I,
   boundary (3) and Phi!=0 remain:
   docs/r22-1750-boundary-x.md.
+  Normal form III, H proportional to I, excluded in full
+  (claim-171, hand proof): three-point-killing projection on the
+  single conic, counting on/off H, coordinate saturation:
+  docs/r22-1750-hi-proportional.md.
+  Normal form III, H,I non-proportional, excluded in full with
+  no common-point/distinctness/transversality assumption
+  (claim-172, hand proof): killing any three points of H/I
+  leaves det S_O=1/(kmn) resp. -1/(k*l*h), at least 7 effective
+  terms off e1,e2 per conic, tangency/Bezout count at most 6 on
+  at least one side: docs/r22-1750-hi-nonproportional.md.
+  Synthesis: claims 168+171+172 exclude the whole coincidence
+  family (H) for type (17,5,0) from extending to 22 terms.
+  Necessity of (H) is not proved.
+  Local solutions outside (H) exist (claim-173): explicit
+  5-parameter family in neither (H) nor its transpose, at least
+  5 dimensions after basis changes and scalars; coincidence
+  types excluding (H)/transpose number 26 up to permutation and
+  transpose (Z3, complement UNSAT, not all claimed realisable);
+  extendability undecided:
+  docs/r22-1750-beyond-coincidence-family.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
