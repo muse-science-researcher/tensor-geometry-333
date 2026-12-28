@@ -749,6 +749,18 @@
    "method": "Rational abstract A2 linear algebra: all 452 patterns (direction partitions 2+2+1, 2+1+1+1, 1+1+1+1+1 x beta supports touching >=2 directions x sixth-term states absent/parallel-to-a-singular-direction/new-direction), span-criterion forced c_s checked against claim-152 classification, c_6 never forced, distributions 120:84/28/8, 150:117/24/9, 182:152/20/10, two-forced only with sixth absent; eta equation all-nonzero solutions on random rational data; verify_m6_f1_y1_a2_sixth_patterns.py",
    "result": "claim-153 PARTIALLY_PROVEN; A2 forcing patterns with sixth term total 452 (353/72/27), forced term has eta_s!=0, PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-r22-1750-pairs-20261228",
+   "method": "Exact symbolic SymPy: quadrics Q,R and four base points rank 2; normal forms II/III 20 symbolic inclusions + 5 determinants each, rational sample CAB 25/25 each; quartic coefficient minor (k-1)/k. Compatibility patch Matrix.hat() -> explicit skew matrix. verify_r22_1750_pairs.py",
+   "result": "claim-154 PROVEN_INFORMAL; (H) extension forces rank A3=2, K3 subset K1+K4, local solutions exactly II/III, one-row test sharp (span 5), PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-r22-1750-bilateral-20261228",
+   "method": "F_307 nonvanishing certificate for two integer specialisations of II/III: rational local CAB 25/25, transverse off-axis intersections [5,3,3,3,3,1], axis dimensions [3,3,3], 26 one-dimensional kernels, 153 pairwise coprime quadratics, six-point lines through axis 1 (II) / 0 (III), other lines max 4; lifted to characteristic 0 in doc. verify_r22_1750_bilateral.py",
+   "result": "claim-155 PROVEN_INFORMAL; generic II/III not extendable by 17 terms, exceptional proper closed subset remains, necessary condition 16-e<=L+M, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

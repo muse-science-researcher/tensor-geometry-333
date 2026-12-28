@@ -1321,6 +1321,22 @@
    "novelty": "Structural consequence of claims 146 and 152; novelty not claimed",
    "scope": "Characteristic 0, case A2 only. Does not exclude (5,5) wholly, (15,4,2), (15,5,1), or r=22 cells.",
    "date": "2026-12-28"
+  },
+  {
+   "id": "claim-154",
+   "statement": "r=22 type (17,5,0), five rank-2 C terms, restricted to the coincidence family (H): D1=D4, D2=D5, K1=K2, K4=K5, G1=G2, G4=G5 with A,B of terms 1,2,4,5 rank 2 (the family containing claim-141's numerical example; (H) is not derived for the whole cell). If extendable to 22 terms then rank A3=2 and K3 subset K1+K4 (three kernel directions collinear in the projective plane); the claim-141 example (K1=Kx,K4=Ky,K3=Kz) violates this and is excluded within (H). Local solutions satisfying the condition are, up to basis change, per-term scalars and index swaps, exactly normal forms II (B3 rank 2) and III (B3 invertible); both occur as local solutions and pass the one-row dimension test sharply: the admissible g(T)^t (x) l(T) along the nonsingular conic Q=0 spans exactly 5 dimensions (quartic coefficient minor (k-1)/k), so at least 5 distinct conic directions are needed. One-row sharpness does not imply simultaneous 17-term extension. Docs: docs/r22-1750-pairs-normal-forms.md; verify_r22_1750_pairs.py PASS (compatibility patch: Matrix.hat() replaced by explicit skew matrix, disclosed in doc).",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Structural consequence within family (H); novelty not claimed",
+   "scope": "Characteristic 0, family (H) only. Does not exclude the (17,5,0) cell as a whole or r=22; extension of II/III undecided here (see claim-155 for generic points).",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "claim-155",
+   "statement": "Bilateral (left+right) conditions for normal forms II and III of claim-154: on a nonempty Zariski open subset of each parameter space, extension by the remaining 17 rank-1 terms is impossible; two explicit integer specialisations are also impossible in characteristic 0 (II's free ratio rho arbitrary nonzero). Mechanism: left third row needs >=5 conic directions, one chosen off the 4 special points; right side has >=8 off-axis terms among 26 candidate points (axis dimensions [3,3,3], transverse intersections [5,3,3,3,3,1], 153 pairwise coprime quadratics), at least 7 of which must kill the chosen left term, but the line factor kills at most 4 (5 suffices for the proof) and the quartic factor at most 1. Necessary condition for any exceptional parameter: 16-e <= L+M (e = sum of axis kernel dimensions, L = max allowed collinear candidates, M = max simultaneous vanishing of P_B off the special 4 points). Certificate: F_307 nonvanishing checks lifted to characteristic 0 via Hensel/minors/resultants, not by transferring finite-field nonexistence. Docs: docs/r22-1750-bilateral-generic-nonextension.md; verify_r22_1750_bilateral.py PASS.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Computer-assisted structural consequence of claim-154 normal forms; novelty not claimed",
+   "scope": "Characteristic 0, (H) family, generic points of II/III only. A proper closed exceptional subset remains; does not exclude the (17,5,0) cell as a whole or r=22, and (H) itself is not derived.",
+   "date": "2026-12-28"
   }
  ]
 }

@@ -903,6 +903,12 @@ independent replay of Ivanov's R≥21 Lean formalisation
   (15,5,1) y=1 A2 sixth-term-inclusive forcing patterns 452 total
   (353/72/27), forced term has eta_s != 0 (claim-153):
   docs/m6-f1-y1-a2-sixth-patterns.md.
+  r=22 (17,5,0) family (H): extension forces rank A3=2, K3 subset
+  K1+K4, local solutions exactly normal forms II/III, one-row test
+  sharp (claim-154): docs/r22-1750-pairs-normal-forms.md.
+  Generic II/III not extendable by 17 terms (bilateral conditions,
+  16-e<=L+M); exceptional proper closed subset remains (claim-155):
+  docs/r22-1750-bilateral-generic-nonextension.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
