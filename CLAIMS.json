@@ -1361,6 +1361,14 @@
    "novelty": "Extension of claims 154-157; novelty not claimed",
    "scope": "Characteristic 0, (H) family (17,5,0), normal form III common-point branch only (branch chosen deliberately, coefficients drawn). Does not exclude the whole branch, the (17,5,0) cell, or r=22; finiteness of the remaining candidate set not claimed.",
    "date": "2026-12-28"
+  },
+  {
+   "id": "claim-159",
+   "statement": "Clarifications on claims 154-158, answering thread questions: (1) Endpoints k=0,1 and (II) rho=0 are not remaining cases: k=b/a with a,b nonzero so k!=0 by definition, k=1 excluded in claim-154 section 4, rho!=0 is part of B3 having rank 2; diagonal determinants -m, kn, rho t^2 (a'-b')(k-1) [II] / (k-1)(u-v) [III], l, -hk vanish at the endpoints, so the 5 terms do not satisfy the local equations there. (2) Claim-158 candidate points 12 ordinary (kernel dim 1) + 1 common point (kernel dim 3) + 8 singles = 21 distinct points, but totals 15/14/13 are sums of coordinate cap 6/7/8, line distinct-point cap 6/4/2, and multiplicity/off-line addition 3; e=9 still, L only bounded by 6 (claim-156 L=3 is generic for the claim-155 specialisations, not applicable), and the common point breaks claim-156's framework assumption (off-axis kernel dim <=1), so it is neither an e nor an M increase. Sieve degrees: 73 for II, 82 for III. (3) The normal-form III common-point branch is 8-dimensional: coefficients free, (Q,W) from H=I=0, k from F=0, G=0 automatic since H=I=0 gives alpha=beta, gamma=delta; Jacobian det d(H,I,F)/d(q,w,k) = -66009128960/156839 != 0 at the drawn point. The branch is where kernel dimension jumps, not the exceptional (extendable) set; claim-158's point lies on it and is not extendable. Docs: docs/r22-1750-endpoints-branch-dimension.md; verify_r22_1750_endpoints_branch_dim.py PASS.",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "Clarification of claims 154-158; novelty not claimed",
+   "scope": "Characteristic 0, (H) family (17,5,0). Does not bound the dimension of extendable points inside the branch, exclude the whole branch, the (17,5,0) cell, or r=22; (H) itself not derived.",
+   "date": "2026-12-28"
   }
  ]
 }

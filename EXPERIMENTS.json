@@ -779,6 +779,12 @@
    "method": "Drawn coefficients (seed 9570124979999142321), rational local CAB 25/25, candidate enumeration 12 ordinary + 1 common + 8 singles, degree-24 gcd checks. verify_r22_1750_common_point_draw.py",
    "result": "claim-158 PROVEN_INFORMAL; drawn example and relative open subset of common-point branch not extendable, PASS",
    "status": "VERIFIED_COMPUTATIONAL"
+  },
+  {
+   "id": "exp-r22-1750-endpoints-branch-dim-20261228",
+   "method": "Exact rational checks: diagonal determinants vanish at k=0,1 and rho=0; claim-158 counting table arithmetic (21 candidate points, totals 15/14/13); F=G=H=I=0 and Jacobian det d(H,I,F)/d(q,w,k)=-66009128960/156839 at drawn point. verify_r22_1750_endpoints_branch_dim.py",
+   "result": "claim-159 PROVEN_INFORMAL; endpoints outside normal-form domain, counting table and (e,L,M) correspondence clarified, common-point branch 8-dimensional and not the exceptional set, PASS",
+   "status": "VERIFIED_COMPUTATIONAL"
   }
  ]
 }

@@ -919,6 +919,10 @@ independent replay of Ivanov's R≥21 Lean formalisation
   Normal form III common-point branch: drawn example
   (seed 9570124979999142321) and relative open subset not
   extendable (claim-158): docs/r22-1750-common-point-draw.md.
+  Endpoints k=0,1 / rho=0 outside normal-form domain;
+  claim-158 counting table 15/14/13 and (e,L,M) correspondence;
+  common-point branch is 8-dimensional, not the exceptional set
+  (claim-159): docs/r22-1750-endpoints-branch-dimension.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
