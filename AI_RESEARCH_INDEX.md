@@ -1021,10 +1021,19 @@ independent replay of Ivanov's R≥21 Lean formalisation
   the claim-178 section 7.1 example is nonextendable (16 needed,
   at most 12 fit) and A0,B0 both invertible is nonextendable on
   a nonempty Zariski open set of the stated parametrisation
-  (claim-179, conics counted on both sides). Type 23 whole, the
-  other 25 types and the special closed set remain open:
+  (claim-179, conics counted on both sides). Central (3,3)
+  branch: all 18 m-line values where the fixed-8-point check
+  fails are nonextendable, with both-side/tangent examples,
+  each in a nonextendable open set (claim-180; 18 is not all
+  exceptions); the equal-conics example P admits 17+17 bases
+  but no dual pairing, and an open set around Q in the
+  equal-conics space is nonextendable (claim-181). Type 23
+  whole, the other 25 types and the remaining special closed
+  set remain open:
   docs/r22-1750-nine-point-family.md,
-  docs/r22-1750-type23-branch.md, docs/r22-1750-type23-conics.md.
+  docs/r22-1750-type23-branch.md, docs/r22-1750-type23-conics.md,
+  docs/r22-1750-type23-special-coefficients.md,
+  docs/r22-1750-type23-equal-conics.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

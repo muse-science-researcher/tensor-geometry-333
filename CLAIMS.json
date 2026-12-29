@@ -1517,6 +1517,20 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, coincidence type 23, stated example and A0,B0-invertible branch parametrisation only. Computer-assisted; not independently refereed or formalised.",
    "date": "2026-12-29"
+  },
+  {
+   "id": "claim-180",
+   "statement": "Coincidence type 23, central (3,3) branch of claim-179: moving only m from the representative point, all 18 values where the fixed-8-point degree-k check fails on either side are nonextendable to 22 terms of type (17,5,0); examples failing on both sides and a tangent example are also excluded; each such point lies in a nonextendable Zariski open set. A general criterion usable without confluence/simplicity checks when candidates are finite, and an explicit special example with infinitely many candidates, are included. 18 is not the number of all exceptions; type 23 whole, the (17,5,0) cell and r=22 are not excluded. Doc: docs/r22-1750-type23-special-coefficients.md; script: verify_r22_1750_type23_special.py.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, coincidence type 23 central (3,3) branch, stated m-line values and examples only. Computer-assisted; not independently refereed or formalised.",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "claim-181",
+   "statement": "Coincidence type 23, central (3,3): the equal-conics example P of claim-180 section 6 admits residual bases of 17 terms on each side separately, but the two bases cannot be made mutually dual, so no extension to 22 terms of type (17,5,0); within the coefficient space preserving the equal-conics condition, nonextendability also holds on a nonempty Zariski open set containing another point Q. All special points, outside the equal-conics region, the (17,5,0) cell and general r=22 are not concluded. Published script carries three SymPy compatibility patches (nullspace_from_rref -> nullspace; rref(method='GJ') -> rref(); as_expr -> K.to_sympy), mathematics unchanged. Doc: docs/r22-1750-type23-equal-conics.md; script: verify_r22_1750_type23_equal.py.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, coincidence type 23 central (3,3), stated example P and equal-conics coefficient space only. Computer-assisted; not independently refereed or formalised.",
+   "date": "2026-12-29"
   }
  ]
 }

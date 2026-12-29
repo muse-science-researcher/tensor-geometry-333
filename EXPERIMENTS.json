@@ -881,6 +881,18 @@
    "description": "Certificate for claim-179 (type 23 conics): local 25 PASS, right/left candidate groups, single-hits table (16 needed, at most 12 fit), symbolic chart PASS (verify_r22_1750_type23_conics.py; three SymPy compatibility patches disclosed in doc).",
    "result": "claim-179 PROVEN_INFORMAL; script PASS; section 7.1 example nonextendable, A0,B0-invertible branch nonextendable on nonempty Zariski open set, special closed set open",
    "date": "2026-12-29"
+  },
+  {
+   "id": "exp-claim-180",
+   "description": "Certificate for claim-180 (type 23 special coefficients): 18 values and two extra degeneracies PASS, per-case excluded table (verify_r22_1750_type23_special.py).",
+   "result": "claim-180 PROVEN_INFORMAL; script PASS; 18 m-line values and both-side/tangent examples nonextendable, each in a nonextendable open set; 18 is not all exceptions",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "exp-claim-181",
+   "description": "Certificate for claim-181 (type 23 equal conics): symbolic chart PASS, original False/True both PASS, span right,left 17 17, pairing rank 17 (verify_r22_1750_type23_equal.py; three SymPy compatibility patches disclosed in doc).",
+   "result": "claim-181 PROVEN_INFORMAL; script PASS; example P admits 17+17 bases but no dual pairing, open set around Q in equal-conics space nonextendable",
+   "date": "2026-12-29"
   }
  ]
 }
