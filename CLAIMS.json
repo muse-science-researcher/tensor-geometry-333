@@ -1531,6 +1531,20 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, coincidence type 23 central (3,3), stated example P and equal-conics coefficient space only. Computer-assisted; not independently refereed or formalised.",
    "date": "2026-12-29"
+  },
+  {
+   "id": "claim-182",
+   "statement": "Coincidence type 23, central (3,3), equal-conics parametrisation, subfamily S where H(t)=R(t)A0V(t) is identically zero: if the two points t_x,t_y coincide, no point of S extends to 22 terms of type (17,5,0) (right candidate span at most 15-dimensional; hand proof). If they do not coincide, nonextendability holds on a nonempty relative Zariski open set containing the stated point D (computer-assisted; exceptions in section 6, closed by claim-183). At coincidence S is not assumed from H identically zero alone; general r=22, the whole equal-conics region and the (17,5,0) cell are not concluded. Published script carries two SymPy compatibility patches (nullspace_from_rref -> nullspace; as_expr -> K.to_sympy), mathematics unchanged. Doc: docs/r22-1750-type23-h-zero-subfamily.md; script: verify_r22_1750_type23_h_zero_subfamily.py.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, coincidence type 23 central (3,3), subfamily S of the equal-conics parametrisation only. Hand proof at coincidence, computer-assisted open set otherwise; not independently refereed or formalised.",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "claim-183",
+   "statement": "Coincidence type 23, central (3,3), type (17,5,0): in the valid equal-conics parametrisation, if H(t)=R(t)A0V(t) is identically zero then no extension to 22 terms exists anywhere in that region. The subfamily S, non-coincidence and finiteness of left candidates from claim-182 are not needed; in particular the exceptions left by claim-182 in the non-coincident case are all included, closing them. Proof: residual output at input A1 tensor u has rank 3 while at most 2 independent right candidates can contribute. Equal conics with H not identically zero, other types, the (17,5,0) cell and general r=22 are not concluded. Doc: docs/r22-1750-type23-h-zero-full.md; script: verify_r22_1750_type23_h_zero_full.py.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, coincidence type 23 central (3,3), equal-conics parametrisation with H identically zero only. Hand proof with certificate script; not independently refereed or formalised.",
+   "date": "2026-12-29"
   }
  ]
 }

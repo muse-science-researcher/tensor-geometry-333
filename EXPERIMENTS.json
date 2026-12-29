@@ -893,6 +893,18 @@
    "description": "Certificate for claim-181 (type 23 equal conics): symbolic chart PASS, original False/True both PASS, span right,left 17 17, pairing rank 17 (verify_r22_1750_type23_equal.py; three SymPy compatibility patches disclosed in doc).",
    "result": "claim-181 PROVEN_INFORMAL; script PASS; example P admits 17+17 bases but no dual pairing, open set around Q in equal-conics space nonextendable",
    "date": "2026-12-29"
+  },
+  {
+   "id": "exp-claim-182",
+   "description": "Certificate for claim-182 (type 23, H-zero subfamily S): symbolic chart PASS, pair capacity 14 x3, distinct PASS, common pole PASS (verify_r22_1750_type23_h_zero_subfamily.py; two SymPy compatibility patches disclosed in doc).",
+   "result": "claim-182 PROVEN_INFORMAL; script PASS; coincident case all of S nonextendable (hand proof), non-coincident open set around D nonextendable with section 6 exceptions",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "exp-claim-183",
+   "description": "Certificate for claim-183 (type 23, H identically zero, whole equal-conics region): symbolic chart PASS, H=0 universal identities PASS, two rational examples with rank-3 residual output (verify_r22_1750_type23_h_zero_full.py).",
+   "result": "claim-183 PROVEN_INFORMAL; script PASS; H identically zero nonextendable everywhere in the region, closing claim-182 non-coincident exceptions",
+   "date": "2026-12-29"
   }
  ]
 }

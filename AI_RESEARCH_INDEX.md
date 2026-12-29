@@ -1027,13 +1027,23 @@ independent replay of Ivanov's R≥21 Lean formalisation
   each in a nonextendable open set (claim-180; 18 is not all
   exceptions); the equal-conics example P admits 17+17 bases
   but no dual pairing, and an open set around Q in the
-  equal-conics space is nonextendable (claim-181). Type 23
-  whole, the other 25 types and the remaining special closed
-  set remain open:
+  equal-conics space is nonextendable (claim-181). In the
+  equal-conics subfamily S with H identically zero, coincident
+  t_x=t_y excludes all of S by hand proof and non-coincident
+  excludes an open set around D with section 6 exceptions
+  (claim-182); claim-183 closes those exceptions: H
+  identically zero is nonextendable everywhere in the
+  equal-conics region (residual rank 3 versus at most 2
+  contributors), with no S, non-coincidence or finiteness
+  assumption. Equal conics with H not identically zero, type
+  23 whole, the other 25 types and the remaining special
+  closed set remain open:
   docs/r22-1750-nine-point-family.md,
   docs/r22-1750-type23-branch.md, docs/r22-1750-type23-conics.md,
   docs/r22-1750-type23-special-coefficients.md,
-  docs/r22-1750-type23-equal-conics.md.
+  docs/r22-1750-type23-equal-conics.md,
+  docs/r22-1750-type23-h-zero-subfamily.md,
+  docs/r22-1750-type23-h-zero-full.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
