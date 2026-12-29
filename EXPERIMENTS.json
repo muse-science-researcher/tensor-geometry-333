@@ -905,6 +905,18 @@
    "description": "Certificate for claim-183 (type 23, H identically zero, whole equal-conics region): symbolic chart PASS, H=0 universal identities PASS, two rational examples with rank-3 residual output (verify_r22_1750_type23_h_zero_full.py).",
    "result": "claim-183 PROVEN_INFORMAL; script PASS; H identically zero nonextendable everywhere in the region, closing claim-182 non-coincident exceptions",
    "date": "2026-12-29"
+  },
+  {
+   "id": "exp-claim-184",
+   "description": "Certificate for claim-184 (type 23, equal conics, H not identically zero): symbolic chart, two-input identities and rank-four exceptional equations PASS, all 18 special examples PASS (verify_r22_1750_type23_h_nonzero.py; two SymPy compatibility patches disclosed in doc).",
+   "result": "claim-184 PROVEN_INFORMAL; script PASS; off-conic adoption necessary everywhere, outside E4 (8 of 9 coefficients, 6 of 7 normalised) nonextendable, 18 special examples excluded",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "exp-claim-185",
+   "description": "Certificate for claim-185 (type 23, joint orthogonality for two off-conic terms): ALL PASS, at k=3 single orthogonality 16 and common 12 (verify_r22_1750_type23_joint.py).",
+   "result": "claim-185 PROVEN_INFORMAL; script PASS; at least 2 off-conic terms necessary, rank 5 forces at least 3, two-term rank-4 set at most 5 of 9 coefficients, one-parameter family excluded for all k (common orthogonality at most 14 < 15)",
+   "date": "2026-12-29"
   }
  ]
 }

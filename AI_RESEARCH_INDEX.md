@@ -1035,15 +1035,26 @@ independent replay of Ivanov's R≥21 Lean formalisation
   identically zero is nonextendable everywhere in the
   equal-conics region (residual rank 3 versus at most 2
   contributors), with no S, non-coincidence or finiteness
-  assumption. Equal conics with H not identically zero, type
-  23 whole, the other 25 types and the remaining special
-  closed set remain open:
+  assumption. Equal conics with H not identically zero needs
+  off-conic adoption at every point (hand proof), and outside
+  the exceptional equation E4 (8 of 9 coefficients, 6 of 7
+  normalised) is nonextendable, with 18 special-layer
+  examples excluded (claim-184); at least 2 off-conic terms
+  are necessary (at least 3 at rank 5), the two-term
+  simultaneous rank-4 set is at most 5 of 9 coefficients
+  (3 of 7 normalised), and the stated one-parameter family
+  is excluded for all k by common orthogonality at most
+  14 < 15, with k=3 single 16 versus common 12 (claim-185).
+  Inside E4, type 23 whole, the other 25 types and the
+  remaining special closed set remain open:
   docs/r22-1750-nine-point-family.md,
   docs/r22-1750-type23-branch.md, docs/r22-1750-type23-conics.md,
   docs/r22-1750-type23-special-coefficients.md,
   docs/r22-1750-type23-equal-conics.md,
   docs/r22-1750-type23-h-zero-subfamily.md,
-  docs/r22-1750-type23-h-zero-full.md.
+  docs/r22-1750-type23-h-zero-full.md,
+  docs/r22-1750-type23-h-nonzero.md,
+  docs/r22-1750-type23-joint-orthogonality.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 

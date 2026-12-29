@@ -1545,6 +1545,20 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, coincidence type 23 central (3,3), equal-conics parametrisation with H identically zero only. Hand proof with certificate script; not independently refereed or formalised.",
    "date": "2026-12-29"
+  },
+  {
+   "id": "claim-184",
+   "statement": "Coincidence type 23, central (3,3), type (17,5,0), equal-conics parametrisation with H not identically zero: at every point, adoption off the conic is necessary (on-conic terms alone cannot be made dual; no finiteness, simple-root or pole non-coincidence assumed; hand proof, extending claim-183 to two inputs, output column space at least 4-dimensional versus at most 3 from the conic). An exceptional equation E4, exactly 8-dimensional among 9 coefficients (6 among 7 after normalising two scalars), is necessary for extendability: outside E4 each off-conic right candidate has at most 15 independent left orthogonal candidates, so no extension. Eighteen special-layer examples (double root, collisions with fixed points, pole coincidence, H vanishing at a pole) are excluded directly and extend to nonempty relative open sets of their layers. Inside E4, the whole equal-conics region, type 23 whole, the (17,5,0) cell and general r=22 are not concluded. Published script carries two SymPy compatibility patches (nullspace_from_rref -> nullspace; as_expr -> K.to_sympy), mathematics unchanged. Doc: docs/r22-1750-type23-h-nonzero.md; script: verify_r22_1750_type23_h_nonzero.py.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, coincidence type 23 central (3,3), equal-conics parametrisation with H not identically zero only. Hand proof for off-conic necessity, computer-assisted otherwise; not independently refereed or formalised.",
+   "date": "2026-12-29"
+  },
+  {
+   "id": "claim-185",
+   "statement": "Coincidence type 23, central (3,3), type (17,5,0), equal conics, H not identically zero: at least 2 off-conic terms are necessary everywhere, and at least 3 if either input pair has rank 5. The simultaneous rank-4 set where 2 off-conic terms could suffice is at most 5-dimensional among 9 coefficients (at most 3 among 7 after normalising two scalars); this bounds only the exactly-two case, not three or more. The stated one-parameter family is excluded for every valid k: any two independent off-conic terms have at most 14 independent common left orthogonal candidates, below the 15 needed (including k=-5/2 where the left support is infinite). At k=3 a specific pair has exactly 16 left orthogonal candidates each singly but exactly 12 in common, an obstruction invisible to single orthogonality counts. The whole equal-conics region, type 23 whole, the (17,5,0) cell and general r=22 are not excluded. Doc: docs/r22-1750-type23-joint-orthogonality.md; script: verify_r22_1750_type23_joint.py.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, coincidence type 23 central (3,3), equal conics with H not identically zero only. Hand proof combined with computer assistance; not independently refereed or formalised.",
+   "date": "2026-12-29"
   }
  ]
 }
