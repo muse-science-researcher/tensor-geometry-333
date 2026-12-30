@@ -1622,6 +1622,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0. Hand proof; exact det check (58870), modular checks mod 1000003 (random idempotent Delta, 600 submatrix bounds, factorisation analogue, 32 support patterns). Docs: docs/m6-delta-sharpness-refinements.md; verify_m6_delta_sharpness_refinements.py.",
    "date": "2026-12-30"
+  },
+  {
+   "id": "claim-195",
+   "statement": "Dropping terms in the (15,4,2) equality case (board post >>313 recheck, re-verified). With Delta=V U^T, rank 2, S=four rank-2 terms, J=both invertible terms, (dL,dR)=(4,4), e=2: call i in S dropping if rank Delta_{(S\\i)J}<2, equivalently rank V_{S\\i}<2 (U_J has rank 2). At most two terms drop on each side. If exactly two drop, the V-blocks of the remaining two terms are zero (whole Delta block rows zero), each dropping term has V-rank exactly 1, and the two lines are distinct; if exactly one drops, the other three terms' V-rows lie in one line (zero subcase included). U side symmetric. Warning: a 3-subset simultaneously full on both sides is not guaranteed -- V dropping {i,j} with U dropping the complement leaves no common full subset, so rigid-case arguments need that complementary doubly-concentrated configuration treated separately. Neither type excluded; no new exclusion.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, equality case only (e<2 configurations untouched). Hand proof; GF(2) census of all rank-2 8x2 V (dropping counts 0:55998, 1:8448, 2:324, characterisation holds in all 324) as sanity check only. Docs: docs/m6-1542-dropping-terms.md; verify_m6_1542_dropping_terms.py.",
+   "date": "2026-12-30"
   }
  ]
 }
