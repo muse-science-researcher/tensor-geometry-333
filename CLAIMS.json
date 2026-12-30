@@ -1608,6 +1608,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0. Hand proof; exact rational checks (Laderman 200 random subset pairs, arithmetic, abstract dL=dR=2 model). Docs: docs/m6-simultaneous-subsets-rigidity.md; verify_m6_simultaneous_subsets.py.",
    "date": "2026-12-30"
+  },
+  {
+   "id": "claim-193",
+   "statement": "Sharpness of the m=6 annihilator conditions (clarifications of claim-192). (a) Claim-192's sharing statement concerns the five 4-element subsets of the five singular terms, not four subsets. (b) For type (15,4,2) the Lambda analogue is a 4-dimensional subspace of the pair space Z+Z (pairs (l_a,l_b) with A_a B_i l_a + A_b B_i l_b in D_i for all rank-2 i), equal in the equality case (dL,dR)=(4,4), e=2 to ker U_J^T for Delta=V U^T (codimension 2, two functionals not separating per term); dually ker V_J^T. The E analogue is per invertible term t: images A_j B_t P_j (j!=t) span at most a plane in X. (c) Abstract rational Delta blocked by each type's term widths exist that are idempotent of rank delta, satisfy every subset deficit bound w_J-dL<=delta, w_J-dR<=delta, and attain equality (2,2),e=1 resp. (4,4),e=2 simultaneously. Hence the missing one dimension of claim-191/192 cannot be recovered from Delta's algebra alone; it must use the realisation Delta=I-JH (matricisation/Kronecker structure), CAB identities, or type structure coupled to Lambda/E. Necessary-condition sharpness only: neither type excluded, abstract Delta not claimed to come from a decomposition; e=delta forced only in the equality case.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0. Hand proof; exact rational checks (both abstract Delta, 500 random subset pairs per type, five 4-subsets, kernel equalities). Docs: docs/m6-delta-algebra-sharpness.md; verify_m6_delta_algebra_sharpness.py.",
+   "date": "2026-12-30"
   }
  ]
 }
