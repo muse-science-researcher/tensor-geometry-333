@@ -1102,3 +1102,4 @@ VERIFIED_COMPUTATIONAL replay, expert review UNKNOWN).
   never guess a DOI/arXiv ID.
 - Do not exaggerate novelty; distinguish rediscovery from new work.
 - Publish incrementally, with status labels, unfinished included.
+- Simultaneous-subset annihilator rigidity at r=21 m=6 (claim-192, PROVEN_INFORMAL): every disjoint pair (S,J) has each deficit w_J-dL, w_J-dR <= delta separately. Type (15,5,1) forces dL>=2 and dR>=2 (claim-191's (1,3)/(3,1) impossible), all A_j B_6 P_j (j!=6) in one line; equality (2,2) iff defect components v_S,u_S,v_6,u_6 nonzero, Lambda=ker u_6, 4-subsets share Lambda or jump where v_i vanish. Type (15,4,2) dL,dR>=4 each. Neither type excluded; abstract model shows annihilator conditions alone insufficient. Docs: docs/m6-simultaneous-subsets-rigidity.md.

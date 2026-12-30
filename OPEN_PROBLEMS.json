@@ -98,10 +98,12 @@
     "apolarity-type residual bound connected to capacity table",
     "minimal barcode non-decomposition example for kernel lines",
     "claim-187 annihilator flag: can S (normal form II/III with internal duality) be derived/chosen in general m=6, and does the flag supply claim-186's missing +2?",
-    "claim-189: does common-plane concentration + 9-term third-row cost exclude 22:(15,7,0)/21:(13,8,0) containing S, and can S be derived?"
+    "claim-189: does common-plane concentration + 9-term third-row cost exclude 22:(15,7,0)/21:(13,8,0) containing S, and can S be derived?",
+    "couple Lambda=ker u_6 / line E with A1/A2 beta support and common line in P_i, or (5,5) support types"
    ],
    "progress": [
-    "2026-12-30 claim-191: flag/price applied to r=21 m=6 remaining types; (15,5,1) forces annihilator dL+dR>=4/6, (15,4,2) joint >=8/12; each one dimension short of exclusion, missing upper bound from type structure."
+    "2026-12-30 claim-191: flag/price applied to r=21 m=6 remaining types; (15,5,1) forces annihilator dL+dR>=4/6, (15,4,2) joint >=8/12; each one dimension short of exclusion, missing upper bound from type structure.",
+    "2026-12-30 claim-192: simultaneous subsets give dL,dR>=2 each for (15,5,1) and >=4 each for (15,4,2), equality (2,2) rigid via defect components; annihilator conditions alone do not exclude (abstract model), missing dimension needs coupling with type structure."
    ]
   }
  ]

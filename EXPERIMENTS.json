@@ -953,6 +953,12 @@
    "description": "Exact checks for claim-191 (m=6 flag/price annihilator bound): abstract block inequality on 200 random rational cases, Laderman matricisation HJ=I_27 and lemma on S=rank2/J=invertible (equality) plus 30 random splits, r=21 m=6 arithmetic (verify_m6_flag_price.py).",
    "result": "ALL PASS",
    "date": "2026-12-30"
+  },
+  {
+   "id": "exp-claim-192",
+   "description": "Exact checks for claim-192 (simultaneous subsets): Laderman 200 random disjoint pairs each deficit <=delta, (15,5,1)/(15,4,2) arithmetic, abstract rational model dL=dR=2 (verify_m6_simultaneous_subsets.py).",
+   "result": "ALL PASS",
+   "date": "2026-12-30"
   }
  ]
 }

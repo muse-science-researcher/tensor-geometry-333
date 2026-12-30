@@ -1601,6 +1601,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0. Hand proof of the lemma; exact rational checks on Laderman decomposition (HJ=I_27, equality case delta+e=price=8) and random block matrices. ATG price used as budget reading only; no two-error stability or trace transfer. Docs: docs/m6-flag-price-annihilator.md; verify_m6_flag_price.py.",
    "date": "2026-12-30"
+  },
+  {
+   "id": "claim-192",
+   "statement": "Simultaneous-subset annihilator bounds and equality rigidity at r=21, m=6. For every disjoint pair (S,J), each deficit separately satisfies w_J-dL<=delta and w_J-dR<=delta (off-diagonal blocks of Delta), sharpening claim-191's sum bound. Type (15,5,1) (delta=1) forces dL>=2 AND dR>=2 separately, excluding claim-191's (1,3)/(3,1) cases: a plane Lambda in Z with A_6 B_i Lambda in D_i for all five singular i and a plane of functionals annihilating every A_i B_6 P_i simultaneously; moreover all A_j B_6 P_j (j!=6) lie in one line in X and all functionals r_j A_6 B_j in one line in Z^*. Equality classification via Delta=v u: (dL,dR)=(2,2) iff v_S,u_S,v_6,u_6 all nonzero, then Lambda=ker u_6 and the annihilating plane is (span v_6)^perp; 4-subsets of singular terms either share the same Lambda (rigid) or jump to dimension 3 exactly where the v_i vanish. Type (15,4,2) (delta=2) forces dL>=4 and dR>=4 separately. Necessary conditions only: neither type excluded; an abstract rational model with dL=dR=2 shows annihilator conditions alone do not exclude, so the missing dimension must come from coupling with type structure (A1/A2, beta support, (5,5) support) or CAB identities beyond Delta blocks.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0. Hand proof; exact rational checks (Laderman 200 random subset pairs, arithmetic, abstract dL=dR=2 model). Docs: docs/m6-simultaneous-subsets-rigidity.md; verify_m6_simultaneous_subsets.py.",
+   "date": "2026-12-30"
   }
  ]
 }
