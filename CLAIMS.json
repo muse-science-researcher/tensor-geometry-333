@@ -1643,6 +1643,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), complementary concentration only; other configurations and e<2 untouched. Hand proof; exact rational checks (explicit example blocks/ranks, abstract Delta). Docs: docs/m6-1542-complementary-translation.md; verify_m6_1542_complementary_translation.py.",
    "date": "2026-12-31"
+  },
+  {
+   "id": "claim-198",
+   "statement": "Zero-block scope of claim-197, (15,4,2) equality case, (5,5) branch: with z_V=#{k in S: V_k=0}, z_U=#{k in S: U_k=0} (both <=2 by claim-196), each zero block kills a whole Delta row/column against all 21 terms and translates per-block (diagonal R_k A_k B_k L_k=I_2; im(A_j B_k) subset D_k for V_k=0; A_i B_j|_{P_i}=0 for U_i=0). In type (2,2,0) the halves of claim-197 separate: z_V=2 alone (zero pair forced =U, no z_U or dropping assumption) gives distinct planes im(B_k|_P), ell A_j=0 for j in J and alpha_1 ell A_1+alpha_2 ell A_2=0; z_U=2 alone (zero pair =T) gives the B dichotomy (B_j z_0=0 both j, then beta_3 B_3 z_0+beta_4 B_4 z_0=0; or ker A_1=ker A_2 with rank B_j<=1 for j in J). Strictness at abstract level: idempotent rank-2 examples with (z_V,z_U)=(2,1), dropping counts (1,0), and symmetric (1,2)/(0,1); no decomposition claimed. In type (1,1,1) zero V-blocks lie in {u_0,r} and zero U-blocks in {t_0,r}, so ell A_j=0 and the dichotomy do not transfer; only one-sided pieces survive. Notation: invertible term means C_j invertible, A_j:Y->X unrestricted, ell A_j=0 forces rank A_j<=2; rank B_j<=1 is j in J, distinct from B_k|_P injective for k in U. Case (ii) not killed by distinct planes + beta relation alone (explicit B-side example). Neither type excluded; no new exclusion.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, equality case, (5,5) branch, types (2,2,0) and (1,1,1); z_V,z_U<=1 configurations and e<2 untouched. Hand proof; exact rational checks (combinatorics, block ranks, strictness and consistency examples). Docs: docs/m6-1542-zero-block-scope.md; verify_m6_1542_zero_block_scope.py.",
+   "date": "2026-12-31"
   }
  ]
 }
