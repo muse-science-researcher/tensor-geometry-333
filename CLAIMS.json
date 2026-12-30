@@ -1657,6 +1657,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, equality case, (5,5) branch, types (2,2,0) and (1,1,1); e<2 and other span configurations untouched. Hand proof; exact rational checks (>>319 example, dropping-count examples, triple counting, both-zero consistency). Docs: docs/m6-1542-common-triples-alpha-beta.md; verify_m6_1542_common_triples_alpha_beta.py.",
    "date": "2026-12-31"
+  },
+  {
+   "id": "claim-200",
+   "statement": "Dropping-set classification and alpha/beta dichotomy premise, (15,4,2) equality case, (5,5) branch (board >>321 re-verified). (1) The dichotomy from alpha_1 ell A_1+alpha_2 ell A_2=0 needs alpha_1 alpha_2!=0 (otherwise a mixed branch remains), and this holds by definition: T={i in S: alpha_i!=0}, U={i in S: beta_i!=0} (claim-196), so no mixed branch. (2) On one side (four blocks, total rank 2), |D|=2 iff exactly two blocks are nonzero, each rank 1 with distinct directions, and D is that pair; direction counts: two directions give D empty for (2,2), |D|=1 for (3,1) and (2,1)+zero, |D|=2 only for (1,1)+two zeros. Hence no common full triple iff |D_V|=|D_U|=2 disjoint, i.e. complementary nonzero pairs, each block rank 1, directions distinct within each side. In (1,1,1) this would force D_V=T and D_U=U (zero blocks lie outside T resp. U), impossible since T,U share s_0; in (2,2,0) it is exactly D_V=T, D_U=U, the complementary concentration of claims 196-197, already translated. GF(2) check: 579 rank-2 configurations, 36 with |D|=2, 579^2=335241 pairs, 216 with no common full triple, all complementary (finite-field sanity check, not the characteristic-0 proof). (3) D empty iff: at least two rank-2 blocks; or exactly one rank-2 block with at least two rank-1 directions among the rest; or no rank-2 block with at least three directions; or no rank-2 block, two directions, counts (2,2). This splits the zero-dropping-both-sides subcase of claim-199 into rank-pattern branches; compatibility with block/(5,5) span conditions undecided. Neither type excluded; no new exclusion.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, equality case, (5,5) branch, types (2,2,0) and (1,1,1); e<2 and other span configurations untouched. Hand proof; GF(2) enumeration as sanity check. Docs: docs/m6-1542-dropping-classification.md; verify_m6_1542_dropping_classification.py.",
+   "date": "2026-12-31"
   }
  ]
 }
