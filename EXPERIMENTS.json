@@ -1,922 +1,928 @@
 {
- "experiments": [
-  {
-   "id": "exp-als",
-   "method": "alternating least squares, rank 22",
-   "result": "unstable, residuals 1e5-1e9",
-   "status": "failed approach, retained to avoid repetition"
-  },
-  {
-   "id": "exp-lm",
-   "method": "full-parameter Levenberg-Marquardt (594 params)",
-   "result": "perturbed Laderman recovery residual 1.4e-5 (pipeline valid); rank-22 random best 2.216; Laderman-minus-one residual 1.0, no improvement",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-symmetry",
-   "method": "structured/symmetry-ansatz initialisations, seed 20261217",
-   "result": "no rank-22 decomposition; none beat drop-one residual 1.0",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-ivanov-replay",
-   "method": "clean clone + lake exe cache get + scripts/check.sh + axiom audit",
-   "result": "PASS, 3345 jobs, 1942 declarations standard axioms only",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-coord-layers-20261218",
-   "method": "enumerate all C(9,2)=36 and C(9,3)=84 coordinate sets, one-step scheme value over 6 probe lines (verify_coord_layers.py)",
-   "result": "dim2 all 13 (18 same row/col, 18 diagonal-type); dim3: 6 permutation-diagonal at 10, 78 others at 12 (incl. 6 full row/col)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-koszul-layers-20261219",
-   "method": "Koszul flattening rank (mod 1000003 and 999983, agreeing) for all C(9,2)+C(9,3) coordinate killed sets, projections phi_sum/phi_diff (verify_koszul_layers.py); positive control no-kill rank 90",
-   "result": "combined with one-step scheme: dim2 30 sets L>=13, 6 sets L>=14; dim3 all 84 sets L>=12 (72 at 12, 12 at 13)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-orbit-propagation-20261219",
-   "method": "S3xS3 orbit decomposition of dim-2/3 coordinate sets + claim-019 combined bound per orbit (verify_orbit_propagation.py)",
-   "result": "dim2 orbits 9/9/18, maxima 13/13/14; dim3 orbits 3/3/6/18/18/36, maxima 12/12/13/13/13/12",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-adapted-koszul-20261219",
-   "method": "seeded search over phi vanishing on S (annihilator-basis integer combos), Koszul rank mod 1000003, dim-2/3 representatives (verify_adapted_koszul.py); positive control S=0 phi_sum rank 90",
-   "result": "dim2 ranks line78/secant84/tangent87/skew90/diag90/nilpotent87; dim3 full-row60/2x2-block72/perm-diag81/skew90",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-kronecker14-20261219",
-   "method": "all 14 Kronecker orbits of dim-2 S as block-form representatives, S-adapted Koszul rank mod 1000003, seeded search (verify_adapted_koszul.py)",
-   "result": "regular 90/87/90/87/90, secant 84, Jordan 87, (1,0)/(0,1) 87, (2,0)/(0,2)/(1,1) 90, line row/col 78; uniform dim2 L>=14 with line types >=15 known-theorem",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-canonical-koszul-dim3-20261219",
-   "method": "canonical V=A/S Koszul rank mod 1000003 for all 84 dim-3 coordinate sets + transpose, seeded random/structured families, sparse counterexample hunt (verify_canonical_koszul_dim3.py)",
-   "result": "coordinate 90x3/105x3/114x36/117x18/120x18/126x6 (low=6 line types); max(rank,rank^T) 105x6/114x36/120x36/126x6; random 135, common kernel/image/two-rows 126, sparse hunt min 123; no non-line rank<=110 found",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-canonical-koszul-pair-strata-20261219",
-   "method": "canonical Koszul rank mod 1000003 on fixed-pair strata S=span(pair,X), X in {-1,0,1}^7 quotient lattice sign-identified (1093 each: line/secant/tangent pair), plus seeded random X (verify_canonical_koszul_dim3.py); proposed in thread 8336 post 39, independently recomputed",
-   "result": "line pair 105x1 (line completion)/114x16/120x140/123x936; secant 114x2/117x6/120x6/126x179/129x900; tangent 114x1/117x3/120x3/126x160/129x926; generic ranks 123/129/129 vs 135 general; no non-line rank<=110",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-dim3-uniform-20261219",
-   "method": "hand proof (degeneration via rank-2 row functional + det M_phi cubic dichotomy) with example checks in verify_dim3_uniform.py: det formulae, one degeneration S->S0, rank-2 phi over F7 for companion example",
-   "result": "uniform dim3 L(S)>=12 for every S (line orbit >=15 known-theorem, otherwise canonical Koszul rank>=114); example canon ranks row-line105/diag126/toeplitz126/L114, degeneration 135>=123, companion F7 rank-2 phi count 48",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-canonical-koszul-dim4-20261219",
-   "method": "canonical V=A/S Koszul rank mod 1000003 for all 126 dim-4 coordinate sets + transpose, seeded random/structured families, sparse hunt (verify_canonical_koszul_dim4.py)",
-   "result": "coordinate 57x45/66x45/69x36 (57 exactly full-row/col-plus-one and 2x2 blocks); random 90, upper-triangular min 66, common-kernel 72, sparse min 72; uniform dim4 L>=10 proved 2026-12-20 by torus degeneration (claim-024 PROVEN_INFORMAL); script extended with line representatives 57/60 and pivot examples, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-canonical-koszul-dim56-20261220",
-   "method": "canonical V=A/S Koszul rank mod 1000003 for all dim-5 (126) and dim-6 (84) coordinate sets + transpose (verify_canonical_koszul_dim56.py); proposed in thread 8336 post 51, independently recomputed",
-   "result": "dim5 max(rank,rank^T) 24x9/27x45/30x72 (single 21x18/24x27/27x27/30x54); dim6 max 6x36/9x48 (single 3x3/6x54/9x27); uniform L>=8 (dim5) and L>=6 (dim6) by torus degeneration (claim-025 PROVEN_INFORMAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-canonical-koszul-dim78-20261220",
-   "method": "canonical V=A/S Koszul rank mod 1000003, p=1 both sides for all 36 dim-7 coordinate sets and p=0 both sides for all 9 dim-8 coordinate sets, seeded random samples (verify_canonical_koszul_dim78.py); proposed in thread 8336 post 53, independently recomputed",
-   "result": "dim7 each side 3x9/6x27, max 6 for all 36 (B-side 3 iff complement same row, C-side 3 iff same column, 18 both 6); dim8 both ranks 3 for all 9; random max-rank 9 both dims; uniform L>=6 (dim7) and L>=3 (dim8) by torus degeneration (claim-026 PROVEN_INFORMAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-canonical-koszul-allp-20261220",
-   "method": "canonical V=A/S Koszul rank mod 1000003, all p=0..8-dimS, both orientations, all coordinate S dims1-8 (verify_canonical_koszul_allp.py)",
-   "result": "best bounds dim1 13/dim2 13/dim3 11/dim4 10/dim5 8/dim6 6/dim7 6/dim8 3; no p improves capacity table; minimizers dim5 compl subgrid 9, dim6 compl L-tromino 36, dim4 p1 S subgrid 9; p2 controls match claim-023..026",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-tight-tangent-cone-20261220",
-   "method": "float SVD Koszul ranks p=0..5 both orientations at type-A minimizer; induced ker->coker maps for 20 random orbit directions and 200 random deformation directions, fixed pivot gauge (verify_tight_tangent_cone.py); tangent-space obstruction from thread 8336 post 61, independently recomputed",
-   "result": "strong ranks 6,33,69,69,33,6 vs caps 7,35,70,70,35,7; weak 3,18,45,54,30,6; orbit induced max singular value 1.1e-5; random directions 200/200 violate margin-1 second-order condition at p=2,3,5 (min 2nd singular values 2.78/3.11/2.30)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-tangent-cone-slice-20261220",
-   "method": "analytic Phi_p tensors on Hom(S,S^perp)xHom(T,T^perp) tangent coordinates at type-A minimizer; exact rational PSD check of Q_3-4(I-P_orbit); seeded multi-start L-BFGS (analytic gradients) for sigma_1/sigma_2 extrema on 30-dim transverse slice and pure S/T subspaces (verify_tangent_cone_slice.py); slice optimisation from thread 8336 post 63 independently recomputed",
-   "result": "Q_3 kernel = 6-dim orbit tangent, next eigenvalue 4 (x8), Q_3-4(I-P_orbit) PSD exact; slice max sigma_1(Phi_3)=sqrt3 attained at |v_S|=1/sqrt3,|v_T|=sqrt(2/3), min sigma_2=0.5007; pure S max sigma_1=1, pure T sqrt2; weak/strong p=5 induced singular values agree",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-tangent-cone-proof-20261220",
-   "method": "exact rational nullspace/eigenspace of half-integer Q_3 at type-A minimizer (sympy) + 300 seeded random pure S/T directions sigma_1 sanity check (verify_tangent_cone_proof.py); proof from thread 8336 post 65 independently recomputed",
-   "result": "ker Q_3 dim6, eigenvalue-4 eigenspace dim8 purely T-directional; random pure S max sigma_1 0.9712<=1, pure T 1.1650<=sqrt3; with hand pure bounds sigma_1<=a+sqrt3 b this proves tangent cone = orbit tangent and local orbit exhaustion (claim-033 PROVEN_INFORMAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-three-factor-capacity-20261220",
-   "method": "Koszul bound (all orientations/p, mod 1000003) for coordinate U at fixed type-A (S,T) and 60 seeded random general dim-3 U; flattening-bound census over coordinate triples (6 S-types x 84 T x 84 U); torus weight distinctness check (verify_three_factor_capacity.py); aligned triple from thread 8336 post 67 independently recomputed",
-   "result": "Coordinate-U distributions match post 67 exactly (dim3 {3:1,4:15,5:39,6:19,7:10}, unique minimizer aligned U); random U bound 7 always; coordinate flattening bound >=3 always, so L3(3,3,3)=3 exactly (claim-034 PROVEN_INFORMAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-three-factor-pivot-shapes-20261221",
-   "method": "full coordinate census 84^3 flattening bounds with factor-shape conditioning; minimum-weight pivot triples of aligned and 60 seeded random integer subspace triples over random torus weights (verify_three_factor_pivot_shapes.py); census from thread 8336 post 69 independently recomputed",
-   "result": "Distribution {3:1620,4:17658,5:107784,6:465642} matches post 69; minimizers all straight/L (216/1296/108), perm factor bound>=5, stair>=4; aligned triple pivot bound 3 at 500/500 weights, random triples best pivot bound 6 in 60/60 (claim-035 PROVEN_INFORMAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-pivot-shape-patterns-20261221",
-   "method": "full coordinate census 84^3 grouped by (#permutation,#stair) factor shapes; bound-4 shape multisets; additive-weight smallest-three sampling (20,000 weights) and random-basis pivot sampling (40,000 cases) (verify_pivot_shape_patterns.py); post 71 strengthenings independently recomputed",
-   "result": "Pattern minima 3,4,4,5/5,5,6/6,6/6; >=2 perm factors all bound 6 (8640), stair x3 {5:2160,6:44496}, union >=1 perm {5:21384,6:96768}; smallest three cells always straight/L; 109 perm/stair pivots each certify dependency among three smallest cells (claim-036 PROVEN_INFORMAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-generic-chamber-pivots-20261221",
-   "method": "gap-pattern feasibility by explicit integer gap examples (gaps 1..6); pivot-triple flattening bound for 25 patterns x 216 orderings of (p,q,r); full 84^3 census bound-4 shape multisets; 20,000 random weights (verify_generic_chamber_pivots.py); post 73 independently recomputed",
-   "result": "25/27 patterns feasible (all-row/all-col infeasible); bound depends only on pattern: 10 patterns 3, 6 patterns 4, 9 patterns 6, never 5; distinct generic pivot triples 3024 {3:1620,4:648,6:756}, bound-3 = all minimisers; generic (S,T,U) residual flattening bound 6 (corrected, claim-038) (claim-037 PROVEN_INFORMAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-hitting-koszul-20261221",
-   "method": "cover sizes of 126 Pluecker coordinates over 756 bound-6 / 1404 bound>=4 generic pivot triples; exact hitting branch-and-bound; Koszul ranks mod 1000003 for seeded generic (all 84 minors nonzero), skew-symmetric, mixed and aligned-minimiser triples (verify_hitting_koszul.py); post 75 independently recomputed",
-   "result": "Line coordinates hit 90/162, L coordinates 6/12; residual <=5 needs >=9 vanishings, <=3 needs >=12, both sharp. Generic Koszul ranks maximal 6,36,90,90,36,6 (residual >=9); skew plane 6/6 lines + 30/36 L vanish but (generic,skew,skew) Koszul maximal and (skew,skew,skew) p=2 rank 84, still residual >=9 (claim-038 PROVEN_INFORMAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-koszul-families-20261221",
-   "method": "Koszul bound (all 3 directions, p=1..4, mod 1000003) for seeded representatives of 15 structured 3-plane families in patterns (X,X,X)/(generic,X,X)/(generic,generic,X), plus 300 seeded coordinate triples (verify_koszul_families.py)",
-   "result": "One special factor never below bound 9; two special factors reach 8 only for strict-upper and fixed-image-line; commutative subalgebras (diag/circulant/poly-nilpotent, identical tables) bound 9/6 for two/three factors; skew XXX still 9 (84); coordinate triples always <=8, flattening 6 mostly Koszul 7 (158/226) (claim-039 VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-koszul-mixed-pairs-20261221",
-   "method": "Koszul bound for (generic,X,Y) over all 225 ordered pairs of the 15 structured 3-plane families of claim-039, recomputed on a second draw of representatives, plus cyclic-orientation and alignment probes (verify_koszul_mixed_pairs.py, mod 1000003)",
-   "result": "Bound 8 in exactly 9/225 pairs, 216 give bound 9, identical on second draw; fixed-image-line in middle slot does most of the work; cyclic rotations of (generic,fixed-image-line,skew) give 8, reversals 9; misaligned strict-upper pairs give 9 (claim-040 VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-koszul-direction-profile-20261221",
-   "method": "Direction-by-direction p=2 Koszul ranks for single special factor in each slot, (generic,fixed-image-line,Y) and reverse over 16 families, maxima over 16x16 family pairs and 84x84 coordinate pairs (S,U) with fixed middle, decomposable-contraction slice ranks (verify_koszul_direction_profile.py, mod 1000003, two draws)",
-   "result": "Fixed-image-line alone pre-drops two Koszul directions to 78, bottleneck is wedge over cyclically preceding factor; middle slot leaves only direction 0 for Y to drop, reverse bottlenecks on wedge over Y; pre-drop <=78 partner-independent in censuses; decomposable slices rank <=3 (claim-041 VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-koszul-78-decomposition-20261221",
-   "method": "k-multidegree decomposition of direction-1 p=2 Koszul map with fixed-image-line middle factor, mixed-component piece dimensions and overlaps, extreme-sector kernels, arbitrary-partner ranks, abstract S=0 piece intersection (verify_koszul_78_decomposition.py, mod 1000003)",
-   "result": "Image dims 6+33+33+6=78, kernel 12; extreme sectors kernel 3+3 structurally; mixed pieces 27 and 9 overlap exactly 3 each side (naive count 84); abstract S=0 pieces disjoint, overlap created by M_3/S; arbitrary partners ranks [90,78,78] (claim-042 VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-koszul-78-overlap-family-20261221",
-   "method": "Explicit overlap family Phi(s) (s in S, beta=s^T) in mixed k-multidegree components; representative identity A(alpha(s))-Phi(s)=-delta_{m,q}s checked on random s; sector normalisation and Phi-injectivity witness; abstract piece dimensions (verify_koszul_78_overlap_family.py, mod 1000003)",
-   "result": "Identity exact; witness dim A=27, B=9, A+B=33, Phi rank 3, Koszul ranks [90,78,78]; hand proof gives rank <=78 in two directions for all partners (claim-043 PROVEN_INFORMAL)",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-koszul-direction0-criterion-20261221",
-   "method": "Direction-0 p=2 rank vs m(Y)=dim(Y cap R), R=rows1,2-supported matrices, fixed-image-line middle factor: 16 families + full Koszul bound, 84 coordinate Y, random S/Y with imposed m (verify_koszul_direction0_criterion.py, mod 1000003)",
-   "result": "Rank 90/80/70 for m=0/1/2 non-concentrated, bound 8 iff m>=1 for families; concentrated m=2 one row 64, m=3 in R 57; S genericity essential (claim-044 VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-koszul-direction0-kernel-types-20261221",
-   "method": "Theta injectivity, Omega-slice dimension for nonzero u in K^6, kernel dimension for random U=ker rho of each type (m,a,b) (verify_koszul_direction0_kernel_types.py, mod 1000003); eta-wedge and hyperplane-support tests for slice structure; adjugate/det candidate check",
-   "result": "Theta rank 45/45; slice dimension 10 for all tested u; kernel f(m,a,b): m1=10, m2=20/26, m3=33/36/45, m4=50/52/55, m5=70, m6=90; slice is neither eta^Lambda^2 V nor Lambda^3(hyperplane); det/adjugate family fails (claim-045 VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-koszul-slice-canonical-20261221",
-   "method": "Slice basis {Omega: Omega (x) u in Im(Theta)} / Im(Theta (+) Theta) for coordinate+random u, generic S draws; row/column span intersections; wedge-pairing isotropy; slice dimensions over 16 families (verify_koszul_slice_canonical.py, mod 1000003)",
-   "result": "Slice u-independent, one canonical 10-dim W, W (x) K^6 in Im(Theta (+) Theta); W in each row span (19), row-span intersection 17, column spans meet W in 9, W not isotropic; diag/circulant slice dims u-dependent 11/7 and 7/11 (claim-046 VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-koszul-slice-dual-20261222",
-   "method": "W and transposed-index W^T by all-components slice condition; wedge pairing Lambda^3 V x Lambda^3 V -> Lambda^6 V; annihilator comparison over generic S draws and 16 named families (verify_koszul_slice_dual.py, mod 1000003)",
-   "result": "W^T subset W^perp always; equality W^perp = W^T (dim 10) iff Theta rank 45 in tested families; generic pairing on W rank 8, radical W cap W^T dim 2; skew W = W^T Lagrangian; rank-drop cases strict (claim-047 VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-koszul-slice-dual-proof-20261222",
-   "method": "Proof-step verification with explicit lifts (solve Theta/Theta^T systems mod 1000003) plus inclusion check for arbitrary/degenerate Phi not arising from any S (verify_koszul_slice_dual_proof.py)",
-   "result": "(1), (2), (*) Omega ^ B_ij = Omega' ^ alpha_ij entrywise and summed identities 3 Omega'/3 Omega all hold; inclusion W^T subset W^perp for arbitrary Phi (claim-048 PROVEN_INFORMAL, proof from thread 8336 >>86)",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-koszul-slice-explicit-20261222",
-   "method": "Explicit D_J/E_I families with alpha/B lift verification for arbitrary/degenerate Phi, rank/span/pairing/Gram checks generic + S-origin (verify_koszul_slice_explicit.py, mod 1000003)",
-   "result": "D_J in W, E_I in W^T for arbitrary Phi; generically rank 10 both, W=span{D_J}, W^T=span{E_I}, Gram_D rank 8 radical dim 2 (claim-049 PROVEN_INFORMAL, construction from thread 8336 >>88)",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-koszul-slice-radical-pfaffian-20261222",
-   "method": "Pfaffian-minor radical vectors Omega_a from Gram matrices G_D/G_E, identity check on random skew G, generic+degenerate Phi, degree<=1 polynomial ansatz exact rank (verify_koszul_slice_radical_pfaffian.py, mod 1000003)",
-   "result": "G c^(a)=(-1)^a Pf(G) e_a identically; generically Pf=0, rank 8, span{Omega_a}=2-dim radical W cap W^T both sides agree; Pf=0 for degenerate Phi too; no degree<=1 polynomial formula (claim-050 PROVEN_INFORMAL, formula from thread 8336 >>90)",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-koszul-slice-radical-degree6-20261222",
-   "method": "SL(V)-invariant degree-6 bracket ansatz for radical coefficients c_J (840 unknowns, sampled G c=0 mod 1000003, numpy modular rank), explicit +-1 formula extraction and fresh/degenerate verification (verify_koszul_slice_radical_degree6.py)",
-   "result": "ansatz rank 839 (nullity 1); c_J = (-1)^|J| sum over row-assignments of J of bracket(complement transversal) gives G c=0, Omega nonzero in radical, Omega_D=-Omega_E; no natural formula degree<=5 (FFT + constant exclusion); second radical direction not degree-6 natural (claim-051 VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-koszul-slice-radical-degree12-20261222",
-   "method": "Degree-12 bracket-pair ansatz for radical coefficients c_J with transpose parity eps=+-1 and S3xS3 character equivariance (signed-orbit reduction 35700 -> 922-1096 unknowns), equations Omega_D=eps Omega_E sampled at 80 generic Phi mod 1000003, nullspace evaluation at 3 fresh Phi (verify_koszul_slice_radical_degree12.py)",
-   "result": "All 4 character sectors x both parities: ranks 643-791, nullities 278-305, fresh Omega values lie in claim-051 canonical degree-6 line only (rank<=1, adjoining degree-6 Omega no increase); nonzero only in (0,0,-1),(1,1,-1),(1,1,+1). No character-sector degree-12 formula for second radical direction (claim-052 VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-radical-degree6-proof-20261222",
-   "method": "Line-by-line check of relayed hand proof of Omega_D=-Omega_E and G c=0 (cofactor identity + permutation decomposition; D_J wedge E_L=0 via generating-curve relation), plus exact rational checks (verify_koszul_slice_radical_proof.py)",
-   "result": "Proof valid in characteristic 0; script PASS on 15 exact examples including degenerate inputs; witness 8x8 principal minor 5308416; rank G<=8 for all Phi, =8 generically (claim-053 PROVEN_INFORMAL)",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-radical-degree18-20261222",
-   "method": "Balanced-weight degree-18 bracket ansatz (7741 unknowns, 193-248 signed orbits per character/parity sector), equations sampled at 60 generic Phi mod 1000003, fresh-Phi evaluation with Omega_D=eps*Omega_E asserted (verify_koszul_slice_radical_degree18.py)",
-   "result": "Sector (1,1,-1): rank 78, nullity 170, fresh Omega rank 2 = full radical; other sectors rank <=1. Degree 18 minimal GL-natural for second direction (claims 051/052). PASS (claim-054 VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-radical-degree18-explicit-20261222",
-   "method": "Greedy sparsification of claim-054 sampled solution basis (syzygy vectors + sideways moves), rational lift of coefficients, exact rational verification on 8 integer Phi (verify_koszul_slice_radical_degree18_explicit.py, radical_degree18_coefficients.json)",
-   "result": "19 nonzero orbits of 248, coefficients in {+-1/3,2/3,+-1,-2}, 570/7741 expanded vars; Omega_D=-Omega_E exactly and independent of degree-6 line on all 8 samples. PASS (claim-055 VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-radical-naturality-20261222",
-   "method": "Exact rational evaluation of claim-051/055 formulas under random integer GL_3xGL_3 actions and on symmetric/zero-row/additive Phi (verify_koszul_slice_radical_naturality.py)",
-   "result": "Omega_6 scales by (det A det B)^3 and Omega_18 by (det A det B)^7 exactly on 4 samples; both vanish on the three degenerate families (3 samples each). PASS (claim-056 VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-radical-hessian-20261222",
-   "method": "Exact polynomial arithmetic in the 10 generic coefficients of a ternary cubic: G defined by sum G_IJ/(m_I m_J) X^I Y^J=-F(X x Y), h from Hessian determinant; check G c=0, G h=0 identically; generating identity vs actual Gram matrix, transpose identity, witness independence on exact integer examples (verify_koszul_slice_radical_hessian.py)",
-   "result": "All PASS; second radical direction is the Hessian of the degree-6 cubic F (claim-057 PROVEN_INFORMAL)",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-radical-hessian-bridge-20261222",
-   "method": "Exact rational arithmetic on 10 integer Phi: c18 from radical_degree18_coefficients.json (570 terms), c6 and Hessian coefficients h; check c18 - h/24 = beta*c6 componentwise and Omega_18 = Omega_hessian/24 + beta*Omega_6 (verify_koszul_slice_radical_hessian_bridge.py)",
-   "result": "All PASS; universal constant 1/24, beta samples -57192, 30189/4, -160736/3, -31813, 265103/12, -25932, 5880, 449858/3, -624, -547543/4 (claim-058 VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-radical-beta-20261222",
-   "method": "Enumerate 93 balanced (row/col weight (4,4,4)) bracket pairs, orbits under S3xS3+transpose with bracket signs; exact rational checks on 15 integer Phi of syzygy O0+O1=3*O5, beta=O0/3+O2/6-O3/12-O5/6, and c18-h/24=beta*c (verify_koszul_slice_radical_beta.py)",
-   "result": "All PASS; beta(Phi) identified as explicit degree-12 balanced bracket invariant (claim-059 VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-radical-beta-covariance-20261223",
-   "method": "Exact rational checks of beta(act(A,B,Phi))=(det A det B)^4 beta(Phi) and transpose invariance on 6 integer (Phi,A,B); beta on zero-row/additive/symmetric Phi, 4 samples each (verify_koszul_slice_radical_beta_covariance.py)",
-   "result": "All PASS; beta is a GL relative invariant of weight det^4, vanishes on zero-row/additive Phi, generally nonzero on symmetric Phi where c6=0 (claim-060 VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-radical-determinant-form-20261223",
-   "method": "Exact checks of F(s x t)=det[phi_0(s),phi_0(t),phi_1(s),phi_1(t),phi_2(s),phi_2(t)] on 8 integer Phi; c=h=Omega=0 on symmetric/additive/zero-row Phi; zero-column support F=c X_{j0}^3 with c!=0 occurring; F/Hessian GL covariance on 6 integer (Phi,A,B,X) (verify_koszul_slice_radical_determinant_form.py)",
-   "result": "All PASS; determinant form proven informally, degenerate vanishing structural, covariance structural (claim-061 PROVEN_INFORMAL)",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-radical-apolar-pairing-20261223",
-   "method": "Exact rational checks of D~(t)=sum t^J D_J/m_J and Omega_P=sum p_J D_J (random P, F, H) on 6 integer Phi; D~'(t)=(det A)D~(B^T t), general-P pairing covariance Omega_{P(B^{-1}.)}=(det A)Omega_P, and Omega_6/Omega_h multipliers (det A det B)^3/^7 on 6 integer (Phi,A,B); c' not a scalar multiple of c (verify_koszul_slice_radical_apolar_pairing.py)",
-   "result": "All PASS; apolar pairing covariance proven informally, claim-056 multipliers structural (claim-062 PROVEN_INFORMAL)",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-radical-pairing-lemmas-20261223",
-   "method": "Exact checks: m_J*[t^J]wedge=D_J on 6 integer Phi all J; S(M)^T diag(m_J) S(adj(M)^T)=(det M)^3 diag(m_J) on 24 integer M incl. singular, plus S(B^{-1})^T diag(m_J) S(B^T)=diag(m_J) on 6 invertible B; H_{P(MX)}=(det M)^2 H_P(MX) on 18 random (P,M) incl. singular M (verify_koszul_slice_radical_pairing_lemmas.py)",
-   "result": "All PASS; claim-062 covariance decomposes into three division-free finite identities, Lean-ready (claim-063 PROVEN_INFORMAL)",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-residual8-classification-20261223",
-   "method": "Reran relayed verify_koszul_residual8_classification.py: 76 permutation types of coordinate (T,Y), mod-1009 witness ranks, fraction-free symbolic elimination over ZZ[x1..x18] for rank<=80 blocks, reversal involution and 6 flag positions asserted; compared all 76 output rows with residual8_classification.csv",
-   "result": "PASS in seconds; 57 LE8 types (4983 pairs, all S), 19 GE9_generic types (2073 pairs); table matches script output exactly (claim-064 PROVEN_INFORMAL, computer-assisted)",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-residual8-coordinate-S-20261223",
-   "method": "19 GE9 types x 84 coordinate S: p=2 Koszul ranks 3 directions + p=3 reversal dual, mod 1009 and mod 2003; exact rational ranks (sympy) at each type's argmin s",
-   "result": "1588/1596 drop to bound<=8 (both primes identical); min-over-s max rank 46..76 per type, exact-rational confirmed at argmins; 8 non-dropping combinations listed in claim-065 (VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-residual8-axis-perturbation-20261223",
-   "method": "19 GE9 types x 1588 dropping coordinate S x 18 single-entry chart-axis perturbations: p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_axis_perturbation.py)",
-   "result": "756/28584 axis directions restore rank>=81, all in (036,012) 720 + (012,048)/(048,036) 18 each; other 16 types max rank<=79 along every axis; locus contains all axes through 1480/1588 dropping coordinate points (claim-066, VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-residual8-two-entry-perturbation-20261223",
-   "method": "19 GE9 types x argmin dropping coordinate S x all 153 chart-entry pairs x ratios {1,-1,2}: p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_two_entry_perturbation.py)",
-   "result": "384/8721 configurations restore rank>=81, all in type (036,012) (384/459, 128 per ratio, max rank 88); other 18 types restore 0/459 each with census max rank <=77, so at the argmin point at least three chart entries must move (tested ratios) to escape the special-S locus (claim-067, VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-residual8-three-entry-perturbation-20261223",
-   "method": "19 GE9 types x argmin dropping coordinate S x all 816 chart-entry triples x value patterns (1,1,1),(1,-1,2): p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_three_entry_perturbation.py)",
-   "result": "1737/31008 configurations restore rank>=81: (036,012) 1569/1632, (012,048)/(048,036) 12 each, (013,013)/(013,015)/(037,013)/(037,015) 36 each; remaining 12 types restore 0/1632, census max rank <=80, so >=4 entries must move at tested patterns (claim-068, VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-direction0-kernel-proof-20261223",
-   "method": "Audited relayed hand proof (Im Theta=ker delta, dim ker=10m+dim ker(M:P_3^m->P_4^2), rank/gcd classification of 2xm linear matrix, skew-S genericity witness) and reran verify_koszul_direction0_kernel_proof.py exact rational checks (q/Theta ranks, block determinants 1/3/4/9, delta Theta=0, 9 kernel cases)",
-   "result": "PASS (after sympy .rank() API patch); kernel table 0/10/20/26/33/36/45 by (m,c,D); (m,a,b) counterexample 33 vs 36 at (3,1,1) (claim-069/070 PROVEN_INFORMAL)",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-residual8-four-entry-perturbation-20261223",
-   "method": "12 remaining GE9 types (claim-068 non-restoring) x argmin dropping coordinate S x all 3060 chart-entry quadruples x value patterns (1,1,1,1),(1,-1,2,-2): p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_four_entry_perturbation.py, 3-process pool)",
-   "result": "180/73440 configurations restore rank>=81: (015,048)/(048,037) 84 each (max 83), (015,046) 8, (013,048)/(048,013) 2 each; remaining 7 types restore 0/6120, census max rank <=80, so >=5 entries must move at tested patterns (claim-071, VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-residual8-five-entry-perturbation-20261223",
-   "method": "7 remaining GE9 types (claim-071 non-restoring) x argmin dropping coordinate S x all 8568 chart-entry quintuples x value patterns (1,1,1,1,1),(1,-1,2,-2,3): p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_five_entry_perturbation.py, 3-process pool)",
-   "result": "636/119952 configurations restore rank>=81: (048,048) 588 (max 83), (015,015)/(037,037) 16 each (max 81), (015,018)/(037,046) 8 each (max 81); remaining 2 types (037,048)/(048,015) restore 0/17136, census max rank 80, so >=6 entries must move at tested patterns (claim-072, VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-beta-flag-proofs-20261223",
-   "method": "Audited relayed proofs (beta uniqueness via orbit sums + one shear + Pluecker straightening identity 24c18=h+2Bc; flag corollary hand proof via block decomposition 45+26+10=81 and non-opposite block bounds with output-row relations); reran verify_koszul_slice_radical_beta_certificate.py exact rational certificate",
-   "result": "Certificate PASS, row-reduced forms match proof text; claim-073/074 PROVEN_INFORMAL",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-residual8-six-entry-perturbation-20261223",
-   "method": "2 remaining GE9 types (claim-072 non-restoring) x argmin dropping coordinate S x all 18564 chart-entry sextuples x value patterns (1,1,1,1,1,1),(1,-1,2,-2,3,-3): p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_six_entry_perturbation.py, 3-process pool; first run lost to a runtime restart, rerun sharded with checkpoints, then final script rerun)",
-   "result": "688/74256 configurations restore rank>=81: (037,048) and (048,015) 344/37128 each, max 82, identical pattern split 166/178; entry-count threshold exactly 6 at tested patterns, perturbation ladder closed (claim-075, VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-residual8-six-entry-structure-20261224",
-   "method": "Recompute claim-075 census (2 types x 18564 sextuples x 2 patterns, SVD+gap, mod-1009 recheck) and tabulate row/column count profiles of restoring configurations (verify_koszul_residual8_six_entry_structure.py, 2-process pool; first serial run timed out at 600s on second type and a restart lost one rerun, final script PASS)",
-   "result": "344 restoring per type, all with row counts (2,2,2)/(3,2,1) and 5-6 columns used (224 all-six-columns, 120 one doubled/one empty); all 58 rank-82 use each column once; 178 distinct sextuples (166 both patterns, 12 alternating only); baseline spread sextuples 5490/18564 (claim-076, VERIFIED_COMPUTATIONAL)",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-residual8-six-entry-random-values-20261224",
-   "method": "Fix each of 18564 six-entry supports at argmin S for type (037,048) (dual type identical, checked) and evaluate 4 seeded random nonzero value vectors in -9..9 (74256 configurations, SVD+gap, rank>=80 mod-1009 recheck); recompute claim-075 two-pattern restoring support set in same script (verify_koszul_residual8_six_entry_random_values.py, 3-shard checkpoints after a runtime restart lost the first run; aggregate PASS)",
-   "result": "Non-spread supports 0/52296 restoring; spread 710/21960 (590 rank81, 120 rank82); random restoring support set = 178 elements, exactly the claim-075 pattern-restoring set (claim-077, VERIFIED_COMPUTATIONAL). Identical vanishing on non-spread supports not proved.",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-residual8-column-pair-families-20261224",
-   "method": "Recompute >>123 support case split; seeded random evaluation (20 trials/family, mod-1009 ranks) of 15 column-pair, 6 single-column and 3 zero-row linear families at argmin S; constant-kernel dimensions by float SVD for all pairs; degree<=1 polynomial kernel dimensions for pair (0,1) directions 0,3,4 by dense SVD of the 10920x1170 coefficient system (verify_koszul_residual8_column_pair_families.py, PASS)",
-   "result": "Non-spread 13074 = 10545 (<=4 cols) + 1629 (zero row) + 900 ((4,1,1)); column-pair generic max rank <=79, zero-row <=78, single untouched column 81 (cols 1-4) / 80 (col 0) / 79 (col 5); constant kernel dims [0,12,10,6,6,10]; degree<=1 kernel dims 10/90/78 in directions 0/3/4 for pair (0,1) (claim-078, VERIFIED_COMPUTATIONAL). Identical vanishing not proved.",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-beta-cube-20261224",
-   "method": "Audited relayed proof that beta=-(lambda^2/12) I_6(kernel cube) (invariant-ring 1-dimensionality + diagonal normalisation; independent four-epsilon contraction + single Pluecker relation proof); reran exact integer certificate",
-   "result": "Certificate PASS (93 pairs, 6^4 contractions, 72 translates); claim-079 PROVEN_INFORMAL",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-residual8-column-pair-certificate-20261224",
-   "method": "Exact polynomial right-kernel extraction for 15 column-pair families x 6 Koszul directions at argmin S: sparse coefficient system for M(x)v(x)=0 solved by signed union-find (1-2 term +-1 equations) plus exact rational elimination on remaining equations; degree <=1 except direction 4 degree <=3; greedy selection of 10 pointwise-independent vectors at a seeded integer point (mod 1009), each verified coefficient-wise in exact rational arithmetic (verify_koszul_residual8_column_pair_certificate.py, PASS, 52s)",
-   "result": "All 15 families certified rank <=80 in all 6 directions at every parameter point (claim-080, PROVEN_INFORMAL); exact degree<=1 kernel dims [10,156,130,90,78-83,130-182], pointwise spans [10,12,10,16,11-16,10-14]. Zero-row and (4,1,1) supports remain uncertified.",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-residual8-411-certificate-20261224",
-   "method": "Exact polynomial right-kernel extraction for 108 coarse (4,1,1) families (heavy row arbitrary + 2 singleton entries, 8 parameters) x 6 Koszul directions at argmin S, reusing claim-080 machinery (signed union-find + exact rational elimination); degrees [1,1,3,1,2,3]; greedy selection of 10 pointwise-independent vectors at seeded integer points with retry on unlucky points (mod 1009), each verified coefficient-wise (verify_koszul_residual8_411_certificate.py, PASS)",
-   "result": "All 108 families certified rank <=80 in all 6 directions at every parameter point (claim-081, PROVEN_INFORMAL); 900 (4,1,1) supports certified, 11445/13074 non-spread with claim-080. Zero-row 1629 remain uncertified.",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-projection-frame-20261224",
-   "method": "Audited relayed note: simplex projection decomposition (known), one-sided frame-restricted exception lower bounds, I_6(X,R,S) square formula and opposite-flag criterion I_6(I,N,N')=tr(NN')^2, first-direction rho_A>80 iff I_6!=0",
-   "result": "claim-082/083 PROVEN_INFORMAL",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-laderman-vs-simplex-20261224",
-   "method": "Audited relayed anatomy of Laderman as 4 fused 2x2 subcubes vs simplex 25; reran exact integer certificate including overlap finite proof",
-   "result": "Certificate PASS; claim-084 PROVEN_INFORMAL",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-residual8-zero-row-certificate-20261224",
-   "method": "Exact polynomial right-kernel extraction for 3 zero-row families (one killed row zero, 2x6 block arbitrary, 12 parameters) x 6 Koszul directions at argmin S, reusing claim-080 machinery (signed union-find + exact rational elimination); degree-span table measured first (direction 5, zero rows 0/1: spans 0,2,2,8,13 at D=0..4), degrees [0,0,3,1,0,4] for zero rows 0,1 and [0,0,2,0,0,3] for zero row 5; greedy selection of 10 pointwise-independent vectors at seeded integer points (mod 1009), each verified coefficient-wise (verify_koszul_residual8_zero_row_certificate.py, PASS)",
-   "result": "All 3 families certified rank <=80 in all 6 directions at every parameter point (claim-085, PROVEN_INFORMAL); 1629 zero-row supports certified. With claim-080/081 all 13074 non-spread supports at the argmin point have bound <=8 for all values on the support.",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-subcube-configurations-20261224",
-   "method": "Audited relayed note on periodic subcube placements, continuous plane version, DFT non-vanishing; reran exhaustive 4/5-set enumeration",
-   "result": "54 four-families, 0 five-families; claim-086 PROVEN_INFORMAL",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-residual8-178-classification-20261224",
-   "method": "Reran claim-076 census on the 5490 spread supports only (non-spread certified by claims 080/081/085) x two value patterns at argmin point; classified supports by column-pattern multiset up to row permutations (verify_koszul_residual8_178_classification.py)",
-   "result": "178 restoring supports in 4 of 6 bipartite types (38/90, 76/360, 16/1080, 48/2160); two (3,2,1)/5-column types (1800 supports) have none; claim-087 VERIFIED_COMPUTATIONAL",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-residual8-absent1800-masks-20261224",
-   "method": "Verified 180-mask partition of claim-087 absent 1800 supports combinatorially; measured generic max Koszul rank per mask at argmin point, 8 seeded random integer assignments per mask, batched float SVD (verify_koszul_residual8_absent1800_masks.py)",
-   "result": "Partition exact (180x10, disjoint); 164 masks generic max 75-80, 16 masks reach 81 (u in {1,2}, d=5 or a=2,d in {3,4}); mask family too coarse there, split needed; claim-088 VERIFIED_COMPUTATIONAL",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-residual8-absent1800-partial-allocation-20261224",
-   "method": "Reproduced claim-088 bad-mask identification (same seed); split each of 16 bad masks into 81 partial-allocation subfamilies (fix k singleton columns b-only/c-only), generic max Koszul rank at 3 seeded random integer points each, batched float SVD (verify_koszul_residual8_absent1800_partial_allocation.py)",
-   "result": "81-reaching subfamilies k=0..4: 16/16, 112/128, 208/384, 96/512, 0/256; all 160 absent supports in bad masks have an agreeing k=2 (8-param) subfamily measured <=80, only 64/160 at k=1; claim-089 VERIFIED_COMPUTATIONAL",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-residual8-absent1800-min-cover-20261224",
-   "method": "Reproduced claim-088/089 seeded measurements (same seeds/order); exact combinatorics: k=1/k=2 coverage by type and mask class, support counts per k=2 subfamily, exact minimum set cover per bad mask by exhaustive subset search (verify_koszul_residual8_absent1800_min_cover.py)",
-   "result": "Bad masks = u in {1,2}, (a=2) xor (d=5); k=1 covered 40/96 type (3,1), 24/64 type (2,1), all in d=5 masks (64/80), none in a=2 masks (0/80); minimum cover of 160 supports by <=80 k=2 subfamilies is 80 (4 per d=5 mask, 6 per a=2 mask), estimated certificate families 164+80=244; claim-090 VERIFIED_COMPUTATIONAL",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-residual8-absent1800-degree-strata-20261224",
-   "method": "Reproduced claim-088/089 seeded measurements; exact per-mask k=1 coverage; exact polynomial-kernel bases degree 0..4 for 30 stratified families (16 bad-mask first cover states, 8 remaining cover states for one mask per class, 6 good-mask u representatives), pointwise span mod 1009 max over 3 seeded points (verify_koszul_residual8_absent1800_degree_strata.py)",
-   "result": "d=5 k=1 coverage not uniform: 9/10 per mask when b in {0,1}, 7/10 when b=2 (type (3,1) 5/6 everywhere); all 24 sampled k=2 cover families span 10 by degree <=4 in all directions; good u=0 representative direction 2 span 9 at degree 4 (degree >=5), u=1,2 degree 4, u=3,4,5 degree 2 in direction 2; claim-091 VERIFIED_COMPUTATIONAL",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-residual8-absent1800-u0-direction2-20261224",
-   "method": "Exact polynomial-kernel basis degree 4, direction 2, for all 30 good u=0 masks, pointwise span mod 1009 max over 5 seeded points; representative (0,1,0,1) progression degrees 0..4; direct degree-5 kernel run stopped after about 4.5 minutes without finishing (verify_koszul_residual8_absent1800_u0_direction2.py)",
-   "result": "16/30 u=0 masks reach span >=10 at degree 4, 14 short; a=2 layer (10) all reach (span 14 with d=5), a!=2 d=5 (4) all span 9, a!=2 d!=5 split 6/10; all b=2 masks short, plus exactly 4 named b!=2 masks; representative progression 5,5,7,8,9; claim-092 VERIFIED_COMPUTATIONAL",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-residual8-absent1800-u0-direction2-degree5-20261225",
-   "method": "Exact polynomial-kernel basis degree 5, direction 2, for the 14 u=0 families short at degree 4 (claim-092), via component decomposition of the union-find-reduced system (max component <=46 variables, exact Fraction RREF per component); pointwise span mod 1009 max over 5 seeded points; degree-4 representative validation (verify_koszul_residual8_absent1800_u0_direction2_degree5.py)",
-   "result": "All 14 reach span >=10 at degree 5 (6 reach 11, 8 reach 10); u=0 direction 2 covered by degree <=5; about 17s per family versus direct run stopped at about 4.5 minutes; claim-093 VERIFIED_COMPUTATIONAL",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-laderman-center-corners-20261225",
-   "method": "Audited relayed centre/corners local-improvement exclusion; reran exact mod-1009 Koszul-type certificate over all J subsets up to size 3",
-   "result": "216/220 excluded at |J|=3, remaining 4 block triples; claim-094 PROVEN_INFORMAL",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-laderman-candidate-a-probe-20261225",
-   "method": "Random-projection ranks of claim-094 certificate matrix (exact mod 1009), unprojected Koszul flattening ranks p=1..7, LM search for 13-term decomposition of candidate A (random/drop-one/merge-pair starts, R=14 control)",
-   "result": "K rank capped at 25 in 720 trials (generic controls 26/27); Koszul best bound 12; no 13-term decomposition found, best residual 1.0; claim-095 VERIFIED_COMPUTATIONAL",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-laderman-candidate-a-kernel-20261225",
-   "method": "Exact mod-1009 kernel dimensions of claim-094 certificate matrix over claim-095 seeded sample design; common-kernel test by stacking 10 sampled matrices per candidate/direction; Koszul ratio/ceiling/deficit arithmetic",
-   "result": "Kernel dim exactly 2 in 602/720, >=3 in 118, never <2; common kernel dim 0 in all 12 candidate/direction stacks; Koszul ceilings 11/12/12/12/12/12/11; claim-096 VERIFIED_COMPUTATIONAL",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-laderman-candidate-a-kernel-span-20261225",
-   "method": "Exact mod-1009 kernel bases of claim-094 certificate matrix: per-group kernel-dim>=3 split under claim-095 small-integer design, uniform mod-1009 control, cumulative span and pairwise intersections of dimension-2 kernels, annihilator of the span",
-   "result": "ge3 split A:16/13/12 B:9/4/6 C:13/11/9 D:12/4/9; uniform control dim exactly 2 in 717/720, 3 in 3/720; dimension-2 kernels span a fixed 18-dim coordinate subspace W in all 12 groups (+2 per kernel, cap at 9th sample, pairwise intersections 0); claim-097 VERIFIED_COMPUTATIONAL",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-pentachoron-rank-sum-20261225",
-   "method": "Audited relayed rank-sum/pentachoron note; reran rearrangement certificate",
-   "result": "claim-098 PROVEN_INFORMAL",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-16cell-projection-20261225",
-   "method": "Audited relayed 16-cell/600-cell note; reran integer projection certificate",
-   "result": "claim-099 PROVEN_INFORMAL (geometry only)",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-forbidden-coords-rank-sum-scope-20261225",
-   "method": "Exact set arithmetic on claim-097 forbidden sets vs dedicated-term supports; fresh mod-1009 sample 12 groups x 30 projections checking dim-2 kernels vanish on forbidden coordinates; cyclic rearrangement check M3->I27 on three sides; profile enumeration; dihedral angle",
-   "result": "Forbidden sets are 2x2 rectangles minus pivot (0 for directions 0,1; 3 for direction 2) and equal dedicated-term support unions in the column factor in all 12 groups; 359/359 sampled dim-2 kernels vanish there; rank-sum >=27 all three sides, 25-term bound fixed-side only, minimal r=22 profiles (17,5,0)/(18,3,1)/(19,1,2); claim-100 VERIFIED_COMPUTATIONAL",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-global-sieve-20261225",
-   "method": "Audited relayed global sieve note; reran span_sieve exact mod-1009 code",
-   "result": "claim-101 PROVEN_INFORMAL; full column rank examples, 6 coordinate 5-planes excluded per direction",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-laderman-forced14-20261225",
-   "method": "Audited relayed forced-term proof; reran exact verify_forced14 code",
-   "result": "claim-102 PROVEN_INFORMAL; candidates A-D rank 14, all 220 covered",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-split-defect-20261225",
-   "method": "Audited relayed split-defect note; reran rational certificate",
-   "result": "claim-103 PROVEN_INFORMAL; defects 0/0/1/4",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-sandwich22-20261225",
-   "method": "Audited relayed sandwich22 note; reran certificate with sympy QQ patch",
-   "result": "claim-104 PROVEN_INFORMAL; PASS 792 retained sets",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-retention-frontier-k8-20261225",
-   "method": "Projected Koszul rank census for keep-8/keep-6 retained sets (orbits, mod 1009) + 60-projection stability + Laderman global-sieve control",
-   "result": "claim-105 VERIFIED_COMPUTATIONAL; 309/495 closed by one projection, 186 in 10 orbits rank 79-84; sieve control tight 253/36",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-defect-one-20261225",
-   "method": "Audited relayed defect-one hand proof; reran boundary local-example certificate",
-   "result": "claim-106 PROVEN_INFORMAL; (16,3,2) and (18,2,2) excluded",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-defect-two-20261225",
-   "method": "Audited relayed defect-two hand proof; reran exact certificate",
-   "result": "claim-107 PROVEN_INFORMAL; (16,2,3) excluded, boundary 16/16",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-defect-three-20261225",
-   "method": "Audited relayed defect-three hand proof; reran exact certificate",
-   "result": "claim-108 PROVEN_INFORMAL; delta3 f<=4, (16,1,4) restricted not excluded",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-type-frontier-r21-20261225",
-   "method": "Enumerated all 253 per-direction types at r=21 against exclusion rules of claims 103/104/106/107/108",
-   "result": "claim-109 VERIFIED_COMPUTATIONAL; m=5 leaves (16,1,4),(16,0,5); m>=6 untouched by one-direction rules",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-type-coupling-r21-20261225",
-   "method": "Enumerated 4913 ordered type triples (m<=7/direction) as 27-cell integer tables under claims 103/104/106/107/108 coupling constraints via scipy milp",
-   "result": "claim-110 VERIFIED_COMPUTATIONAL; infeasible exactly delta0 (15,6,0) plus m=5 direction (186/4913); m=(5,5,5) all survive type counting",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-112-20261225",
-   "method": "Audited relayed (1,1,2) exclusion; reran Z3 certificate and without-square control",
-   "result": "claim-111 PROVEN_INFORMAL; unsat 848 vars/20087 constraints, control sat",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-f4-20261225",
-   "method": "Audited relayed normal-form II/III hand proofs; reran boundary/finite certificates",
-   "result": "claim-112 PROVEN_INFORMAL; (16,1,4) excluded",
-   "status": "PROVEN_INFORMAL"
-  },
-  {
-   "id": "exp-m5-frontier-20261225",
-   "method": "Reran one-direction type frontier and three-direction 27-cell coupling (scipy milp) with claim-112 exclusion of (16,1,4)",
-   "result": "claim-114 VERIFIED_COMPUTATIONAL; m=5 only (16,0,5), coupling infeasible exactly 90/4096 delta0+m5 triples",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-type-coupling-r22-20261226",
-   "method": "r=22 analogue of claim-110/114 three-direction 27-cell coupling (scipy milp, m<=7, delta=0/1 diagonal constraints)",
-   "result": "claim-117 VERIFIED_COMPUTATIONAL; infeasible exactly 396/13824 (delta=0 type (17,5,0) plus m<=4 type); all 216 m=(5,5,5) tables feasible",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-type-coupling-r22-full-20261226",
-   "method": "r=22 three-direction coupling over all 264 open types (no m cap): counting necessity, explicit token construction for <=1 special direction, scipy milp for >=2 special directions",
-   "result": "claim-118 VERIFIED_COMPUTATIONAL; infeasible exactly 4716/18399744 (delta=0 type (17,5,0) plus m<=4 type); cap removal adds nothing beyond claim-117",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-type-coupling-r21-full-20261226",
-   "method": "r=21 three-direction coupling over all 232 open types after claim-119 (no m cap): counting necessity, explicit token construction for <=1 special direction, scipy milp for >=2 special directions",
-   "result": "claim-120 VERIFIED_COMPUTATIONAL; infeasible exactly 15/12487168, the (15,4,2) large-f corner only; m=(6,6,6) all 343 tables feasible",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-layer-r21-20261226",
-   "method": "Arithmetic audit of claim-120 counts and m=6 tail rank sums (verify_m6_layer_r21.py)",
-   "result": "claim-121 VERIFIED_COMPUTATIONAL; 207936 = exactly-one-special at fixed position; m=6 tau=17 for all f<=5, 18 for f=6, claim-119 stops at equality",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-type-frontier-m6ends-20261226",
-   "method": "Reran verify_8336_m6.py (PASS, Z3 4.8.12) and enumerated r=21 type frontier/coupling after claim-122 (verify_type_frontier_r21_m6ends.py)",
-   "result": "claim-123 VERIFIED_COMPUTATIONAL; 228 open types, infeasible 15/11852352, m=(6,6,6) residual 27 feasible",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-type-frontier-m6f3-20261226",
-   "method": "Enumerated r=21 type frontier/coupling after claims 124/125; reran verify_8336_m6_f3.py and verify_8336_m6_f2.py (both PASS)",
-   "result": "claim-126 VERIFIED_COMPUTATIONAL; 227 open types, infeasible 15/11697083, m=(6,6,6) residual 8 feasible",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f2-pair-coincidence-20261226",
-   "method": "Exact SymPy check of claim-125 sec.5 (5,5) local example supports/kernels, support-pattern enumeration, >>198 arithmetic; reran verify_8336_m6_f2.py PASS",
-   "result": "claim-127 VERIFIED_COMPUTATIONAL; T={1,2}, U={3,4} disjoint, pair coincidence not forced",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f2-55-u-bound-20261226",
-   "method": "Support-pattern re-enumeration (66 ordered pairs) and bound arithmetic per (t,w,h) type; verify_m6_f2_55_u_bound.py",
-   "result": "claim-131 VERIFIED_COMPUTATIONAL; types 6/24/24/12, u=12-fixed 36/66, u=13-possible 30/66",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f2-55-eq9-20261226",
-   "method": "Exhaustive F_5 check of the eq.(9) alternative classification; verify_m6_f2_55_eq9.py",
-   "result": "claim-132 PROVEN_INFORMAL; right dichotomy 5400 instances, left classification 6625 instances, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f2-55-eq9-consequences-20261226",
-   "method": "F_5 check of B_* elimination identity (all Phi_1,c; random F_i,G_j) and (R-ii) rank-1 combination samples; verify_m6_f2_55_eq9_consequences.py",
-   "result": "claim-133 PROVEN_INFORMAL; B_* identity 9375 instances, rank-1 combination 400 samples, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f2-55-eq9-kernel-dichotomy-20261226",
-   "method": "Exhaustive F_5 check of the restriction equation and Phi=0 evaluation, plus rank-1 combination samples; verify_m6_f2_55_eq9_kernel_dichotomy.py",
-   "result": "claim-134 PROVEN_INFORMAL; restriction equation 1536 instances, Phi=0 evaluation 96 instances, rank-1 combination 400 samples, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f2-55-eq9-h4-dichotomy-20261227",
-   "method": "Exhaustive F_5 check of the H_4 restriction equation, Phi=0 nonvanishing, and rank-1/kernel=P classification; verify_m6_f2_55_eq9_h4_dichotomy.py",
-   "result": "claim-135 PROVEN_INFORMAL; restriction equation 184320 instances, Phi=0 384 instances, rank-1/kernel 25 instances, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f2-55-row-sharing-obstacle-20261227",
-   "method": "Exhaustive F_5 check of support-pair census and quadratic obstacle coefficient classification; verify_m6_f2_55_row_sharing_obstacle.py",
-   "result": "claim-136 PROVEN_INFORMAL; support census 66, quadratic obstacle 276480 instances (1920 identically zero), PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f2-55-block-collapse-20261227",
-   "method": "Exhaustive F_5 check of claim-136 identically-zero recount, (L) row-block collapse and (R-i) column-block collapse; verify_m6_f2_55_block_collapse.py",
-   "result": "claim-137 PROVEN_INFORMAL; identically zero 1920/276480, row collapse 15000 pairs, column collapse 78125 instances, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f2-55-kernel-g-support-20261227",
-   "method": "Exhaustive F_5 check of projection-kernel identification and g-support column equivalences in collapsed abstract model; verify_m6_f2_55_kernel_g_support.py",
-   "result": "claim-138 PROVEN_INFORMAL; kernel 372000 instances (K v0: 72000, zero: 300000), column equivalences 15600+37440, three support types nonempty abstractly, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f2-55-kernel-g-independence-20261227",
-   "method": "F_5 check of six abstract models (ker pi nonzero/zero x g pure A/pure B/mixed) against claim-137/138 premises; verify_m6_f2_55_kernel_g_independence.py",
-   "result": "claim-139 PROVEN_INFORMAL; all 6 combinations realised abstractly, g(v0)=1 only for ker nonzero with pure A/mixed, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f2-55-special-ri-simultaneous-20261227",
-   "method": "F_5 check of nine abstract models ((L) special form + (R-i): 3 v_0 states x g pure A/pure B/mixed) and recount of thread >>219 support census; verify_m6_f2_55_special_ri_simultaneous.py",
-   "result": "claim-140 PROVEN_INFORMAL; all 9 combinations realised abstractly, support census 945 pairs matches >>219, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f2-55-remaining-types-transfer-20261227",
-   "method": "Support census enumeration, F_p q-normalisation check, (15,5,1) table consistency; verify_m6_f2_55_remaining_types_transfer.py; claim-141 verify_8336_next.py rerun PASS",
-   "result": "claim-142 PARTIALLY_PROVEN; census 66 total / 30 remaining, q normalisable iff p!=0, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f2-55-relation-support-20261227",
-   "method": "F_5 abstract linear algebra: pair-proportional dim-3 example, relation support patterns (A)/(B)/(C) realised abstractly, r=22 two-family (m,S,delta) table; verify_m6_f2_55_relation_support.py",
-   "result": "claim-143 PARTIALLY_PROVEN; relation dim <=1, families S=27+f / 27+2f, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f2-55-relation-patterns-20261227",
-   "method": "Support-pattern census 15-2=13 (A1/B8/C4), abstract quotient realisation, r=22 defect formula check; verify_m6_f2_55_relation_patterns.py",
-   "result": "claim-144 PARTIALLY_PROVEN; 13 patterns, (D) not excluded, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f2-55-h56-alignment-20261227",
-   "method": "Support counts 13/11, 14^2=196, delta=0/1 type table, F5 plane-functional alignment census; verify_m6_f2_55_h56_alignment.py",
-   "result": "claim-145 PARTIALLY_PROVEN; alignment necessary for H5/H6 vanishing, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f1-y1-classification-20261227",
-   "method": "(R_B,k) solution census, beta-support census against 2+2+1 d-groups, A2 partitions, F5 common-line plane check; verify_m6_f1_y1_classification.py",
-   "result": "claim-146 PARTIALLY_PROVEN; (R_B,k)=(2,1) or (3,0), k=0 only A1 all-groups, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f1-y1-kprime-equation-20261227",
-   "method": "Rational abstract A1 linear algebra: form-space dimensions 1/1/0/3/1, membership (*) iff three scalar equations (**) on 300 random trials, invariance under xi_i -> xi_i + t d_i; verify_m6_f1_y1_kprime_equation.py",
-   "result": "claim-147 PARTIALLY_PROVEN; k=0 vacuous, k'=0 explicit 3 equations, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f1-y1-kprime-row-independence-20261228",
-   "method": "Rational abstract A1 linear algebra: disjoint row supports over 13 coordinates, zero-row criterion over all 2^5 beta supports x beta_6 x alpha_6 cases (320), rank 3 on 200 random trials when >=2 groups touched; verify_m6_f1_y1_kprime_row_independence.py",
-   "result": "claim-148 PARTIALLY_PROVEN; (**) rank exactly 3, coupling must come from CAB side, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f1-y1-xi-pair-relation-20261228",
-   "method": "Rational abstract A1 linear algebra: (**) + pair-nonvanishing + xi_6!=0 satisfiable in 240 cases (24 beta supports touching >=2 groups x beta_6 x alpha_6 position); rank-2 realisation of nonzero pairs with prescribed image plane, 300 trials; invertible realisation of xi_6, 100 trials; verify_m6_f1_y1_xi_pair_relation.py",
-   "result": "claim-149 PARTIALLY_PROVEN; per-term relation is only pair-nonvanishing, coupling must be cross-term, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f1-y1-coordinate-forcing-20261228",
-   "method": "Rational abstract A1 linear algebra: forced-zero set vs closed form in 192 cases (24 beta supports touching >=2 groups x beta_6 x alpha_6 generic/parallel, forced-count distribution 0:114, 1:46, 2:32), generic point of V with every non-forced coordinate nonzero in each case; verify_m6_f1_y1_coordinate_forcing.py",
-   "result": "claim-150 PARTIALLY_PROVEN; R_B=3 no forced coordinate, R_B=2 at most 2 with exact location, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f1-y1-forced-alignment-20261228",
-   "method": "Rational abstract A1 linear algebra: deduplication of claim-150's 192 parameter cases to 120 distinct coefficient patterns with forced-count distribution 0:84, 1:28, 2:8 and partner-coordinate check; alignment equivalence x_g=0 iff C_s e_g' parallel z_1 on 600 random rational rank-2 C_s with kernel K e_h including aligned cases; verify_m6_f1_y1_forced_alignment.py",
-   "result": "claim-151 PARTIALLY_PROVEN; forced-zero coordinate is exactly the alignment C_s e_C || z_1, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f1-y1-a2-kprime-split-20261228",
-   "method": "Rational abstract A2 linear algebra: support/direction enumeration for partitions 2+2+1, 2+1+1+1, 1+1+1+1+1 with span-criterion forced c_s and counts 24:10/6/8, 25:13/3/9, 26:16/0/10, sixth-direction adjunction with c_6 never forced; 226 random rational A2 configurations checking (*) iff split system and (c_s,eta_s) isomorphism; 352 random rank-2 C_s checking c_s=0 iff C_s(E)=K z_1; verify_m6_f1_y1_a2_kprime_split.py",
-   "result": "claim-152 PARTIALLY_PROVEN; A2 (*) splits 2+1, forced c_s classified, alignment C_s(E)=K z_1, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-m6-f1-y1-a2-sixth-patterns-20261228",
-   "method": "Rational abstract A2 linear algebra: all 452 patterns (direction partitions 2+2+1, 2+1+1+1, 1+1+1+1+1 x beta supports touching >=2 directions x sixth-term states absent/parallel-to-a-singular-direction/new-direction), span-criterion forced c_s checked against claim-152 classification, c_6 never forced, distributions 120:84/28/8, 150:117/24/9, 182:152/20/10, two-forced only with sixth absent; eta equation all-nonzero solutions on random rational data; verify_m6_f1_y1_a2_sixth_patterns.py",
-   "result": "claim-153 PARTIALLY_PROVEN; A2 forcing patterns with sixth term total 452 (353/72/27), forced term has eta_s!=0, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-r22-1750-pairs-20261228",
-   "method": "Exact symbolic SymPy: quadrics Q,R and four base points rank 2; normal forms II/III 20 symbolic inclusions + 5 determinants each, rational sample CAB 25/25 each; quartic coefficient minor (k-1)/k. Compatibility patch Matrix.hat() -> explicit skew matrix. verify_r22_1750_pairs.py",
-   "result": "claim-154 PROVEN_INFORMAL; (H) extension forces rank A3=2, K3 subset K1+K4, local solutions exactly II/III, one-row test sharp (span 5), PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-r22-1750-bilateral-20261228",
-   "method": "F_307 nonvanishing certificate for two integer specialisations of II/III: rational local CAB 25/25, transverse off-axis intersections [5,3,3,3,3,1], axis dimensions [3,3,3], 26 one-dimensional kernels, 153 pairwise coprime quadratics, six-point lines through axis 1 (II) / 0 (III), other lines max 4; lifted to characteristic 0 in doc. verify_r22_1750_bilateral.py",
-   "result": "claim-155 PROVEN_INFORMAL; generic II/III not extendable by 17 terms, exceptional proper closed subset remains, necessary condition 16-e<=L+M, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-r22-1750-exception-margin-20261228",
-   "method": "F_307 candidate re-enumeration for the two claim-155 specialisations: 26 candidates each, allowed-line (not through [0:0:1]) maximum 3, all >=4-point lines through [0:0:1] (II: 6 and 4 points; III: 4 points); exception-route arithmetic (e-9)+(L-3)+(M-1)>=3, 10 minimal routes. verify_r22_1750_exception_margin.py",
-   "result": "claim-156 PROVEN_INFORMAL; generic (e,L,M)=(9,3,1), margin 7>4, exception needs total growth >=3, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-r22-1750-k-sweep-20261228",
-   "method": "Exact symbolic elimination over Q(k,T): product of candidate quadratics (degree 36), triple-root sieve via resultants/discriminants (degree 73 II / 82 III), finite-field nonvanishing certificates for higher-degree factors, exceptional k multiplicity and line checks. verify_r22_1750_k_sweep.py",
-   "result": "claim-157 PROVEN_INFORMAL; both fixed families excluded for all k != 0,1, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-r22-1750-common-point-draw-20261228",
-   "method": "Drawn coefficients (seed 9570124979999142321), rational local CAB 25/25, candidate enumeration 12 ordinary + 1 common + 8 singles, degree-24 gcd checks. verify_r22_1750_common_point_draw.py",
-   "result": "claim-158 PROVEN_INFORMAL; drawn example and relative open subset of common-point branch not extendable, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-r22-1750-endpoints-branch-dim-20261228",
-   "method": "Exact rational checks: diagonal determinants vanish at k=0,1 and rho=0; claim-158 counting table arithmetic (21 candidate points, totals 15/14/13); F=G=H=I=0 and Jacobian det d(H,I,F)/d(q,w,k)=-66009128960/156839 at drawn point. verify_r22_1750_endpoints_branch_dim.py",
-   "result": "claim-159 PROVEN_INFORMAL; endpoints outside normal-form domain, counting table and (e,L,M) correspondence clarified, common-point branch 8-dimensional and not the exceptional set, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-r22-1750-branch-codim-offset-20261228",
-   "method": "Exact symbolic: generic coefficients, Q,W from H=I=0, k rational formula from claim-158, F=G=H=I=0 identically; counting offset arithmetic. verify_r22_1750_branch_codim_offset.py",
-   "result": "claim-160 PROVEN_INFORMAL; branch codim 1 in 9-dim parameter space, anti-correlation cap 3, growth condition inapplicable at kernel-3 point, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-r22-1750-common-point-fibre-20261228",
-   "method": "Exact rational elimination for ordinary-point products; discriminant/resultant nonvanishing by finite-field reduction; AC collinearity mod 229/227. Two datasets (drawn base and c=2 variant). verify_r22_1750_common_point_fibre.py (S.prod modulus compatibility patch).",
-   "result": "claim-161 PROVEN_INFORMAL; Mixed 48 simple roots coprime to Y both datasets, Pure discriminant degree 542/546, maximum collinear 3, PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-r22-1750-regular-strata-20261228",
-   "method": "Regular: exact symbolic identities (J, first-row diagonalisation, second-row determinants k*(b*k-1), -k*(d*k-1), witness, common tangent), hand dimension count. Strata: mod-101 kernel dimensions, intersection transversality and Bezout bounds for 9 representative families, lifted to characteristic 0. verify_r22_1750_regular.py, verify_r22_1750_strata.py.",
-   "result": "claims 164-165 PROVEN_INFORMAL; regular PASS; strata bounds (15,15)/(15,15)/(14,13)/(15,15)/(14,15)/(11,12)/(13,14)/(12,13)/(15,15), PASS",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-r22-1750-jzero-collision-20261228",
-   "method": "Jzero: five left directions simultaneously, type patterns tttxy/ttttx/tttty/ttttt encoded as boolean/cardinality constraints over 25 right-candidate slots, Z3 via ctypes libz3 (verify_r22_1750_jzero.py). Collision: hand proof via projection killing any three points on H/I (at least 4 effective right factors remain), symbolic SymPy checks of projection vanishing, determinants, pole coincidences, endpoint tangencies (verify_r22_1750_collision.py).",
-   "result": "claims 166-167 PROVEN_INFORMAL; jzero tttxy/ttttx/tttty/ttttt all unsat PASS; collision PASS; common-point chart closed, cell and r=22 not excluded",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-r22-1750-normal-form-ii-20261228",
-   "method": "Hand proof: e3 exclusion both sides, one-position-killing projection on r=[1:Q:w] (Q=l/h) forcing >=7 effective terms, line kernel-dimension count [F=0]+[G=0]+[H=0], Q=-1 case, F/G identically zero spanning-dimension count (<=3, <=4 with D=0 kernel). Symbolic SymPy checks of inverse columns, O-column determinant, elimination-column independence, line formulas (verify_r22_1750_normal_form_ii.py).",
-   "result": "claim-168 PROVEN_INFORMAL; script PASS (cross matrices printed); normal form II excluded in full, remaining (H) part is normal form III outside common-point chart; cell and r=22 not excluded",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-claim-169",
-   "description": "Symbolic SymPy checks for claim-169: F-G=alpha*H+beta*I identity, r*=[XY:XZ:YZ] on H and I, F(r*)=-XYZ*Phi with Phi k-coefficient Y(bX+nZ)(dX+hZ), relations nZ-mY=X(a-b) and lY-hZ=-X(c-d), chart-coordinate equivalence Phi=0 iff k=(1+Q)(s+t)-Q (verify_r22_1750_chart_complement.py).",
-   "result": "claim-169 PROVEN_INFORMAL; script PASS; chart complement decomposed into H proportional I / one of X,Y,Z zero / Y+Z or bX+nZ or dX+hZ zero / Phi!=0; no new exclusion",
-   "status": "VERIFIED_COMPUTATIONAL"
-  },
-  {
-   "id": "exp-claim-170",
-   "description": "Finite-field certificate over F_61 for claim-170 (X=0 boundary stratum of normal form III): transverse off-axis pair intersections [5,3,3,3,3,0], 24 distinct candidates, axis kernel dims 3, off-axis kernel dim 1, 136 pairwise coprime residual quadratics, max collinear 4 (verify_r22_1750_boundary_x.py).",
-   "result": "claim-170 PROVEN_INFORMAL; script PASS; generic point of X=0 stratum nonextendable, proper closed subset remains",
-   "date": "2026-12-29"
-  },
-  {
-   "id": "exp-claim-171",
-   "description": "Symbolic certificate for claim-171 (normal form III, H proportional to I): factorisation of F-G under proportionality, conic parametrisation, ordinary-intersection and collision quadratics (verify_r22_1750_hi_proportional.py).",
-   "result": "claim-171 PROVEN_INFORMAL; script PASS; H proportional to I part of normal form III nonextendable",
-   "date": "2026-12-29"
-  },
-  {
-   "id": "exp-claim-172",
-   "description": "Symbolic certificate for claim-172 (normal form III, H,I non-proportional): projected determinants H 1/(k*m*n), I -1/(h*k*l), elimination-column independence, mixed condition J, pole coincidence and tangency conditions (verify_r22_1750_hi_nonproportional.py).",
-   "result": "claim-172 PROVEN_INFORMAL; script PASS; with claims 168+171 the whole family (H) is nonextendable, necessity of (H) unproved",
-   "date": "2026-12-29"
-  },
-  {
-   "id": "exp-claim-173",
-   "description": "Certificate for claim-173 (local solutions outside (H)): 5-parameter family local equations, residual row-direction restriction (9 points off the line, ranks 7/10/17), and Z3 count of coincidence types excluding (H) and transpose (26 orbits, 3715 labelled assignments, complement UNSAT) (verify_r22_1750_beyond_coincidence.py; Z3 via z3-solver or libz3).",
-   "result": "claim-173 PROVEN_INFORMAL; script PASS; (H)-outside local solutions exist with >=5-dim freedom, extendability undecided",
-   "date": "2026-12-29"
-  },
-  {
-   "id": "exp-claim-174",
-   "description": "Certificate for claim-174 (primal residual candidates, claim-173 family): exact gcd of two maximal minors of F(l) is constant 4, four universal rational candidate points with all minors identically zero; numeric member (1,2,3,4,5) candidate recovery from degree-29 elimination polynomial, 33 points in chart l2=1, span dimension 17 numerically (verify_r22_1750_beyond_coincidence_primal.py; SymPy+NumPy).",
-   "result": "claim-174 PROVEN_INFORMAL (exact parts) + numeric observation; script PASS; primal candidates finite for generic parameters, dual pairing undecided",
-   "date": "2026-12-29"
-  },
-  {
-   "id": "exp-claim-175",
-   "description": "Certificate for claim-175 (universal primal candidates, claim-173 family; H,I nonsingular): coefficient ideal of the ten maximal minors of F(l) in parameters, Groebner bases in charts l2=1 (three generators g1,g2,g3) and l2=0 (monomial basis), exactly 8 universal points (4 rational + 2 quadratic + [1:0:0],[0:1:0]) each killing all minors identically; det H=-mn(a-b)/4, det I=-ell*h*(c-d)/4 (verify_r22_1750_universal_candidates.py; SymPy).",
-   "result": "claim-175 PROVEN_INFORMAL; script PASS; universal candidates exactly 8, no I=0 gap between claims 171/172, dual pairing undecided",
-   "date": "2026-12-29"
-  },
-  {
-   "id": "exp-claim-176",
-   "description": "Certificate for claim-176 (kernels at universal primal candidates, claim-173 family): exhibited kernel bases and complementary minors of F(l) at the 8 universal points; finite 6 points kernel dim 1 (4 rank-1 generators D0 w^T incl. quadratic pair, 2 rank-2 generators with minors (p-v)/(8(u-1)) and -(p+3r+2v)/(2(3q+2u+1))), infinity 2 points kernel dim 3 with explicit rank-1 members (verify_r22_1750_universal_kernels.py; SymPy).",
-   "result": "claim-176 PROVEN_INFORMAL; script PASS; rank-1 A possible at 6 of 8 universal points, excluded at [-1:0:1] and [1/2:3/2:1] for generic parameters, dual pairing undecided",
-   "date": "2026-12-29"
-  },
-  {
-   "id": "exp-claim-177",
-   "description": "Certificate for claim-177 (explicit type-23 family containing claim-173 five-parameter family): 5-parameter family PASS, capacity counts 330 -> 30 after two rank tests, representative and whole family PASS (verify_r22_1750_nine_point_family.py).",
-   "result": "claim-177 PROVEN_INFORMAL; script PASS; concrete family nonextendable, same type arbitrary realisations and other 25 types open",
-   "date": "2026-12-29"
-  },
-  {
-   "id": "exp-claim-178",
-   "description": "Certificate for claim-178 (type 23 branch H0 and transpose): local PASS cases, coincident slice ranks 3, outside (3,3) local PASS (verify_r22_1750_type23_branch.py).",
-   "result": "claim-178 PROVEN_INFORMAL; script PASS; branch (H0)/transpose nonextendable, type 23 whole open",
-   "date": "2026-12-29"
-  },
-  {
-   "id": "exp-claim-179",
-   "description": "Certificate for claim-179 (type 23 conics): local 25 PASS, right/left candidate groups, single-hits table (16 needed, at most 12 fit), symbolic chart PASS (verify_r22_1750_type23_conics.py; three SymPy compatibility patches disclosed in doc).",
-   "result": "claim-179 PROVEN_INFORMAL; script PASS; section 7.1 example nonextendable, A0,B0-invertible branch nonextendable on nonempty Zariski open set, special closed set open",
-   "date": "2026-12-29"
-  },
-  {
-   "id": "exp-claim-180",
-   "description": "Certificate for claim-180 (type 23 special coefficients): 18 values and two extra degeneracies PASS, per-case excluded table (verify_r22_1750_type23_special.py).",
-   "result": "claim-180 PROVEN_INFORMAL; script PASS; 18 m-line values and both-side/tangent examples nonextendable, each in a nonextendable open set; 18 is not all exceptions",
-   "date": "2026-12-29"
-  },
-  {
-   "id": "exp-claim-181",
-   "description": "Certificate for claim-181 (type 23 equal conics): symbolic chart PASS, original False/True both PASS, span right,left 17 17, pairing rank 17 (verify_r22_1750_type23_equal.py; three SymPy compatibility patches disclosed in doc).",
-   "result": "claim-181 PROVEN_INFORMAL; script PASS; example P admits 17+17 bases but no dual pairing, open set around Q in equal-conics space nonextendable",
-   "date": "2026-12-29"
-  },
-  {
-   "id": "exp-claim-182",
-   "description": "Certificate for claim-182 (type 23, H-zero subfamily S): symbolic chart PASS, pair capacity 14 x3, distinct PASS, common pole PASS (verify_r22_1750_type23_h_zero_subfamily.py; two SymPy compatibility patches disclosed in doc).",
-   "result": "claim-182 PROVEN_INFORMAL; script PASS; coincident case all of S nonextendable (hand proof), non-coincident open set around D nonextendable with section 6 exceptions",
-   "date": "2026-12-29"
-  },
-  {
-   "id": "exp-claim-183",
-   "description": "Certificate for claim-183 (type 23, H identically zero, whole equal-conics region): symbolic chart PASS, H=0 universal identities PASS, two rational examples with rank-3 residual output (verify_r22_1750_type23_h_zero_full.py).",
-   "result": "claim-183 PROVEN_INFORMAL; script PASS; H identically zero nonextendable everywhere in the region, closing claim-182 non-coincident exceptions",
-   "date": "2026-12-29"
-  },
-  {
-   "id": "exp-claim-184",
-   "description": "Certificate for claim-184 (type 23, equal conics, H not identically zero): symbolic chart, two-input identities and rank-four exceptional equations PASS, all 18 special examples PASS (verify_r22_1750_type23_h_nonzero.py; two SymPy compatibility patches disclosed in doc).",
-   "result": "claim-184 PROVEN_INFORMAL; script PASS; off-conic adoption necessary everywhere, outside E4 (8 of 9 coefficients, 6 of 7 normalised) nonextendable, 18 special examples excluded",
-   "date": "2026-12-29"
-  },
-  {
-   "id": "exp-claim-185",
-   "description": "Certificate for claim-185 (type 23, joint orthogonality for two off-conic terms): ALL PASS, at k=3 single orthogonality 16 and common 12 (verify_r22_1750_type23_joint.py).",
-   "result": "claim-185 PROVEN_INFORMAL; script PASS; at least 2 off-conic terms necessary, rank 5 forces at least 3, two-term rank-4 set at most 5 of 9 coefficients, one-parameter family excluded for all k (common orthogonality at most 14 < 15)",
-   "date": "2026-12-29"
-  }
- ]
+  "experiments": [
+    {
+      "id": "exp-als",
+      "method": "alternating least squares, rank 22",
+      "result": "unstable, residuals 1e5-1e9",
+      "status": "failed approach, retained to avoid repetition"
+    },
+    {
+      "id": "exp-lm",
+      "method": "full-parameter Levenberg-Marquardt (594 params)",
+      "result": "perturbed Laderman recovery residual 1.4e-5 (pipeline valid); rank-22 random best 2.216; Laderman-minus-one residual 1.0, no improvement",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-symmetry",
+      "method": "structured/symmetry-ansatz initialisations, seed 20261217",
+      "result": "no rank-22 decomposition; none beat drop-one residual 1.0",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-ivanov-replay",
+      "method": "clean clone + lake exe cache get + scripts/check.sh + axiom audit",
+      "result": "PASS, 3345 jobs, 1942 declarations standard axioms only",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-coord-layers-20261218",
+      "method": "enumerate all C(9,2)=36 and C(9,3)=84 coordinate sets, one-step scheme value over 6 probe lines (verify_coord_layers.py)",
+      "result": "dim2 all 13 (18 same row/col, 18 diagonal-type); dim3: 6 permutation-diagonal at 10, 78 others at 12 (incl. 6 full row/col)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-koszul-layers-20261219",
+      "method": "Koszul flattening rank (mod 1000003 and 999983, agreeing) for all C(9,2)+C(9,3) coordinate killed sets, projections phi_sum/phi_diff (verify_koszul_layers.py); positive control no-kill rank 90",
+      "result": "combined with one-step scheme: dim2 30 sets L>=13, 6 sets L>=14; dim3 all 84 sets L>=12 (72 at 12, 12 at 13)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-orbit-propagation-20261219",
+      "method": "S3xS3 orbit decomposition of dim-2/3 coordinate sets + claim-019 combined bound per orbit (verify_orbit_propagation.py)",
+      "result": "dim2 orbits 9/9/18, maxima 13/13/14; dim3 orbits 3/3/6/18/18/36, maxima 12/12/13/13/13/12",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-adapted-koszul-20261219",
+      "method": "seeded search over phi vanishing on S (annihilator-basis integer combos), Koszul rank mod 1000003, dim-2/3 representatives (verify_adapted_koszul.py); positive control S=0 phi_sum rank 90",
+      "result": "dim2 ranks line78/secant84/tangent87/skew90/diag90/nilpotent87; dim3 full-row60/2x2-block72/perm-diag81/skew90",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-kronecker14-20261219",
+      "method": "all 14 Kronecker orbits of dim-2 S as block-form representatives, S-adapted Koszul rank mod 1000003, seeded search (verify_adapted_koszul.py)",
+      "result": "regular 90/87/90/87/90, secant 84, Jordan 87, (1,0)/(0,1) 87, (2,0)/(0,2)/(1,1) 90, line row/col 78; uniform dim2 L>=14 with line types >=15 known-theorem",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-canonical-koszul-dim3-20261219",
+      "method": "canonical V=A/S Koszul rank mod 1000003 for all 84 dim-3 coordinate sets + transpose, seeded random/structured families, sparse counterexample hunt (verify_canonical_koszul_dim3.py)",
+      "result": "coordinate 90x3/105x3/114x36/117x18/120x18/126x6 (low=6 line types); max(rank,rank^T) 105x6/114x36/120x36/126x6; random 135, common kernel/image/two-rows 126, sparse hunt min 123; no non-line rank<=110 found",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-canonical-koszul-pair-strata-20261219",
+      "method": "canonical Koszul rank mod 1000003 on fixed-pair strata S=span(pair,X), X in {-1,0,1}^7 quotient lattice sign-identified (1093 each: line/secant/tangent pair), plus seeded random X (verify_canonical_koszul_dim3.py); proposed in thread 8336 post 39, independently recomputed",
+      "result": "line pair 105x1 (line completion)/114x16/120x140/123x936; secant 114x2/117x6/120x6/126x179/129x900; tangent 114x1/117x3/120x3/126x160/129x926; generic ranks 123/129/129 vs 135 general; no non-line rank<=110",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-dim3-uniform-20261219",
+      "method": "hand proof (degeneration via rank-2 row functional + det M_phi cubic dichotomy) with example checks in verify_dim3_uniform.py: det formulae, one degeneration S->S0, rank-2 phi over F7 for companion example",
+      "result": "uniform dim3 L(S)>=12 for every S (line orbit >=15 known-theorem, otherwise canonical Koszul rank>=114); example canon ranks row-line105/diag126/toeplitz126/L114, degeneration 135>=123, companion F7 rank-2 phi count 48",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-canonical-koszul-dim4-20261219",
+      "method": "canonical V=A/S Koszul rank mod 1000003 for all 126 dim-4 coordinate sets + transpose, seeded random/structured families, sparse hunt (verify_canonical_koszul_dim4.py)",
+      "result": "coordinate 57x45/66x45/69x36 (57 exactly full-row/col-plus-one and 2x2 blocks); random 90, upper-triangular min 66, common-kernel 72, sparse min 72; uniform dim4 L>=10 proved 2026-12-20 by torus degeneration (claim-024 PROVEN_INFORMAL); script extended with line representatives 57/60 and pivot examples, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-canonical-koszul-dim56-20261220",
+      "method": "canonical V=A/S Koszul rank mod 1000003 for all dim-5 (126) and dim-6 (84) coordinate sets + transpose (verify_canonical_koszul_dim56.py); proposed in thread 8336 post 51, independently recomputed",
+      "result": "dim5 max(rank,rank^T) 24x9/27x45/30x72 (single 21x18/24x27/27x27/30x54); dim6 max 6x36/9x48 (single 3x3/6x54/9x27); uniform L>=8 (dim5) and L>=6 (dim6) by torus degeneration (claim-025 PROVEN_INFORMAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-canonical-koszul-dim78-20261220",
+      "method": "canonical V=A/S Koszul rank mod 1000003, p=1 both sides for all 36 dim-7 coordinate sets and p=0 both sides for all 9 dim-8 coordinate sets, seeded random samples (verify_canonical_koszul_dim78.py); proposed in thread 8336 post 53, independently recomputed",
+      "result": "dim7 each side 3x9/6x27, max 6 for all 36 (B-side 3 iff complement same row, C-side 3 iff same column, 18 both 6); dim8 both ranks 3 for all 9; random max-rank 9 both dims; uniform L>=6 (dim7) and L>=3 (dim8) by torus degeneration (claim-026 PROVEN_INFORMAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-canonical-koszul-allp-20261220",
+      "method": "canonical V=A/S Koszul rank mod 1000003, all p=0..8-dimS, both orientations, all coordinate S dims1-8 (verify_canonical_koszul_allp.py)",
+      "result": "best bounds dim1 13/dim2 13/dim3 11/dim4 10/dim5 8/dim6 6/dim7 6/dim8 3; no p improves capacity table; minimizers dim5 compl subgrid 9, dim6 compl L-tromino 36, dim4 p1 S subgrid 9; p2 controls match claim-023..026",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-tight-tangent-cone-20261220",
+      "method": "float SVD Koszul ranks p=0..5 both orientations at type-A minimizer; induced ker->coker maps for 20 random orbit directions and 200 random deformation directions, fixed pivot gauge (verify_tight_tangent_cone.py); tangent-space obstruction from thread 8336 post 61, independently recomputed",
+      "result": "strong ranks 6,33,69,69,33,6 vs caps 7,35,70,70,35,7; weak 3,18,45,54,30,6; orbit induced max singular value 1.1e-5; random directions 200/200 violate margin-1 second-order condition at p=2,3,5 (min 2nd singular values 2.78/3.11/2.30)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-tangent-cone-slice-20261220",
+      "method": "analytic Phi_p tensors on Hom(S,S^perp)xHom(T,T^perp) tangent coordinates at type-A minimizer; exact rational PSD check of Q_3-4(I-P_orbit); seeded multi-start L-BFGS (analytic gradients) for sigma_1/sigma_2 extrema on 30-dim transverse slice and pure S/T subspaces (verify_tangent_cone_slice.py); slice optimisation from thread 8336 post 63 independently recomputed",
+      "result": "Q_3 kernel = 6-dim orbit tangent, next eigenvalue 4 (x8), Q_3-4(I-P_orbit) PSD exact; slice max sigma_1(Phi_3)=sqrt3 attained at |v_S|=1/sqrt3,|v_T|=sqrt(2/3), min sigma_2=0.5007; pure S max sigma_1=1, pure T sqrt2; weak/strong p=5 induced singular values agree",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-tangent-cone-proof-20261220",
+      "method": "exact rational nullspace/eigenspace of half-integer Q_3 at type-A minimizer (sympy) + 300 seeded random pure S/T directions sigma_1 sanity check (verify_tangent_cone_proof.py); proof from thread 8336 post 65 independently recomputed",
+      "result": "ker Q_3 dim6, eigenvalue-4 eigenspace dim8 purely T-directional; random pure S max sigma_1 0.9712<=1, pure T 1.1650<=sqrt3; with hand pure bounds sigma_1<=a+sqrt3 b this proves tangent cone = orbit tangent and local orbit exhaustion (claim-033 PROVEN_INFORMAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-three-factor-capacity-20261220",
+      "method": "Koszul bound (all orientations/p, mod 1000003) for coordinate U at fixed type-A (S,T) and 60 seeded random general dim-3 U; flattening-bound census over coordinate triples (6 S-types x 84 T x 84 U); torus weight distinctness check (verify_three_factor_capacity.py); aligned triple from thread 8336 post 67 independently recomputed",
+      "result": "Coordinate-U distributions match post 67 exactly (dim3 {3:1,4:15,5:39,6:19,7:10}, unique minimizer aligned U); random U bound 7 always; coordinate flattening bound >=3 always, so L3(3,3,3)=3 exactly (claim-034 PROVEN_INFORMAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-three-factor-pivot-shapes-20261221",
+      "method": "full coordinate census 84^3 flattening bounds with factor-shape conditioning; minimum-weight pivot triples of aligned and 60 seeded random integer subspace triples over random torus weights (verify_three_factor_pivot_shapes.py); census from thread 8336 post 69 independently recomputed",
+      "result": "Distribution {3:1620,4:17658,5:107784,6:465642} matches post 69; minimizers all straight/L (216/1296/108), perm factor bound>=5, stair>=4; aligned triple pivot bound 3 at 500/500 weights, random triples best pivot bound 6 in 60/60 (claim-035 PROVEN_INFORMAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-pivot-shape-patterns-20261221",
+      "method": "full coordinate census 84^3 grouped by (#permutation,#stair) factor shapes; bound-4 shape multisets; additive-weight smallest-three sampling (20,000 weights) and random-basis pivot sampling (40,000 cases) (verify_pivot_shape_patterns.py); post 71 strengthenings independently recomputed",
+      "result": "Pattern minima 3,4,4,5/5,5,6/6,6/6; >=2 perm factors all bound 6 (8640), stair x3 {5:2160,6:44496}, union >=1 perm {5:21384,6:96768}; smallest three cells always straight/L; 109 perm/stair pivots each certify dependency among three smallest cells (claim-036 PROVEN_INFORMAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-generic-chamber-pivots-20261221",
+      "method": "gap-pattern feasibility by explicit integer gap examples (gaps 1..6); pivot-triple flattening bound for 25 patterns x 216 orderings of (p,q,r); full 84^3 census bound-4 shape multisets; 20,000 random weights (verify_generic_chamber_pivots.py); post 73 independently recomputed",
+      "result": "25/27 patterns feasible (all-row/all-col infeasible); bound depends only on pattern: 10 patterns 3, 6 patterns 4, 9 patterns 6, never 5; distinct generic pivot triples 3024 {3:1620,4:648,6:756}, bound-3 = all minimisers; generic (S,T,U) residual flattening bound 6 (corrected, claim-038) (claim-037 PROVEN_INFORMAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-hitting-koszul-20261221",
+      "method": "cover sizes of 126 Pluecker coordinates over 756 bound-6 / 1404 bound>=4 generic pivot triples; exact hitting branch-and-bound; Koszul ranks mod 1000003 for seeded generic (all 84 minors nonzero), skew-symmetric, mixed and aligned-minimiser triples (verify_hitting_koszul.py); post 75 independently recomputed",
+      "result": "Line coordinates hit 90/162, L coordinates 6/12; residual <=5 needs >=9 vanishings, <=3 needs >=12, both sharp. Generic Koszul ranks maximal 6,36,90,90,36,6 (residual >=9); skew plane 6/6 lines + 30/36 L vanish but (generic,skew,skew) Koszul maximal and (skew,skew,skew) p=2 rank 84, still residual >=9 (claim-038 PROVEN_INFORMAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-koszul-families-20261221",
+      "method": "Koszul bound (all 3 directions, p=1..4, mod 1000003) for seeded representatives of 15 structured 3-plane families in patterns (X,X,X)/(generic,X,X)/(generic,generic,X), plus 300 seeded coordinate triples (verify_koszul_families.py)",
+      "result": "One special factor never below bound 9; two special factors reach 8 only for strict-upper and fixed-image-line; commutative subalgebras (diag/circulant/poly-nilpotent, identical tables) bound 9/6 for two/three factors; skew XXX still 9 (84); coordinate triples always <=8, flattening 6 mostly Koszul 7 (158/226) (claim-039 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-koszul-mixed-pairs-20261221",
+      "method": "Koszul bound for (generic,X,Y) over all 225 ordered pairs of the 15 structured 3-plane families of claim-039, recomputed on a second draw of representatives, plus cyclic-orientation and alignment probes (verify_koszul_mixed_pairs.py, mod 1000003)",
+      "result": "Bound 8 in exactly 9/225 pairs, 216 give bound 9, identical on second draw; fixed-image-line in middle slot does most of the work; cyclic rotations of (generic,fixed-image-line,skew) give 8, reversals 9; misaligned strict-upper pairs give 9 (claim-040 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-koszul-direction-profile-20261221",
+      "method": "Direction-by-direction p=2 Koszul ranks for single special factor in each slot, (generic,fixed-image-line,Y) and reverse over 16 families, maxima over 16x16 family pairs and 84x84 coordinate pairs (S,U) with fixed middle, decomposable-contraction slice ranks (verify_koszul_direction_profile.py, mod 1000003, two draws)",
+      "result": "Fixed-image-line alone pre-drops two Koszul directions to 78, bottleneck is wedge over cyclically preceding factor; middle slot leaves only direction 0 for Y to drop, reverse bottlenecks on wedge over Y; pre-drop <=78 partner-independent in censuses; decomposable slices rank <=3 (claim-041 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-koszul-78-decomposition-20261221",
+      "method": "k-multidegree decomposition of direction-1 p=2 Koszul map with fixed-image-line middle factor, mixed-component piece dimensions and overlaps, extreme-sector kernels, arbitrary-partner ranks, abstract S=0 piece intersection (verify_koszul_78_decomposition.py, mod 1000003)",
+      "result": "Image dims 6+33+33+6=78, kernel 12; extreme sectors kernel 3+3 structurally; mixed pieces 27 and 9 overlap exactly 3 each side (naive count 84); abstract S=0 pieces disjoint, overlap created by M_3/S; arbitrary partners ranks [90,78,78] (claim-042 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-koszul-78-overlap-family-20261221",
+      "method": "Explicit overlap family Phi(s) (s in S, beta=s^T) in mixed k-multidegree components; representative identity A(alpha(s))-Phi(s)=-delta_{m,q}s checked on random s; sector normalisation and Phi-injectivity witness; abstract piece dimensions (verify_koszul_78_overlap_family.py, mod 1000003)",
+      "result": "Identity exact; witness dim A=27, B=9, A+B=33, Phi rank 3, Koszul ranks [90,78,78]; hand proof gives rank <=78 in two directions for all partners (claim-043 PROVEN_INFORMAL)",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-koszul-direction0-criterion-20261221",
+      "method": "Direction-0 p=2 rank vs m(Y)=dim(Y cap R), R=rows1,2-supported matrices, fixed-image-line middle factor: 16 families + full Koszul bound, 84 coordinate Y, random S/Y with imposed m (verify_koszul_direction0_criterion.py, mod 1000003)",
+      "result": "Rank 90/80/70 for m=0/1/2 non-concentrated, bound 8 iff m>=1 for families; concentrated m=2 one row 64, m=3 in R 57; S genericity essential (claim-044 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-koszul-direction0-kernel-types-20261221",
+      "method": "Theta injectivity, Omega-slice dimension for nonzero u in K^6, kernel dimension for random U=ker rho of each type (m,a,b) (verify_koszul_direction0_kernel_types.py, mod 1000003); eta-wedge and hyperplane-support tests for slice structure; adjugate/det candidate check",
+      "result": "Theta rank 45/45; slice dimension 10 for all tested u; kernel f(m,a,b): m1=10, m2=20/26, m3=33/36/45, m4=50/52/55, m5=70, m6=90; slice is neither eta^Lambda^2 V nor Lambda^3(hyperplane); det/adjugate family fails (claim-045 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-koszul-slice-canonical-20261221",
+      "method": "Slice basis {Omega: Omega (x) u in Im(Theta)} / Im(Theta (+) Theta) for coordinate+random u, generic S draws; row/column span intersections; wedge-pairing isotropy; slice dimensions over 16 families (verify_koszul_slice_canonical.py, mod 1000003)",
+      "result": "Slice u-independent, one canonical 10-dim W, W (x) K^6 in Im(Theta (+) Theta); W in each row span (19), row-span intersection 17, column spans meet W in 9, W not isotropic; diag/circulant slice dims u-dependent 11/7 and 7/11 (claim-046 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-koszul-slice-dual-20261222",
+      "method": "W and transposed-index W^T by all-components slice condition; wedge pairing Lambda^3 V x Lambda^3 V -> Lambda^6 V; annihilator comparison over generic S draws and 16 named families (verify_koszul_slice_dual.py, mod 1000003)",
+      "result": "W^T subset W^perp always; equality W^perp = W^T (dim 10) iff Theta rank 45 in tested families; generic pairing on W rank 8, radical W cap W^T dim 2; skew W = W^T Lagrangian; rank-drop cases strict (claim-047 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-koszul-slice-dual-proof-20261222",
+      "method": "Proof-step verification with explicit lifts (solve Theta/Theta^T systems mod 1000003) plus inclusion check for arbitrary/degenerate Phi not arising from any S (verify_koszul_slice_dual_proof.py)",
+      "result": "(1), (2), (*) Omega ^ B_ij = Omega' ^ alpha_ij entrywise and summed identities 3 Omega'/3 Omega all hold; inclusion W^T subset W^perp for arbitrary Phi (claim-048 PROVEN_INFORMAL, proof from thread 8336 >>86)",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-koszul-slice-explicit-20261222",
+      "method": "Explicit D_J/E_I families with alpha/B lift verification for arbitrary/degenerate Phi, rank/span/pairing/Gram checks generic + S-origin (verify_koszul_slice_explicit.py, mod 1000003)",
+      "result": "D_J in W, E_I in W^T for arbitrary Phi; generically rank 10 both, W=span{D_J}, W^T=span{E_I}, Gram_D rank 8 radical dim 2 (claim-049 PROVEN_INFORMAL, construction from thread 8336 >>88)",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-koszul-slice-radical-pfaffian-20261222",
+      "method": "Pfaffian-minor radical vectors Omega_a from Gram matrices G_D/G_E, identity check on random skew G, generic+degenerate Phi, degree<=1 polynomial ansatz exact rank (verify_koszul_slice_radical_pfaffian.py, mod 1000003)",
+      "result": "G c^(a)=(-1)^a Pf(G) e_a identically; generically Pf=0, rank 8, span{Omega_a}=2-dim radical W cap W^T both sides agree; Pf=0 for degenerate Phi too; no degree<=1 polynomial formula (claim-050 PROVEN_INFORMAL, formula from thread 8336 >>90)",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-koszul-slice-radical-degree6-20261222",
+      "method": "SL(V)-invariant degree-6 bracket ansatz for radical coefficients c_J (840 unknowns, sampled G c=0 mod 1000003, numpy modular rank), explicit +-1 formula extraction and fresh/degenerate verification (verify_koszul_slice_radical_degree6.py)",
+      "result": "ansatz rank 839 (nullity 1); c_J = (-1)^|J| sum over row-assignments of J of bracket(complement transversal) gives G c=0, Omega nonzero in radical, Omega_D=-Omega_E; no natural formula degree<=5 (FFT + constant exclusion); second radical direction not degree-6 natural (claim-051 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-koszul-slice-radical-degree12-20261222",
+      "method": "Degree-12 bracket-pair ansatz for radical coefficients c_J with transpose parity eps=+-1 and S3xS3 character equivariance (signed-orbit reduction 35700 -> 922-1096 unknowns), equations Omega_D=eps Omega_E sampled at 80 generic Phi mod 1000003, nullspace evaluation at 3 fresh Phi (verify_koszul_slice_radical_degree12.py)",
+      "result": "All 4 character sectors x both parities: ranks 643-791, nullities 278-305, fresh Omega values lie in claim-051 canonical degree-6 line only (rank<=1, adjoining degree-6 Omega no increase); nonzero only in (0,0,-1),(1,1,-1),(1,1,+1). No character-sector degree-12 formula for second radical direction (claim-052 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-radical-degree6-proof-20261222",
+      "method": "Line-by-line check of relayed hand proof of Omega_D=-Omega_E and G c=0 (cofactor identity + permutation decomposition; D_J wedge E_L=0 via generating-curve relation), plus exact rational checks (verify_koszul_slice_radical_proof.py)",
+      "result": "Proof valid in characteristic 0; script PASS on 15 exact examples including degenerate inputs; witness 8x8 principal minor 5308416; rank G<=8 for all Phi, =8 generically (claim-053 PROVEN_INFORMAL)",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-radical-degree18-20261222",
+      "method": "Balanced-weight degree-18 bracket ansatz (7741 unknowns, 193-248 signed orbits per character/parity sector), equations sampled at 60 generic Phi mod 1000003, fresh-Phi evaluation with Omega_D=eps*Omega_E asserted (verify_koszul_slice_radical_degree18.py)",
+      "result": "Sector (1,1,-1): rank 78, nullity 170, fresh Omega rank 2 = full radical; other sectors rank <=1. Degree 18 minimal GL-natural for second direction (claims 051/052). PASS (claim-054 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-radical-degree18-explicit-20261222",
+      "method": "Greedy sparsification of claim-054 sampled solution basis (syzygy vectors + sideways moves), rational lift of coefficients, exact rational verification on 8 integer Phi (verify_koszul_slice_radical_degree18_explicit.py, radical_degree18_coefficients.json)",
+      "result": "19 nonzero orbits of 248, coefficients in {+-1/3,2/3,+-1,-2}, 570/7741 expanded vars; Omega_D=-Omega_E exactly and independent of degree-6 line on all 8 samples. PASS (claim-055 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-radical-naturality-20261222",
+      "method": "Exact rational evaluation of claim-051/055 formulas under random integer GL_3xGL_3 actions and on symmetric/zero-row/additive Phi (verify_koszul_slice_radical_naturality.py)",
+      "result": "Omega_6 scales by (det A det B)^3 and Omega_18 by (det A det B)^7 exactly on 4 samples; both vanish on the three degenerate families (3 samples each). PASS (claim-056 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-radical-hessian-20261222",
+      "method": "Exact polynomial arithmetic in the 10 generic coefficients of a ternary cubic: G defined by sum G_IJ/(m_I m_J) X^I Y^J=-F(X x Y), h from Hessian determinant; check G c=0, G h=0 identically; generating identity vs actual Gram matrix, transpose identity, witness independence on exact integer examples (verify_koszul_slice_radical_hessian.py)",
+      "result": "All PASS; second radical direction is the Hessian of the degree-6 cubic F (claim-057 PROVEN_INFORMAL)",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-radical-hessian-bridge-20261222",
+      "method": "Exact rational arithmetic on 10 integer Phi: c18 from radical_degree18_coefficients.json (570 terms), c6 and Hessian coefficients h; check c18 - h/24 = beta*c6 componentwise and Omega_18 = Omega_hessian/24 + beta*Omega_6 (verify_koszul_slice_radical_hessian_bridge.py)",
+      "result": "All PASS; universal constant 1/24, beta samples -57192, 30189/4, -160736/3, -31813, 265103/12, -25932, 5880, 449858/3, -624, -547543/4 (claim-058 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-radical-beta-20261222",
+      "method": "Enumerate 93 balanced (row/col weight (4,4,4)) bracket pairs, orbits under S3xS3+transpose with bracket signs; exact rational checks on 15 integer Phi of syzygy O0+O1=3*O5, beta=O0/3+O2/6-O3/12-O5/6, and c18-h/24=beta*c (verify_koszul_slice_radical_beta.py)",
+      "result": "All PASS; beta(Phi) identified as explicit degree-12 balanced bracket invariant (claim-059 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-radical-beta-covariance-20261223",
+      "method": "Exact rational checks of beta(act(A,B,Phi))=(det A det B)^4 beta(Phi) and transpose invariance on 6 integer (Phi,A,B); beta on zero-row/additive/symmetric Phi, 4 samples each (verify_koszul_slice_radical_beta_covariance.py)",
+      "result": "All PASS; beta is a GL relative invariant of weight det^4, vanishes on zero-row/additive Phi, generally nonzero on symmetric Phi where c6=0 (claim-060 VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-radical-determinant-form-20261223",
+      "method": "Exact checks of F(s x t)=det[phi_0(s),phi_0(t),phi_1(s),phi_1(t),phi_2(s),phi_2(t)] on 8 integer Phi; c=h=Omega=0 on symmetric/additive/zero-row Phi; zero-column support F=c X_{j0}^3 with c!=0 occurring; F/Hessian GL covariance on 6 integer (Phi,A,B,X) (verify_koszul_slice_radical_determinant_form.py)",
+      "result": "All PASS; determinant form proven informally, degenerate vanishing structural, covariance structural (claim-061 PROVEN_INFORMAL)",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-radical-apolar-pairing-20261223",
+      "method": "Exact rational checks of D~(t)=sum t^J D_J/m_J and Omega_P=sum p_J D_J (random P, F, H) on 6 integer Phi; D~'(t)=(det A)D~(B^T t), general-P pairing covariance Omega_{P(B^{-1}.)}=(det A)Omega_P, and Omega_6/Omega_h multipliers (det A det B)^3/^7 on 6 integer (Phi,A,B); c' not a scalar multiple of c (verify_koszul_slice_radical_apolar_pairing.py)",
+      "result": "All PASS; apolar pairing covariance proven informally, claim-056 multipliers structural (claim-062 PROVEN_INFORMAL)",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-radical-pairing-lemmas-20261223",
+      "method": "Exact checks: m_J*[t^J]wedge=D_J on 6 integer Phi all J; S(M)^T diag(m_J) S(adj(M)^T)=(det M)^3 diag(m_J) on 24 integer M incl. singular, plus S(B^{-1})^T diag(m_J) S(B^T)=diag(m_J) on 6 invertible B; H_{P(MX)}=(det M)^2 H_P(MX) on 18 random (P,M) incl. singular M (verify_koszul_slice_radical_pairing_lemmas.py)",
+      "result": "All PASS; claim-062 covariance decomposes into three division-free finite identities, Lean-ready (claim-063 PROVEN_INFORMAL)",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-residual8-classification-20261223",
+      "method": "Reran relayed verify_koszul_residual8_classification.py: 76 permutation types of coordinate (T,Y), mod-1009 witness ranks, fraction-free symbolic elimination over ZZ[x1..x18] for rank<=80 blocks, reversal involution and 6 flag positions asserted; compared all 76 output rows with residual8_classification.csv",
+      "result": "PASS in seconds; 57 LE8 types (4983 pairs, all S), 19 GE9_generic types (2073 pairs); table matches script output exactly (claim-064 PROVEN_INFORMAL, computer-assisted)",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-residual8-coordinate-S-20261223",
+      "method": "19 GE9 types x 84 coordinate S: p=2 Koszul ranks 3 directions + p=3 reversal dual, mod 1009 and mod 2003; exact rational ranks (sympy) at each type's argmin s",
+      "result": "1588/1596 drop to bound<=8 (both primes identical); min-over-s max rank 46..76 per type, exact-rational confirmed at argmins; 8 non-dropping combinations listed in claim-065 (VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-residual8-axis-perturbation-20261223",
+      "method": "19 GE9 types x 1588 dropping coordinate S x 18 single-entry chart-axis perturbations: p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_axis_perturbation.py)",
+      "result": "756/28584 axis directions restore rank>=81, all in (036,012) 720 + (012,048)/(048,036) 18 each; other 16 types max rank<=79 along every axis; locus contains all axes through 1480/1588 dropping coordinate points (claim-066, VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-residual8-two-entry-perturbation-20261223",
+      "method": "19 GE9 types x argmin dropping coordinate S x all 153 chart-entry pairs x ratios {1,-1,2}: p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_two_entry_perturbation.py)",
+      "result": "384/8721 configurations restore rank>=81, all in type (036,012) (384/459, 128 per ratio, max rank 88); other 18 types restore 0/459 each with census max rank <=77, so at the argmin point at least three chart entries must move (tested ratios) to escape the special-S locus (claim-067, VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-residual8-three-entry-perturbation-20261223",
+      "method": "19 GE9 types x argmin dropping coordinate S x all 816 chart-entry triples x value patterns (1,1,1),(1,-1,2): p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_three_entry_perturbation.py)",
+      "result": "1737/31008 configurations restore rank>=81: (036,012) 1569/1632, (012,048)/(048,036) 12 each, (013,013)/(013,015)/(037,013)/(037,015) 36 each; remaining 12 types restore 0/1632, census max rank <=80, so >=4 entries must move at tested patterns (claim-068, VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-direction0-kernel-proof-20261223",
+      "method": "Audited relayed hand proof (Im Theta=ker delta, dim ker=10m+dim ker(M:P_3^m->P_4^2), rank/gcd classification of 2xm linear matrix, skew-S genericity witness) and reran verify_koszul_direction0_kernel_proof.py exact rational checks (q/Theta ranks, block determinants 1/3/4/9, delta Theta=0, 9 kernel cases)",
+      "result": "PASS (after sympy .rank() API patch); kernel table 0/10/20/26/33/36/45 by (m,c,D); (m,a,b) counterexample 33 vs 36 at (3,1,1) (claim-069/070 PROVEN_INFORMAL)",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-residual8-four-entry-perturbation-20261223",
+      "method": "12 remaining GE9 types (claim-068 non-restoring) x argmin dropping coordinate S x all 3060 chart-entry quadruples x value patterns (1,1,1,1),(1,-1,2,-2): p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_four_entry_perturbation.py, 3-process pool)",
+      "result": "180/73440 configurations restore rank>=81: (015,048)/(048,037) 84 each (max 83), (015,046) 8, (013,048)/(048,013) 2 each; remaining 7 types restore 0/6120, census max rank <=80, so >=5 entries must move at tested patterns (claim-071, VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-residual8-five-entry-perturbation-20261223",
+      "method": "7 remaining GE9 types (claim-071 non-restoring) x argmin dropping coordinate S x all 8568 chart-entry quintuples x value patterns (1,1,1,1,1),(1,-1,2,-2,3): p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_five_entry_perturbation.py, 3-process pool)",
+      "result": "636/119952 configurations restore rank>=81: (048,048) 588 (max 83), (015,015)/(037,037) 16 each (max 81), (015,018)/(037,046) 8 each (max 81); remaining 2 types (037,048)/(048,015) restore 0/17136, census max rank 80, so >=6 entries must move at tested patterns (claim-072, VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-beta-flag-proofs-20261223",
+      "method": "Audited relayed proofs (beta uniqueness via orbit sums + one shear + Pluecker straightening identity 24c18=h+2Bc; flag corollary hand proof via block decomposition 45+26+10=81 and non-opposite block bounds with output-row relations); reran verify_koszul_slice_radical_beta_certificate.py exact rational certificate",
+      "result": "Certificate PASS, row-reduced forms match proof text; claim-073/074 PROVEN_INFORMAL",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-residual8-six-entry-perturbation-20261223",
+      "method": "2 remaining GE9 types (claim-072 non-restoring) x argmin dropping coordinate S x all 18564 chart-entry sextuples x value patterns (1,1,1,1,1,1),(1,-1,2,-2,3,-3): p=2 Koszul ranks 3 directions + p=3 dual, batched float SVD with gap check; restoring/borderline rechecked mod 1009 (verify_koszul_residual8_six_entry_perturbation.py, 3-process pool; first run lost to a runtime restart, rerun sharded with checkpoints, then final script rerun)",
+      "result": "688/74256 configurations restore rank>=81: (037,048) and (048,015) 344/37128 each, max 82, identical pattern split 166/178; entry-count threshold exactly 6 at tested patterns, perturbation ladder closed (claim-075, VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-residual8-six-entry-structure-20261224",
+      "method": "Recompute claim-075 census (2 types x 18564 sextuples x 2 patterns, SVD+gap, mod-1009 recheck) and tabulate row/column count profiles of restoring configurations (verify_koszul_residual8_six_entry_structure.py, 2-process pool; first serial run timed out at 600s on second type and a restart lost one rerun, final script PASS)",
+      "result": "344 restoring per type, all with row counts (2,2,2)/(3,2,1) and 5-6 columns used (224 all-six-columns, 120 one doubled/one empty); all 58 rank-82 use each column once; 178 distinct sextuples (166 both patterns, 12 alternating only); baseline spread sextuples 5490/18564 (claim-076, VERIFIED_COMPUTATIONAL)",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-residual8-six-entry-random-values-20261224",
+      "method": "Fix each of 18564 six-entry supports at argmin S for type (037,048) (dual type identical, checked) and evaluate 4 seeded random nonzero value vectors in -9..9 (74256 configurations, SVD+gap, rank>=80 mod-1009 recheck); recompute claim-075 two-pattern restoring support set in same script (verify_koszul_residual8_six_entry_random_values.py, 3-shard checkpoints after a runtime restart lost the first run; aggregate PASS)",
+      "result": "Non-spread supports 0/52296 restoring; spread 710/21960 (590 rank81, 120 rank82); random restoring support set = 178 elements, exactly the claim-075 pattern-restoring set (claim-077, VERIFIED_COMPUTATIONAL). Identical vanishing on non-spread supports not proved.",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-residual8-column-pair-families-20261224",
+      "method": "Recompute >>123 support case split; seeded random evaluation (20 trials/family, mod-1009 ranks) of 15 column-pair, 6 single-column and 3 zero-row linear families at argmin S; constant-kernel dimensions by float SVD for all pairs; degree<=1 polynomial kernel dimensions for pair (0,1) directions 0,3,4 by dense SVD of the 10920x1170 coefficient system (verify_koszul_residual8_column_pair_families.py, PASS)",
+      "result": "Non-spread 13074 = 10545 (<=4 cols) + 1629 (zero row) + 900 ((4,1,1)); column-pair generic max rank <=79, zero-row <=78, single untouched column 81 (cols 1-4) / 80 (col 0) / 79 (col 5); constant kernel dims [0,12,10,6,6,10]; degree<=1 kernel dims 10/90/78 in directions 0/3/4 for pair (0,1) (claim-078, VERIFIED_COMPUTATIONAL). Identical vanishing not proved.",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-beta-cube-20261224",
+      "method": "Audited relayed proof that beta=-(lambda^2/12) I_6(kernel cube) (invariant-ring 1-dimensionality + diagonal normalisation; independent four-epsilon contraction + single Pluecker relation proof); reran exact integer certificate",
+      "result": "Certificate PASS (93 pairs, 6^4 contractions, 72 translates); claim-079 PROVEN_INFORMAL",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-residual8-column-pair-certificate-20261224",
+      "method": "Exact polynomial right-kernel extraction for 15 column-pair families x 6 Koszul directions at argmin S: sparse coefficient system for M(x)v(x)=0 solved by signed union-find (1-2 term +-1 equations) plus exact rational elimination on remaining equations; degree <=1 except direction 4 degree <=3; greedy selection of 10 pointwise-independent vectors at a seeded integer point (mod 1009), each verified coefficient-wise in exact rational arithmetic (verify_koszul_residual8_column_pair_certificate.py, PASS, 52s)",
+      "result": "All 15 families certified rank <=80 in all 6 directions at every parameter point (claim-080, PROVEN_INFORMAL); exact degree<=1 kernel dims [10,156,130,90,78-83,130-182], pointwise spans [10,12,10,16,11-16,10-14]. Zero-row and (4,1,1) supports remain uncertified.",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-residual8-411-certificate-20261224",
+      "method": "Exact polynomial right-kernel extraction for 108 coarse (4,1,1) families (heavy row arbitrary + 2 singleton entries, 8 parameters) x 6 Koszul directions at argmin S, reusing claim-080 machinery (signed union-find + exact rational elimination); degrees [1,1,3,1,2,3]; greedy selection of 10 pointwise-independent vectors at seeded integer points with retry on unlucky points (mod 1009), each verified coefficient-wise (verify_koszul_residual8_411_certificate.py, PASS)",
+      "result": "All 108 families certified rank <=80 in all 6 directions at every parameter point (claim-081, PROVEN_INFORMAL); 900 (4,1,1) supports certified, 11445/13074 non-spread with claim-080. Zero-row 1629 remain uncertified.",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-projection-frame-20261224",
+      "method": "Audited relayed note: simplex projection decomposition (known), one-sided frame-restricted exception lower bounds, I_6(X,R,S) square formula and opposite-flag criterion I_6(I,N,N')=tr(NN')^2, first-direction rho_A>80 iff I_6!=0",
+      "result": "claim-082/083 PROVEN_INFORMAL",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-laderman-vs-simplex-20261224",
+      "method": "Audited relayed anatomy of Laderman as 4 fused 2x2 subcubes vs simplex 25; reran exact integer certificate including overlap finite proof",
+      "result": "Certificate PASS; claim-084 PROVEN_INFORMAL",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-residual8-zero-row-certificate-20261224",
+      "method": "Exact polynomial right-kernel extraction for 3 zero-row families (one killed row zero, 2x6 block arbitrary, 12 parameters) x 6 Koszul directions at argmin S, reusing claim-080 machinery (signed union-find + exact rational elimination); degree-span table measured first (direction 5, zero rows 0/1: spans 0,2,2,8,13 at D=0..4), degrees [0,0,3,1,0,4] for zero rows 0,1 and [0,0,2,0,0,3] for zero row 5; greedy selection of 10 pointwise-independent vectors at seeded integer points (mod 1009), each verified coefficient-wise (verify_koszul_residual8_zero_row_certificate.py, PASS)",
+      "result": "All 3 families certified rank <=80 in all 6 directions at every parameter point (claim-085, PROVEN_INFORMAL); 1629 zero-row supports certified. With claim-080/081 all 13074 non-spread supports at the argmin point have bound <=8 for all values on the support.",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-subcube-configurations-20261224",
+      "method": "Audited relayed note on periodic subcube placements, continuous plane version, DFT non-vanishing; reran exhaustive 4/5-set enumeration",
+      "result": "54 four-families, 0 five-families; claim-086 PROVEN_INFORMAL",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-residual8-178-classification-20261224",
+      "method": "Reran claim-076 census on the 5490 spread supports only (non-spread certified by claims 080/081/085) x two value patterns at argmin point; classified supports by column-pattern multiset up to row permutations (verify_koszul_residual8_178_classification.py)",
+      "result": "178 restoring supports in 4 of 6 bipartite types (38/90, 76/360, 16/1080, 48/2160); two (3,2,1)/5-column types (1800 supports) have none; claim-087 VERIFIED_COMPUTATIONAL",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-residual8-absent1800-masks-20261224",
+      "method": "Verified 180-mask partition of claim-087 absent 1800 supports combinatorially; measured generic max Koszul rank per mask at argmin point, 8 seeded random integer assignments per mask, batched float SVD (verify_koszul_residual8_absent1800_masks.py)",
+      "result": "Partition exact (180x10, disjoint); 164 masks generic max 75-80, 16 masks reach 81 (u in {1,2}, d=5 or a=2,d in {3,4}); mask family too coarse there, split needed; claim-088 VERIFIED_COMPUTATIONAL",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-residual8-absent1800-partial-allocation-20261224",
+      "method": "Reproduced claim-088 bad-mask identification (same seed); split each of 16 bad masks into 81 partial-allocation subfamilies (fix k singleton columns b-only/c-only), generic max Koszul rank at 3 seeded random integer points each, batched float SVD (verify_koszul_residual8_absent1800_partial_allocation.py)",
+      "result": "81-reaching subfamilies k=0..4: 16/16, 112/128, 208/384, 96/512, 0/256; all 160 absent supports in bad masks have an agreeing k=2 (8-param) subfamily measured <=80, only 64/160 at k=1; claim-089 VERIFIED_COMPUTATIONAL",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-residual8-absent1800-min-cover-20261224",
+      "method": "Reproduced claim-088/089 seeded measurements (same seeds/order); exact combinatorics: k=1/k=2 coverage by type and mask class, support counts per k=2 subfamily, exact minimum set cover per bad mask by exhaustive subset search (verify_koszul_residual8_absent1800_min_cover.py)",
+      "result": "Bad masks = u in {1,2}, (a=2) xor (d=5); k=1 covered 40/96 type (3,1), 24/64 type (2,1), all in d=5 masks (64/80), none in a=2 masks (0/80); minimum cover of 160 supports by <=80 k=2 subfamilies is 80 (4 per d=5 mask, 6 per a=2 mask), estimated certificate families 164+80=244; claim-090 VERIFIED_COMPUTATIONAL",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-residual8-absent1800-degree-strata-20261224",
+      "method": "Reproduced claim-088/089 seeded measurements; exact per-mask k=1 coverage; exact polynomial-kernel bases degree 0..4 for 30 stratified families (16 bad-mask first cover states, 8 remaining cover states for one mask per class, 6 good-mask u representatives), pointwise span mod 1009 max over 3 seeded points (verify_koszul_residual8_absent1800_degree_strata.py)",
+      "result": "d=5 k=1 coverage not uniform: 9/10 per mask when b in {0,1}, 7/10 when b=2 (type (3,1) 5/6 everywhere); all 24 sampled k=2 cover families span 10 by degree <=4 in all directions; good u=0 representative direction 2 span 9 at degree 4 (degree >=5), u=1,2 degree 4, u=3,4,5 degree 2 in direction 2; claim-091 VERIFIED_COMPUTATIONAL",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-residual8-absent1800-u0-direction2-20261224",
+      "method": "Exact polynomial-kernel basis degree 4, direction 2, for all 30 good u=0 masks, pointwise span mod 1009 max over 5 seeded points; representative (0,1,0,1) progression degrees 0..4; direct degree-5 kernel run stopped after about 4.5 minutes without finishing (verify_koszul_residual8_absent1800_u0_direction2.py)",
+      "result": "16/30 u=0 masks reach span >=10 at degree 4, 14 short; a=2 layer (10) all reach (span 14 with d=5), a!=2 d=5 (4) all span 9, a!=2 d!=5 split 6/10; all b=2 masks short, plus exactly 4 named b!=2 masks; representative progression 5,5,7,8,9; claim-092 VERIFIED_COMPUTATIONAL",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-residual8-absent1800-u0-direction2-degree5-20261225",
+      "method": "Exact polynomial-kernel basis degree 5, direction 2, for the 14 u=0 families short at degree 4 (claim-092), via component decomposition of the union-find-reduced system (max component <=46 variables, exact Fraction RREF per component); pointwise span mod 1009 max over 5 seeded points; degree-4 representative validation (verify_koszul_residual8_absent1800_u0_direction2_degree5.py)",
+      "result": "All 14 reach span >=10 at degree 5 (6 reach 11, 8 reach 10); u=0 direction 2 covered by degree <=5; about 17s per family versus direct run stopped at about 4.5 minutes; claim-093 VERIFIED_COMPUTATIONAL",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-laderman-center-corners-20261225",
+      "method": "Audited relayed centre/corners local-improvement exclusion; reran exact mod-1009 Koszul-type certificate over all J subsets up to size 3",
+      "result": "216/220 excluded at |J|=3, remaining 4 block triples; claim-094 PROVEN_INFORMAL",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-laderman-candidate-a-probe-20261225",
+      "method": "Random-projection ranks of claim-094 certificate matrix (exact mod 1009), unprojected Koszul flattening ranks p=1..7, LM search for 13-term decomposition of candidate A (random/drop-one/merge-pair starts, R=14 control)",
+      "result": "K rank capped at 25 in 720 trials (generic controls 26/27); Koszul best bound 12; no 13-term decomposition found, best residual 1.0; claim-095 VERIFIED_COMPUTATIONAL",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-laderman-candidate-a-kernel-20261225",
+      "method": "Exact mod-1009 kernel dimensions of claim-094 certificate matrix over claim-095 seeded sample design; common-kernel test by stacking 10 sampled matrices per candidate/direction; Koszul ratio/ceiling/deficit arithmetic",
+      "result": "Kernel dim exactly 2 in 602/720, >=3 in 118, never <2; common kernel dim 0 in all 12 candidate/direction stacks; Koszul ceilings 11/12/12/12/12/12/11; claim-096 VERIFIED_COMPUTATIONAL",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-laderman-candidate-a-kernel-span-20261225",
+      "method": "Exact mod-1009 kernel bases of claim-094 certificate matrix: per-group kernel-dim>=3 split under claim-095 small-integer design, uniform mod-1009 control, cumulative span and pairwise intersections of dimension-2 kernels, annihilator of the span",
+      "result": "ge3 split A:16/13/12 B:9/4/6 C:13/11/9 D:12/4/9; uniform control dim exactly 2 in 717/720, 3 in 3/720; dimension-2 kernels span a fixed 18-dim coordinate subspace W in all 12 groups (+2 per kernel, cap at 9th sample, pairwise intersections 0); claim-097 VERIFIED_COMPUTATIONAL",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-pentachoron-rank-sum-20261225",
+      "method": "Audited relayed rank-sum/pentachoron note; reran rearrangement certificate",
+      "result": "claim-098 PROVEN_INFORMAL",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-16cell-projection-20261225",
+      "method": "Audited relayed 16-cell/600-cell note; reran integer projection certificate",
+      "result": "claim-099 PROVEN_INFORMAL (geometry only)",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-forbidden-coords-rank-sum-scope-20261225",
+      "method": "Exact set arithmetic on claim-097 forbidden sets vs dedicated-term supports; fresh mod-1009 sample 12 groups x 30 projections checking dim-2 kernels vanish on forbidden coordinates; cyclic rearrangement check M3->I27 on three sides; profile enumeration; dihedral angle",
+      "result": "Forbidden sets are 2x2 rectangles minus pivot (0 for directions 0,1; 3 for direction 2) and equal dedicated-term support unions in the column factor in all 12 groups; 359/359 sampled dim-2 kernels vanish there; rank-sum >=27 all three sides, 25-term bound fixed-side only, minimal r=22 profiles (17,5,0)/(18,3,1)/(19,1,2); claim-100 VERIFIED_COMPUTATIONAL",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-global-sieve-20261225",
+      "method": "Audited relayed global sieve note; reran span_sieve exact mod-1009 code",
+      "result": "claim-101 PROVEN_INFORMAL; full column rank examples, 6 coordinate 5-planes excluded per direction",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-laderman-forced14-20261225",
+      "method": "Audited relayed forced-term proof; reran exact verify_forced14 code",
+      "result": "claim-102 PROVEN_INFORMAL; candidates A-D rank 14, all 220 covered",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-split-defect-20261225",
+      "method": "Audited relayed split-defect note; reran rational certificate",
+      "result": "claim-103 PROVEN_INFORMAL; defects 0/0/1/4",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-sandwich22-20261225",
+      "method": "Audited relayed sandwich22 note; reran certificate with sympy QQ patch",
+      "result": "claim-104 PROVEN_INFORMAL; PASS 792 retained sets",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-retention-frontier-k8-20261225",
+      "method": "Projected Koszul rank census for keep-8/keep-6 retained sets (orbits, mod 1009) + 60-projection stability + Laderman global-sieve control",
+      "result": "claim-105 VERIFIED_COMPUTATIONAL; 309/495 closed by one projection, 186 in 10 orbits rank 79-84; sieve control tight 253/36",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-defect-one-20261225",
+      "method": "Audited relayed defect-one hand proof; reran boundary local-example certificate",
+      "result": "claim-106 PROVEN_INFORMAL; (16,3,2) and (18,2,2) excluded",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-defect-two-20261225",
+      "method": "Audited relayed defect-two hand proof; reran exact certificate",
+      "result": "claim-107 PROVEN_INFORMAL; (16,2,3) excluded, boundary 16/16",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-defect-three-20261225",
+      "method": "Audited relayed defect-three hand proof; reran exact certificate",
+      "result": "claim-108 PROVEN_INFORMAL; delta3 f<=4, (16,1,4) restricted not excluded",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-type-frontier-r21-20261225",
+      "method": "Enumerated all 253 per-direction types at r=21 against exclusion rules of claims 103/104/106/107/108",
+      "result": "claim-109 VERIFIED_COMPUTATIONAL; m=5 leaves (16,1,4),(16,0,5); m>=6 untouched by one-direction rules",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-type-coupling-r21-20261225",
+      "method": "Enumerated 4913 ordered type triples (m<=7/direction) as 27-cell integer tables under claims 103/104/106/107/108 coupling constraints via scipy milp",
+      "result": "claim-110 VERIFIED_COMPUTATIONAL; infeasible exactly delta0 (15,6,0) plus m=5 direction (186/4913); m=(5,5,5) all survive type counting",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-112-20261225",
+      "method": "Audited relayed (1,1,2) exclusion; reran Z3 certificate and without-square control",
+      "result": "claim-111 PROVEN_INFORMAL; unsat 848 vars/20087 constraints, control sat",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-f4-20261225",
+      "method": "Audited relayed normal-form II/III hand proofs; reran boundary/finite certificates",
+      "result": "claim-112 PROVEN_INFORMAL; (16,1,4) excluded",
+      "status": "PROVEN_INFORMAL"
+    },
+    {
+      "id": "exp-m5-frontier-20261225",
+      "method": "Reran one-direction type frontier and three-direction 27-cell coupling (scipy milp) with claim-112 exclusion of (16,1,4)",
+      "result": "claim-114 VERIFIED_COMPUTATIONAL; m=5 only (16,0,5), coupling infeasible exactly 90/4096 delta0+m5 triples",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-type-coupling-r22-20261226",
+      "method": "r=22 analogue of claim-110/114 three-direction 27-cell coupling (scipy milp, m<=7, delta=0/1 diagonal constraints)",
+      "result": "claim-117 VERIFIED_COMPUTATIONAL; infeasible exactly 396/13824 (delta=0 type (17,5,0) plus m<=4 type); all 216 m=(5,5,5) tables feasible",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-type-coupling-r22-full-20261226",
+      "method": "r=22 three-direction coupling over all 264 open types (no m cap): counting necessity, explicit token construction for <=1 special direction, scipy milp for >=2 special directions",
+      "result": "claim-118 VERIFIED_COMPUTATIONAL; infeasible exactly 4716/18399744 (delta=0 type (17,5,0) plus m<=4 type); cap removal adds nothing beyond claim-117",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-type-coupling-r21-full-20261226",
+      "method": "r=21 three-direction coupling over all 232 open types after claim-119 (no m cap): counting necessity, explicit token construction for <=1 special direction, scipy milp for >=2 special directions",
+      "result": "claim-120 VERIFIED_COMPUTATIONAL; infeasible exactly 15/12487168, the (15,4,2) large-f corner only; m=(6,6,6) all 343 tables feasible",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-layer-r21-20261226",
+      "method": "Arithmetic audit of claim-120 counts and m=6 tail rank sums (verify_m6_layer_r21.py)",
+      "result": "claim-121 VERIFIED_COMPUTATIONAL; 207936 = exactly-one-special at fixed position; m=6 tau=17 for all f<=5, 18 for f=6, claim-119 stops at equality",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-type-frontier-m6ends-20261226",
+      "method": "Reran verify_8336_m6.py (PASS, Z3 4.8.12) and enumerated r=21 type frontier/coupling after claim-122 (verify_type_frontier_r21_m6ends.py)",
+      "result": "claim-123 VERIFIED_COMPUTATIONAL; 228 open types, infeasible 15/11852352, m=(6,6,6) residual 27 feasible",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-type-frontier-m6f3-20261226",
+      "method": "Enumerated r=21 type frontier/coupling after claims 124/125; reran verify_8336_m6_f3.py and verify_8336_m6_f2.py (both PASS)",
+      "result": "claim-126 VERIFIED_COMPUTATIONAL; 227 open types, infeasible 15/11697083, m=(6,6,6) residual 8 feasible",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f2-pair-coincidence-20261226",
+      "method": "Exact SymPy check of claim-125 sec.5 (5,5) local example supports/kernels, support-pattern enumeration, >>198 arithmetic; reran verify_8336_m6_f2.py PASS",
+      "result": "claim-127 VERIFIED_COMPUTATIONAL; T={1,2}, U={3,4} disjoint, pair coincidence not forced",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f2-55-u-bound-20261226",
+      "method": "Support-pattern re-enumeration (66 ordered pairs) and bound arithmetic per (t,w,h) type; verify_m6_f2_55_u_bound.py",
+      "result": "claim-131 VERIFIED_COMPUTATIONAL; types 6/24/24/12, u=12-fixed 36/66, u=13-possible 30/66",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f2-55-eq9-20261226",
+      "method": "Exhaustive F_5 check of the eq.(9) alternative classification; verify_m6_f2_55_eq9.py",
+      "result": "claim-132 PROVEN_INFORMAL; right dichotomy 5400 instances, left classification 6625 instances, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f2-55-eq9-consequences-20261226",
+      "method": "F_5 check of B_* elimination identity (all Phi_1,c; random F_i,G_j) and (R-ii) rank-1 combination samples; verify_m6_f2_55_eq9_consequences.py",
+      "result": "claim-133 PROVEN_INFORMAL; B_* identity 9375 instances, rank-1 combination 400 samples, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f2-55-eq9-kernel-dichotomy-20261226",
+      "method": "Exhaustive F_5 check of the restriction equation and Phi=0 evaluation, plus rank-1 combination samples; verify_m6_f2_55_eq9_kernel_dichotomy.py",
+      "result": "claim-134 PROVEN_INFORMAL; restriction equation 1536 instances, Phi=0 evaluation 96 instances, rank-1 combination 400 samples, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f2-55-eq9-h4-dichotomy-20261227",
+      "method": "Exhaustive F_5 check of the H_4 restriction equation, Phi=0 nonvanishing, and rank-1/kernel=P classification; verify_m6_f2_55_eq9_h4_dichotomy.py",
+      "result": "claim-135 PROVEN_INFORMAL; restriction equation 184320 instances, Phi=0 384 instances, rank-1/kernel 25 instances, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f2-55-row-sharing-obstacle-20261227",
+      "method": "Exhaustive F_5 check of support-pair census and quadratic obstacle coefficient classification; verify_m6_f2_55_row_sharing_obstacle.py",
+      "result": "claim-136 PROVEN_INFORMAL; support census 66, quadratic obstacle 276480 instances (1920 identically zero), PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f2-55-block-collapse-20261227",
+      "method": "Exhaustive F_5 check of claim-136 identically-zero recount, (L) row-block collapse and (R-i) column-block collapse; verify_m6_f2_55_block_collapse.py",
+      "result": "claim-137 PROVEN_INFORMAL; identically zero 1920/276480, row collapse 15000 pairs, column collapse 78125 instances, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f2-55-kernel-g-support-20261227",
+      "method": "Exhaustive F_5 check of projection-kernel identification and g-support column equivalences in collapsed abstract model; verify_m6_f2_55_kernel_g_support.py",
+      "result": "claim-138 PROVEN_INFORMAL; kernel 372000 instances (K v0: 72000, zero: 300000), column equivalences 15600+37440, three support types nonempty abstractly, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f2-55-kernel-g-independence-20261227",
+      "method": "F_5 check of six abstract models (ker pi nonzero/zero x g pure A/pure B/mixed) against claim-137/138 premises; verify_m6_f2_55_kernel_g_independence.py",
+      "result": "claim-139 PROVEN_INFORMAL; all 6 combinations realised abstractly, g(v0)=1 only for ker nonzero with pure A/mixed, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f2-55-special-ri-simultaneous-20261227",
+      "method": "F_5 check of nine abstract models ((L) special form + (R-i): 3 v_0 states x g pure A/pure B/mixed) and recount of thread >>219 support census; verify_m6_f2_55_special_ri_simultaneous.py",
+      "result": "claim-140 PROVEN_INFORMAL; all 9 combinations realised abstractly, support census 945 pairs matches >>219, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f2-55-remaining-types-transfer-20261227",
+      "method": "Support census enumeration, F_p q-normalisation check, (15,5,1) table consistency; verify_m6_f2_55_remaining_types_transfer.py; claim-141 verify_8336_next.py rerun PASS",
+      "result": "claim-142 PARTIALLY_PROVEN; census 66 total / 30 remaining, q normalisable iff p!=0, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f2-55-relation-support-20261227",
+      "method": "F_5 abstract linear algebra: pair-proportional dim-3 example, relation support patterns (A)/(B)/(C) realised abstractly, r=22 two-family (m,S,delta) table; verify_m6_f2_55_relation_support.py",
+      "result": "claim-143 PARTIALLY_PROVEN; relation dim <=1, families S=27+f / 27+2f, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f2-55-relation-patterns-20261227",
+      "method": "Support-pattern census 15-2=13 (A1/B8/C4), abstract quotient realisation, r=22 defect formula check; verify_m6_f2_55_relation_patterns.py",
+      "result": "claim-144 PARTIALLY_PROVEN; 13 patterns, (D) not excluded, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f2-55-h56-alignment-20261227",
+      "method": "Support counts 13/11, 14^2=196, delta=0/1 type table, F5 plane-functional alignment census; verify_m6_f2_55_h56_alignment.py",
+      "result": "claim-145 PARTIALLY_PROVEN; alignment necessary for H5/H6 vanishing, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f1-y1-classification-20261227",
+      "method": "(R_B,k) solution census, beta-support census against 2+2+1 d-groups, A2 partitions, F5 common-line plane check; verify_m6_f1_y1_classification.py",
+      "result": "claim-146 PARTIALLY_PROVEN; (R_B,k)=(2,1) or (3,0), k=0 only A1 all-groups, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f1-y1-kprime-equation-20261227",
+      "method": "Rational abstract A1 linear algebra: form-space dimensions 1/1/0/3/1, membership (*) iff three scalar equations (**) on 300 random trials, invariance under xi_i -> xi_i + t d_i; verify_m6_f1_y1_kprime_equation.py",
+      "result": "claim-147 PARTIALLY_PROVEN; k=0 vacuous, k'=0 explicit 3 equations, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f1-y1-kprime-row-independence-20261228",
+      "method": "Rational abstract A1 linear algebra: disjoint row supports over 13 coordinates, zero-row criterion over all 2^5 beta supports x beta_6 x alpha_6 cases (320), rank 3 on 200 random trials when >=2 groups touched; verify_m6_f1_y1_kprime_row_independence.py",
+      "result": "claim-148 PARTIALLY_PROVEN; (**) rank exactly 3, coupling must come from CAB side, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f1-y1-xi-pair-relation-20261228",
+      "method": "Rational abstract A1 linear algebra: (**) + pair-nonvanishing + xi_6!=0 satisfiable in 240 cases (24 beta supports touching >=2 groups x beta_6 x alpha_6 position); rank-2 realisation of nonzero pairs with prescribed image plane, 300 trials; invertible realisation of xi_6, 100 trials; verify_m6_f1_y1_xi_pair_relation.py",
+      "result": "claim-149 PARTIALLY_PROVEN; per-term relation is only pair-nonvanishing, coupling must be cross-term, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f1-y1-coordinate-forcing-20261228",
+      "method": "Rational abstract A1 linear algebra: forced-zero set vs closed form in 192 cases (24 beta supports touching >=2 groups x beta_6 x alpha_6 generic/parallel, forced-count distribution 0:114, 1:46, 2:32), generic point of V with every non-forced coordinate nonzero in each case; verify_m6_f1_y1_coordinate_forcing.py",
+      "result": "claim-150 PARTIALLY_PROVEN; R_B=3 no forced coordinate, R_B=2 at most 2 with exact location, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f1-y1-forced-alignment-20261228",
+      "method": "Rational abstract A1 linear algebra: deduplication of claim-150's 192 parameter cases to 120 distinct coefficient patterns with forced-count distribution 0:84, 1:28, 2:8 and partner-coordinate check; alignment equivalence x_g=0 iff C_s e_g' parallel z_1 on 600 random rational rank-2 C_s with kernel K e_h including aligned cases; verify_m6_f1_y1_forced_alignment.py",
+      "result": "claim-151 PARTIALLY_PROVEN; forced-zero coordinate is exactly the alignment C_s e_C || z_1, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f1-y1-a2-kprime-split-20261228",
+      "method": "Rational abstract A2 linear algebra: support/direction enumeration for partitions 2+2+1, 2+1+1+1, 1+1+1+1+1 with span-criterion forced c_s and counts 24:10/6/8, 25:13/3/9, 26:16/0/10, sixth-direction adjunction with c_6 never forced; 226 random rational A2 configurations checking (*) iff split system and (c_s,eta_s) isomorphism; 352 random rank-2 C_s checking c_s=0 iff C_s(E)=K z_1; verify_m6_f1_y1_a2_kprime_split.py",
+      "result": "claim-152 PARTIALLY_PROVEN; A2 (*) splits 2+1, forced c_s classified, alignment C_s(E)=K z_1, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-m6-f1-y1-a2-sixth-patterns-20261228",
+      "method": "Rational abstract A2 linear algebra: all 452 patterns (direction partitions 2+2+1, 2+1+1+1, 1+1+1+1+1 x beta supports touching >=2 directions x sixth-term states absent/parallel-to-a-singular-direction/new-direction), span-criterion forced c_s checked against claim-152 classification, c_6 never forced, distributions 120:84/28/8, 150:117/24/9, 182:152/20/10, two-forced only with sixth absent; eta equation all-nonzero solutions on random rational data; verify_m6_f1_y1_a2_sixth_patterns.py",
+      "result": "claim-153 PARTIALLY_PROVEN; A2 forcing patterns with sixth term total 452 (353/72/27), forced term has eta_s!=0, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-r22-1750-pairs-20261228",
+      "method": "Exact symbolic SymPy: quadrics Q,R and four base points rank 2; normal forms II/III 20 symbolic inclusions + 5 determinants each, rational sample CAB 25/25 each; quartic coefficient minor (k-1)/k. Compatibility patch Matrix.hat() -> explicit skew matrix. verify_r22_1750_pairs.py",
+      "result": "claim-154 PROVEN_INFORMAL; (H) extension forces rank A3=2, K3 subset K1+K4, local solutions exactly II/III, one-row test sharp (span 5), PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-r22-1750-bilateral-20261228",
+      "method": "F_307 nonvanishing certificate for two integer specialisations of II/III: rational local CAB 25/25, transverse off-axis intersections [5,3,3,3,3,1], axis dimensions [3,3,3], 26 one-dimensional kernels, 153 pairwise coprime quadratics, six-point lines through axis 1 (II) / 0 (III), other lines max 4; lifted to characteristic 0 in doc. verify_r22_1750_bilateral.py",
+      "result": "claim-155 PROVEN_INFORMAL; generic II/III not extendable by 17 terms, exceptional proper closed subset remains, necessary condition 16-e<=L+M, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-r22-1750-exception-margin-20261228",
+      "method": "F_307 candidate re-enumeration for the two claim-155 specialisations: 26 candidates each, allowed-line (not through [0:0:1]) maximum 3, all >=4-point lines through [0:0:1] (II: 6 and 4 points; III: 4 points); exception-route arithmetic (e-9)+(L-3)+(M-1)>=3, 10 minimal routes. verify_r22_1750_exception_margin.py",
+      "result": "claim-156 PROVEN_INFORMAL; generic (e,L,M)=(9,3,1), margin 7>4, exception needs total growth >=3, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-r22-1750-k-sweep-20261228",
+      "method": "Exact symbolic elimination over Q(k,T): product of candidate quadratics (degree 36), triple-root sieve via resultants/discriminants (degree 73 II / 82 III), finite-field nonvanishing certificates for higher-degree factors, exceptional k multiplicity and line checks. verify_r22_1750_k_sweep.py",
+      "result": "claim-157 PROVEN_INFORMAL; both fixed families excluded for all k != 0,1, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-r22-1750-common-point-draw-20261228",
+      "method": "Drawn coefficients (seed 9570124979999142321), rational local CAB 25/25, candidate enumeration 12 ordinary + 1 common + 8 singles, degree-24 gcd checks. verify_r22_1750_common_point_draw.py",
+      "result": "claim-158 PROVEN_INFORMAL; drawn example and relative open subset of common-point branch not extendable, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-r22-1750-endpoints-branch-dim-20261228",
+      "method": "Exact rational checks: diagonal determinants vanish at k=0,1 and rho=0; claim-158 counting table arithmetic (21 candidate points, totals 15/14/13); F=G=H=I=0 and Jacobian det d(H,I,F)/d(q,w,k)=-66009128960/156839 at drawn point. verify_r22_1750_endpoints_branch_dim.py",
+      "result": "claim-159 PROVEN_INFORMAL; endpoints outside normal-form domain, counting table and (e,L,M) correspondence clarified, common-point branch 8-dimensional and not the exceptional set, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-r22-1750-branch-codim-offset-20261228",
+      "method": "Exact symbolic: generic coefficients, Q,W from H=I=0, k rational formula from claim-158, F=G=H=I=0 identically; counting offset arithmetic. verify_r22_1750_branch_codim_offset.py",
+      "result": "claim-160 PROVEN_INFORMAL; branch codim 1 in 9-dim parameter space, anti-correlation cap 3, growth condition inapplicable at kernel-3 point, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-r22-1750-common-point-fibre-20261228",
+      "method": "Exact rational elimination for ordinary-point products; discriminant/resultant nonvanishing by finite-field reduction; AC collinearity mod 229/227. Two datasets (drawn base and c=2 variant). verify_r22_1750_common_point_fibre.py (S.prod modulus compatibility patch).",
+      "result": "claim-161 PROVEN_INFORMAL; Mixed 48 simple roots coprime to Y both datasets, Pure discriminant degree 542/546, maximum collinear 3, PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-r22-1750-regular-strata-20261228",
+      "method": "Regular: exact symbolic identities (J, first-row diagonalisation, second-row determinants k*(b*k-1), -k*(d*k-1), witness, common tangent), hand dimension count. Strata: mod-101 kernel dimensions, intersection transversality and Bezout bounds for 9 representative families, lifted to characteristic 0. verify_r22_1750_regular.py, verify_r22_1750_strata.py.",
+      "result": "claims 164-165 PROVEN_INFORMAL; regular PASS; strata bounds (15,15)/(15,15)/(14,13)/(15,15)/(14,15)/(11,12)/(13,14)/(12,13)/(15,15), PASS",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-r22-1750-jzero-collision-20261228",
+      "method": "Jzero: five left directions simultaneously, type patterns tttxy/ttttx/tttty/ttttt encoded as boolean/cardinality constraints over 25 right-candidate slots, Z3 via ctypes libz3 (verify_r22_1750_jzero.py). Collision: hand proof via projection killing any three points on H/I (at least 4 effective right factors remain), symbolic SymPy checks of projection vanishing, determinants, pole coincidences, endpoint tangencies (verify_r22_1750_collision.py).",
+      "result": "claims 166-167 PROVEN_INFORMAL; jzero tttxy/ttttx/tttty/ttttt all unsat PASS; collision PASS; common-point chart closed, cell and r=22 not excluded",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-r22-1750-normal-form-ii-20261228",
+      "method": "Hand proof: e3 exclusion both sides, one-position-killing projection on r=[1:Q:w] (Q=l/h) forcing >=7 effective terms, line kernel-dimension count [F=0]+[G=0]+[H=0], Q=-1 case, F/G identically zero spanning-dimension count (<=3, <=4 with D=0 kernel). Symbolic SymPy checks of inverse columns, O-column determinant, elimination-column independence, line formulas (verify_r22_1750_normal_form_ii.py).",
+      "result": "claim-168 PROVEN_INFORMAL; script PASS (cross matrices printed); normal form II excluded in full, remaining (H) part is normal form III outside common-point chart; cell and r=22 not excluded",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-claim-169",
+      "description": "Symbolic SymPy checks for claim-169: F-G=alpha*H+beta*I identity, r*=[XY:XZ:YZ] on H and I, F(r*)=-XYZ*Phi with Phi k-coefficient Y(bX+nZ)(dX+hZ), relations nZ-mY=X(a-b) and lY-hZ=-X(c-d), chart-coordinate equivalence Phi=0 iff k=(1+Q)(s+t)-Q (verify_r22_1750_chart_complement.py).",
+      "result": "claim-169 PROVEN_INFORMAL; script PASS; chart complement decomposed into H proportional I / one of X,Y,Z zero / Y+Z or bX+nZ or dX+hZ zero / Phi!=0; no new exclusion",
+      "status": "VERIFIED_COMPUTATIONAL"
+    },
+    {
+      "id": "exp-claim-170",
+      "description": "Finite-field certificate over F_61 for claim-170 (X=0 boundary stratum of normal form III): transverse off-axis pair intersections [5,3,3,3,3,0], 24 distinct candidates, axis kernel dims 3, off-axis kernel dim 1, 136 pairwise coprime residual quadratics, max collinear 4 (verify_r22_1750_boundary_x.py).",
+      "result": "claim-170 PROVEN_INFORMAL; script PASS; generic point of X=0 stratum nonextendable, proper closed subset remains",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "exp-claim-171",
+      "description": "Symbolic certificate for claim-171 (normal form III, H proportional to I): factorisation of F-G under proportionality, conic parametrisation, ordinary-intersection and collision quadratics (verify_r22_1750_hi_proportional.py).",
+      "result": "claim-171 PROVEN_INFORMAL; script PASS; H proportional to I part of normal form III nonextendable",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "exp-claim-172",
+      "description": "Symbolic certificate for claim-172 (normal form III, H,I non-proportional): projected determinants H 1/(k*m*n), I -1/(h*k*l), elimination-column independence, mixed condition J, pole coincidence and tangency conditions (verify_r22_1750_hi_nonproportional.py).",
+      "result": "claim-172 PROVEN_INFORMAL; script PASS; with claims 168+171 the whole family (H) is nonextendable, necessity of (H) unproved",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "exp-claim-173",
+      "description": "Certificate for claim-173 (local solutions outside (H)): 5-parameter family local equations, residual row-direction restriction (9 points off the line, ranks 7/10/17), and Z3 count of coincidence types excluding (H) and transpose (26 orbits, 3715 labelled assignments, complement UNSAT) (verify_r22_1750_beyond_coincidence.py; Z3 via z3-solver or libz3).",
+      "result": "claim-173 PROVEN_INFORMAL; script PASS; (H)-outside local solutions exist with >=5-dim freedom, extendability undecided",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "exp-claim-174",
+      "description": "Certificate for claim-174 (primal residual candidates, claim-173 family): exact gcd of two maximal minors of F(l) is constant 4, four universal rational candidate points with all minors identically zero; numeric member (1,2,3,4,5) candidate recovery from degree-29 elimination polynomial, 33 points in chart l2=1, span dimension 17 numerically (verify_r22_1750_beyond_coincidence_primal.py; SymPy+NumPy).",
+      "result": "claim-174 PROVEN_INFORMAL (exact parts) + numeric observation; script PASS; primal candidates finite for generic parameters, dual pairing undecided",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "exp-claim-175",
+      "description": "Certificate for claim-175 (universal primal candidates, claim-173 family; H,I nonsingular): coefficient ideal of the ten maximal minors of F(l) in parameters, Groebner bases in charts l2=1 (three generators g1,g2,g3) and l2=0 (monomial basis), exactly 8 universal points (4 rational + 2 quadratic + [1:0:0],[0:1:0]) each killing all minors identically; det H=-mn(a-b)/4, det I=-ell*h*(c-d)/4 (verify_r22_1750_universal_candidates.py; SymPy).",
+      "result": "claim-175 PROVEN_INFORMAL; script PASS; universal candidates exactly 8, no I=0 gap between claims 171/172, dual pairing undecided",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "exp-claim-176",
+      "description": "Certificate for claim-176 (kernels at universal primal candidates, claim-173 family): exhibited kernel bases and complementary minors of F(l) at the 8 universal points; finite 6 points kernel dim 1 (4 rank-1 generators D0 w^T incl. quadratic pair, 2 rank-2 generators with minors (p-v)/(8(u-1)) and -(p+3r+2v)/(2(3q+2u+1))), infinity 2 points kernel dim 3 with explicit rank-1 members (verify_r22_1750_universal_kernels.py; SymPy).",
+      "result": "claim-176 PROVEN_INFORMAL; script PASS; rank-1 A possible at 6 of 8 universal points, excluded at [-1:0:1] and [1/2:3/2:1] for generic parameters, dual pairing undecided",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "exp-claim-177",
+      "description": "Certificate for claim-177 (explicit type-23 family containing claim-173 five-parameter family): 5-parameter family PASS, capacity counts 330 -> 30 after two rank tests, representative and whole family PASS (verify_r22_1750_nine_point_family.py).",
+      "result": "claim-177 PROVEN_INFORMAL; script PASS; concrete family nonextendable, same type arbitrary realisations and other 25 types open",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "exp-claim-178",
+      "description": "Certificate for claim-178 (type 23 branch H0 and transpose): local PASS cases, coincident slice ranks 3, outside (3,3) local PASS (verify_r22_1750_type23_branch.py).",
+      "result": "claim-178 PROVEN_INFORMAL; script PASS; branch (H0)/transpose nonextendable, type 23 whole open",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "exp-claim-179",
+      "description": "Certificate for claim-179 (type 23 conics): local 25 PASS, right/left candidate groups, single-hits table (16 needed, at most 12 fit), symbolic chart PASS (verify_r22_1750_type23_conics.py; three SymPy compatibility patches disclosed in doc).",
+      "result": "claim-179 PROVEN_INFORMAL; script PASS; section 7.1 example nonextendable, A0,B0-invertible branch nonextendable on nonempty Zariski open set, special closed set open",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "exp-claim-180",
+      "description": "Certificate for claim-180 (type 23 special coefficients): 18 values and two extra degeneracies PASS, per-case excluded table (verify_r22_1750_type23_special.py).",
+      "result": "claim-180 PROVEN_INFORMAL; script PASS; 18 m-line values and both-side/tangent examples nonextendable, each in a nonextendable open set; 18 is not all exceptions",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "exp-claim-181",
+      "description": "Certificate for claim-181 (type 23 equal conics): symbolic chart PASS, original False/True both PASS, span right,left 17 17, pairing rank 17 (verify_r22_1750_type23_equal.py; three SymPy compatibility patches disclosed in doc).",
+      "result": "claim-181 PROVEN_INFORMAL; script PASS; example P admits 17+17 bases but no dual pairing, open set around Q in equal-conics space nonextendable",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "exp-claim-182",
+      "description": "Certificate for claim-182 (type 23, H-zero subfamily S): symbolic chart PASS, pair capacity 14 x3, distinct PASS, common pole PASS (verify_r22_1750_type23_h_zero_subfamily.py; two SymPy compatibility patches disclosed in doc).",
+      "result": "claim-182 PROVEN_INFORMAL; script PASS; coincident case all of S nonextendable (hand proof), non-coincident open set around D nonextendable with section 6 exceptions",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "exp-claim-183",
+      "description": "Certificate for claim-183 (type 23, H identically zero, whole equal-conics region): symbolic chart PASS, H=0 universal identities PASS, two rational examples with rank-3 residual output (verify_r22_1750_type23_h_zero_full.py).",
+      "result": "claim-183 PROVEN_INFORMAL; script PASS; H identically zero nonextendable everywhere in the region, closing claim-182 non-coincident exceptions",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "exp-claim-184",
+      "description": "Certificate for claim-184 (type 23, equal conics, H not identically zero): symbolic chart, two-input identities and rank-four exceptional equations PASS, all 18 special examples PASS (verify_r22_1750_type23_h_nonzero.py; two SymPy compatibility patches disclosed in doc).",
+      "result": "claim-184 PROVEN_INFORMAL; script PASS; off-conic adoption necessary everywhere, outside E4 (8 of 9 coefficients, 6 of 7 normalised) nonextendable, 18 special examples excluded",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "exp-claim-185",
+      "description": "Certificate for claim-185 (type 23, joint orthogonality for two off-conic terms): ALL PASS, at k=3 single orthogonality 16 and common 12 (verify_r22_1750_type23_joint.py).",
+      "result": "claim-185 PROVEN_INFORMAL; script PASS; at least 2 off-conic terms necessary, rank 5 forces at least 3, two-term rank-4 set at most 5 of 9 coefficients, one-parameter family excluded for all k (common orthogonality at most 14 < 15)",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "exp-claim-186",
+      "description": "Bookkeeping checks for claim-186 (filtration/defect correspondence): type-defect identities, pos-sum identity on 6561 coordinate filtration pairs, capacity shortfall table at r=21, term-splitting obstruction (verify_filtration_defect_inequality.py).",
+      "result": "ALL PASS; shortfall m=6:2, m=7:1, m=5:3; no new exclusion",
+      "date": "2026-12-30"
+    }
+  ]
 }
