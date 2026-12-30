@@ -1629,6 +1629,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, equality case only (e<2 configurations untouched). Hand proof; GF(2) census of all rank-2 8x2 V (dropping counts 0:55998, 1:8448, 2:324, characterisation holds in all 324) as sanity check only. Docs: docs/m6-1542-dropping-terms.md; verify_m6_1542_dropping_terms.py.",
    "date": "2026-12-30"
+  },
+  {
+   "id": "claim-196",
+   "statement": "Dropping pairs pin relation supports in the (15,4,2) equality case, (5,5) branch. With (dL,dR)=(4,4), e=2 and six high terms having A/B spans 5-dimensional, remaining support types (2,2,0)/(1,1,1) with |T|=|U|=2 and R_A=R_B=2: V_k=0 implies k not in T and U_k=0 implies k not in U (via Delta a=a, b Delta=b with a=(alpha_i z_0), b=(beta_i l G_i)). Hence exactly two V-dropping terms force T = V-dropping pair, exactly two U-dropping force U = U-dropping pair. Both sides two-dropping: same pair impossible in remaining types (would give (0,0,2)); intersect in 1 iff type (1,1,1) with common dropping term = T cap U; complementary iff type (2,2,0). So claim-195's complementary doubly-concentrated configuration occurs in (5,5) only inside (2,2,0). One-dropping side: support terms other than the dropping term have rank-1 blocks with direction pinned to z_0 (resp. l G_j). Neither type excluded; no new exclusion.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, equality case and (5,5) branch only; other span configurations and e<2 untouched; remaining support types taken from earlier claims. Hand proof; combinatorics over all 36 support pairs and explicit abstract V,U examples as sanity checks. Docs: docs/m6-1542-dropping-support-pinning.md; verify_m6_1542_dropping_support_pinning.py.",
+   "date": "2026-12-30"
   }
  ]
 }
