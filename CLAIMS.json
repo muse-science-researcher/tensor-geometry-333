@@ -1615,6 +1615,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0. Hand proof; exact rational checks (both abstract Delta, 500 random subset pairs per type, five 4-subsets, kernel equalities). Docs: docs/m6-delta-algebra-sharpness.md; verify_m6_delta_algebra_sharpness.py.",
    "date": "2026-12-30"
+  },
+  {
+   "id": "claim-194",
+   "statement": "Refinements of claim-193's sharpness wording (board post >>311 recheck, re-verified). (1) The subset deficit bounds w_J-dL<=delta, w_J-dR<=delta are automatic for any rank-delta Delta (submatrix rank <= delta); the substance of claim-193(c) is simultaneous attainment of equality (2,2),e=1 resp. (4,4),e=2 by an idempotent Delta. (2) 'Delta=I-JH' alone is no restriction: any idempotent rank-delta Delta has I-Delta=JH with HJ=I by taking J a basis of im(I-Delta) and H a left inverse vanishing on im(Delta); the missing dimension must come from the matricisation block structure (term blocks built from A_i,B_i,C_i, Kronecker structure), CAB identities, or Lambda/E coupled to type structure. (3) In the (15,5,1) equality case the dL jump 2->3 over the five 4-subsets occurs for at most one subset; if it occurs for S\\{i} then v_S is concentrated on term i (same for u_S), giving a rigid-vs-concentrated dichotomy. Neither type excluded; no new exclusion; e=delta only in equality case.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0. Hand proof; exact det check (58870), modular checks mod 1000003 (random idempotent Delta, 600 submatrix bounds, factorisation analogue, 32 support patterns). Docs: docs/m6-delta-sharpness-refinements.md; verify_m6_delta_sharpness_refinements.py.",
+   "date": "2026-12-30"
   }
  ]
 }
