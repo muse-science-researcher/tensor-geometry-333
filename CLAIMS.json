@@ -1636,6 +1636,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, equality case and (5,5) branch only; other span configurations and e<2 untouched; remaining support types taken from earlier claims. Hand proof; combinatorics over all 36 support pairs and explicit abstract V,U examples as sanity checks. Docs: docs/m6-1542-dropping-support-pinning.md; verify_m6_1542_dropping_support_pinning.py.",
    "date": "2026-12-30"
+  },
+  {
+   "id": "claim-197",
+   "statement": "Complementary case translated, (15,4,2) equality case, (5,5) branch, support type (2,2,0): V-blocks vanish on U and U-blocks on T give row-U/col-T Delta vanishings against all terms. Translation: R_s A_s B_s L_s=I_2 on S (so rank A_s,B_s>=2); for k in U, j in J: R_k A_j B_k=0 i.e. im(A_j B_k) subset D_k on all of Z; for i in T, j in J: A_i B_j|_{P_i}=0; S x S block supported exactly on T rows x U columns, rank 2; idempotence U^T V=I_2 carried by J alone. Consequences: planes im(B_k|_P) for k in U are distinct (within-U block condition; symmetrically im(B_s|_{P_i}) != im(B_i|_{P_i}) in T), hence ell A_j=0 for both invertible terms and alpha_1 ell A_1+alpha_2 ell A_2=0 -- the common-image-plane alternative collapses. B side dichotomy: rank B_j<=2, and either B_j z_0=0 for both j (whenever ker A_1 != ker A_2; then beta_3 B_3 z_0+beta_4 B_4 z_0=0) or ker A_1=ker A_2 with rank B_j<=1 and (beta_3 B_3+beta_4 B_4)|_P rank<=1 despite distinct image planes. Explicit rational six-term example satisfies all translated block conditions (not alpha/beta relations, not a decomposition), so translation alone does not exclude. Neither type excluded; no new exclusion.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), complementary concentration only; other configurations and e<2 untouched. Hand proof; exact rational checks (explicit example blocks/ranks, abstract Delta). Docs: docs/m6-1542-complementary-translation.md; verify_m6_1542_complementary_translation.py.",
+   "date": "2026-12-31"
   }
  ]
 }
