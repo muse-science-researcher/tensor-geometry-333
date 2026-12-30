@@ -1573,6 +1573,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0. Hand proof; computer-assisted Groebner checks on rational examples (25 blocks, 18 affine charts, both normal forms). Only decompositions containing S; not a general type/m=6/r exclusion. Not independently refereed, not formalised. Docs: docs/flag6-obstruction.md; verify_flag6_obstruction.py.",
    "date": "2026-12-30"
+  },
+  {
+   "id": "claim-188",
+   "statement": "One-parameter family in coincidence type 23, central (3,3), equal conics, C type (17,5,0): rho=3, xi=eta=tau=2, o=1, (m,n,h,i)=(-j,2j,5j/2,-5j), j(j+1)(j+2)(3j+2)!=0. For every valid j, left simple candidates jointly orthogonal to three independent off-curve right candidates span at most 13 dimensions, so no extension by the remaining 17 rank-1 C terms. This family meets claim-185's k-family at j=1, k=-5/2 and moves in a different direction from the point where the left support became infinite there. Whole equal-conics region, type 23 as a whole and 22 terms in general are not excluded.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, algebraic closure. Computer-assisted exact computation (rational functions, resultants, gcds, quadratic-field checks); dimension inference, Bezout use and bound summation by hand. One-parameter family only. Not independently refereed, not formalised. Docs: docs/r22-1750-type23-triple-family.md; verify_r22_1750_type23_triple_family.py.",
+   "date": "2026-12-30"
   }
  ]
 }

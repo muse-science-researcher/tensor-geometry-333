@@ -929,6 +929,12 @@
    "description": "Exact checks for claim-187 (annihilator-flag obstruction): rational examples of normal forms II and III, all 25 internal duality blocks and 18 affine projective charts via Groebner bases (verify_flag6_obstruction.py).",
    "result": "PASS (2/3 25 blocks and 18 affine charts PASS)",
    "date": "2026-12-30"
+  },
+  {
+   "id": "exp-claim-188",
+   "description": "Exact checks for claim-188 (type-23 equal-conics triple family): symbolic chart, local blocks, left conic/cubics, right cubic, ABG/AGG/BGG/GGG bounds and special j-value table (verify_r22_1750_type23_triple_family.py).",
+   "result": "ALL PASS",
+   "date": "2026-12-30"
   }
  ]
 }

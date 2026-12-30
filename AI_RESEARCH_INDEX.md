@@ -1057,6 +1057,7 @@ independent replay of Ivanov's R≥21 Lean formalisation
   docs/r22-1750-type23-joint-orthogonality.md.
 - Filtration/defect correspondence (claim-186, UNDER_INVESTIGATION): coordinate jet filtration c(W)=m+f, pos sum = defect difference at fixed r; candidate m+L(dim W1)<=r falls short of excluding r=21 m=6/m=7 layers by 2/1. Docs: docs/filtration-defect-inequality.md. Source definitions (constantterm/gln) are candidate definitions only.
 - Annihilator-flag obstruction (claim-187, PROVEN_INFORMAL): 5 C-rank-2 terms S in normal form II/III with internal 25-block duality force delta>=2(c-1) for max other C rank c; exactly one further high-rank term forces >=23 terms; listed 21/22 types impossible only for decompositions containing such an S. Choosing S in general m=6 not shown; relation to claim-186 shortfall undetermined. Docs: docs/flag6-obstruction.md.
+- Type-23 equal-conics triple family (claim-188, PROVEN_INFORMAL): one-parameter family rho=3, xi=eta=tau=2, o=1, (m,n,h,i)=(-j,2j,5j/2,-5j) excluded for all valid j; three independent off-curve right terms have common-orthogonal left span at most 13, so no 17-term extension. Meets claim-185 k-family at j=1,k=-5/2. Equal-conics region/type 23/22 terms in general not excluded. Docs: docs/r22-1750-type23-triple-family.md.
 - Rank-22 decomposition: not found; searches stall (EXPERIMENTS.json).
 - Exact rank: CONJECTURED 22, unproven either way.
 
