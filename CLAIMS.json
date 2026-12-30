@@ -1664,6 +1664,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, equality case, (5,5) branch, types (2,2,0) and (1,1,1); e<2 and other span configurations untouched. Hand proof; GF(2) enumeration as sanity check. Docs: docs/m6-1542-dropping-classification.md; verify_m6_1542_dropping_classification.py.",
    "date": "2026-12-31"
+  },
+  {
+   "id": "claim-201",
+   "statement": "Rank-2 blocks lie in the supports; kernel pinning of rank-1 blocks, (15,4,2) equality case, (5,5) branch (board >>323 re-verified, plus one further step). With a_i=V_i w (w=U^T a nonzero, a_i!=0 iff i in T) and b_i=s U_i^T (s=bV nonzero, b_i!=0 iff i in U): rank V_i=2 with i outside T would force w=0, so rank-2 V-blocks lie in T and rank-2 U-blocks in U. Hence claim-200's D-empty branches relative to supports: A (two rank-2) is exactly both T-blocks rank 2; B's unique rank-2 block is in T with the other T-block rank 1; C/D have both T-blocks rank 1; in (2,2,0) the two sides' rank-2 blocks lie in disjoint T,U, in (1,1,1) they meet only at s_0. Further, rank-1 blocks outside T all have direction L_V=w^perp (rows annihilate w) and rank-1 blocks inside T have direction !=L_V, symmetrically L_U=s^perp for U; direction alone tells support membership for rank-1 blocks. Sharpened branches (V side): A both T rank 2, outside zero or rank-1 direction L_V; B one T rank 2, other T rank 1 direction !=L_V, at least one outside rank 1; C both T rank 1 with directions distinct from each other and L_V, at least one outside rank 1; D all rank 1, outside both L_V, T both one common direction d!=L_V. GF(2) check: 64770 rank-2 8x2 matrices, |D|=0/1/2 counts 55998/8448/324, branches A/B/C/D 31536/19440/3564/1458; support-constrained common-zero pairs 2916=54^2 in (2,2,0), 0 in (1,1,1); pinned configs 2286 with branches 576/1080/270/162, each sharpened branch non-vacuous over GF(2). Compatibility with block/(5,5) span conditions undecided. Neither type excluded; no new exclusion.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, equality case, (5,5) branch, types (2,2,0) and (1,1,1); e<2 and other span configurations untouched. Hand proof; GF(2) enumeration as sanity check. Docs: docs/m6-1542-rank2-support-kernel-pinning.md; verify_m6_1542_rank2_support_kernel_pinning.py.",
+   "date": "2026-12-31"
   }
  ]
 }
