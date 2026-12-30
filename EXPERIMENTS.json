@@ -941,6 +941,12 @@
    "description": "Exact checks for claim-189 (shared defect at delta=2, third-row cost): disjoint planes identity, form II/III third-row ranks 4 and 9, internal duality on rational examples (verify_flag6_shared_defect_third_row.py).",
    "result": "ALL PASS (disjoint planes PASS, form2/3 third row ranks 4,9 PASS)",
    "date": "2026-12-30"
+  },
+  {
+   "id": "exp-claim-190",
+   "description": "Exact checks for claim-190 (type-23 equal-conics jk two-parameter family): branch computations over rationals, finite-field simple intersections in section 7 (verify_r22_1750_type23_jk_family.py, one SymPy compatibility patch).",
+   "result": "ALL PASS (5*j+2*k != 0)",
+   "date": "2026-12-30"
   }
  ]
 }

@@ -1587,6 +1587,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0. Hand proof; computer-assisted symbolic checks (third-order minors, factorisation, plane intersection) and rational examples of normal forms II/III (internal duality, final matrix rank). Only decompositions containing S; not a general type/m=6/r exclusion. Not independently refereed, not formalised. Docs: docs/flag6-shared-defect-third-row.md; verify_flag6_shared_defect_third_row.py.",
    "date": "2026-12-30"
+  },
+  {
+   "id": "claim-190",
+   "statement": "Two-parameter family in coincidence type 23, central (3,3), equal conics, C type (17,5,0): (rho,xi,eta,tau,o)=(3,2,2,2,1), (m,n,h,i)=(-j,2j,-k,2k). If jk(j+1)(j+2)(k-5)(2k-5)(j-k)(j+k-1)!=0 and 5j+2k!=0 and the display is valid, then for any three independent off-curve right candidates the left simple candidates jointly orthogonal to them span at most 13 dimensions, below the 14 needed for a dual basis, so no extension to 22 terms. The line 5j+2k=0 is claim-188; j+k=1 gives H identically zero and is covered by claim-183. Whole equal-conics region, type 23 as a whole and 22 terms in general are not excluded.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, algebraic closure. Computer-assisted exact computation (rational functions; finite-field simple intersections in section 7 lifted by Hensel); dimension/length inference by hand. Two-parameter family only, stated nonvanishing factors. Not independently refereed, not formalised. Docs: docs/r22-1750-type23-jk-family.md; verify_r22_1750_type23_jk_family.py (one SymPy compatibility patch disclosed in doc).",
+   "date": "2026-12-30"
   }
  ]
 }
