@@ -1650,6 +1650,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, equality case, (5,5) branch, types (2,2,0) and (1,1,1); z_V,z_U<=1 configurations and e<2 untouched. Hand proof; exact rational checks (combinatorics, block ranks, strictness and consistency examples). Docs: docs/m6-1542-zero-block-scope.md; verify_m6_1542_zero_block_scope.py.",
    "date": "2026-12-31"
+  },
+  {
+   "id": "claim-199",
+   "statement": "Common full triples when z_V,z_U<=1, and alpha/beta indices, (15,4,2) equality case, (5,5) branch (board >>319 re-verified). Abstract example V=(I,E11,0,0), U=(0,I,I,E11) has (z_V,z_U)=(2,1), dropping counts (1,0), rank VU^T=2: z=2 is strictly weaker than two dropping terms, and z=2 is compatible with dropping count 0,1,2. Conversely z<=1 forces at most one dropping term on that side (two dropping force two zero blocks, claim-195). Common full 3-subsets count 4-|D_V union D_U|: z_V,z_U<=1 gives at least two common full triples in both support types (2,2,0) and (1,1,1), exactly the configurations claim-198's translation does not touch; one side z=2 and other z<=1 gives at least one; no common triple iff complementary two-dropping pairs, only in (2,2,0) with D_V=T,D_U=U, so (1,1,1) always has a common full triple in the equality case. Alpha/beta equations are not trivial: with T={1,2},U={3,4},J={5,6}, alpha_1 ell A_1+alpha_2 ell A_2=0 relates ell A_i for i in T (isolated by ell A_j=0 for j in J), and beta_3 B_3 z_0+beta_4 B_4 z_0=0 relates B_k z_0 for k in U. Dichotomy: each pair is either both zero or both nonzero proportional; both-zero branches are consistent at abstract level (rank-2 examples with alpha/beta relations, no block conditions, no decomposition claimed). Neither type excluded; no new exclusion.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, equality case, (5,5) branch, types (2,2,0) and (1,1,1); e<2 and other span configurations untouched. Hand proof; exact rational checks (>>319 example, dropping-count examples, triple counting, both-zero consistency). Docs: docs/m6-1542-common-triples-alpha-beta.md; verify_m6_1542_common_triples_alpha_beta.py.",
+   "date": "2026-12-31"
   }
  ]
 }
