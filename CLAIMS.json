@@ -1566,6 +1566,13 @@
    "status": "UNDER_INVESTIGATION",
    "scope": "Characteristic 0. Correspondence and shortfall arithmetic only; capacity bounds are claims 015/022-027. Source definitions are candidate definitions, not established theory.",
    "date": "2026-12-30"
+  },
+  {
+   "id": "claim-187",
+   "statement": "Annihilator-flag obstruction: if 5 C-rank-2 terms S in normal form II or III satisfy the internal 25-block duality conditions, and c is the maximum C rank of the other terms, delta=(total width)-27 satisfies delta>=2(c-1). In particular exactly one further high-rank term forces at least 23 terms. Types 22:(16,6,0),(16,5,1),(15,6,1) and 21:(14,7,0),(14,6,1),(14,5,2),(13,7,1) are impossible for decompositions containing such an S. General lemma for arbitrary S: delta+e>=(c_j-d_L)_++(c_j-d_R)_+ with e=rank Delta_SS and d_L,d_R the annihilator-flag dimensions. Not shown that S can be chosen in general m=6; internal duality must not be assumed from kernel/image configuration alone. Relation to claim-186 shortfall (m=6:2) undetermined.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0. Hand proof; computer-assisted Groebner checks on rational examples (25 blocks, 18 affine charts, both normal forms). Only decompositions containing S; not a general type/m=6/r exclusion. Not independently refereed, not formalised. Docs: docs/flag6-obstruction.md; verify_flag6_obstruction.py.",
+   "date": "2026-12-30"
   }
  ]
 }

@@ -93,7 +93,8 @@
    "next": [
     "compute kernel/image pos on type-23 and (15,5,1) configurations",
     "apolarity-type residual bound connected to capacity table",
-    "minimal barcode non-decomposition example for kernel lines"
+    "minimal barcode non-decomposition example for kernel lines",
+    "claim-187 annihilator flag: can S (normal form II/III with internal duality) be derived/chosen in general m=6, and does the flag supply claim-186's missing +2?"
    ]
   }
  ]

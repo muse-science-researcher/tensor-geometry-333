@@ -923,6 +923,12 @@
    "description": "Bookkeeping checks for claim-186 (filtration/defect correspondence): type-defect identities, pos-sum identity on 6561 coordinate filtration pairs, capacity shortfall table at r=21, term-splitting obstruction (verify_filtration_defect_inequality.py).",
    "result": "ALL PASS; shortfall m=6:2, m=7:1, m=5:3; no new exclusion",
    "date": "2026-12-30"
+  },
+  {
+   "id": "exp-claim-187",
+   "description": "Exact checks for claim-187 (annihilator-flag obstruction): rational examples of normal forms II and III, all 25 internal duality blocks and 18 affine projective charts via Groebner bases (verify_flag6_obstruction.py).",
+   "result": "PASS (2/3 25 blocks and 18 affine charts PASS)",
+   "date": "2026-12-30"
   }
  ]
 }
