@@ -99,6 +99,9 @@
     "minimal barcode non-decomposition example for kernel lines",
     "claim-187 annihilator flag: can S (normal form II/III with internal duality) be derived/chosen in general m=6, and does the flag supply claim-186's missing +2?",
     "claim-189: does common-plane concentration + 9-term third-row cost exclude 22:(15,7,0)/21:(13,8,0) containing S, and can S be derived?"
+   ],
+   "progress": [
+    "2026-12-30 claim-191: flag/price applied to r=21 m=6 remaining types; (15,5,1) forces annihilator dL+dR>=4/6, (15,4,2) joint >=8/12; each one dimension short of exclusion, missing upper bound from type structure."
    ]
   }
  ]

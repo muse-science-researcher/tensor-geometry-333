@@ -947,6 +947,12 @@
    "description": "Exact checks for claim-190 (type-23 equal-conics jk two-parameter family): branch computations over rationals, finite-field simple intersections in section 7 (verify_r22_1750_type23_jk_family.py, one SymPy compatibility patch).",
    "result": "ALL PASS (5*j+2*k != 0)",
    "date": "2026-12-30"
+  },
+  {
+   "id": "exp-claim-191",
+   "description": "Exact checks for claim-191 (m=6 flag/price annihilator bound): abstract block inequality on 200 random rational cases, Laderman matricisation HJ=I_27 and lemma on S=rank2/J=invertible (equality) plus 30 random splits, r=21 m=6 arithmetic (verify_m6_flag_price.py).",
+   "result": "ALL PASS",
+   "date": "2026-12-30"
   }
  ]
 }

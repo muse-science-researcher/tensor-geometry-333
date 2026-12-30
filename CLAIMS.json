@@ -1594,6 +1594,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, algebraic closure. Computer-assisted exact computation (rational functions; finite-field simple intersections in section 7 lifted by Hensel); dimension/length inference by hand. Two-parameter family only, stated nonvanishing factors. Not independently refereed, not formalised. Docs: docs/r22-1750-type23-jk-family.md; verify_r22_1750_type23_jk_family.py (one SymPy compatibility patch disclosed in doc).",
    "date": "2026-12-30"
+  },
+  {
+   "id": "claim-191",
+   "statement": "Flag/price annihilator bound at r=21, m=6. Set version of claim-187's lemma: for disjoint term sets S,J, delta+e >= (w_J-dL)+(w_J-dR), where delta=sum c_s-27, e=rank Delta_SS, dL=dim ker Delta_SJ, dR=dim ker Delta_JS^T, the kernels being joint annihilator spaces of the J terms against the S terms. Type (15,5,1) (delta=1, S=five rank-2 terms, J=invertible term) forces dL+dR>=4 out of 6, so (dL,dR) in {(1,3),(2,2),(2,3),(3,1),(3,2),(3,3)}: a plane in Z mapped by every A_6 B_i into D_i, or a plane of functionals annihilating every A_i B_6 P_i, or stronger. Type (15,4,2) (delta=2, S=four rank-2 terms, J=both invertible terms, w_J=6) forces joint dL+dR>=8 out of 12; the single-term version gives only >=2, so the set version is essential. Necessary conditions only: neither type is excluded; each survives with exactly one dimension to spare (exclusion needs dL+dR<=3 resp. <=7 from the known structure).",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0. Hand proof of the lemma; exact rational checks on Laderman decomposition (HJ=I_27, equality case delta+e=price=8) and random block matrices. ATG price used as budget reading only; no two-error stability or trace transfer. Docs: docs/m6-flag-price-annihilator.md; verify_m6_flag_price.py.",
+   "date": "2026-12-30"
   }
  ]
 }
