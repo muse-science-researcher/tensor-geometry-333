@@ -935,6 +935,12 @@
    "description": "Exact checks for claim-188 (type-23 equal-conics triple family): symbolic chart, local blocks, left conic/cubics, right cubic, ABG/AGG/BGG/GGG bounds and special j-value table (verify_r22_1750_type23_triple_family.py).",
    "result": "ALL PASS",
    "date": "2026-12-30"
+  },
+  {
+   "id": "exp-claim-189",
+   "description": "Exact checks for claim-189 (shared defect at delta=2, third-row cost): disjoint planes identity, form II/III third-row ranks 4 and 9, internal duality on rational examples (verify_flag6_shared_defect_third_row.py).",
+   "result": "ALL PASS (disjoint planes PASS, form2/3 third row ranks 4,9 PASS)",
+   "date": "2026-12-30"
   }
  ]
 }

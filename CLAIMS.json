@@ -1580,6 +1580,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, algebraic closure. Computer-assisted exact computation (rational functions, resultants, gcds, quadratic-field checks); dimension inference, Bezout use and bound summation by hand. One-parameter family only. Not independently refereed, not formalised. Docs: docs/r22-1750-type23-triple-family.md; verify_r22_1750_type23_triple_family.py.",
    "date": "2026-12-30"
+  },
+  {
+   "id": "claim-189",
+   "statement": "Equality case of claim-187: if the fixed 5 C-rank-2 terms S (normal form II or III, internal duality) are contained in a decomposition with rank sum 29 (delta=2) and at least two further C-rank-2 terms outside S, then (1) every C-rank-2 term outside S has zero third row of A, so its image lies in the common plane <X1,X2>, and there is no C-invertible term outside S; (2) at least 9 terms outside S have nonzero third row of A, all of them C-rank-1, their B span the full 9-dimensional space, and the pairs (third row, C image line) take at least 5 directions. Key identity det[D(p,q)|D(r,t)] = +/- k^3 (pt-qr)^2: distinct parameters give planes sharing no nonzero vector, while delta=2 forces a shared defect direction, forcing the third row to vanish. Types 22:(15,7,0) and 21:(13,8,0) satisfy delta=2 and are not excluded; these are necessary conditions only. ATG price motivated the re-indexed count; proof is ordinary linear algebra, two-error stability/trace transfer and absolute-shtuka existence not used; internal duality of S still hypothesised.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0. Hand proof; computer-assisted symbolic checks (third-order minors, factorisation, plane intersection) and rational examples of normal forms II/III (internal duality, final matrix rank). Only decompositions containing S; not a general type/m=6/r exclusion. Not independently refereed, not formalised. Docs: docs/flag6-shared-defect-third-row.md; verify_flag6_shared_defect_third_row.py.",
+   "date": "2026-12-30"
   }
  ]
 }
