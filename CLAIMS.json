@@ -1706,6 +1706,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap; other configurations untouched. Hand proof; finite-field enumeration q=2,3,5 and exact rational model as sanity checks. Docs: docs/m6-1542-gk-criterion.md; verify_m6_1542_gk_criterion.py.",
    "date": "2026-12-31"
+  },
+  {
+   "id": "claim-207",
+   "statement": "Determinant one-sided test and h placement, (15,4,2) equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap (board >>335 re-verified, plus sharpening). det(C_{2,k}C_{1,k}^{-1})=det M det g_k, so the k-ratio of i-ratio determinants is exactly det(g_3)/det(g_4)=det(g_4^{-1}g_3)=:r; r!=1 forces Q_1!=Q_2, but r=1 is compatible with both alternatives. Sharpening: with U=g_4^{-1}g_3, either U=I (Q_1=Q_2), or eigenvalues 1,r and trace U=1+r; r=1 unequal is exactly nontrivial unipotent (trace 2, (U-I)^2=0), so (det,trace)=(1,2) does not distinguish equal from unipotent-unequal. Rational model U=[[0,-1],[1,2]]. h placement (>>335 question, answer yes): h absent from i-ratios, enters k-ratios C_{i,4}C_{i,3}^{-1}=(R_iA_4B_i|_P L_3)h(R_iA_3B_i|_P L_3)^{-1} with det h surviving in each k-ratio determinant, but cancelling in the i-double-ratio, which equals det g_4/det g_3=r^{-1}; the four cross-block determinants carry exactly the one scalar r. Neither type excluded; no new exclusion.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap; other configurations untouched. Hand proof; finite-field enumeration q=2,3,5 and exact rational models as sanity checks. Docs: docs/m6-1542-gk-determinant-h.md; verify_m6_1542_gk_determinant_h.py.",
+   "date": "2026-12-31"
   }
  ]
 }
