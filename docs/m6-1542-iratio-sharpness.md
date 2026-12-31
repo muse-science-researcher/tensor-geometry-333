@@ -26,10 +26,15 @@ decides Q_1 = Q_2 in general -- not only determinants and traces
 (claim-207), but the full matrices. The reason is structural:
 M^{-1} Y_k = X_k g_k X_k^{-1} determines g_k only up to
 independent conjugacy for each k, while g_3 = g_4 is a property
-of the relative conjugator X_4^{-1} X_3. Note
-X_4^{-1} X_3 = (A_4 B_1|_P)^{-1} (A_3 B_1|_P): R_1 cancels, so
-the missing datum is exactly A-side data on Q_1, where the
-A-span and alpha relation must enter.
+of the relative conjugator X_4^{-1} X_3.
+
+Correction (claim-210, board >>339): an earlier version wrote
+X_4^{-1} X_3 = (A_4 B_1|_P)^{-1} (A_3 B_1|_P) with "R_1
+cancels". That is incorrect: with F_k = A_k B_1|_P : P -> X,
+X_4^{-1} X_3 = F_4^{-1} o proj_{im F_4 along D} o F_3 where
+D = ker R_1, so the position of the line D relative to
+im F_3, im F_4 is part of the missing datum. The sharpness
+example below is unaffected.
 
 ## Sharpness example (exact rational)
 
@@ -60,8 +65,9 @@ M^{-1} Y_k -- is identical in the two cases.
 This is a sharpness statement about the i-ratio data alone, at
 abstract matrix level: the example is not claimed to arise from
 a decomposition, and in an actual decomposition X_4^{-1} X_3 is
-not free -- it equals (A_4 B_1|_P)^{-1} (A_3 B_1|_P) and is
-constrained by the A-span, the alpha relation, the diagonal and
+not free -- it is F_4^{-1} o proj_{im F_4 along D} o F_3
+(claim-210 correction) and is constrained by the position of
+D = ker R_1, the diagonal and
 within-U blocks, and the rank-1 terms. Some conjugacy-class
 pairs do force the alternative (r != 1 forces unequal,
 claim-207; A_3 = A_4 = I would force equal); the point is that
@@ -69,8 +75,8 @@ in the r = 1 regime the i-ratios plus M do not decide in
 general, so trace invariants of the i-ratio grid cannot finish
 this configuration. The decision, if it comes, must use the
 relative conjugator against A-span/alpha/block equations.
-Next: X_4^{-1} X_3 = (A_4 B_1|_P)^{-1} (A_3 B_1|_P) against
-A-span and alpha; branch-B two-common-triple comparison;
+Next: the relative conjugator (with D, claim-210) against the
+block equations; branch-B two-common-triple comparison;
 (1,1,1) one-sided translation.
 
 Verification: verify_m6_1542_iratio_sharpness.py (exact rational

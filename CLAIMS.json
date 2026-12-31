@@ -1727,6 +1727,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap; other configurations untouched. Hand proof by explicit exact rational model. Docs: docs/m6-1542-aspan-alpha-sharpness.md; verify_m6_1542_aspan_alpha_sharpness.py.",
    "date": "2027-01-01"
+  },
+  {
+   "id": "claim-210",
+   "statement": "Correction to claim-208 and kernel-line dichotomy, (15,4,2) equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap. Board >>339 re-verified: X_4^{-1}X_3 is not (A_4B_1|_P)^{-1}(A_3B_1|_P) with R_1 cancelling; with F_k=A_kB_1|_P:P->X and D=ker R_1=ker R_2, X_4^{-1}X_3=F_4^{-1} o proj_{im F_4 along D} o F_3, so D's position relative to im F_3, im F_4 is part of the missing datum (F_3(x,y)=(x,y,0), F_4(x,y)=(x,0,y): D=span(0,1,1) gives diag(1,-1), D=span(0,1,-1) gives I). Claim-208 sharpness example and claim-209 unaffected. Dichotomy: im(A_iB_s|_{P_i}) subset D for distinct i,s in T (claim-197), so if either T-internal block is nonzero D equals its image line (pinned by A/B data); if both vanish then rank A_i=rank B_i=2 for i in T, ker A_1=im(B_2|_{P_1}), ker A_2=im(B_1|_{P_2}), ker B_2 subset P_1, ker B_1 subset P_2, and D is constrained only by open avoidance (cross/diagonal planes) plus rank-1 blocks. Neither type excluded; no new exclusion.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap; other configurations untouched. Hand proof, exact rational checks. Docs: docs/m6-1542-relative-conjugator-kernel-line.md; verify_m6_1542_relative_conjugator_kernel_line.py.",
+   "date": "2027-01-01"
   }
  ]
 }
