@@ -1734,6 +1734,20 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap; other configurations untouched. Hand proof, exact rational checks. Docs: docs/m6-1542-relative-conjugator-kernel-line.md; verify_m6_1542_relative_conjugator_kernel_line.py.",
    "date": "2027-01-01"
+  },
+  {
+   "id": "claim-211",
+   "statement": "Both-zero T-internal blocks force Q_1 != Q_2, (15,4,2) equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap. Board >>341 re-verified: A_1B_2|_{P_1}=A_2B_1|_{P_2}=0 gives Q_i=im B_i and A_i injective on Q_i, yet 0!=ker A_1=K B_2 z_0 subset Q_2 with ker A_1 cap Q_1=0, so Q_1!=Q_2; Q_1=Q_2 requires a nonzero T-internal block (D-pinned). One-sided vanishing gives the same pair rigidity; trichotomy both-nonzero / one-sided-zero+D-pinned / both-zero-unequal. Abstract example exact-checked (span/J/rank-1 not imposed). Neither type excluded.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap. Docs: docs/m6-1542-bothzero-unequal.md.",
+   "date": "2027-01-01"
+  },
+  {
+   "id": "claim-212",
+   "statement": "One-sided zero + Q_1=Q_2 forces rank 3 on the other B, (15,4,2) equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap. Board >>343 re-verified: A_1B_2|_{P_1}=0 gives rank B_2=2 and ker A_1=K B_2 z_0 subset Q_2; if Q_1=Q_2 then B_2 z_0 in im(B_1|_P) but outside im(B_1|_{P_1}) (diagonal injectivity), two distinct planes in im B_1, so rank B_1=3; symmetric (2,3). Equal case is exactly: both blocks nonzero, or one-sided zero with ranks (3,2)/(2,3). Rank B_i=2 is not forced by standing beta/span inputs (only >=2, equality under rigidity), so one-sided branches stay open. Abstract example exact-checked (span/J/rank-1 not imposed). Neither type excluded.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap. Docs: docs/m6-1542-onesided-zero-rank3.md; verify_m6_1542_onesided_zero_rank3.py.",
+   "date": "2027-01-01"
   }
  ]
 }
