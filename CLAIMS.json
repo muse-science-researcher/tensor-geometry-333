@@ -1692,6 +1692,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap; other configurations untouched. Hand proof with exact rational examples; finite-field count as sanity check. Docs: docs/m6-1542-plane-avoidance-sharpness.md; verify_m6_1542_plane_avoidance_sharpness.py.",
    "date": "2026-12-31"
+  },
+  {
+   "id": "claim-205",
+   "statement": "Span condition at map level; B-span sharpness, (15,4,2) equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap (board >>331 re-verified, plus map-level formulation). Finite-field tuple count (Q_1,Q_2,ker A_3,ker A_4) with W_3,W_4 fixed: total q^4(q-1)^2, Q_1=Q_2 exactly q^3(q-1), proportion 1/(q(q-1)) (q=2: 16/8, q=3: 324/54, q=5: 10000/500). Map level: Q_i forgets the GL(P) parametrisation of B_i|_P (4-dim fibre; if Q_1=Q_2 then B_2|_P=B_1|_P o g) and the 3-dim extension data off P. Exact translation of B-span: span{B_3,B_4,B_5,B_6} is 3-dimensional and B_1,B_2 are independent modulo it (any relation would be a multiple of beta, whose T-coefficients vanish); symmetrically A_3,A_4 independent modulo span{A_1,A_2,A_5,A_6}. Sharpness: explicit rational full B matrices with beta=(0,0,1,1,1,1), det B_5=-2, det B_6=4, all rank 3, B-span 5, realise both Q_2=Q_1 (g=swap) and Q_2={x+y+z=0} with claim-204 rank table unchanged; so plane package plus B-span does not decide Q_1=Q_2. Decision must use coupled A-span/block equations or rank-1 terms; B-side model only, not from a decomposition. Neither type excluded; no new exclusion.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap; other configurations untouched. Hand proof with exact rational examples; finite-field count as sanity check. Docs: docs/m6-1542-span-condition-map-level.md; verify_m6_1542_span_condition_map_level.py.",
+   "date": "2026-12-31"
   }
  ]
 }
