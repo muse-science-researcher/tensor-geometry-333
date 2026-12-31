@@ -1748,6 +1748,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap. Docs: docs/m6-1542-onesided-zero-rank3.md; verify_m6_1542_onesided_zero_rank3.py.",
    "date": "2027-01-01"
+  },
+  {
+   "id": "claim-213",
+   "statement": "One-sided rank-3 branch survives span/alpha/beta/plane/ell/mu conditions, (15,4,2) equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap. Board >>345 re-verified: explicit rational model with rank(B_1..B_6)=(3,2,2,2,2,2), rank A_i=2, B_3+B_4+B_5+B_6=0 with B-span 5, A_1+A_2+A_5+A_6=0 with A-span 5, Q_1=Q_2=span(f_1,f_2), im(B_3|_P)=W_3, im(B_4|_P)=W_4, plane rank table [[2,2,2,1],[2,2,1,2]], diagonal blocks rank 2, A_1B_2|_{P_1}=0, A_2B_1|_{P_2} rank 1, ell/mu conditions hold. Sharpness model only (R,L not exhibited, not a decomposition); killing the branch needs block equations coupling R,L, J idempotence, or rank-1 terms. Neither type excluded.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap. Docs: docs/m6-1542-onesided-span-sharpness.md; verify_m6_1542_onesided_span_sharpness.py.",
+   "date": "2027-01-01"
   }
  ]
 }
