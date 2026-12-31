@@ -1671,6 +1671,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, equality case, (5,5) branch, types (2,2,0) and (1,1,1); e<2 and other span configurations untouched. Hand proof; GF(2) enumeration as sanity check. Docs: docs/m6-1542-rank2-support-kernel-pinning.md; verify_m6_1542_rank2_support_kernel_pinning.py.",
    "date": "2026-12-31"
+  },
+  {
+   "id": "claim-202",
+   "statement": "D-empty branches versus zero-block counts; branch-A z=2 overlap, (15,4,2) equality case, (5,5) branch (board >>325 re-verified, plus overlap consequences). Branches B/C force an outside rank-1 block so z<=1, branch D has z=0; hence D empty with z=2 forces branch A, i.e. both T-blocks rank 2 and both outside blocks zero. So claim-198's translation regime (z=2) and the common-triple regime (D empty) overlap exactly there, not disjoint: one-sided branch A z=2 gives D_V empty, common full triples = U-full triples, at least two. Branch B splits by outside rank-1 count 1 or 2. z=2 trichotomy by T-block ranks: (2,2) branch A D empty; (2,1)/(1,2) D={rank-2 term}; (1,1) D=T concentrated. Both sides branch A z=2: V supported on T, U on U, both blocks invertible, so S x S nonzero blocks are exactly T x U and each is invertible; in (2,2,0) same zero pattern as complementary concentration (all of claim-197) but cross blocks -R_i A_k B_i L_k invertible not rank 1 (B_i|_P injective for i in T, A_k injective on im(B_i|_P), im(A_k B_i|_P) meets D trivially); in (1,1,1) the T x U four including s_0 diagonal invertible. GF(2) pinned: 2286 total, branches 576/1080/270/162 sum 2088, remaining |D|=1:180, |D|=2:18 all D=T; branch-by-z A 324/216/36, B 648/432/0, C 162/108/0, D 162/0/0; B outside split 432/648; z=2 ranks (1,1):18,(1,2)/(2,1):36 each,(2,2):36. Compatibility with block/alpha-beta/(5,5) span conditions undecided. Neither type excluded; no new exclusion.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, equality case, (5,5) branch, types (2,2,0) and (1,1,1); e<2 and other span configurations untouched. Hand proof; GF(2) enumeration as sanity check. Docs: docs/m6-1542-branch-zero-overlap.md; verify_m6_1542_branch_zero_overlap.py.",
+   "date": "2026-12-31"
   }
  ]
 }
