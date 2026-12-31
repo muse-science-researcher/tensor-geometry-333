@@ -1699,6 +1699,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap; other configurations untouched. Hand proof with exact rational examples; finite-field count as sanity check. Docs: docs/m6-1542-span-condition-map-level.md; verify_m6_1542_span_condition_map_level.py.",
    "date": "2026-12-31"
+  },
+  {
+   "id": "claim-206",
+   "statement": "The g_k criterion with rank-1 defect, (15,4,2) equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap (board >>333 re-verified, plus sharpening). For k in U={3,4}, g_k=(A_k B_1|_P)^{-1}(A_k B_2|_P) in GL(P) is well defined (A_k injective on both Q_i), and Q_1=Q_2 iff g_3=g_4: kernel lines ker A_3 in W_4\\W_3 and ker A_4 in W_3\\W_4 are distinct, so g_3=g_4=g forces B_2|_P-B_1|_P o g=0. Sharpening: defect D_k=B_2|_P-B_1|_P o g_k has im in ker A_k and ker D_k=(B_2|_P)^{-1}(Q_1 cap Q_2) independent of k; hence either D_3=D_4=0 (Q_1=Q_2) or each D_k rank exactly 1 with image ker A_k and rank(g_3-g_4)=1 exactly, g_4^{-1}g_3 fixing a line in P pointwise. Cross blocks: ker R_1=ker R_2 gives R_2=M R_1 and im L_3=im L_4=P gives L_4=L_3 o h, and C_{2,k}C_{1,k}^{-1}=M X_k g_k X_k^{-1} with X_k=R_1 A_k B_1|_P, so cross blocks alone do not decide Q_1=Q_2; missing data exactly M, h, X_3^{-1}X_4. Rational model: equal g_3=g_4=swap, unequal g_3=[[-1,0],[-1,-2]], g_4=[[-2,-1],[0,-1]]. Neither type excluded; no new exclusion.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap; other configurations untouched. Hand proof; finite-field enumeration q=2,3,5 and exact rational model as sanity checks. Docs: docs/m6-1542-gk-criterion.md; verify_m6_1542_gk_criterion.py.",
+   "date": "2026-12-31"
   }
  ]
 }
