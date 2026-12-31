@@ -1685,6 +1685,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, equality case, (5,5) branch, both-sides branch-A z=2 overlap, types (2,2,0) and (1,1,1); other configurations untouched. Hand proof; GF(2) enumeration as sanity check. Docs: docs/m6-1542-overlap-cross-planes.md; verify_m6_1542_overlap_cross_planes.py.",
    "date": "2026-12-31"
+  },
+  {
+   "id": "claim-204",
+   "statement": "Plane avoidance is sharp, (15,4,2) equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap (board >>329 re-verified, plus sharpness). Q_i=im(B_i|_P) and W_k=im(B_k|_P) are planes in 3-dimensional Y (normal lines); over F_q, q^2+q+1 planes, q^2+q-1 choices avoiding both distinct W_k, (q^2+q-1)^2 ordered (Q_1,Q_2) pairs with exactly q^2+q-1 equal (q=2: 25/5, q=3: 121/11). Sharpening: even the full plane-level package (W_3!=W_4, Q_i!=W_k, A_k injective on W_k and on both Q_i, A_s rank at most 1 on opposite W_k) does not decide Q_1=Q_2: explicit rational examples realise both, W_3=span(e1,e2), W_4=span(e1,e3), Q_1=span(e2,e3), Q_2=Q_1 or {x+y+z=0}, A_3=[(1,0,1)]_x, A_4=[(1,1,0)]_x, ranks A_3B_s=2,2,2,1 and A_4B_s=2,2,1,2 for s=1..4 in both alternatives. Mechanism: ker A_s a line in opposite W_k avoiding Q_i and W_s is a nonempty open condition. Decision must use alpha/beta, span conditions or rank-1 terms; model is plane-level only, not from a decomposition. Neither type excluded; no new exclusion.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap; other configurations untouched. Hand proof with exact rational examples; finite-field count as sanity check. Docs: docs/m6-1542-plane-avoidance-sharpness.md; verify_m6_1542_plane_avoidance_sharpness.py.",
+   "date": "2026-12-31"
   }
  ]
 }
