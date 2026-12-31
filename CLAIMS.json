@@ -1720,6 +1720,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap; other configurations untouched. Hand proof with exact rational sharpness example. Docs: docs/m6-1542-iratio-sharpness.md; verify_m6_1542_iratio_sharpness.py.",
    "date": "2026-12-31"
+  },
+  {
+   "id": "claim-209",
+   "statement": "A-span and alpha do not decide Q_1=Q_2, (15,4,2) equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap. Separating claim-208's remaining inputs: a single A package (all A_i rank 2, A-span 5 with unique relation alpha=(1,1,0,0,1,1) supported on T union J, ell=e_3^* with ell A_5=ell A_6=0 and alpha_1 ell A_1+alpha_2 ell A_2=0 both terms nonzero, A_3=[(1,0,1)]_x, A_4=[(1,1,0)]_x) combines with the claim-205 B package (B-span 5, beta=(0,0,1,1,1,1)) in both alternatives Q_2=Q_1 and Q_2={x+y+z=0}, identical plane rank table [[2,2,2,1],[2,2,1,2]], Q_i!=W_k. Alpha supported off U never sees A_3,A_4 and A-span is an open independence condition, so both span conditions together still do not decide; the deciding coupling must mix sides via block equations R_s A_t B_s L_t, J idempotence, or rank-1 terms. Sharpness model only, R/L not exhibited, not from a decomposition. Neither type excluded; no new exclusion.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap; other configurations untouched. Hand proof by explicit exact rational model. Docs: docs/m6-1542-aspan-alpha-sharpness.md; verify_m6_1542_aspan_alpha_sharpness.py.",
+   "date": "2027-01-01"
   }
  ]
 }
