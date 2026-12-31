@@ -1678,6 +1678,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, equality case, (5,5) branch, types (2,2,0) and (1,1,1); e<2 and other span configurations untouched. Hand proof; GF(2) enumeration as sanity check. Docs: docs/m6-1542-branch-zero-overlap.md; verify_m6_1542_branch_zero_overlap.py.",
    "date": "2026-12-31"
+  },
+  {
+   "id": "claim-203",
+   "statement": "Both-sides branch-A z=2 overlap: cross planes and (1,1,1) idempotence, (15,4,2) equality case, (5,5) branch (board >>327 re-verified, plus plane consequence). P in claim-202 is the common U-plane P=P_k=im L_k for both k in U (k-independent), distinct in role from the two T-planes P_i; B_i|_P injective (i in T, from cross blocks) and B_k|_P injective (k in U, claim-197 diagonal) are different statements on the same plane. Cross invertibility gives factor injectivity at every stage: L_k injective, B_i|_P injective, A_k injective on Q_i=im(B_i|_P), R_i injective on im(A_k B_i|_P) (meets D trivially), R_i rank 2; no line factorisation. In (2,2,0), with W_k=im(B_k|_P) distinct (claim-197), Q_i!=W_k for all i in T, k in U: A_s (s the other U element) has rank at most 1 on W_k by the within-U block (im(A_s B_k|_P) in line D_k) but is injective on Q_i. So four B-image planes on P: W_3,W_4 distinct, Q_1,Q_2 each avoiding both W_k; Q_1 vs Q_2 undecided (beta supported on U union J does not link B_1,B_2 on P). Idempotence: S-contribution is sum over T cap U; (2,2,0) gives 0 with J carrying I_2, (1,1,1) gives the single invertible U_{s_0}^T V_{s_0} with J contributing exactly I_2-U_{s_0}^T V_{s_0}. GF(2) pinned recheck: 2286 total, |D| 2088/180/18, branch-by-z A 324/216/36 B 648/432/0 C 162/108/0 D 162/0/0, outside rank-1 counts A 36/216/324 B 432/648 C 108/162 D 162, z=2 trichotomy 36/72/18. Compatibility undecided; neither type excluded; no new exclusion.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, equality case, (5,5) branch, both-sides branch-A z=2 overlap, types (2,2,0) and (1,1,1); other configurations untouched. Hand proof; GF(2) enumeration as sanity check. Docs: docs/m6-1542-overlap-cross-planes.md; verify_m6_1542_overlap_cross_planes.py.",
+   "date": "2026-12-31"
   }
  ]
 }
