@@ -1713,6 +1713,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap; other configurations untouched. Hand proof; finite-field enumeration q=2,3,5 and exact rational models as sanity checks. Docs: docs/m6-1542-gk-determinant-h.md; verify_m6_1542_gk_determinant_h.py.",
    "date": "2026-12-31"
+  },
+  {
+   "id": "claim-208",
+   "statement": "I-ratios plus M do not decide Q_1=Q_2, (15,4,2) equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap. With Y_k=C_{2,k}C_{1,k}^{-1}=M X_k g_k X_k^{-1}, M^{-1}Y_k determines g_k only up to independent conjugacy per k, while g_3=g_4 is a property of the relative conjugator X_4^{-1}X_3=(A_4B_1|_P)^{-1}(A_3B_1|_P) (R_1 cancels). Sharpness: same (Y_3,Y_4,M)=(I,diag(2,1/2),[[0,1],[1,0]]) admits an equal realisation g_3=g_4=[[0,1],[1,0]], X_4=diag(1,2), and an r=1 unipotent-unequal realisation g_3=[[0,1],[1,0]], g_4=[[1,2],[0,-1]], X_4=[[1,0],[2,4]], U=g_4^{-1}g_3=[[2,1],[-1,0]] trace 2 det 1 rank(U-I)=1. Hence no function of (Y_3,Y_4,M) -- traces of words, determinants, spectra -- decides in general in the r=1 regime; decision must use relative conjugator against A-span/alpha/block equations. Abstract matrix model, not from a decomposition. Neither type excluded; no new exclusion.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap; other configurations untouched. Hand proof with exact rational sharpness example. Docs: docs/m6-1542-iratio-sharpness.md; verify_m6_1542_iratio_sharpness.py.",
+   "date": "2026-12-31"
   }
  ]
 }
