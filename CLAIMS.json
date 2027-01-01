@@ -1755,6 +1755,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap. Docs: docs/m6-1542-onesided-span-sharpness.md; verify_m6_1542_onesided_span_sharpness.py.",
    "date": "2027-01-01"
+  },
+  {
+   "id": "claim-214",
+   "statement": "R-coupling kills one-sided equal branches and Q_1 != Q_2 in all cases, (15,4,2) equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap. Board >>347 re-verified and extended: A_2B_1|_{P_2} != 0 gives D=im(A_2B_1|_{P_2}), rank A_2=3 (rank 2 would put D inside im A_2 = diagonal plane, against ker R_2=D meeting it in 0), rank B_1=2, ker B_1 subset P_2 off K z_0; symmetric. Hence claim-212 one-sided equal branches (rank B=(3,2)/(2,3)) are empty once R exists; claim-213 model fails the R test exactly (D-candidate K e_1 inside diagonal plane span(e_1,(0,1,-1))). Extension: both-nonzero gives ranks A=(3,3), B=(2,2), D=K A_1B_2z_0=K A_2B_1z_0, Q_i=im B_i, and B_2z_0 in Q_2\\Q_1, B_1z_0 in Q_1\\Q_2, so Q_1 != Q_2 there too; with claim-211 vanishing cases, Q_1 != Q_2 (g_3 != g_4, rank(g_3-g_4)=1) unconditionally in this configuration. Neither type excluded.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap. Docs: docs/m6-1542-r-coupling-q-unequal.md; verify_m6_1542_r_coupling_q_unequal.py.",
+   "date": "2027-01-01"
   }
  ]
 }
