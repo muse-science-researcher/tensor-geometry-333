@@ -1832,6 +1832,13 @@
    "status": "PROVEN_INFORMAL",
    "novelty": "board >>364 re-verified and sharpened; no novelty claimed",
    "scope": "Both-sides branch-A z=2 overlap, both-zero pattern (only zero pattern left by claims 222-223). (J2) parametrises B_j (j in J) by (a_j,b_j): B_j p=a_j B_2 z_0, B_j q=b_j B_1 z_0, B_j z_0=0; rank B_j = #{nonzero of a_j,b_j}, rank pairs (1,1)/(1,2)/(2,2) all occur under det!=0 (F_3: 48=8+32+8). Answer to >>364: B_3 z_0 != 0 is NOT a general premise -- beta at z_0 gives the claim-199(B) dichotomy B_3 z_0=B_4 z_0=0 or both nonzero proportional; claims 221-222 models chose the second branch. Nevertheless dim span{B_3..B_6}=3 iff det[[a_5,b_5],[a_6,b_6]]!=0 in both branches: necessity by dependence+beta; sufficiency via im B_j subset L=span{B_1 z_0,B_2 z_0} and W_3!=W_4 (claim-197), since B_3 in span{B_5,B_6} would force W_3=L and then W_4=L. So closing both-zero via span requires forcing exactly det=0; killing one coordinate does not suffice. Only (J2)+span+claim-197/215 used; (J1), within-U, J idempotence, rank-1 not imposed. Neither type excluded; r=21/22 open. Docs: docs/m6-1542-bothzero-det-criterion.md, verify_m6_1542_bothzero_det_criterion.py"
+  },
+  {
+   "id": "claim-225",
+   "title": "(J1) and within blocks impose nothing on (a_j,b_j); L_5/L_6 proportionality criterion, (15,4,2) equality case (5,5) branch (2,2,0)",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "board >>366 criterion re-verified; no novelty claimed",
+   "scope": "Both-sides branch-A z=2 overlap, both-zero pattern (only zero pattern left by claims 222-223); claim-224 det criterion. Result 1: in the vanishing-block translation (row U, col T; claim-197) B_j for j in J occurs only in (J2), already exhausted by the (a_j,b_j) parametrisation, so (J1), within-U, within-T and diagonal blocks impose no condition on (a_j,b_j) at all -- they constrain A_j and S-data. Any det=0-forcing input must come from J rows/columns of Delta (idempotence carried by J), rank-1 blocks, or the full equation; beta already spent. Result 2 (>>366, verified): per-j linear equations L_j(a_j,b_j)=0 close both-zero via span iff L_5,L_6 are nonzero proportional; independent L_5,L_6 pin directions with det!=0 automatic; one-sided generically open; a_j b_j=0 on both j leaves det!=0 pairs (rank pair (1,1)). F_q counts q=2,3,5,7: proportional 0, independent (q-1)^2, one-sided q(q-1)^2, quadratic 2(q-1)^2 (F_3: 0/4/12/8). J idempotence/rank-1/full equation not imposed; neither type excluded; r=21/22 open. Docs: docs/m6-1542-bothzero-j1-no-condition.md, verify_m6_1542_bothzero_j1_no_condition.py"
   }
  ]
 }
