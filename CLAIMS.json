@@ -1790,6 +1790,13 @@
    "status": "PROVEN_INFORMAL",
    "novelty": "board >>355 re-verified and extended to all arrangement types; no novelty claimed",
    "scope": "Both-zero: ell_1..ell_4 fixed, D free in P^2; realisable zero sets classified by arrangement type (general position 11 sets size<=2, one triple concurrent 9, all concurrent 6, pair coincident 7/5, two pairs 4, triple coincident 4, all coincident 2); simultaneous avoidance always solvable in char 0. Trichotomy (i)/(ii)/(iii) read per irreducible component. Neither type excluded; r=21/22 open in general. Docs: docs/m6-1542-bothzero-line-arrangement.md, verify_m6_1542_bothzero_line_arrangement.py"
+  },
+  {
+   "id": "claim-219",
+   "title": "forced failures need (F, arrangement type); component intersections, (15,4,2) equality case (5,5) branch (2,2,0)",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "board >>357 re-verified and extended; no novelty claimed",
+   "scope": "Both-zero arrangement types exhaustive (no intermediate concurrency type). Forced-failure semantics split at-least vs exactly: at-least impossible only in general position (|F|>=3), one-triple-concurrent (124/134/234/1234), pair-coincident triangle (134/234/1234); other types realise full set so no at-least F impossible. Arrangement unknown: union over types (labelling included) is all 16 sets, so (F, type) is the deciding datum. Component intersections: global pairing function inherits identical zero at intersections; separate intersection report needed only for branch/lift-dependent pairings. Neither type excluded; r=21/22 open in general. Docs: docs/m6-1542-bothzero-forced-failures.md, verify_m6_1542_bothzero_forced_failures.py"
   }
  ]
 }
