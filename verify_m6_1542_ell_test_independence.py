@@ -28,8 +28,8 @@ def cols(M, idx): return [[M[i][j] for j in idx] for i in range(len(M))]
 def left_kernel(A):  # rank-2 A: ell with ell A = 0, ell != 0
     for cand in ([F(1),F(0),F(0)],[F(0),F(1),F(0)],[F(0),F(0),F(1)]):
         pass
-    # cross product of two independent rows
-    rows = [r for r in A if any(r)]
+    # cross product of two independent columns (ell orthogonal to im A)
+    rows = [[A[i][j] for i in range(3)] for j in range(3)]
     for i in range(len(rows)):
         for j in range(i+1, len(rows)):
             a, b = rows[i], rows[j]
