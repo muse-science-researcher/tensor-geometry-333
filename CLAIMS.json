@@ -1762,6 +1762,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap. Docs: docs/m6-1542-r-coupling-q-unequal.md; verify_m6_1542_r_coupling_q_unequal.py.",
    "date": "2027-01-01"
+  },
+  {
+   "id": "claim-215",
+   "statement": "Unified defect data, (15,4,2) equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap. Board >>349 re-verified: in every zero pattern of the T-internal blocks, rank B=(2,2), ker B1 subset P2 and ker B2 subset P1 off K z0, P_i=span(z0,ker B_s), Q_i=im B_i, rank A_i=3 iff A_iB_s|P_i nonzero else 2 (four types = zero pattern), B2z0 in Q2\\Q1 and B1z0 in Q1\\Q2, Q1 cap Q2 a line different from both K B_i z0. Zero side: ker A1=K B2z0, rank A1=2, rank(B2|P1)=1 forces rank B2=2. Attribution: claim-211 both-zero, >>347 R-coupling one-sided, claim-214 both-nonzero. Neither type excluded.",
+   "status": "PROVEN_INFORMAL",
+   "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap. Docs: docs/m6-1542-unified-defect.md; verify_m6_1542_unified_defect.py.",
+   "date": "2027-01-01"
   }
  ]
 }
