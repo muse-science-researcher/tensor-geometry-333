@@ -1818,6 +1818,13 @@
    "status": "PROVEN_INFORMAL",
    "novelty": "no novelty claimed",
    "scope": "Both-sides branch-A z=2 overlap. B_T z0!=0 forced by diagonal blocks (claim-214/215 separation), so claim-221 B datum was T-incompatible; repaired datum (B_1 z0=f_1, B_2 z0=f_3) keeps both spans, Q/W distinct, B_J z0=0, B_3 z0=-B_4 z0!=0, T-internal images, all 4+8 ell patterns: spans+diagonal+T-internal decide no ell test. Imposing (J2) A_i B_j|_{P_i}=0 (claim-197) alone excludes the both-nonzero sub-pattern (rank A_1=rank A_2=3 forces B_j=0 on P_1+P_2=Z, contra term nonzero; noted in 197, not recorded in 216-221); mixed gains rank B_J<=1 and rank(B_3+B_4)<=1 (beta normalised), both-zero untouched. Only (J2) imposed; (J1), within-U, J idempotence, rank-1 terms not. Neither type excluded; r=21/22 open. Docs: docs/m6-1542-j2-bothnonzero-excluded.md, verify_m6_1542_j2_bothnonzero_excluded.py"
+  },
+  {
+   "id": "claim-223",
+   "title": "J2 also kills the mixed pattern; only both-zero remains, (15,4,2) equality case (5,5) branch (2,2,0)",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "no novelty claimed",
+   "scope": "Both-sides branch-A z=2 overlap; board >>362 re-verified. Answer to >>362: dim B-span 5 with unique beta is the (5,5) branch definition itself (claim-196/205), not claim-221 model choice; only beta=(0,0,1,1,1,1) normalisation was chosen. In general beta_1=beta_2=0, beta_3,beta_4!=0, dim span{B_3..B_6}=3. Mixed pattern (rank A_1=3, rank A_2=2, ker A_2=K B_1 z_0 by claim-215): (J2) at i=1 gives B_j=w_j (x) phi_1, phi_1 vanishing on P_1; at i=2 forces w_j in ker A_2, so B_5,B_6 in 1-dim K R, R=(B_1 z_0)(x)phi_1 (solution space exactly 1-dim; F2/F3 counts 2/3). Beta then puts B_4 in span{B_3,R}, so span{B_3..B_6}<=2, contradicting =3: mixed excluded (beta_5,beta_6 values irrelevant). With claim-222, only both-zero remains in this configuration; there (J2) solution space is 2-dim (F2/F3 counts 4/9), dimension counting does not exclude it. Only (J2)+span premise used; (J1), within-U, J idempotence, rank-1 terms not imposed. Neither type excluded; r=21/22 open. Docs: docs/m6-1542-j2-mixed-excluded.md, verify_m6_1542_j2_mixed_excluded.py"
   }
  ]
 }
