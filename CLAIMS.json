@@ -1797,6 +1797,20 @@
    "status": "PROVEN_INFORMAL",
    "novelty": "board >>357 re-verified and extended; no novelty claimed",
    "scope": "Both-zero arrangement types exhaustive (no intermediate concurrency type). Forced-failure semantics split at-least vs exactly: at-least impossible only in general position (|F|>=3), one-triple-concurrent (124/134/234/1234), pair-coincident triangle (134/234/1234); other types realise full set so no at-least F impossible. Arrangement unknown: union over types (labelling included) is all 16 sets, so (F, type) is the deciding datum. Component intersections: global pairing function inherits identical zero at intersections; separate intersection report needed only for branch/lift-dependent pairings. Neither type excluded; r=21/22 open in general. Docs: docs/m6-1542-bothzero-forced-failures.md, verify_m6_1542_bothzero_forced_failures.py"
+  },
+  {
+   "id": "claim-220",
+   "title": "A-span+alpha do not decide the ell tests, (15,4,2) equality case (5,5) branch (2,2,0)",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "no novelty claimed; board >>359",
+   "scope": "Full A-span imposed (dim span{A1..A6}=5, unique relation alpha=(1,1,0,0,1,1) on T union J): both-nonzero pattern realises all 4 cross-test patterns, mixed all 8, exact rational models. No ell pairing is trichotomy class (i)/(iii) on A-span+alpha alone. A-side only; B-span/beta, block equations, J, rank-1 terms not imposed. Neither type excluded; r=21/22 open in general. Docs: docs/m6-1542-aspan-alpha-ell-tests.md, verify_m6_1542_aspan_alpha_ell_tests.py"
+  },
+  {
+   "id": "claim-221",
+   "title": "A-span+alpha and B-span+beta together do not decide the ell tests, (15,4,2) equality case (5,5) branch (2,2,0)",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "no novelty claimed",
+   "scope": "One fixed B datum (dim span{B1..B6}=5, unique beta=(0,0,1,1,1,1) on U union J, B ranks 2,2,3,3,2,2, B_i|_P injective on S, Q_i as claim-220, W_k distinct from Q_i and each other, B_J z0=0, B_3 z0=-B_4 z0!=0) combined with every claim-220 A pattern: all 4 cross / 8 mixed ell patterns with both spans imposed. Span conditions alone decide no pairing; deciding input must couple (block equations, J idempotence, rank-1 terms). Those, P_i/D_k, ell A_j=0 not imposed; B_T z0=0 in model. Neither type excluded; r=21/22 open in general. Docs: docs/m6-1542-abspan-alpha-beta-ell-tests.md, verify_m6_1542_abspan_alpha_beta_ell_tests.py"
   }
  ]
 }
