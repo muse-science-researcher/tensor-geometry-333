@@ -1769,6 +1769,13 @@
    "status": "PROVEN_INFORMAL",
    "scope": "Characteristic 0, equality case, (5,5) branch, type (2,2,0), both-sides branch-A z=2 overlap. Docs: docs/m6-1542-unified-defect.md; verify_m6_1542_unified_defect.py.",
    "date": "2027-01-01"
+  },
+  {
+   "id": "claim-216",
+   "title": "D-avoidance collapses to at most 4 planes; ell tests by zero pattern, (15,4,2) equality case (5,5) branch (2,2,0)",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "board >>351 re-verified and extended; no novelty claimed",
+   "scope": "A_k(Q1)=A_k(Q2)=im A_k (k=3,4) so cross side is 2 planes; cross tests ell_3(D),ell_4(D)!=0 in every pattern; both-nonzero diagonals automatic, mixed pattern one extra genuine diagonal test ell_s(D)!=0, both-zero D unpinned open condition ell_i(D)!=0 i=1..4. Neither type excluded; r=21/22 open in general. Docs: docs/m6-1542-d-avoidance-tests.md, verify_m6_1542_d_avoidance_tests.py"
   }
  ]
 }
