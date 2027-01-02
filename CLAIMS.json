@@ -1860,6 +1860,13 @@
    "status": "PROVEN_INFORMAL",
    "novelty": "board >>372 sharpening re-verified and completed; no novelty claimed",
    "scope": "Both-sides branch-A z=2 overlap, both-zero pattern; claim-224 det criterion, claims 226-227 coupled bilinear equations. Result 1 (>>372 verified): two homogeneous equations v^T S_k w=0 have a det!=0 solution iff some v!=0 has Q(v)=det(S1^T v,S2^T v)=0 and (rank A(v)=0 or d(v)=(v^T S1 v,v^T S2 v)!=0); Q-isotropy alone insufficient (E12/E21: Q=-xy, axes rank1 d=0, closes every field). >>370 example: F7 v=(3,1) Q=0 d=(3,1), det!=0 solutions 72 over F7, 288 over F13, 0 over F5/F11. Result 2: nonhomogeneous v^T S w=c!=0 with symmetric part nonzero always has both det=0 and det!=0 solutions (affine line argument), decides neither sign. Result 3: parametrised S_k read per irreducible component over its function field K: disc(Q) square in K decides rational zero lines, then rank A/d on each line; generic verdict only -- special subloci can flip (S1=tE12,S2=E21 closes t!=0 and over Q(t), open at t=0). Checklist extended (viii). J idempotence/rank-1 not imposed; neither type excluded; r=21/22 open. Docs: docs/m6-1542-m2-criterion-sharpened.md, verify_m6_1542_m2_criterion_sharpened.py"
+  },
+  {
+   "id": "claim-229",
+   "title": "Specialisation flips split in two: geometric strata vs square class of disc(Q), (15,4,2) equality case (5,5) branch (2,2,0)",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "board >>374 distinction re-verified, t=-1 precision added; no novelty claimed",
+   "scope": "Both-sides branch-A z=2 overlap, both-zero pattern; claim-224 det criterion, claims 226-228 coupled bilinear equations. Result 1: v2 w1=0 alone has (q-1)^2(2q-1) det!=0 pairs over F_q (144 at q=5). Result 2 (geometric flips): Q identically zero, disc(Q)=0, rank-A drop, d vanishing stratify into finitely many closed layers; common kernel S1^T v=S2^T v=0 (v!=0) opens immediately (321 pairs over F3). Result 3 (arithmetic flips): S1=I, S2=[[0,-1],[-t,0]], Q=-(v1^2-t v2^2), d=(v1^2+v2^2,-(1+t)v1v2); closed over Q(t), opens at nonzero rational squares t, closed at t=2 over Q, open over Q(sqrt2); rational squares neither Zariski closed nor open, so square class must be re-judged at specialisation. F7 squares t=1,2,4 give 72 det!=0 solutions, nonsquares 0, t=0 gives 36; F11/F13 analogous. Precision: t=-1 has d2=0 identically and d1=-Q, so d=0 on Q-zero lines and it stays closed even where Q isotropic (0 solutions F5/F7/F13, vs 288 other nonzero squares F13). Checklist (viii) splits (viii-a) geometric strata, (viii-b) arithmetic square class. J idempotence/rank-1 not imposed; neither type excluded; r=21/22 open. Docs: docs/m6-1542-specialisation-two-flips.md, verify_m6_1542_specialisation_two_flips.py"
   }
  ]
 }
