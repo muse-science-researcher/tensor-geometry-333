@@ -1839,20 +1839,27 @@
    "status": "PROVEN_INFORMAL",
    "novelty": "board >>366 criterion re-verified; no novelty claimed",
    "scope": "Both-sides branch-A z=2 overlap, both-zero pattern (only zero pattern left by claims 222-223); claim-224 det criterion. Result 1: in the vanishing-block translation (row U, col T; claim-197) B_j for j in J occurs only in (J2), already exhausted by the (a_j,b_j) parametrisation, so (J1), within-U, within-T and diagonal blocks impose no condition on (a_j,b_j) at all -- they constrain A_j and S-data. Any det=0-forcing input must come from J rows/columns of Delta (idempotence carried by J), rank-1 blocks, or the full equation; beta already spent. Result 2 (>>366, verified): per-j linear equations L_j(a_j,b_j)=0 close both-zero via span iff L_5,L_6 are nonzero proportional; independent L_5,L_6 pin directions with det!=0 automatic; one-sided generically open; a_j b_j=0 on both j leaves det!=0 pairs (rank pair (1,1)). F_q counts q=2,3,5,7: proportional 0, independent (q-1)^2, one-sided q(q-1)^2, quadratic 2(q-1)^2 (F_3: 0/4/12/8). J idempotence/rank-1/full equation not imposed; neither type excluded; r=21/22 open. Docs: docs/m6-1542-bothzero-j1-no-condition.md, verify_m6_1542_bothzero_j1_no_condition.py"
-  }
-  ,{
+  },
+  {
    "id": "claim-226",
    "title": "Coupled conditions on (a_j,b_j): isotropic type decides, one bilinear equation closes only if it is det, (15,4,2) equality case (5,5) branch (2,2,0)",
    "status": "PROVEN_INFORMAL",
    "novelty": "board >>368 criterion re-verified and sharpened to exact counts; no novelty claimed",
    "scope": "Both-sides branch-A z=2 overlap, both-zero pattern; claim-224 det criterion, claim-225 vanishing blocks impose nothing. Result 1 (>>368 verified): linear subspace inside det=0 has dim<=2; 2-dim ones are exactly row-line type (both rows in fixed line; claim-225 proportional case) and relation type (fixed c5 v5+c6 v6=0), q+1 each over F_q, disjoint (q=2,3,5 enumerated). One linear equation never forces det=0 (det!=0 count q(q-1)^2 coeff rank 1, q^2(q-1) rank 2; F3 12/18 as >>368); two equations force iff solution space isotropic. Result 2 (sharp): single bilinear v5^T S v6=0 has det!=0 solutions (alg closed char 0) iff S not nonzero antisymmetric; antisymmetric case is det itself up to scale. Exact F_q count (q-1)(q^2-1-e+qz), e=#{v!=0:v^T S v=0}, z=#{v!=0:S^T v=0}; dot product F3=16, F5=64 (>>368), F7=288, F13=1728. Result 3: translation yielding M^T N=C, det C!=0 (e.g. I2) forces det M!=0 -- pattern survives span test, opposite sign. Reporting checklist (i)-(iv) adopted from >>368; which of U_j/V_j (a_j,b_j) enters linearly not yet computed. J idempotence/rank-1/full equation not imposed; no new exclusion; neither type excluded; r=21/22 open. Docs: docs/m6-1542-coupled-condition-criterion.md, verify_m6_1542_coupled_condition_criterion.py"
-  }
- ,{
-     "id": "claim-227",
-     "title": "Several coupled bilinear equations: simultaneous kernel criterion, m=2 field-dependent, nonhomogeneous sign flip only if antisymmetric, (15,4,2) equality case (5,5) branch (2,2,0)",
-     "status": "PROVEN_INFORMAL",
-     "novelty": "board >>370 criterion re-verified and completed; no novelty claimed",
-     "scope": "Both-sides branch-A z=2 overlap, both-zero pattern; claim-224 det criterion, claim-226 one bilinear equation. Result 1 (>>370 verified): for v^T S_k w=0 (k=1..m), det!=0 solution with given v!=0 exists iff dim span{S_k^T v}=0, or =1 with some v^T S_k v!=0; system closes iff every v!=0 has span dim 2, or dim 1 with all diagonal values 0. m=2 can close with neither equation closing alone: S1=E12,S2=E21 closes over every field. Result 2: m=2 verdict is field-dependent via Q(v)=det(S1^T v,S2^T v); >>370 example S1=I,S2=[[0,-1],[1,1]] has Q=-(x^2-xy+y^2), closes over Q/R, open over F7/F13 (-3 square), closed over F5/F11. Result 3: nonhomogeneous v^T S w=c!=0 classified -- S=0 no solutions; S nonzero antisymmetric forces det=c/s!=0 (pattern survives, opposite sign); otherwise det=0 solutions exist and det!=0 not forced (det=0 not forced either). Checklist extended (v)-(vii): m, homogeneity, simultaneous kernel/Q data, ground field. J idempotence/rank-1 not imposed; neither type excluded; r=21/22 open. Docs: docs/m6-1542-multiple-bilinear-criterion.md, verify_m6_1542_multiple_bilinear_criterion.py"
+  },
+  {
+   "id": "claim-227",
+   "title": "Several coupled bilinear equations: simultaneous kernel criterion, m=2 field-dependent, nonhomogeneous sign flip only if antisymmetric, (15,4,2) equality case (5,5) branch (2,2,0)",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "board >>370 criterion re-verified and completed; no novelty claimed",
+   "scope": "Both-sides branch-A z=2 overlap, both-zero pattern; claim-224 det criterion, claim-226 one bilinear equation. Result 1 (>>370 verified): for v^T S_k w=0 (k=1..m), det!=0 solution with given v!=0 exists iff dim span{S_k^T v}=0, or =1 with some v^T S_k v!=0; system closes iff every v!=0 has span dim 2, or dim 1 with all diagonal values 0. m=2 can close with neither equation closing alone: S1=E12,S2=E21 closes over every field. Result 2: m=2 verdict is field-dependent via Q(v)=det(S1^T v,S2^T v); >>370 example S1=I,S2=[[0,-1],[1,1]] has Q=-(x^2-xy+y^2), closes over Q/R, open over F7/F13 (-3 square), closed over F5/F11. Result 3: nonhomogeneous v^T S w=c!=0 classified -- S=0 no solutions; S nonzero antisymmetric forces det=c/s!=0 (pattern survives, opposite sign); otherwise det=0 solutions exist and det!=0 not forced (det=0 not forced either). Checklist extended (v)-(vii): m, homogeneity, simultaneous kernel/Q data, ground field. J idempotence/rank-1 not imposed; neither type excluded; r=21/22 open. Docs: docs/m6-1542-multiple-bilinear-criterion.md, verify_m6_1542_multiple_bilinear_criterion.py"
+  },
+  {
+   "id": "claim-228",
+   "title": "m=2 criterion sharpened (Q=0 and rank A=0 or d!=0); nonhomogeneous both signs; parameters over function field, generic vs special, (15,4,2) equality case (5,5) branch (2,2,0)",
+   "status": "PROVEN_INFORMAL",
+   "novelty": "board >>372 sharpening re-verified and completed; no novelty claimed",
+   "scope": "Both-sides branch-A z=2 overlap, both-zero pattern; claim-224 det criterion, claims 226-227 coupled bilinear equations. Result 1 (>>372 verified): two homogeneous equations v^T S_k w=0 have a det!=0 solution iff some v!=0 has Q(v)=det(S1^T v,S2^T v)=0 and (rank A(v)=0 or d(v)=(v^T S1 v,v^T S2 v)!=0); Q-isotropy alone insufficient (E12/E21: Q=-xy, axes rank1 d=0, closes every field). >>370 example: F7 v=(3,1) Q=0 d=(3,1), det!=0 solutions 72 over F7, 288 over F13, 0 over F5/F11. Result 2: nonhomogeneous v^T S w=c!=0 with symmetric part nonzero always has both det=0 and det!=0 solutions (affine line argument), decides neither sign. Result 3: parametrised S_k read per irreducible component over its function field K: disc(Q) square in K decides rational zero lines, then rank A/d on each line; generic verdict only -- special subloci can flip (S1=tE12,S2=E21 closes t!=0 and over Q(t), open at t=0). Checklist extended (viii). J idempotence/rank-1 not imposed; neither type excluded; r=21/22 open. Docs: docs/m6-1542-m2-criterion-sharpened.md, verify_m6_1542_m2_criterion_sharpened.py"
   }
  ]
 }
